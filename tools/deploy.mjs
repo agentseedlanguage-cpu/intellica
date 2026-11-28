@@ -94,8 +94,8 @@ for (const t of targets) {
         fs.writeFileSync('.pay.json', JSON.stringify(cfg, null, 2) + '\n');
         console.log(`\nPhone alerts for every order: install the free "ntfy" app (iPhone or Android), tap +, choose "Subscribe to topic", and enter exactly:\n  ${cfg.ntfyTopic}\n(The topic name is your password. It is saved in .pay.json.)\n`);
       }
-      fs.writeFileSync(SEC_FILE, `export const SECRETS = ${JSON.stringify({ courseKey: key.toString('base64url'), adminKey: cfg.adminKey, ntfyTopic: cfg.ntfyTopic })};\n`);
-      console.log('Online buying: ON (bank deposit + receipt check).');
+      fs.writeFileSync(SEC_FILE, `export const SECRETS = ${JSON.stringify({ courseKey: key.toString('base64url'), adminKey: cfg.adminKey, ntfyTopic: cfg.ntfyTopic, ...(cfg.polar ? { polar: cfg.polar } : {}), ...(cfg.vcKey ? { vcKey: cfg.vcKey } : {}) })};\n`);
+      console.log('Online buying: ON (bank deposit + receipt check' + (cfg.polar ? ', card checkout through Polar' : '') + ').');
     } else console.log('Online buying: off (no course key found). The course page will say "buy on WhatsApp".');
   }
   const dep = run('npx', ['--yes', WRANGLER, 'pages', 'deploy', abs, '--project-name', project, '--branch', branch, '--commit-dirty=true'], { cwd });

@@ -28,6 +28,11 @@ async function run() {
   copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; } catch { copy.textContent = url; } });
   const print = el('button', { class: 'btn btn-ghost', type: 'button' }, 'Save as PDF');
   print.addEventListener('click', () => window.print());
+  const t = c.tier || { tier: 'completion' };
+  const tierLine = t.tier === 'assessed'
+    ? el('p', { class: 'small cert-tier', 'data-tier': 'assessed' }, `Assessed: ${t.assessor} (Intellica Training) marked ${t.scope} against the published rubric, ${t.score} of ${t.max}. Live defence of the work: ${t.defence ? 'held' : 'not held'}.${t.note ? ' ' + t.note : ''}`)
+    : el('p', { class: 'small cert-tier', 'data-tier': 'completion' }, "Completion, self-reported: this record came from the learner's own browser. Nobody at Intellica marked the work.");
+  const vcLink = c.vc ? [link('Verifiable credential (signed JSON)', `/api/cert/vc/${c.id}`)] : [];
   root.replaceChildren(
     el('article', { class: 'cert-card', 'aria-label': 'Certificate' },
       el('p', { class: 'cert-issuer' }, 'Intellica Training certificate'),
@@ -37,13 +42,14 @@ async function run() {
       el('p', { class: 'cert-course' }, title),
       el('p', { class: 'cert-meta' }, el('span', {}, `Issued ${longDate(c.issued)}`), el('span', {}, `Credential ID ${c.id}`)),
       el('p', { class: 'cert-valid' }, 'Verified: this credential exists'),
-      el('p', { class: 'small' }, `Record at issue: ${r.lessons} of ${r.lessonsTotal} lessons, ${r.sections} of ${r.sectionsTotal} lab sections, ${r.checks} of ${r.checksTotal} health checks, ${r.mastered} of ${r.questions} check questions mastered.`)),
+      el('p', { class: 'small' }, `Record at issue: ${r.lessons} of ${r.lessonsTotal} lessons, ${r.sections} of ${r.sectionsTotal} lab sections, ${r.checks} of ${r.checksTotal} health checks, ${r.mastered} of ${r.questions} check questions mastered.`),
+      tierLine),
     el('div', { class: 'cert-actions' },
       link('Add to LinkedIn profile', add, false),
       link('Share on LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url })}`),
       link('Share on X', `https://twitter.com/intent/tweet?${new URLSearchParams({ text, url })}`),
       link('Share on Facebook', `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: url })}`),
-      copy, print),
+      ...vcLink, copy, print),
     el('p', { class: 'muted small cert-note' }, 'Intellica certificates show that the holder finished this course. They are not accredited qualifications. Anyone can confirm this one at this address.'));
 }
 run();

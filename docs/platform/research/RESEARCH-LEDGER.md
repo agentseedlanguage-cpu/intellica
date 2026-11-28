@@ -1,0 +1,116 @@
+# Platform research ledger
+
+Read on 2026-11-27 (platform research rounds 1 and 2). Every row says what was opened and its limits. "snippet" means only a search result was seen; do not quote snippet items publicly. Prices are list prices on the day. This ledger is the evidence behind `docs/platform/arc42/` decisions. Add rounds at the bottom; never delete a row, mark it superseded.
+
+Round rule (standing): every platform round starts by re-reading this ledger, then researches only the open questions in section 9, then appends findings here.
+
+## 1. Competitors (round 1)
+
+| Item | Fact | Source | Limits |
+|---|---|---|---|
+| tecnovy CPSA-F | US$2,634 + VAT, 3 days, Cologne, German, fully booked; exam extra US$323.75 | tecnovy.com/en/registration/module/358/event/11254 | one provider |
+| arc42 Mastering Software Architectures | 3 to 4 days live, English online 23 to 25 Feb 2027, no price shown | arc42.org/learn/ | price not shown |
+| iSAQB AGENTA | announced 4 Aug 2026; at least 3 days; 20 methodical + 10 technical credits; tecnovy EUR 2,200 (from 1,760), no exam, participation certificate; 1 to 3 Dec 2026 session sold out | isaqb.org news; tecnovy.com/en/isaqb/agenta | one other provider seen only as snippet (digicomp.ch) |
+| SEI eLearning | US$500, 16 h recorded video, 6 months access, workbook, 2 CEUs; certificate programme = 4 items in 2 years; exam alone US$150 (95 MCQ, open book, 8 h, 75% pass) | sei.cmu.edu course and exam pages | total programme cost unclear |
+| Neal Ford / Mark Richards | 3-day live class, up to 40 students | nealford.com/training | no price |
+| ByteByteGo / DesignGurus | ByteByteGo about 399/yr or 999 lifetime (often discounted), no refunds; DesignGurus about US$59 lifetime, in-lesson AI assistant, interview prep | designgurus.io comparison | self-interested source, currency unstated |
+| Pluralsight | Core Tech $45/mo or $449/yr; Complete $29/mo or $299/yr incl. sandboxes and Iris AI | pluralsight.com/individuals/pricing | page label looks erroneous |
+| SANS SEC545 GenAI/LLM App Security | US$8,260 OnDemand (30 h, 4 months), 20 labs; covers MCP/A2A/ACP; prepares GAIPS | sans.org | |
+| SANS SEC536 Adversarial AI | US$5,250; 3 days live or 18 h self-paced; needs Intel laptop with VMware | sans.org | Apple Silicon unsupported |
+| GIAC GAIPS | 54 Q, 2 h, proctored, CyberLive, 65% pass (versions from 25 Jul 2026) | giac.org | price not shown on that page |
+| OffSec AI-300 | US$1,499 course+exam, 90 days; US$2,199/yr Learn One; 24 h practical exam | offsec.com/courses/ai-300 | |
+| HTB Academy | Silver $550/yr, Gold $1,400/yr since 12 Oct 2026 | hackthebox.com/blog/new-academy-pricing | |
+| TryHackMe | Premium about $10/mo annual | own comparison page | vendor source |
+| Cybrary | free tier 10 activities/day; Teams/Enterprise quote-only | cybrary.it/pricing | Insider Pro price ambiguous |
+| Maven agent security | Eden Marco US$1,195, 8 weeks, 17 live sessions, certificate | maven.com/eden-marco/agent-security | |
+| Anthropic Academy | free, 21 courses per a third-party count; includes AI Fluency for Small Businesses | tutorialsdojo.com (third party); anthropic.skilljar.com | |
+| OpenAI Academy | 14 free courses; badge at 80% via Accredible; completion certificate is "not a certification" | help.openai.com article | |
+| Coursera Plus | US$59/mo or US$399/yr; Coach bundled; "94% said Coach improved experience" is self-reported | coursera.org | |
+| Udemy | courses $19.99 to 199.99, sale $12 to 20; 30-day refund | review site | |
+| DataCamp / Codecademy / LinkedIn Learning / Scrimba | subscriptions $28 to 60/mo; Scrimba $294/yr | vendor or promo pages | |
+| Not verified | INNOQ, embarc, Educative, INE prices; TOGAF 10 fees; Lakera, OWASP course details; Google AI Essentials price | | |
+
+White space observed: US$100 to 400 tier for architecture and AI security; hands-on agent/MCP security under US$1,000; non-pentester AI-security path; learner-produced deliverable; one-time purchase with lifetime access and refund; credentials that state what was assessed; published outcomes (no competitor read publishes completion or outcome data).
+
+## 2. AI tutoring and hints (round 1)
+
+| Finding | Numbers | Source | Limits |
+|---|---|---|---|
+| Purpose-built AI tutor beat in-class active learning (Kestin et al., Sci Rep 2025) | 0.63 SD linear; median 49 vs 60 min | pmc.ncbi.nlm.nih.gov/articles/PMC12179260 | n=194, one course, immediate post-test; hand-written step solutions, months to build |
+| Unguarded GPT harmed later exams (Bastani et al., PNAS 2025) | practice +48% (Base), +127% (Tutor); exam with access removed: Base -17% | papers.ssrn.com/abstract=4895486 | abstract only for Tutor exam figure |
+| Course-integrated GPT-4o assistant lowered grades | -0.37 SD; about 15% used it; 74% of requests asked for direct answers | edworkingpapers.com ai26-1598 | 2,379 students, 34 clusters |
+| Khanmigo effect small because of low engagement | +1.3 percentile ranks per term; 17% of mistake sessions involved it | nber.org/papers/w35620 | abstract only |
+| Writing support raised essays not knowledge/transfer | n.s. on knowledge | arxiv.org/abs/2412.09315 | n=117, abstract |
+| Middlebury preprint | +7.2pp immediate; +3.9pp at 1 week (p=.068) | arxiv.org/pdf/2607.08849 | n=211 |
+| LLM meta-analysis | g=0.75 overall; tutor-style 0.90 vs tool-style 0.44; heavy bias, I2 81 to 88% | arxiv.org/pdf/2509.22725 | mostly immediate tests |
+| K-12 ITS meta-analysis | g=0.27 overall; 0.155 end of year; 0.11 at 6 months n.s. | arxiv.org/pdf/2511.04997 | |
+| Tutor CoPilot | +4pp mastery; +9pp for weaker tutors | arxiv.org/abs/2410.03017 | abstract |
+| LearnLM | 76.4% drafts approved with minimal edits | arxiv.org/abs/2512.23633 | small, human reviewed |
+| MIT "Your Brain on ChatGPT" | preliminary; n=54, 18 completed crossover | arxiv.org/abs/2506.08872 | commentary urges caution |
+
+## 3. Learning science (round 1)
+
+- Bloom 2 sigma largely not replicated: meta-analyses 0.33 and 0.37 SD; von Hippel estimates feedback+retesting about 1.1 and tutoring about 0.9 (educationnext.org).
+- Spaced vs massed retrieval g=0.74; expanding vs uniform spacing g=0.03 (Latimier et al.; link.springer.com/10.1007/s10648-020-09572-8). Uniform spacing is enough.
+- Kerfoot urology residents: 70.2% vs 66.8%, d=0.35 at 2 years, heavy attrition (pubmed 19375095).
+- Behavioural nudges fade at scale (Kizilcec et al., PNAS 2020; about 250,000 learners, 250 MOOCs); 269,169 learners / 247 edX courses in the randomised trial (Harvard Gazette summary). Planning prompts raised early engagement only.
+- Community of Inquiry: correlations with actual learning r=.35 teaching, .25 cognitive, .20 social (19 studies, correlational).
+- Peer assessment g=0.31, I2 81% (Double et al.). Automated writing feedback g=0.55 with wide prediction interval (-1.02 to 2.12).
+- Unproctored written work is AI-vulnerable: 33 GPT-4 submissions, 94% undetected (Scarfe et al., via phys.org summary).
+- Portfolio G-study: about 11% true-score variance for one rater and one task; about 20 tasks for reliability 0.7 (medical setting). Implication: one artefact is a weak assessment; use many small marked tasks.
+- Online certificates: randomised LinkedIn-sharing encouragement, employment +1.0pp overall, about 12% in weakest-employability tercile (arxiv.org/abs/2405.00247). Brookings (Dec 2025, 37.7M resumes, correlational): first job-relevant non-degree credential 3.8% wage premium vs 1.8% irrelevant; proctored certifications show clearest returns. Accredible 2025 (vendor): 91% of 502 HR leaders look for digital credentials; 94% want third-party endorsement, 31% of issuers include it.
+- Mayer modality principle about g 0.74 (secondary citation); a 2025 Frontiers paper reports a null. Low priority for slide lessons.
+- Transfer: Arthur et al. 2003 d about 0.60 to 0.63 across criteria; workplace support predicts transfer (identity of source document unconfirmed).
+- Not found: any study of self-reported certificates or trust-based leaderboards; cohort vs self-paced outside vendor blogs.
+
+## 4. Marketing, pricing, payments (round 1 and 2)
+
+- Kajabi (36.2M free-start relationships): 4.0% ever bought; median first sale 67 days (30% within 30 days, 58% within 90). kajabi.com/blog/why-most-online-courses-never-sell.
+- Ruzuku (vendor): median one-time course price $150 across 11,691 courses; middle half $49 to 357. Completion: scheduled cohorts 53.4%, on-demand drip 42.9%, open self-paced 41.9%; observational, vendor sells cohort features.
+- PPP pricing: only a vendor case study (ParityDeals), internally inconsistent. Run as a test.
+- Udemy 2025: Enterprise $524.1M (+6%), Consumer $265.8M (-9%) (businesswire 2026-02-04).
+- Google Course info structured data retired (announced 12 Jun 2025; docs removed 9 Sep 2025). llms.txt: Google's John Mueller (reported 15 Jun 2026) says LLM systems cannot use it to differentiate sites. arXiv 2604.25707: longer pages with headings, definitions, numbers, comparisons, how-to steps or code had higher citation influence.
+- Payments (T&T seller): Stripe not available directly (Guardian TT, Mar 2026: US/Delaware LLC or Atlas workaround). Lemon Squeezy closing: no new sign-ups, shut down 31 Mar 2027. Polar lists T&T payouts (polar.sh docs supported-countries); fees Starter 5% + 50c (4% + 40c for orgs created before 27 May 2026), +1.5% non-US cards; payouts via Stripe Connect Express. Dodo lists T&T both as accepted (item 161) and, on another page, as a location it does not work with: contradictory, confirm with support. Paddle: not named as excluded; T&T and course eligibility unconfirmed. PayPal works from T&T (5% receiving fee, holds possible). Payoneer receives only. Local: WiPay (no bank merchant account), First Atlantic Commerce route about US$75 to 300/month.
+- T&T context: UWI St. Augustine MOU with AMCHAM T&T on AI skills (14 Apr 2026, no funding detail). Budget 2026 items for AI training in schools (TT$146M devices + 10,800 teachers' AI training). GATE funds approved tertiary programmes only; an unaccredited private course appears not to qualify. No public source found for the TT$50M Rapid Mobilisation Programme as a funded stream: do not cite it as existing.
+
+## 5. Integration facts (round 2, for code)
+
+Polar (docs read through polar.sh/docs/*.md mirrors):
+- Create checkout: `POST /v1/checkouts/`, scope `checkouts:write`; body requires `products` (UUID array); optional `currency`, `success_url` (can contain `{CHECKOUT_ID}` as `checkout_id={CHECKOUT_ID}`), `customer_email`, `external_customer_id`, `metadata` (max 50 pairs, values string/int/number/bool). Response has `id`, `url`, `status`, amounts in cents. Bearer header assumed (UNVERIFIED on page).
+- Sandbox base `https://sandbox-api.polar.sh`; production tokens do not work there.
+- Webhooks: `order.paid` envelope `{type, timestamp, data: Order}`; Order has `metadata`, `status`, `product_id`, `customer`. Paths `data.customer.email` and `data.checkout_id` UNVERIFIED: log one sandbox payload. Headers `webhook-id`, `webhook-timestamp`, `webhook-signature`. Secret encoding depends on creation date (before 8 Sep 2026 00:00 UTC: UTF-8 bytes of the full `whsec_` string; after: Standard Webhooks, base64 part). Safest: try both keys. Retries up to 10; endpoint disabled after 10 consecutive failures.
+- Multi-currency is a draft design doc; USD only today. Treat as UNVERIFIED.
+- Acceptable use lists "courses" as acceptable premium content; Polar may refuse any product.
+Dodo: `POST /checkouts` (test `https://test.dodopayments.com/`, live `https://live.dodopayments.com/`), Bearer key, body `product_cart`, `customer`, `return_url`, `metadata`; response `session_id`, `checkout_url`. Webhook: HMAC-SHA256 over `{id}.{timestamp}.{rawbody}`, base64, secret = base64-decode of the part after `whsec_`; header `v1,<sig>` space-separated; 5-minute tolerance; events `payment.succeeded`, `refund.succeeded`.
+Open Badges 3.0: contexts `https://www.w3.org/ns/credentials/v2` then `https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json`; type `["VerifiableCredential","OpenBadgeCredential"]`; issuer Profile; credentialSubject `AchievementSubject` with `achievement`; proof either VC-JWT or Data Integrity (`eddsa-rdfc-2022` needs RDF canonicalisation, not in WebCrypto). Ed25519 is supported in Workers WebCrypto (`Ed25519`; legacy `NODE-ED25519`). EdDSA JWT interop with strict OB3 validators UNVERIFIED: test with the 1EdTech validator. No official statement that LinkedIn renders OB3 JSON; it only takes a Licenses & Certifications entry.
+LinkedIn Add to Profile: `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=&organizationName=&issueYear=&issueMonth=&certUrl=&certId=`; all optional; `organizationId` and `organizationName` cannot both be sent; percent-encode.
+
+## 6. Assessment, community (round 2)
+
+- LLM grading of rubrics: 65-study synthesis says agreement is highly context-dependent (arXiv 2512.14561, abstract). ASAP 2.0 300 essays: GPT-5.1 QWK 0.80, Claude Sonnet 4.6 QWK 0.65; both collapsed on high-scoring work (QWK 0.06 to 0.11) and were overconfident; repeated runs did not help (aclanthology.org/2026.aimecon-main.31.pdf; school essays, one prompt). Open-weight models about 0.6; estimate bias offsets from a small human-labelled set (arXiv 2604.00259). Self-preference persists with objective rubrics; multi-family judge committee cut it from 20.15 to 4.18 (arXiv 2604.06996). Style bias is the largest (arXiv 2604.23178). LLM council for viva grading: alpha 0.83 and 0.95 after deliberation, about 3% flagged for humans, not validated against blinded experts (arXiv 2603.18221). No study opened used professional artefacts and none gave a validated human spot-check rate: treat the rate as our own design choice and measure it.
+- ISO/IEC 17024:2026 reportedly adds Clause 6.5 on AI use (fair, valid, transparent, bias managed): only secondary sources and an ANAB webinar page read; confirm the text before claiming alignment.
+- Oral defence: GWU 2 to 3 minutes per student at scale, three-person team, no inter-rater statistics; NYU Stern voice-AI viva 22 to 30 minutes per student, about $0.29 to 0.96 grading + $0.11/student-minute voice, authoring 4 to 8 hours; Auckland 7 minutes per postgraduate. Reliability evidence is thin. A 15 to 30 minute structured defence tied to the learner's own artefact is feasible solo.
+- Community: no non-vendor evidence that peer circles or office hours raise completion. Maven cohorts about $500 to 3,500; Maven advises first course of three 90-minute sessions at about $500 for 5 to 10 students (vendor). Run community as optional and measure.
+- Price anchors: GIAC $999 attempt, $899 retake, $499 renewal, $399 practice, GX- $1,299 or $499 with related cert; AWS $100 / $150 / $300; SEI exam $150. A US$300 to 900 assessed tier sits above AWS/SEI exam fees and below a GIAC attempt.
+
+## 7. Market (round 2)
+
+- StarApple study via Jamaica Observer (2026-05-01): Caribbean GenAI use 13% of adults vs about 55% globally; MSME 19%; employees save about 1.5 h per work period vs 5.7 globally; sample not disclosed.
+- EY Caribbean AI leadership survey (n=239 leaders, 13 locations, self-selected): 16.9% feel prepared to understand AI's implications; 74.5% cite awareness-building or executive education as top skills barrier.
+- CARICOM/CTU AI Task Force final report (July 2026) recommends tiered training including MSMEs and entrepreneurs; no CARICOM state had a standalone national AI strategy early 2026.
+- IDB (LAC, not Caribbean-specific): 63% of digitally engaged firms use GenAI; 82% of those off-the-shelf.
+- Free offerings: Anthropic AI Fluency for Small Businesses (4D framework, certificate); Google AI Professional Certificate (about 8 to 10 h, free for US small businesses); OpenAI Academy (4 courses). All generic and US-oriented. Gap (inference): Caribbean context, local rules and currency, sector workflows, an assessed business artefact.
+- ISC2 2025 (16,029 respondents): AI top skills need 41%; 35% need defending AI models; 31% securing AI integrations; 53% plan AI qualifications. ISACA 2026 poll (3,400+): 78% rate AI skills very/extremely important; 56% do not know how fast they could halt an AI system; 38% have a comprehensive AI policy. WEF 2025: AI and big data fastest-growing skills. LinkedIn 2026 via CIO Dive: AI-literacy postings +70% YoY.
+- Not found: T&T SME AI adoption figures; vibe-coding education demand; agent-security-specific demand numbers.
+
+## 8. Could not verify (carry forward)
+
+Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillips ROI; proctoring effects; captions evidence; cohort vs self-paced outside vendors; Paddle T&T and course eligibility; Dodo T&T contradiction; Polar webhook field paths and multi-currency; EdDSA JWT with strict OB3 validators; LinkedIn OB3 display; ISO/IEC 17024:2026 Clause 6.5 text; Microsoft exam prices.
+
+## 9. Open questions for next round
+
+1. Polar sandbox payload shape (needs a real sandbox account) and payout fee for T&T.
+2. Dodo support answer on T&T eligibility.
+3. Human spot-check rate that keeps LLM-assisted marking defensible on professional artefacts (run our own calibration study once the first 30 artefacts exist).
+4. Whether any T&T or Caribbean buyer segment (banks, telcos, ministries) buys team licences: needs interviews, not desk research.
+5. Cohort effect on completion for our own courses: measure after the first run.

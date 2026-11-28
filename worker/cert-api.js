@@ -4,6 +4,7 @@
 // As with the leaderboard, learners are trusted: the record comes from the learner's own device.
 
 import { courseKeyFor } from './pay-api.js';
+import { handleVc, tierOf, vcEnabled } from './vc.js';
 const ISSUABLE = { arc42: { lessons: 19, sections: 12, checks: 6, questions: 34 }, cybersecurity: { lessons: 28, sections: 28, checks: 5, questions: 84 }, 'software-architecture-foundations': { lessons: 14, sections: 14, checks: 6, questions: 70 }, 'quality-decisions': { lessons: 20, sections: 20, checks: 6, questions: 60 }, 'agentic-architecture': { lessons: 16, sections: 16, checks: 6, questions: 48 } }; // add a course here when it opens
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS certs (
@@ -43,11 +44,11 @@ async function issue(db, env, body, now) {
   return json({ id, issued: now });
 }
 
-async function lookup(db, id) {
+async function lookup(db, id, env) {
   if (!/^IC-[2-9A-HJ-NP-Z]{12}$/.test(id)) return bad('That is not a credential ID.', 404);
   const r = await db.prepare('SELECT * FROM certs WHERE id = ?').bind(id).first();
   if (!r) return bad('No certificate has this ID.', 404);
-  return json({ id: r.id, course: r.course, name: r.name, issued: r.issued, record: JSON.parse(r.record) }, 200, 'public, max-age=300');
+  return json({ id: r.id, course: r.course, name: r.name, issued: r.issued, record: JSON.parse(r.record), tier: await tierOf(db, r.id), vc: vcEnabled(env) }, 200, 'public, max-age=300');
 }
 
 export async function handle({ request, env }) {
@@ -57,7 +58,8 @@ export async function handle({ request, env }) {
   try {
     await ensure(db);
     if (request.method === 'POST' && route === 'issue') return await issue(db, env, await request.json(), Date.now());
-    if (request.method === 'GET' && route) return await lookup(db, route);
+    if (route.startsWith('admin/') || route.startsWith('vc/')) return await handleVc({ db, env, request, route, now: Date.now(), origin: new URL(request.url).origin });
+    if (request.method === 'GET' && route) return await lookup(db, route, env);
     return bad('Not found.', 404);
   } catch {
     return bad('Certificates are busy. Please try again in a moment.', 503);

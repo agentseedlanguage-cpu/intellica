@@ -3,6 +3,8 @@
 // pass cleanly is held for the owner, who approves it from /training/arc42/course/admin/ against the bank statement.
 // Also honest: an access code is the course key, so it cannot be taken back once given.
 
+import { handleIntl, intlEnabled } from './intl-pay.js';
+
 export const BANK = { name: 'Royal Bank (Trinidad and Tobago) Limited', branch: 'St Augustine Shopping Centre, St Augustine', account: '110000005001825' };
 export const OFFERS = { arc42: { ttd: 899, usd: 129, title: 'Mastering arc42, online course', welcome: '/training/arc42/course/welcome/', learn: '/training/arc42/course/learn/' },
   cybersecurity: { ttd: 2799, usd: 399, title: 'Cybersecurity for the Agentic Era, online course', welcome: '/training/cybersecurity/course/welcome/', learn: '/training/cybersecurity/course/learn/' },
@@ -166,12 +168,13 @@ async function admin(db, S, request, route, now) {
 
 export async function handle({ request, env, now = Date.now() }) {
   const url = new URL(request.url), route = url.pathname.replace(/^\/api\/pay\/?/, '').replace(/\/$/, '');
-  if (request.method === 'GET' && route === 'region') return json({ tt: (request.cf && request.cf.country) === 'TT' || request.headers.get('cf-ipcountry') === 'TT' });
+  if (request.method === 'GET' && route === 'region') return json({ tt: (request.cf && request.cf.country) === 'TT' || request.headers.get('cf-ipcountry') === 'TT', intl: intlEnabled(env) });
   const db = env.DB, S = env.SECRETS;
   if (!db || !S || !S.courseKey) return bad('Online buying is not switched on yet. Please message us on WhatsApp.', 503);
   try {
     await ensure(db);
     if (route.startsWith('admin/')) return await admin(db, S, request, route, now);
+    if (route.startsWith('intl/')) return await handleIntl({ db, env, request, route, now, origin: url.origin, OFFERS, notify });
     if (request.method === 'POST' && route === 'order') return await createOrder(db, await request.json(), now);
     if (request.method === 'POST' && route === 'receipt') return await receipt(db, env, url.searchParams.get('o'), new Uint8Array(await request.arrayBuffer()), now);
     if (request.method === 'GET' && route === 'claim') return await claim(db, S, url.searchParams.get('o') || '');

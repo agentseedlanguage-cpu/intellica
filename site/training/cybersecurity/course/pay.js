@@ -24,12 +24,16 @@ async function shrink(file) {
 }
 
 export async function buy() {
+  let card = false;
   const priceEl = $('[data-price]'), note = $('[data-price-note]'), openBtn = $('[data-pay-open]');
   const { body } = await api('region').catch(() => ({ body: {} }));
   if (body.tt && openBtn) {
     priceEl.textContent = 'TT$' + priceEl.dataset.ttd;
     note.textContent = 'One payment by bank deposit. Lifetime access to this edition. Your course opens the moment you send your receipt.';
     $('[data-tt]').hidden = false;
+  } else if (openBtn && body.intl) {
+    card = true;
+    note.textContent = 'One card payment in US dollars, taken by our payment partner Polar, who also handle sales tax. Lifetime access to this edition. Your course opens as soon as the payment clears.';
   } else if (openBtn) {
     note.textContent = 'Card payment for visitors outside Trinidad and Tobago is opening soon. Message us on WhatsApp to buy now. Lifetime access to this edition.';
   }
@@ -57,10 +61,17 @@ export async function buy() {
       link.href = c.learn; setTimeout(() => location.assign(c.learn), c.provisional ? 2500 : 900);
     } else x.textContent = 'We received your receipt. Open the next page to get your course.';
   };
-  openBtn.addEventListener('click', () => { dlg.showModal(); if (order) { fill(order); show(2); } else show(1); });
+  openBtn.addEventListener('click', () => { dlg.showModal(); if (order && order.bank && !card) { fill(order); show(2); } else show(1); });
   $('[data-pay-form]', dlg).addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target, b = $('button', f); b.disabled = true;
+    if (card) {
+      const r = await api('intl/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: openBtn.dataset.payOpen, name: f.elements.name.value, email: f.elements.email.value }) });
+      b.disabled = false;
+      if (!r.res.ok) { alert(r.body.error || 'Please try again, or message us on WhatsApp.'); return; }
+      storage.set(ORDER_KEY, JSON.stringify({ id: r.body.id, ref: r.body.ref, card: true }));
+      location.assign(r.body.url); return;
+    }
     const { res, body: o } = await api('order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: openBtn.dataset.payOpen, name: f.elements.name.value, email: f.elements.email.value }) }).catch(() => ({ res: { ok: false }, body: {} }));
     b.disabled = false;
     if (!res.ok) { alert(o.error || 'Please try again, or message us on WhatsApp.'); return; }
@@ -97,11 +108,16 @@ export async function recheck() {
   } else if (res.ok && body.code && !storage.get(CODE_KEY)) { storage.set(CODE_KEY, body.code); storage.set(ORDER_CODE_KEY, body.code); location.reload(); }
 }
 
+let polls = 0;
 export async function welcome() {
   const root = $('[data-welcome]'), title = $('[data-welcome-title]'), msg = $('[data-welcome-msg]');
   const id = new URLSearchParams(location.search).get('o') || '';
   try {
     const { res, body: data } = await api('claim?o=' + encodeURIComponent(id));
+    if (res.status === 202 && new URLSearchParams(location.search).get('p') === 'card') {
+      if (++polls < 60) { title.textContent = 'Payment received. Opening your course…'; msg.textContent = 'This takes a few seconds.'; setTimeout(welcome, 3000); return; }
+      title.textContent = 'We have not heard from the payment partner yet.'; msg.textContent = 'If you were charged, message us on WhatsApp with your name and email and we will send your code at once.'; return;
+    }
     if (res.status === 202) { title.textContent = 'We are waiting for your receipt.'; msg.textContent = 'Reference ' + (data.ref || ''); $('[data-welcome-wait]', root).hidden = false; return; }
     if (!res.ok) throw new Error(data.error);
     storage.set(CODE_KEY, data.code); storage.set(ORDER_CODE_KEY, data.code);
@@ -146,4 +162,17 @@ export function admin() {
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem('iwc-admin', $('input', form).value); load(); });
   if (sessionStorage.getItem('iwc-admin')) load();
+  const af = $('[data-assess]'), am = $('[data-assess-msg]');
+  if (af) {
+    const send = async (route, body) => {
+      const res = await fetch('/api/cert/admin/' + route, { method: 'POST', headers: { ...hdr(), 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      let out = {}; try { out = await res.json(); } catch { /* ignore */ }
+      say(am, res.ok ? 'Saved. The certificate page shows it within five minutes.' : (out.error || 'Please try again.'), !res.ok);
+    };
+    af.addEventListener('submit', (e) => {
+      e.preventDefault(); const f = af.elements;
+      send('assess', { id: f.id.value.trim(), assessor: f.assessor.value, scope: f.scope.value, score: Number(f.score.value), max: Number(f.max.value), defence: f.defence.checked, note: f.note.value });
+    });
+    $('[data-unassess]', af).addEventListener('click', () => send('unassess', { id: af.elements.id.value.trim() }));
+  }
 }

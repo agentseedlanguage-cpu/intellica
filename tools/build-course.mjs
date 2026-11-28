@@ -301,6 +301,21 @@ function adminPage(w) {
       <form data-admin-key class="buy"><label for="ak">Owner key<input id="ak" type="password" autocomplete="off" required></label><div class="actions"><button class="btn btn-primary" type="submit">Open</button></div></form>
       <p class="muted" data-admin-msg></p>
       <div data-admin-list></div>
+    </section>
+    <section class="t-block">
+      <h2>Mark a certificate as assessed</h2>
+      <p class="muted">Use after you have marked the learner's lab work against the rubric. The public certificate page and the signed credential then say who marked what, and the score. Uses the same owner key.</p>
+      <form data-assess class="buy">
+        <label for="as-id">Credential ID<input id="as-id" name="id" placeholder="IC-XXXXXXXXXXXX" required pattern="IC-[2-9A-HJ-NP-Z]{12}"></label>
+        <label for="as-by">Assessor name<input id="as-by" name="assessor" required minlength="2" maxlength="60"></label>
+        <label for="as-scope">What was marked<input id="as-scope" name="scope" placeholder="lab steps 3, 7 and 12" required minlength="5" maxlength="200"></label>
+        <label for="as-score">Score<input id="as-score" name="score" type="number" min="0" required></label>
+        <label for="as-max">Out of<input id="as-max" name="max" type="number" min="1" required></label>
+        <label for="as-def"><input id="as-def" name="defence" type="checkbox"> A live defence of the work was held</label>
+        <label for="as-note">Note shown on the certificate (optional)<input id="as-note" name="note" maxlength="400"></label>
+        <div class="actions"><button class="btn btn-primary" type="submit">Save as assessed</button><button class="btn btn-ghost" type="button" data-unassess>Withdraw assessed tier</button></div>
+      </form>
+      <p class="muted" data-assess-msg></p>
     </section>`;
   return page({ title: 'Orders | Intellica Training', description: 'Owner page.', canonicalPath: w.path + 'course/admin/', body, bodyAttrs: ' data-course="admin"', extraHead: '<meta name="robots" content="noindex">' });
 }

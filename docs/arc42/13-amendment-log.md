@@ -15,3 +15,6 @@ Rule for future amendments: every checkpoint that changes structure appends an e
 
 ## cp47 (2026-11-28): Level 5 and uniqueness audit
 Added Level 5 course (engine, health check, tools, tests, wiring). Courses now registered in the shared files listed in `CLAUDE.md` section 6, which confirms R-01. Added R-15 (Level 5 first edition, no outside review). ADR-019, ADR-018 and ADR-015 still not started. Audit in `docs/CP47-UNIQUENESS-AUDIT.md`.
+
+## cp48 (2026-11-28): pathway without accounts; accounts deferred
+Added `/training/my-pathway/` (six levels, Practitioner at 3, Master at 6, printable transcript) built from certificate IDs in the browser and the public certificate lookup. Added ADR-020 (accounts on D1, deferred) and `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`. Practitioner and Master are working titles and are not issued as signed credentials until accounts exist.

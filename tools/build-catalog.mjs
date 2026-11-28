@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { page, esc, SITE } from './training-shell.mjs';
 import { allLevels, coursePage, lessonCount } from './catalog-html.mjs';
+import { LEVELS as ACADEMY_LEVELS } from './arch-academy/levels.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(path.join(SITE, 'training', 'catalog.json'), 'utf8'));
 const training = JSON.parse(fs.readFileSync(path.join(SITE, 'training', 'training.json'), 'utf8'));
@@ -43,4 +44,19 @@ write('training/certificate/index.html', page({
     </section>`,
 }).replace('</head>', '  <meta name="robots" content="noindex">\n</head>').replace('<script type="module" src="/training/training.js"></script>', '<script type="module" src="/training/training.js"></script>\n  <script type="module" src="/training/certificate/certificate.js"></script>'));
 
-console.log(`built catalogue: ${catalog.ladder.levels.length + catalog.series.courses.length} course pages, academy page, certificate page`);
+// "My pathway": progress across the six architecture levels and a printable transcript. Data comes from the live catalogue and the
+// academy's capstone text; the page logic is training/my-pathway/pathway.js (rules in pathway-core.js, tested by tools/test-pathway.mjs).
+const capstone = Object.fromEntries(ACADEMY_LEVELS.map((l) => [l.n, l.capstone]));
+write('training/my-pathway/levels.json', JSON.stringify({ levels: levels.map((l) => ({ n: l.n, id: l.id, title: l.title, short: l.short, path: l.path, capstone: capstone[l.n] || '' })) }));
+write('training/my-pathway/index.html', page({
+  title: 'My pathway | Software Architecture Academy | Intellica Training', description: 'Your progress through the six levels of the Software Architecture Academy, with a printable transcript.', canonicalPath: '/training/my-pathway/', ld: null, css: CSS,
+  body: `
+    <nav class="subnav" aria-label="Pathway"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/">Software Architecture Academy</a><span aria-hidden="true"> / </span>My pathway</p></nav>
+    <section class="pw-page" aria-labelledby="pw-t">
+      <h1 id="pw-t" class="t-title-sm">My pathway</h1>
+      <div data-pathway><p class="muted" role="status">Loading your pathway…</p></div>
+      <noscript><p class="lead">This page needs JavaScript to show your certificates.</p></noscript>
+    </section>`,
+}).replace('</head>', '  <meta name="robots" content="noindex">\n</head>').replace('<script type="module" src="/training/training.js"></script>', '<script type="module" src="/training/training.js"></script>\n  <script type="module" src="/training/my-pathway/pathway.js"></script>'));
+
+console.log(`built catalogue: ${catalog.ladder.levels.length + catalog.series.courses.length} course pages, academy page, certificate page, pathway page`);

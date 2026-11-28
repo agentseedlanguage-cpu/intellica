@@ -23,6 +23,7 @@ Format: context, decision, consequences, status. ADR-001 to ADR-013 record decis
 | ADR-017 | Infrastructure as code: `wrangler.toml` with bindings and `migrations/` for D1; a documented rebuild from zero. | Proposed |
 | ADR-018 | Split `catalog.json` into per-course fragments merged at build; derive `OFFERS` prices from it (single source of truth). | Proposed |
 | ADR-019 | Ownership guard: `OWNERS.json` maps path globs to academies; a tool compares an overlay zip with it and fails when a chat's zip touches another academy's files or a shared file without declaring it. Plus CI check that generated files are current. | Proposed |
+| ADR-020 | Learner accounts on Cloudflare D1 (not Supabase) with email code and Google sign-in, offline-first progress sync, signed pathway awards; deferred until the lessons are finished and before testers are invited. Full design: `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`. Interim: `/training/my-pathway/` works from certificate IDs held in the browser. | Proposed (owner decided 2026-11-28) |
 
 ## Sequencing of the proposals
 1. ADR-019 (ownership guard) first: small, protects immediately. 2. ADR-018 then ADR-015: do one course (Level 4) as the pilot, then migrate others one per checkpoint, each with unchanged built output (compare manifest root before and after). 3. ADR-016 and ADR-017 need the owner at the Cloudflare dashboard.

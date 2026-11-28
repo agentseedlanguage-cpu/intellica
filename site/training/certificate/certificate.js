@@ -3,6 +3,7 @@ import { $, el } from '/kit/dom.js';
 
 const root = $('[data-cert-body]');
 const msg = (t) => root.replaceChildren(el('p', { class: 'lead', role: 'status' }, t));
+const ARCHITECTURE = new Set(['software-architecture-foundations', 'arc42', 'quality-decisions', 'agentic-architecture', 'architecture-governance', 'lead-architect']);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (ms) => { const d = new Date(ms); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
@@ -32,6 +33,7 @@ async function run() {
   const tierLine = t.tier === 'assessed'
     ? el('p', { class: 'small cert-tier', 'data-tier': 'assessed' }, `Assessed: ${t.assessor} (Intellica Training) marked ${t.scope} against the published rubric, ${t.score} of ${t.max}. Live defence of the work: ${t.defence ? 'held' : 'not held'}.${t.note ? ' ' + t.note : ''}`)
     : el('p', { class: 'small cert-tier', 'data-tier': 'completion' }, "Completion, self-reported: this record came from the learner's own browser. Nobody at Intellica marked the work.");
+  const pathLink = ARCHITECTURE.has(c.course) ? [link('See my pathway and transcript', '/training/my-pathway/')] : [];
   const vcLink = c.vc ? [link('Verifiable credential (signed JSON)', `/api/cert/vc/${c.id}`)] : [];
   root.replaceChildren(
     el('article', { class: 'cert-card', 'aria-label': 'Certificate' },
@@ -49,7 +51,7 @@ async function run() {
       link('Share on LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url })}`),
       link('Share on X', `https://twitter.com/intent/tweet?${new URLSearchParams({ text, url })}`),
       link('Share on Facebook', `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: url })}`),
-      ...vcLink, copy, print),
+      ...vcLink, ...pathLink, copy, print),
     el('p', { class: 'muted small cert-note' }, 'Intellica certificates show that the holder finished this course. They are not accredited qualifications. Anyone can confirm this one at this address.'));
 }
 run();

@@ -12,3 +12,5 @@
 10. AgentSeed: WebAssembly build of seedc and seedvm for the Demo tab.
 11. AgentSeed: its repo is under a different GitHub account (`agentseedlanguage-cpu`); Cloudflare must be able to read it.
 12. AgentSeed: accent color and the `agentseed.meeting-mind.com` subdomain.
+
+13. Accounts, email sign-in and admin page (ADR-020): owner decisions on Google sign-in, email DNS and privacy wording; see `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md` section 6.

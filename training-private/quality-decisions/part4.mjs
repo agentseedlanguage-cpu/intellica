@@ -200,7 +200,8 @@ export default [
   ],
   guide: [
     'The practical lesson of the 2026 research is context. A record written from a bare prompt reads generically; one written with your last few ADRs, your constraints and your scenarios looks like your team wrote it. Keep a short prompt that names the template, the style and the files to read.',
-    'Keep the roles clear. The assistant drafts and challenges; the architect and the business decide and sign. A record written by an assistant and never reviewed is worse than none, because it looks like a decision someone made.'
+    'Keep the roles clear. The assistant drafts and challenges; the architect and the business decide and sign. A record written by an assistant and never reviewed is worse than none, because it looks like a decision someone made.',
+    'Where this sits in the ladder. This lesson is about using a language model as a drafting partner for decision records. Level 4 (lessons 5 to 8) treats the same idea as agent system design: decisions as testable hypotheses, knowledge agents can read, and how it is delivered to them. Do this lesson first; the other builds on it.'
   ],
   case: 'Illustrative case. The architect pastes ADR-001 to ADR-003, the constraints table and scenario Q2, and asks for a draft ADR on replay batch size and a critique of its consequences. The draft names two options, adds an unmentioned consequence (server load spikes after a regional outage), and writes the cause of one option wrongly, claiming the provider limits batches to 100. The architect checks the provider documentation, finds the limit is not stated, deletes the claim, keeps the new consequence and marks the record "drafted with AI, reviewed by the architect".',
   lab: {
@@ -258,7 +259,8 @@ export default [
   ],
   guide: [
     'Agents make drift faster, because they produce more code, more quickly, without the context a colleague would have. The remedy is the same as for people, delivered in a form that machines read: short rules in the repository, backed by checks that fail with clear messages.',
-    'This lesson closes the level. Your record now holds measured goals, scenarios, budgets, decisions with options and reasons, boundaries, contracts, data ownership, checks, risks and debt. The last task is to make sure the parts connect, and to hand it to someone who was not in the room.'
+    'This lesson closes the level. Your record now holds measured goals, scenarios, budgets, decisions with options and reasons, boundaries, contracts, data ownership, checks, risks and debt. The last task is to make sure the parts connect, and to hand it to someone who was not in the room.',
+    'Where this sits in the ladder. Here you make your decisions readable by coding agents. Level 4 lessons 7 to 10 go deeper: rules with a named check, delivery by retrieval and skills, and controls that run in the pipeline. If your decisions are not yet written as short, checkable records (this level), those lessons will not help.'
   ],
   case: 'Illustrative case. After a coding assistant adds a screen that imports the database client directly, the team adds a RULES file with eight lines, each pointing to an ADR, and an import check whose failure says "Violates ADR-004: UI must not import data modules. Use the Orders service." The next time the assistant breaks the rule, it reads the message and fixes its own change. The final review finds that Q6 has no decision behind it; they write ADR-007 and a deploy-time check.',
   lab: {

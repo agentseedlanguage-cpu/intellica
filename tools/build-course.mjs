@@ -892,6 +892,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     COPY = a4.COPY;
     buildOne({ w: ag.w, c: ag.c, deck: ag.deck, quiz: ag.quiz, lab: ag.lab, key: deriveKey(master, a4.ID), engine: (out) => a4.writeEngine(out, ag.w, SITE), reading: ag.reading });
   }
+  // Level 5, Architecture Governance and Evolution: built from training-private/architecture-governance (see tools/governance-course.mjs)
+  const g5 = await import('./governance-course.mjs');
+  const gv = g5.load(SITE);
+  if (gv) {
+    EXAMPLES = {};
+    COPY = g5.COPY;
+    buildOne({ w: gv.w, c: gv.c, deck: gv.deck, quiz: gv.quiz, lab: gv.lab, key: deriveKey(master, g5.ID), engine: (out) => g5.writeEngine(out, gv.w, SITE), reading: gv.reading });
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}` && BUILT.length) {

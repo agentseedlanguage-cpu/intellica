@@ -88,7 +88,8 @@ export default [
   ],
   guide: [
     'Use the model as a fast, tireless junior who has read a lot and knows nothing about your system. Give it your drivers with numbers, your constraints and your current design. Ask for three options that differ in kind, scored against the drivers, with assumptions and failure points. Then do the judging yourself: check each score against your own numbers and look for constraints it ignored.',
-    'Keep a record of what you asked, what it returned and what you changed. That makes the process reviewable and lets you see where the model helped and where it misled you. The final decision is yours and carries your name.'
+    'Keep a record of what you asked, what it returned and what you changed. That makes the process reviewable and lets you see where the model helped and where it misled you. The final decision is yours and carries your name.',
+    'Start from two directions and join them. Top-down, you refine the quality goals into drivers: which numbers and constraints the design must meet (this lesson and Level 3). Bottom-up, you look at the system you already have for pain points: structural weaknesses, unplanned drift and growing complexity. AGENTA learning goal 2-3 lists established ways to find them: technical debt assessment, static structure analysis, monitoring and dynamic analysis, metrics and test coverage, and architecture reviews. It adds AI-assisted versions of the same: AI-driven reviews, structural assessments and consistency checks. Use the bottom-up findings as extra drivers (for example, a cycle between two modules is a driver to break it), and treat any AI-found weakness as a claim to confirm with the tool output, not as a finding.'
   ],
   case: 'Illustrative case. Doubles-to-Go needs a place for the assistant’s drafts to wait for vendor approval. The architect gives a model three drivers (drafts visible to the vendor within 2 seconds, no extra monthly cost above US$20, works on weak mobile data) and three constraints. It proposes a queue service, a database table with polling and a push channel. Its scoring favours the queue. The architect checks and finds the queue breaks the cost driver by a wide margin, which the model had not weighed. They pick the table with polling, write down why, and note the model’s error in the record.',
   lab: {
@@ -117,7 +118,8 @@ export default [
   sources: [
     'iSAQB AGENTA curriculum 2026.1-rev5, learning goals 2-2 to 2-6 (read 2026-11-27)',
     'AgentArcEval, arXiv 2510.21031, and Capilla et al., arXiv 2603.28914 (both read 2026-11-26 per the cp40 notes; early studies)',
-    'arXiv 2610.13647, A-SAW (read 2026-11-27; one organisation, one model judge)'
+    'arXiv 2610.13647, A-SAW (read 2026-11-27; one organisation, one model judge)',
+    'iSAQB CPSA-A module AGENTA, curriculum 2026.1-rev5, learning goal 2-3 (read 2026-11-28; paraphrased)'
   ]
 },
 {

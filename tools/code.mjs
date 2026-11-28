@@ -15,6 +15,7 @@ export const COURSES = {
   'software-architecture-foundations': { title: 'Software Architecture Foundations, online course', path: '/training/software-architecture-foundations/course/' },
   'quality-decisions': { title: 'Quality, Decisions and Evaluation, online course', path: '/training/quality-decisions/course/' },
   'agentic-architecture': { title: 'Agentic AI Architecture, online course', path: '/training/agentic-architecture/course/' },
+  'architecture-governance': { title: 'Architecture Governance and Evolution, online course', path: '/training/architecture-governance/course/' },
 };
 
 export function makeCode(course, name, master) {

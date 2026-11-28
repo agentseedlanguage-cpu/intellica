@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 43 (2026-11-27). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 47 (2026-11-28). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 
@@ -18,17 +18,20 @@ One static website plus three small APIs, published as ONE Cloudflare Pages proj
 
 | Area | State |
 |---|---|
-| Architecture Academy (`tools/arch-academy/`, `build-arch-academy.mjs`) | Levels 1 to 4 live as courses; Level 5 (Governance and Evolution) is next; Level 6, platform foundations, beta, credential launch are later. 69 lessons live, 24 outlined. |
-| Level 1 Foundations (`foundations-course.mjs`, `training-private/foundations/`) | Live. Question bank is 206 and there are 5 mock papers (cp44). The 82 added items (`bank-c1n.mjs`, `bank-c3n.mjs`, `bank-c4n.mjs`) were written by Claude in cp44 WITHOUT owner review; the owner reviews them while taking the course and reports problems. The owner's older 82 questions (`bank-c1x/c3x/c4x.mjs`) were never found and are replaced by these. Independent self-study, not an iSAQB course. |
+| Architecture Academy (`tools/arch-academy/`, `build-arch-academy.mjs`) | Levels 1 to 5 live as courses; Level 6, platform foundations, beta, credential launch are later. 81 lessons live, 12 outlined. |
+| Level 1 Foundations (`foundations-course.mjs`, `training-private/foundations/`) | Live. Question bank is 206 and there are 5 mock papers (cp44). The 82 added items (`bank-c1n.mjs`, `bank-c3n.mjs`, `bank-c4n.mjs`) were written by Claude in cp44 WITHOUT owner review; the owner reviews them while taking the course and reports problems. The owner's older 82 questions (`bank-c1x/c3x/c4x.mjs`) were never found and are replaced by these. Independent self-study. |
 | Level 2 Mastering arc42 | Live (arc42 course, master key used directly). |
 | Level 3 Quality, Decisions, Evaluation (`level-course.mjs`) | Live, 20 lessons, US$199. |
-| Level 4 Agentic AI Architecture (`agent-course.mjs`, `agent-health.js`, `agent-tools/`, `training-private/agentic-architecture/`) | Live first edition (cp42): 16 lessons, US$249 / TT$1,749. Independent self-study, not AGENTA training, no iSAQB credit. No outside review yet (gap G11). Lessons 1 and 7 free. |
+| Level 4 Agentic AI Architecture (`agent-course.mjs`, `agent-health.js`, `agent-tools/`, `training-private/agentic-architecture/`) | Live first edition (cp42): 16 lessons, US$249 / TT$1,749. Independent self-study. No outside review yet (gap G11). Lessons 1 and 7 free. |
+| Level 5 Architecture Governance and Evolution (`governance-course.mjs`, `governance-health.js`, `governance-tools/`, `training-private/architecture-governance/`) | Live first edition (cp47): 12 lessons, planned US$299 / TT$2,099. Independent self-study. No outside review yet (gap G12). Storage prefix `iwg-`. |
 | Cyber Academy (`cyber-course.mjs`, `tools/cyber-academy/`, `cyber-tools/`) | Live; Level 2 is 28 lessons, US$399. |
 | AI Business Academy, consulting, industries | Generated pages from `build-ai-business-academy.mjs`, `build-consulting.mjs`, `build-industries.mjs`. |
 
-Honesty rules (do not weaken): no Intellica academy credential is issued; certificates are self-reported and checked against `ISSUABLE` in `worker/cert-api.js`; Level 1 and Level 4 are independent self-study with no iSAQB credit; case figures in lessons are invented and labelled Illustrative.
+Wording rule (cp47): say what a course IS ("independent self-study"). Never write negative self-descriptions such as "not accredited" or "not an iSAQB course"; accreditation will be sought later. Never claim credit, accreditation or affiliation either.
 
-Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Level 5 research and build (`docs/CP42-LEVEL-4-AND-NEXT-PLAN.md` section 4); (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
+Honesty rules (do not weaken): no Intellica academy credential is issued; certificates are self-reported and checked against `ISSUABLE` in `worker/cert-api.js`; Level 1 and Level 4 are independent self-study, and no credit, accreditation or affiliation is claimed; case figures in lessons are invented and labelled Illustrative.
+
+Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Level 5 is built (cp47, `docs/CP47-*.md`); next: ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
 
 ## 2a. Reading course content without the key
 

@@ -142,7 +142,8 @@ export default [
   ],
   guide: [
     'The point of an ADR is the next reader: a new colleague, an auditor, an agent working in the repository, or you in a year. Write for them. State the situation (context), the choice (decision) in active voice, and what follows (consequences). Keep it short enough that people will actually read it.',
-    'A common failure is writing records after the fact to justify a choice. Write them while deciding: the act of writing the alternatives and the consequences often changes the decision. If you must record a past decision, say so and mark the reasons as reconstructed.'
+    'A common failure is writing records after the fact to justify a choice. Write them while deciding: the act of writing the alternatives and the consequences often changes the decision. If you must record a past decision, say so and mark the reasons as reconstructed.',
+    'Where this sits in the ladder. Level 2 teaches the template and lifecycle of a record (section 9, MADR, statuses). This lesson is about the practice around it: which decisions deserve a record, how to keep records honest when you change your mind, and how consequences link to scenarios. Level 5 extends that to portfolios: superseding records across many systems and reviewing decisions without creating a bottleneck.'
   ],
   case: 'Illustrative case. ADR-003 reads: "Title: Queue offline orders on the phone. Status: accepted. Context: Q2 requires orders with no connection; vendors have weak data; one operations person. Decision: We will store orders in a local queue and replay them on reconnect. Consequences: (+) satisfies Q2; (+) no conflict rules since orders are append-only; (−) vendors cannot edit an order offline; (neutral) need a retry and duplicate check on the server. Revisit if vendors ask for offline edits in over 10% of tickets." A year later ADR-011 supersedes it, and ADR-003 stays, marked superseded.',
   lab: {

@@ -12,3 +12,6 @@ Added: `CLAUDE.md` (state transfer for any chat), this log, sections 1 to 12 rew
 Not done (proposed, in order): ADR-019 ownership guard; ADR-018 split catalogue; ADR-015 course manifests; ADR-016 secrets via bindings; ADR-017 infrastructure as code; R-07, R-09, R-10 refactors.
 
 Rule for future amendments: every checkpoint that changes structure appends an entry here, updates the affected section and `CLAUDE.md`, and marks ADR status.
+
+## cp47 (2026-11-28): Level 5 and uniqueness audit
+Added Level 5 course (engine, health check, tools, tests, wiring). Courses now registered in the shared files listed in `CLAUDE.md` section 6, which confirms R-01. Added R-15 (Level 5 first edition, no outside review). ADR-019, ADR-018 and ADR-015 still not started. Audit in `docs/CP47-UNIQUENESS-AUDIT.md`.

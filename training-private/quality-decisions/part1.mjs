@@ -28,7 +28,8 @@ export default [
   ],
   guide: [
     'A quality tree is the first Level 3 artefact because it forces the conversation most teams skip: what do we actually care about, and in what order? Start from the three to five quality goals in section 1.2 of your arc42 and give each a branch. Then split each branch until its leaves are things you could test.',
-    'Use the published models as a prompt, not a template. Read the ISO 25010 characteristics and the Q42 list once, ask "does this matter here?", and cross out most of them. A tree with eight leaves that the team believes beats one with eighty it has never read.'
+    'Use the published models as a prompt, not a template. Read the ISO 25010 characteristics and the Q42 list once, ask "does this matter here?", and cross out most of them. A tree with eight leaves that the team believes beats one with eighty it has never read.',
+    'Where this sits in the ladder. Level 1 introduced the quality model (ISO/IEC 25010) as a checklist and the six-part scenario. Level 2 puts quality goals in section 1.2 and scenarios in section 10 of arc42. Here you do the working part: build a tree, rank it, and attach numbers and tests. Later lessons use these leaves for budgets, conflicts and decisions.'
   ],
   case: 'Illustrative case. A small team builds an ordering app for street-food vendors. Their first list of qualities has fourteen adjectives. In a one-hour session they cross out all but five and build a tree: Performance (checkout stays fast at lunchtime), Availability (orders still work when mobile data is weak), Security (card data never touches our servers), Modifiability (a new vendor can be added without code changes) and Cost (hosting under US$200 a month). They rank each leaf H/M/L twice. Only "orders work with weak connectivity" is High on both. That single leaf drives their biggest decision, an offline-first design.',
   lab: {
@@ -74,11 +75,11 @@ export default [
       'arc42 notes that Q42 uses this short form. Example: "During lunchtime peak (context), 500 customers submit orders within a minute (stimulus); 95% of orders are confirmed within 2 seconds (metric)."',
       'Use the short form for most scenarios. It fits on one line of a table.',
       'Rewrite "checkout is fast" in the short form with your own numbers.'],
-    ['The long form', 'Use the long form when the detail matters.',
-      'The long form adds ID, name, source, stimulus, environment, artifact, response and response measure.',
-      'arc42 attributes the long form to the SEI and Bass and colleagues. The extra fields make you say which part of the system is stressed (the artifact) and what it must do (the response), not only how well.',
-      'Use the long form for scenarios that drive a decision or that a stakeholder will challenge.',
-      'Which long-form field is missing from "95% of orders are confirmed within 2 seconds"?'],
+    ['The long form and how it is verified', 'Use the long form when detail matters, and name how each scenario will be verified.',
+      'You met the six-part scenario in Level 1. Use the long form (ID, name, source, stimulus, environment, artifact, response, response measure) when a scenario drives a decision or a stakeholder will challenge it, and add one more line: the verification method.',
+      'Pick the cheapest method that gives real evidence: an automated test or load test, a measurement in production, a timed exercise for change scenarios, or a review and analysis when nothing can be run yet. arc42 attributes the long form to the SEI and Bass and colleagues. The iSAQB Foundation 2027.1 release candidate (goal 02-04) also ties quality requirements to ways of verifying them.',
+      'For every scenario write its verification method and how often it runs. If you cannot name one, the scenario is not finished.',
+      'Which verification method would you choose for "a new vendor can be added in under two weeks"?'],
     ['Numbers you can defend', 'Choose a response measure with a reason.',
       'Every number needs a reason, a way to measure it, and an owner who can say if it moves.',
       'Prefer percentiles to averages for time (95th or 99th percentile), counts over a window for volume, and minutes for change effort. Write where the number came from: a contract, a user study, a competitor, or an honest guess marked as one.',

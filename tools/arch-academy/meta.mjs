@@ -38,11 +38,12 @@ export const GAPS = [
   { id: 'G4', topic: 'The 2027.1 release candidate', source: 'iSAQB RC1, 13 November 2026', planned: 'Run a formal comparison when the final text is published and update the lessons, bank and mock quotas.', finding: 'The candidate adds a chapter on AI. Lesson 13 already teaches verification and provenance, but it is Intellica extension content, not a match to the final goals.' },
   { id: 'G5', topic: 'Curriculum goal 04-04 title', source: 'Curriculum 2025.1-rev2', planned: 'Confirm the title against the official text and update the map.', finding: 'The goal was added in 2025.1. Its title in our map is marked unconfirmed.' },
   { id: 'G6', topic: 'One portfolio across levels', source: 'Blueprint v2 learner journey', planned: 'A single architecture dossier that carries evidence from Level 1 to Level 6, with export.', finding: 'Each course has its own lab record. Nothing yet links them into one portfolio.' },
-  { id: 'G7', topic: 'Levels 5 and 6 are not built', source: 'Live catalogue', planned: 'Build Level 5 next, then Level 6.', finding: 'The two levels have published outlines and no courses.' },
+  { id: 'G7', topic: 'Level 6 is not built', source: 'Live catalogue', planned: 'Build Level 6 after Level 5 has had outside review.', finding: 'Level 6 has a published outline and no course.' },
   { id: 'G8', topic: 'Feedback from a person', source: 'Course pages and FAQ', planned: 'Offer reviewed feedback on submitted work as a separate service, and say so plainly.', finding: 'The courses are self-study. Marking is by rubric and health checks, not by a tutor.' },
   { id: 'G9', topic: 'No credential scheme yet', source: 'Blueprint v2 section 21; ISO/IEC 17024:2026 as a design benchmark', planned: 'Publish competence standards, assessor rules, appeals and renewal before any credential is issued.', finding: 'Only completion certificates exist, and they are self-reported. No assessors, moderation or appeals process exists.' },
   { id: 'G10', topic: 'External advanced route', source: 'iSAQB CPSA-A rules', planned: 'Decide later whether to offer anything beyond pointing to the official route.', finding: 'The academy does not prepare for the iSAQB Advanced assessment and does not claim to.' },
   { id: 'G11', topic: 'Level 4 is a first edition without outside review', source: 'Level 4 course, 2026-11-27', planned: 'Have an iSAQB-experienced architect read the lessons and labs, and re-check every source marked "not re-read" before the next edition.', finding: 'Lessons cite 2026 preprints and one press report with their limits stated. The labs have not been tried by learners. Some sources are cited from the author’s knowledge and marked as such.' },
+  { id: 'G12', topic: 'Level 5 is a first edition without outside review', source: 'Level 5 course, 2026-11-28', planned: 'Have an experienced architect read the lessons and labs, read the iSAQB IMPROVE curriculum itself (only its module page was read), and re-check every source marked "not re-read" before the next edition.', finding: 'Lessons cite one single-case study, practitioner articles and a law firm summary of the EU Data Act, with limits stated. The labs have not been tried by learners. The compliance lesson is orientation, not legal advice.' },
 ];
 
 export const ROADMAP = [
@@ -50,8 +51,8 @@ export const ROADMAP = [
   { n: 1, name: 'Foundations course (Level 1)', status: 'done', work: 'Fourteen lessons, a lab, health check, certificate rule, curriculum map and five mock exams.', gate: 'Tests, build checks and browser checks pass; claims match the code.' },
   { n: 2, name: 'Question bank growth and review', status: 'active', work: 'Grow the bank, add question types, add papers four and five, and have every item reviewed by a person.', gate: 'Reviewer recorded for each item; chapter quotas met for every paper.' },
   { n: 3, name: 'Level 4: Agentic AI Architecture', status: 'done', work: 'Sixteen lessons, a lab with a seven-part health check, a rules checker and a tool contract checker. First edition.', gate: 'Every lesson has a lab that runs and sources with dates. Outside review is still to come (gap G11).' },
-  { n: 4, name: 'Level 5: Architecture Governance and Evolution', status: 'next', work: 'Research, then write the lessons and lab, built on Levels 3 and 4.', gate: 'Every lesson has a lab that runs and sources with dates.' },
-  { n: 5, name: 'Level 6 and the lead architect portfolio', status: 'later', work: 'Lead architect practice, including a portfolio and oral defence design.', gate: 'Assessment design reviewed by someone outside Intellica.' },
+  { n: 4, name: 'Level 5: Architecture Governance and Evolution', status: 'done', work: 'Twelve lessons, a lab with a six-part health check, a decision log checker and a risk register checker. First edition.', gate: 'Every lesson has a lab that runs and sources with dates. Outside review is still to come (gap G12).' },
+  { n: 5, name: 'Level 6 and the lead architect portfolio', status: 'next', work: 'Lead architect practice, including a portfolio and oral defence design.', gate: 'Assessment design reviewed by someone outside Intellica.' },
   { n: 6, name: 'Platform foundations', status: 'later', work: 'One portfolio across levels, recall scheduling and export.', gate: 'Automated tests, accessibility review and a restore test.' },
   { n: 7, name: 'Beta and external review', status: 'later', work: 'Pilot with learners and employers; independent curriculum and assessment review.', gate: 'Measurable learning gain and no critical defect.' },
   { n: 8, name: 'Credential launch and refresh', status: 'later', work: 'Publish the scheme handbook, rules, verification, appeals and renewal; refresh mappings every year, including the iSAQB 2027.1 comparison.', gate: 'Governance operating and a legal review complete before the first award.' },
@@ -63,7 +64,7 @@ export const ENDORSEMENTS = ['Agentic AI architecture', 'Cybersecurity (see the 
 export const POLICY = [
   'Intellica owns its curriculum, teaching, practice items, labs, credential names, rules and decisions. Public curricula, standards and exam blueprints are references and mappings only.',
   'Intellica is independent of iSAQB, arc42, ISO, IEC, IEEE, the Software Engineering Institute and every certification body. Nothing here suggests an affiliation, approval or partnership.',
-  'Intellica is not an accredited iSAQB training provider. We do not use iSAQB logos or seals, and we never say a learner is “iSAQB certified” because of an Intellica course.',
+  'Intellica courses are independent of iSAQB today. We do not use iSAQB logos or seals, and we never say a learner is “iSAQB certified” because of an Intellica course.',
   'We use no protected exam questions, leaked questions or confidential task briefs. Practice items are original and are not real exam questions.',
   'A mapping shows which of our lessons relate to a published learning goal. It does not mean a course replaces, counts towards or predicts the result of any external exam, and it does not satisfy any experience requirement.',
   'No Intellica credential has been issued yet. Course certificates show that you finished a course by its published rule and are self-reported. When a credential scheme launches, its handbook, rules, appeals process and renewal policy will be published first.',
@@ -75,7 +76,7 @@ export const ASSESSMENT = [
   ['Checks that tell the truth', 'Health checks look for completeness, not for a good design. The pages say so, and rubrics in each lesson show what missing, partial and competent work looks like.'],
   ['Practice that is separate from assessment', 'Mock exams are practice. A learner can take a paper again; the readiness report says what is weak. They do not predict an external result.'],
   ['Separated decisions', 'When a credential scheme exists, the people who teach a level will not decide whether a candidate meets its standard, and appeals will go to someone who did not assess the candidate.'],
-  ['Design benchmark, not a claim', 'ISO/IEC 17024:2026 guides how a person-certification scheme should be designed. Intellica makes no accreditation or conformity claim.'],
+  ['Design benchmark, not a claim', 'ISO/IEC 17024:2026 guides how a person-certification scheme should be designed. Intellica uses it as a design reference for its own scheme as that develops.'],
 ];
 
 export const CREDENTIALS = [

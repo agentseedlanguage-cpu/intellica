@@ -199,7 +199,8 @@ export default [
   ],
   guide: [
     'Fitness functions are not exotic. They are tests for the decisions you already made. Start from your ADRs: for each one, ask "how would I know if this stopped being true?", and write the cheapest automatic answer.',
-    'Pair each check with the decision it protects, and write the link in the ADR. When a check fails, the team learns either that the code drifted, or that the decision should be revisited. Both are useful. A failing check that is simply deleted is a decision made without a record.'
+    'Pair each check with the decision it protects, and write the link in the ADR. When a check fails, the team learns either that the code drifted, or that the decision should be revisited. Both are useful. A failing check that is simply deleted is a decision made without a record.',
+    'Where this sits in the ladder. This lesson is for one team: write a handful of checks for your own decisions. Level 4 lesson 10 moves the checks into the pipeline so that coding agents cannot merge changes that break them. Level 5 lesson 3 chooses which properties to measure across several systems and who owns the dashboard.'
   ],
   case: 'Illustrative case. The team has four checks: an import rule (UI must not import the database module), a cycle check, a nightly load test at the Q1 load that fails above p95 2 s, and an ADR lint that fails if a record lacks a status or scenario link. Three weeks later the import rule fails: a developer imported the database client into a screen to fix a bug quickly. The failure leads to a five-minute fix and a note in the review checklist.',
   lab: {

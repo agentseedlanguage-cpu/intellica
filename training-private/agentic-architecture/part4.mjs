@@ -147,7 +147,9 @@ export default [
   ],
   guide: [
     'Make a one-page governance record with five parts. First, the data table: each kind of data, whether it may leave your system, and where it goes. Second, the provider table: which providers are allowed, what they may see, and how you leave. Third, the tool allowlist with permissions and secrets handling. Fourth, the logging rule. Fifth, the legal questions you have put to a qualified adviser, with the date.',
-    'Do not try to be your own lawyer. Your job as an architect is to put the right questions in front of the right person and to build the system so the answers can be followed: data classified, providers listed, logs kept, tools limited. A system that records what it did and for whom is much easier to defend than one that cannot.'
+    'Do not try to be your own lawyer. Your job as an architect is to put the right questions in front of the right person and to build the system so the answers can be followed: data classified, providers listed, logs kept, tools limited. A system that records what it did and for whom is much easier to defend than one that cannot.',
+    'Count the environmental cost as well as the money. AGENTA learning goal 6-4 asks you to describe the main impacts of AI-supported development across its lifecycle and to spot common misconceptions. Two drivers are within a design team’s reach: the size of the model you choose for each step, and how many stages and loops an agent workflow runs, including how often it calls tools. A long retry loop on a large model for a task a small model or plain code could do is the clearest waste. Use the budgets from lesson 13 as the control: cap steps, tokens and tool calls, route simple steps to smaller models, and record the choice in the design. Do not quote energy figures you cannot trace to a source for your own provider and setup; ask the provider what it publishes, and treat missing data as a risk to record.',
+    'Where this stops. This lesson covers governance and safe integration at design level: what to decide, record and review. The technical depth of securing agents (attack patterns, identity and delegation, sandboxing, runtime enforcement, red teaming, incident response) is taught in Cyber Security Academy Level 2, and the portfolio view of governance across several systems comes in Architecture Level 5.'
   ],
   case: 'Illustrative case. Doubles-to-Go classes its data as public (menu), business (orders) and personal (customer names and phone numbers). The assistant may send orders to the model provider with names and phone numbers removed, and never sends card data. The provider table names one approved provider and a second as a documented fallback with a tested export of prompts and policies. The tool allowlist has five tools. Logs keep model name and version, run id and tool calls for 90 days. Four legal questions, including whether a data processing agreement is needed, go to the company’s lawyer, dated, with the answers recorded.',
   lab: {
@@ -176,7 +178,8 @@ export default [
   sources: [
     'iSAQB AGENTA curriculum 2026.1-rev5, learning goals 6-1 to 6-6 (read 2026-11-27)',
     'Regulation (EU) 2024/1689 (Artificial Intelligence Act), eur-lex.europa.eu (not re-read in this edition; check the current timetable with an adviser)',
-    'OWASP Top 10 for LLM Applications, owasp.org; MITRE ATLAS, atlas.mitre.org (not re-read in this edition)'
+    'OWASP Top 10 for LLM Applications, owasp.org; MITRE ATLAS, atlas.mitre.org (not re-read in this edition)',
+    'iSAQB CPSA-A module AGENTA, curriculum 2026.1-rev5, learning goal 6-4 (read 2026-11-28; paraphrased)'
   ]
 },
 {

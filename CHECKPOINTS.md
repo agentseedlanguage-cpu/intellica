@@ -1,3 +1,16 @@
+# Checkpoint 47: Level 5 Architecture Governance and Evolution, uniqueness audit
+
+**Install cp45 and cp46 first**, then this zip.
+**Level 5.** 12 lessons, labs, two checker tools, six-check health test, tests, pay/certificate/code wiring, catalogue and academy updated (81 live lessons). See `docs/CP47-LEVEL-5-PLAN-AND-PRICE.md`.
+**Audit.** `docs/CP47-UNIQUENESS-AUDIT.md`: ladder notes, Level 1 lesson 13 rewritten for Foundation RC1 AI chapter, Level 4 AGENTA gaps closed, Level 2 deck "where this fits" slide.
+**Wording.** Neutral status wording across Architecture Academy and catalogue.
+**Checked.** `npm test`, `npm run sync`, `npm run check` pass in a throwaway copy with a temporary key. Browser test not run.
+**Not verified.** Outside review of Levels 4 and 5; owner review of the 82 Level 1 questions.
+**For other chats (platform-owned wording still negative).** `tools/test-cert-api.mjs` line 75, `tools/test-vc.mjs` lines 39 and 41, catalogue `certificate.scope`, AI business academy honesty line. Shared files touched: catalogue, `build-course.mjs`, `pay-api.js`, `cert-api.js`, `code.mjs`, `test-code.mjs`, `package.json`, `browser-test.mjs` (one assertion).
+**Not done.** Task 3: ownership guard (ADR-019), catalogue split (ADR-018), manifests (ADR-015).
+
+---
+
 # Checkpoint 46: assessed certificate tier and signed, verifiable credentials
 
 **Why.** The certificate was the weakest part of the offer for trust: self-reported, unproctored, and AI can pass unproctored written work (research ledger section 3). Employer data points the same way: relevance and independent assessment carry the value. This adds the missing tier without claiming anything we cannot show.

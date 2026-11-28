@@ -41,7 +41,7 @@
         "lead": "What software architecture is and how to practise it: requirements, quality, design, documentation and analysis. Fourteen lessons, a hands-on lab, five timed mock exams and readiness guidance for the iSAQB Foundation exam.",
         "why": "Most people learn architecture by absorbing it from the one or two systems they have worked on. This level gives you the shared vocabulary and the working method first: requirements and constraints, structure, patterns, views, evaluation, and how to decide when and how to use AI. It follows the topics of the iSAQB Foundation Level curriculum, so it is also a way to prepare for that exam.",
         "needs": "No earlier level. Some experience building or maintaining software helps, and basic UML and object-oriented ideas are assumed.",
-        "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is Intellica self-study, not an iSAQB course, and Intellica is not an accredited training provider. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
+        "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is independent Intellica self-study. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
         "outcomes": [
           {
             "title": "Speak the language",
@@ -146,7 +146,7 @@
           "enabled": true,
           "headline": "Learn to describe, design and test software architecture, with exam-style practice if you want it.",
           "lead": "Fourteen lessons that follow the topics of the iSAQB Foundation curriculum. Each lesson has eight slides you control, a field guide, a worked case, five recall questions and a lab. Across the labs you build one architecture file for a system you know. Five timed mock exams and a curriculum map help if you plan to sit the iSAQB CPSA-F exam.",
-          "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is Intellica self-study, not an iSAQB course, and Intellica is not an accredited training provider. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
+          "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is independent Intellica self-study. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
           "free": [
             1,
             10
@@ -194,8 +194,8 @@
               "a": "No. This is Level 1. Some experience building or maintaining software helps, and basic object-oriented and UML ideas are assumed."
             },
             {
-              "q": "Is this an iSAQB course or the official exam?",
-              "a": "No. It is independent Intellica self-study that follows the topics of the iSAQB CPSA-F curriculum 2025.1. Intellica is not an accredited training provider. The exam is booked separately with an iSAQB certification body, and training is not required to sit it. Check the current exam format and rules with the certification body before you book."
+              "q": "Is this an iSAQB course or the exam?",
+              "a": "It is independent Intellica self-study that follows the topics of the iSAQB CPSA-F curriculum 2025.1. The exam is booked separately with an iSAQB certification body, and training is not required to sit it. Check the current exam format and rules with the certification body before you book."
             },
             {
               "q": "Are the mock exams real exam questions?",
@@ -228,7 +228,7 @@
         "benchmark": {
           "label": "iSAQB CPSA-F curriculum",
           "url": "https://public.isaqb.org/",
-          "note": "The current official curriculum is version 2025.1. iSAQB has published a 2027.1 release candidate scheduled to take effect on 1 April 2027; Intellica will refresh its mapping before that date. This is independent self-study, not iSAQB-accredited training."
+          "note": "The current official curriculum is version 2025.1. iSAQB has published a 2027.1 release candidate scheduled to take effect on 1 April 2027; Intellica will refresh its mapping before that date. This is independent self-study."
         }
       },
       {
@@ -347,7 +347,7 @@
           "enabled": true,
           "headline": "Decide well, and leave a record your team and its AI tools can follow.",
           "lead": "Twenty lessons on stating quality in numbers, comparing options honestly, recording decisions and reviewing a design before it ships. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twenty labs you build one quality and decisions record for the system you documented in Mastering arc42 (Level 2).",
-          "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. It follows the topics of arc42 (goals, constraints, strategy, decisions, quality and risks) but it is not arc42 training, and it is not an accredited qualification.",
+          "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. It follows the topics of arc42 (goals, constraints, strategy, decisions, quality and risks) and is Intellica’s own course.",
           "free": [
             1,
             9
@@ -528,13 +528,13 @@
         "benchmark": {
           "label": "iSAQB CPSA-A AGENTA — Architecture for Agentic Software Engineering Contexts",
           "url": "https://www.isaqb.org/certifications/cpsa-certifications/cpsa-advanced-level/agenta-architecture-for-agentic-engineering-contexts/",
-          "note": "Read 2026-11-27 (curriculum 2026.1-rev5, 31 July 2026): seven sections, 34 learning goals, 15 hours with at least three days of training, 10 technological and 20 methodical credit points within the CPSA-A scheme. Intellica's level is independently designed and does not confer iSAQB credit or accreditation. Only providers accredited by iSAQB can teach the module for credit."
+          "note": "Read 2026-11-27 (curriculum 2026.1-rev5, 31 July 2026): seven sections, 34 learning goals, 15 hours with at least three days of training, 10 technological and 20 methodical credit points within the CPSA-A scheme. Intellica's level is independently designed. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB."
         },
         "course": {
           "enabled": true,
           "headline": "Design agent systems you can trust, and rules a coding agent cannot quietly break.",
           "lead": "Sixteen lessons on choosing between workflows and agents, writing tools as contracts, setting autonomy and approval, giving coding agents architecture knowledge they can read, and turning rules into checks. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the sixteen labs you build one agent system design, with the rules and checks that keep an agent inside it.",
-          "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics are informed by the public iSAQB AGENTA curriculum, but it is not AGENTA training, it gives no iSAQB credit and it is not an accredited qualification. Intellica is not an iSAQB accredited training provider. Legal topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; research cited is early and mostly preprints.",
+          "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics are informed by the public iSAQB AGENTA curriculum, and the course is independently designed. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB. Legal topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; research cited is early and mostly preprints.",
           "free": [
             1,
             7
@@ -583,7 +583,7 @@
             },
             {
               "q": "Is this iSAQB AGENTA training?",
-              "a": "No. It covers similar topics but it is independent self-study. It gives no iSAQB credit, and only iSAQB accredited providers can teach AGENTA for credit. Intellica is not one."
+              "a": "It covers similar topics as independent self-study. Credit towards the AGENTA module is awarded through iSAQB-accredited providers."
             },
             {
               "q": "Do I need to write code?",
@@ -674,23 +674,117 @@
         ],
         "lab": {
           "title": "Your governance pack",
-          "text": "Write the governance pack for a small portfolio of three systems you know.",
+          "text": "Write the governance pack for a small portfolio of three systems you know: principles, review path, checks, health measures, a migration, debts, dependencies, a risk register, a compliance map, records and an incident review.",
           "steps": [
-            "List the systems and their dependencies",
             "Write five principles with a test for each",
             "Define the review path for a decision",
-            "Write one fitness function you can automate",
+            "Write the portfolio checks and their responses",
+            "Define architectural health measures and a report",
             "Plan a migration for the riskiest dependency",
-            "Write the risk register and compliance map"
+            "Write the debt list and rank it",
+            "Assess dependency risk and write the exits",
+            "Choose between options for one component",
+            "Write the risk register",
+            "Write the compliance map",
+            "Define records, retention and an audit trace",
+            "Run an incident review and feed the pack"
           ],
           "checks": [
-            "Every principle has a test",
-            "The migration plan has a rollback at each step",
-            "Each risk has an owner and a date"
+            "Every principle has a test or a reviewer",
+            "Every migration step has a measure and a rollback",
+            "Every risk has an owner and a review date"
           ],
           "intro": "One project, built in steps after each lesson. Each step has instructions, a finished example, a health check, and saves on your device."
         },
-        "path": "/training/architecture-governance/"
+        "path": "/training/architecture-governance/",
+        "benchmark": {
+          "label": "iSAQB CPSA-A IMPROVE: Evolution and Improvement of Software Architectures",
+          "url": "https://www.isaqb.org/certifications/level-overview/cpsa-advanced-level/",
+          "note": "Read 2026-11-28 from the iSAQB module description page (last modified 30 June 2026). The curriculum PDF itself was not read. Intellica's level is independently designed and also draws on practice from Fowler, Harmel-Law and Google SRE. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB."
+        },
+        "course": {
+          "enabled": true,
+          "headline": "Keep architecture healthy across many teams and many years.",
+          "lead": "Twelve lessons on principles teams accept, decision review that does not queue, checks and health measures across a portfolio, migrations that finish, debt you can rank, dependencies you can leave, risks that get reviewed, compliance you can evidence and incidents that change the design. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twelve labs you build one governance pack for three systems.",
+          "honesty": "This is independent self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics draw on the public description of the iSAQB IMPROVE module and on published practice. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB. Legal topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; the research cited includes single case studies, and their limits are stated.",
+          "free": [
+            1,
+            5
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Four focused slides a lesson, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing pack",
+              "text": "After every lesson a lab asks you to produce real work for a portfolio of three systems: principles, review path, checks, health measures, migration, debts, dependencies, risks, compliance, records and an incident review. The twelve answers join into one governance pack you download at the end."
+            },
+            {
+              "title": "Structure that can be checked",
+              "text": "Principles name their test, migration steps name their measure and their way back, and risks name an owner and a review date. The health check reads those lines, and two practice tools check a decision log and a risk register."
+            },
+            {
+              "title": "Built on sources you can open",
+              "text": "Each lesson lists what it was built on, with the date it was read: Fowler on the strangler fig, Harmel-Law on the advice process, the AWS and MADR decision-record guidance, an architectural debt case study, Google's postmortem chapter, EU Data Act exit rules and the iSAQB module description."
+            },
+            {
+              "title": "Practice tools you can run",
+              "text": "A decision log checker and a risk register checker run in your browser. They check structure, not wisdom, and say so."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Three questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Architects, tech leads and engineering managers who look after more than one system and need guardrails teams accept, migrations that finish, dependencies they can leave and records an auditor can follow."
+            },
+            {
+              "q": "Do I need Level 4, Agentic AI Architecture?",
+              "a": "No, but you should be comfortable with quality goals, decision records and writing rules with checks, and you should know at least three systems well enough to describe them. Lessons 7 and 12 refer to an AI assistant that Level 4 builds; they make sense without it."
+            },
+            {
+              "q": "Is this iSAQB IMPROVE training?",
+              "a": "It covers related topics as independent self-study. Credit towards the CPSA-A scheme is awarded through iSAQB-accredited providers."
+            },
+            {
+              "q": "Is this legal advice?",
+              "a": "No. The lessons on dependencies and compliance explain how to structure your work and where to ask a qualified person. Laws differ by place and change; each lesson shows the date its sources were read."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 2
+          },
+          "price": {
+            "label": "US$299",
+            "ttd": 2099,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,099 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
       },
       {
         "n": 6,

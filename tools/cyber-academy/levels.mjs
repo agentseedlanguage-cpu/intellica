@@ -118,7 +118,7 @@ export const LEVELS = [
     audience: 'SOC analysts, detection engineers, incident responders and cloud security engineers.',
     prereq: 'Level 1 plus SOC or engineering experience, or Level 2.',
     status: { key: 'partial', label: 'Three core lessons live; telemetry and simulation labs in design' },
-    core: [15, 17, 25], planned: ['P8', 'P4'],
+    core: [15, 17, 25], planned: ['P8', 'P4', 'P14'],
     modules: [
       ['Telemetry engineering', 'Define privacy-conscious event schemas for runs, tool calls, identity, policy decisions, retrieval provenance, model versions and approvals.', 'Event schema and sample trace'],
       ['Detection engineering', 'Detect anomalous tool sequences, privilege escalation, unusual delegation, exfiltration, poisoning indicators and agent loops.', 'Detection set mapped to MITRE ATLAS'],

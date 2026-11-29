@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { LEVELS, LESSON_LEVEL, LESSON_TAGS, ASI, AISVS_CH } from './cyber-academy/levels.mjs';
-import { PLANNED, PATHS, GAPS, GAIPS, ROADMAP } from './cyber-academy/meta.mjs';
+import { PLANNED, PATHS, GAPS, GAIPS, ROADMAP, SECAI, SECAI_DOMAINS, RATING } from './cyber-academy/meta.mjs';
 import { SOURCES } from './cyber-academy/sources.mjs';
 import { QUESTIONS, PER_LEVEL, PASS } from './cyber-academy/questions.mjs';
 import { scoreAnswers, recommend } from './cyber-academy/placement.mjs';
@@ -47,6 +47,31 @@ for (const p of PATHS) { for (const n of p.lessons) if (n < 1 || n > total) errs
 for (const s of SOURCES) if (!/^(verified|carried)$/.test(s.status) || (s.status === 'verified' && !s.url)) errs.push(`source ${s.id}: a verified source needs a URL`);
 if (new Set(ROADMAP.map((r) => r.n)).size !== ROADMAP.length) errs.push('duplicate roadmap phase numbers');
 
+
+// 2c. SecAI+ crosswalk (CYB-4b): shape, weights, and consistency between rating, lessons and planned lessons.
+{
+  const ids = new Set();
+  if (SECAI.length !== 15) errs.push(`SecAI+ crosswalk has ${SECAI.length} rows; CompTIA's CY0-001 V1 objectives document lists 15 objectives`);
+  if (SECAI_DOMAINS.reduce((a, d) => a + d.weight, 0) !== 100) errs.push('SecAI+ domain weights must add to 100');
+  for (const r of SECAI) {
+    if (ids.has(r.id)) errs.push(`SecAI+ objective ${r.id} appears twice`); ids.add(r.id);
+    if (!SECAI_DOMAINS[r.domain - 1] || !r.id.startsWith(r.domain + '.')) errs.push(`SecAI+ objective ${r.id} has domain ${r.domain}`);
+    if (!RATING[r.rating]) errs.push(`SecAI+ objective ${r.id} has unknown rating ${r.rating}`);
+    for (const n of r.lessons) if (n < 1 || n > total) errs.push(`SecAI+ objective ${r.id} names lesson ${n}`);
+    for (const pl of r.planned) if (!PLANNED[pl]) errs.push(`SecAI+ objective ${r.id} names unknown planned lesson ${pl}`);
+    if (r.rating === 'taught' && !r.lessons.length) errs.push(`SecAI+ objective ${r.id} is rated covered but names no lesson`);
+    if (r.rating === 'gap' && !r.planned.length) errs.push(`SecAI+ objective ${r.id} is a gap with no planned lesson`);
+    if (!r.note || r.note.length < 40) errs.push(`SecAI+ objective ${r.id} needs a specific note`);
+  }
+}
+
+// 2a. Placement options must not give the answer away by length (CYB-4: edition 1 had the correct option longest in 47 of 48).
+{
+  let strict = 0, clear = 0;
+  for (const q of QUESTIONS) { const top = Math.max(...q.o.slice(1).map((x) => x.length)); if (q.o[0].length > top) strict++; if (q.o[0].length >= top + 8) clear++; }
+  if (strict > QUESTIONS.length * 0.4) errs.push(`placement: the correct option is the longest in ${strict} of ${QUESTIONS.length} questions (limit 40%)`);
+  if (clear > 3) errs.push(`placement: the correct option is 8 or more characters longer than every other option in ${clear} questions (limit 3)`);
+}
 
 // 2b. Placement question bank: shape, balance, honesty.
 {

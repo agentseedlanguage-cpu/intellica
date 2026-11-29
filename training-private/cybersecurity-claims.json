@@ -11,6 +11,13 @@
   "unverified": ["The Rego policy and agent_guardrail_test.rego have not been executed with OPA in the build environment; CI installs OPA and runs them."],
   "reviewed": { "default": "2026-11-21", "4": "2026-11-23", "6": "2026-11-23", "7": "2026-11-23", "14": "2026-11-23", "26": "2026-11-23", "27": "2026-11-23", "28": "2026-11-23" },
   "changelog": [
+    { "date": "2026-11-29", "title": "Checkpoint 49", "items": [
+      "Fixed: the 84 check questions were rewritten. In the earlier edition the correct answer was usually the longest option and usually in position B, so it could be guessed. The options now have similar lengths and plausible wrong answers, and the correct answer is spread evenly across positions A to D.",
+      "Changed: the check questions in each lesson now say three questions, which is how many there are.",
+      "Note: the facts and explanations in each lesson are unchanged. Answers you recorded earlier belong to the old wording, so a review that comes due may show a changed question.",
+      "Updated: the academy source register now lists CompTIA SecAI+, ISACA AAISM, CSA TAISE, the ISC2 AI security certification in development, and the Hack The Box and OffSec AI red teaming programmes.",
+      "Updated: the academy exam mapping page now compares the academy with CompTIA SecAI+ as well as GIAC GAIPS, rates each of the 15 SecAI+ objectives against the lesson text, and shows what the course does not yet teach."
+    ] },
     { "date": "2026-11-23", "title": "Checkpoint 35", "items": [
       "New: a local reference lab kit with 18 seeded flaws from lessons 14 and 22 to 28, a reference control and an unsafe baseline for each.",
       "New: OWASP Agentic Top 10 (ASI01 to ASI10) mapped to the course lessons, in lesson 4.",

@@ -13,6 +13,7 @@ export const PLANNED = {
   P11: { title: 'The Secure Agentic Enterprise Dossier: building the portfolio', level: 1, tags: 'All levels', why: 'The single evolving portfolio the academy uses as evidence: templates, validation, versioning and export, introduced at Level 1 and extended at every level.' },
   P13: { title: 'Mapping agent controls to NIST: CSF, Cyber AI Profile and COSIS overlays', level: 3, tags: 'NIST CSF 2.0; Cyber AI Profile; COSIS', why: 'Architects and governance leads must express agent controls in the language auditors already use. Maps the academy control matrix to NIST CSF 2.0, the Cyber AI Profile and the NIST COSIS overlays for single-agent and multi-agent systems as they are published.' },
   P12: { title: 'External exam orientation: published objectives and exam mechanics', level: 2, tags: 'GAIPS public objectives', why: 'Familiarisation with the public objectives and format of external exams, using original practice items only. Kept separate from Intellica assessment.' },
+  P14: { title: 'AI in security operations: using agents safely and defending against AI-enabled attacks', level: 4, tags: 'CompTIA SecAI+ 3.1 to 3.3; GIAC GASAE', why: 'The live course teaches how to secure agents. This lesson teaches how defenders use AI tools and agents for triage, vulnerability analysis, scripting, ticket handling and CI/CD testing without handing them unchecked authority, and how AI-enabled social engineering, impersonation and automated attack generation change what defenders must expect.' },
 };
 
 export const PATHS = [
@@ -38,6 +39,7 @@ export const GAPS = [
   { id: 'G11', topic: 'Portfolio and evidence workflow', source: 'Blueprint v2', planned: 'P11', finding: 'Each lesson has a lab. There is no single evolving portfolio that carries evidence from level to level.' },
   { id: 'G13', topic: 'Mapping to NIST control language', source: 'CYB-2 research: NIST Cyber AI Profile and COSIS overlays', planned: 'P13', finding: 'The preliminary Cyber AI Profile and the COSIS project are evolving. The control matrix needs a version-aware crosswalk, with draft and final sources clearly distinguished.' },
   { id: 'G12', topic: 'Offensive credential benchmark missing from Blueprint v2', source: 'CYB-1 research: GIAC GAIPT, GASAE and GOAA', planned: 'P12', finding: 'Blueprint v2 benchmarks only GAIPS. Level 5 should also be mapped to the published GAIPT objectives.' },
+  { id: 'G14', topic: 'Using AI for security operations', source: 'CompTIA SecAI+ objectives 3.1 to 3.3 (24% of the exam); GIAC GASAE', planned: 'P14', finding: 'The live course teaches how to secure agents. It does not teach how to use AI tools and agents to do security work, or how AI-enabled attacks change defence. Both are tested in SecAI+ domain 3.' },
 ];
 
 // Preliminary curriculum alignment to GIAC's public GAIPS outcome areas; not an external endorsement.
@@ -52,6 +54,35 @@ export const GAIPS = [
   { cluster: 'Model customisation and alignment', lessons: [5, 11], rating: 'gap', planned: ['P2'], note: 'New lesson and lab: fine-tuning, adapters, dataset lineage, backdoors and safety regression.' },
 ];
 export const RATING = { taught: 'Covered in live course', verify: 'Coverage present; depth review pending', gap: 'Additional lesson specified' };
+
+// Date the external exam facts on the exam-mapping page were last checked against the owners' own pages.
+export const EXAMS_CHECKED = '2026-11-27';
+
+// CompTIA SecAI+ (CY0-001 V1) objective alignment. Objective titles are paraphrased from CompTIA's exam objectives document
+// (version 4.0, read 27 November 2026). Coverage is rated from a search of the live lesson text for each topic, not from lesson titles.
+export const SECAI_DOMAINS = [
+  { n: 1, name: 'Basic AI concepts related to cybersecurity', weight: 17 },
+  { n: 2, name: 'Securing AI systems', weight: 40 },
+  { n: 3, name: 'AI-assisted security', weight: 24 },
+  { n: 4, name: 'AI governance, risk and compliance', weight: 19 },
+];
+export const SECAI = [
+  { id: '1.1', domain: 1, objective: 'Compare AI types and techniques used in cybersecurity', lessons: [2, 11], rating: 'gap', planned: ['P9', 'P2'], note: 'The course assumes AI literacy. Model types, training techniques and prompt-engineering patterns appear only where they affect agent security (lessons 2 and 11).' },
+  { id: '1.2', domain: 1, objective: 'Explain the importance of data security in relation to AI', lessons: [8, 11], rating: 'verify', planned: ['P1', 'P4'], note: 'RAG ingestion, provenance, vector-store isolation and data classification are taught. Watermarking and data balancing and augmentation are not.' },
+  { id: '1.3', domain: 1, objective: 'Explain the importance of security throughout the AI life cycle', lessons: [11, 13, 15, 16, 18], rating: 'verify', planned: ['P1'], note: 'Lifecycle security is spread across build and release, human approval, monitoring, evaluation and governance. There is no single view from data collection to retirement.' },
+  { id: '2.1', domain: 2, objective: 'Use AI threat-modelling resources', lessons: [3, 4], rating: 'verify', planned: [], note: 'Lesson 3 adapts STRIDE and uses MITRE ATLAS; lesson 4 teaches the OWASP agentic risk taxonomy. The OWASP LLM Top 10, the ML Security Top 10 and the MIT AI Risk Repository are not taught, so a crosswalk to them is needed.' },
+  { id: '2.2', domain: 2, objective: 'Implement security controls for AI systems', lessons: [2, 5, 12, 13, 14, 16, 21, 22], rating: 'taught', planned: [], note: 'Guardrails, gateways and policy proxies, rate limits and budgets, and guardrail testing are taught for agents. Product-specific prompt-firewall configuration is out of scope.' },
+  { id: '2.3', domain: 2, objective: 'Implement access controls for AI systems', lessons: [6, 7, 8, 12, 28], rating: 'taught', planned: [], note: 'Tool and API authorisation, agent identity, retrieval authorisation, network policy and delegation cover model, data, agent and API access.' },
+  { id: '2.4', domain: 2, objective: 'Implement data security controls for AI systems', lessons: [8, 15, 18], rating: 'verify', planned: ['P4'], note: 'Minimisation, classification, redaction and masking appear in lessons 8 and 15. Encryption requirements and anonymisation are not taught as a topic.' },
+  { id: '2.5', domain: 2, objective: 'Implement monitoring and auditing for AI systems', lessons: [14, 15, 25], rating: 'verify', planned: ['P8'], note: 'Prompt and tool-call telemetry, tamper-evident logs, detection rules and cost budgets are taught. Auditing for hallucination, accuracy, bias and fairness is not.' },
+  { id: '2.6', domain: 2, objective: 'Analyse attack evidence and suggest compensating controls', lessons: [4, 5, 8, 10, 11, 24], rating: 'verify', planned: ['P2'], note: 'Injection, memory and tool poisoning, supply-chain attacks, resource exhaustion and backdoors are taught for agents. Model inversion, membership inference, trojan and transfer-learning attacks are not.' },
+  { id: '3.1', domain: 3, objective: 'Use AI-enabled tools to facilitate security tasks', lessons: [], rating: 'gap', planned: ['P14'], note: 'Not taught. The live course covers securing agents, not using AI tools and agents to do security work.' },
+  { id: '3.2', domain: 3, objective: 'Explain how AI enables or enhances attack vectors', lessons: [5, 21], rating: 'gap', planned: ['P14'], note: 'AI-enabled social engineering and impersonation appear only in passing. A dedicated treatment of AI-enabled attack vectors is not taught.' },
+  { id: '3.3', domain: 3, objective: 'Use AI to automate security tasks', lessons: [], rating: 'gap', planned: ['P14'], note: 'Not taught. Lesson 11 secures the build pipeline, which is a different task from using AI to automate scanning, testing, ticket handling or change management.' },
+  { id: '4.1', domain: 4, objective: 'Explain organisational governance structures that support AI', lessons: [1, 18], rating: 'verify', planned: [], note: 'Ownership, risk registers and control ownership are taught in lesson 18. AI centre-of-excellence structures and the named AI roles are not.' },
+  { id: '4.2', domain: 4, objective: 'Explain risks associated with AI', lessons: [4, 11, 18, 19], rating: 'verify', planned: ['P4'], note: 'Accountability, human oversight and sector risk are taught. Fairness, differential privacy and shadow AI are not covered.' },
+  { id: '4.3', domain: 4, objective: 'Summarise the impact of compliance on business use and development of AI', lessons: [8, 12, 18, 19], rating: 'verify', planned: ['P13'], note: 'The NIST AI RMF, privacy, residency and sector obligations are taught. The EU AI Act, OECD principles and ISO AI standards are not taught in the lessons.' },
+];
 
 export const ROADMAP = [
   { n: 0, name: 'Discovery and audit', status: 'done', work: 'Inventory the course engine, source files, deployment path and learner data. Reconcile Blueprint v2 with the live course (28 lessons, not 20).', gate: 'Asset inventory and key and data preservation plan.' },

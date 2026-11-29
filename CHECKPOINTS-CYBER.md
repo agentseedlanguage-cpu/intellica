@@ -20,6 +20,39 @@ The build pipeline now includes the Cybersecurity Academy:
 - `npm test` includes `test-cyber-academy.mjs`.
 - `npm run check` includes `check-cyber-academy.mjs`.
 
+## CYB-4 / cp49 (29 November 2026): fair check questions, exam mapping with SecAI+, verified GIAC facts
+
+**Baseline:** Intellica repository after checkpoints 41 to 43 and 48. Overlays cp45 to cp47b were not available to this chat, so the full `npm test` could not be run (it needs `tools/test-governance.mjs` from cp47); the cyber, certificate, payment and deploy tests were run one by one. Cyber work was first built as "cp42" and then "cp44", but architecture used those numbers, so this overlay is cp49 (the owner can renumber). This checkpoint changes cyber-owned files only. It does not replace `catalog.json`, `package.json`, `site-manifest.json`, `CHECKPOINTS.md`, `worker/*`, the shared player in `site/training/arc42/course/`, or anything under `tools/arch-academy/`.
+
+### Why
+In edition 1 of the course check questions, the correct option was the longest of four in 83 of 84 questions and sat in position B in 74 of 84. A learner could reach the certificate's 70% mark without reading. The 48 placement questions had the same length pattern (47 of 48).
+
+### Changes
+- `training-private/cyber-quiz-v2.mjs` (new): all 84 check questions rewritten, three per lesson. Lesson facts and `why` explanations are unchanged. Options have similar lengths and plausible wrong answers.
+- `tools/cyber-course.mjs` (a shared file, so it is changed by the exact-match patch `tools/patch-cyber-cp49.mjs`, not replaced): applies edition 2 at build time and places the correct answer so that each position A to D is used exactly 21 times across the 84 questions, repeatably. The cyber copy of the player now says "Three questions on this lesson" (the shared player file is not touched).
+- `tools/check-cyber-claims.mjs`: new rules fail the build if the correct option is the longest in more than 30% of questions, is 8 or more characters longer than every other option in more than 5, or if answers cluster in any position (15% to 35% each).
+- `tools/cyber-academy/questions.mjs` and `tools/check-cyber-academy.mjs`: the 48 placement questions rewritten, with a matching length rule (limit 40% longest, at most 3 clearly longer).
+- `tools/cyber-academy/sources.mjs`: S47 CompTIA SecAI+ (verified against the official page), and S48 to S52 as carried sources (ISACA AAISM, CSA TAISE, ISC2 AI security certification in development, Hack The Box, OffSec). S2 note extended with the secondary-source GAIPT purchase date, flagged for confirmation.
+- `training-private/cybersecurity-claims.json`: Checkpoint 42 changelog entry.
+- Regenerated: all 14 pages in `site/training/cybersecurity/academy/` (the navigation label changed, and the lesson map and level pages list the new planned lesson).
+- **Exam mapping page** (`academy/gaips/`, URL unchanged so the sitemap needs no change): now titled "External exam alignment". The GAIPS facts follow SANS and GIAC's own pages (54 questions, 2 hours, 65%; multiple-choice plus CyberLive hands-on questions; open book; subject to change). The unsupported "four-hour practical" claim from a secondary guide is recorded as unsupported in S1.
+- **CompTIA SecAI+ crosswalk** (`SECAI` in `tools/cyber-academy/meta.mjs`): all 15 objectives of CY0-001 V1 (objectives document version 4.0), each rated from a search of the lesson text. Result: 2 covered, 9 covered in part, 4 not taught (1.1 AI and machine learning fundamentals, 3.1 and 3.3 using AI for security work, 3.2 AI-enabled attacks). The course is not SecAI+ preparation, and the page says so.
+- **New planned lesson P14** (Level 4) and gap G14, "AI in security operations: using agents safely and defending against AI-enabled attacks", for SecAI+ domain 3 (24% of the exam) and the GIAC GASAE benchmark.
+- `tools/check-cyber-academy.mjs`: new rule 2c checks the crosswalk (15 rows, weights add to 100, lessons exist, a gap names a planned lesson, a covered row names a lesson).
+- Sources: S1 and S2 re-read on GIAC and SANS pages; S47 now cites the objectives document.
+
+### Unchanged on purpose
+Lesson count (28), question count (84, so the certificate rule in `worker/cert-api.js` still holds), price, certificate wording, slides, labs, and every architecture file.
+
+### Learners
+Mastery is stored by lesson and question number. Answers recorded against the old wording stay recorded, so a review that falls due may show a changed question. The changelog says so.
+
+### Apply
+`unzip -o Intellica_cp49_cyber_overlay.zip && node tools/patch-cyber-cp49.mjs && rm Intellica_cp49_cyber_overlay.zip && git add -A && git commit -m "cp49" && git push && npm run deploy -- home`. Lesson data is re-encrypted by the normal `npm run deploy -- home` (it runs `sync` with your key). `npm run training` alone does not rebuild the encrypted lessons.
+
+### Next slice (not in this checkpoint)
+Per-lesson sources and review dates for lessons 1 to 20; P1 and P2 lessons (model pipelines, fine-tuning and alignment) to close GAIPS gaps, which needs small exact-match patches to `catalog.json` and `worker/cert-api.js`; a scenario-question pool; writing P14; a crosswalk of lesson 3 to the OWASP LLM Top 10, ML Security Top 10 and MIT AI Risk Repository; EU AI Act and ISO AI standards content in lesson 18.
+
 ## CYB-3 (25 November 2026): unified academy positioning, research refresh and professional training pages
 
 **Baseline:** current Intellica repository containing Architecture Academy checkpoint 36 and Cybersecurity checkpoint CYB-2.

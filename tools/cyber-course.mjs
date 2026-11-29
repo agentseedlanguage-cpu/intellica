@@ -20,6 +20,31 @@ export function fromCompact(l) {
     rubric: l.rubric.map(([criterion, missing, partial, competent]) => ({ criterion, missing, partial, competent })),
     quiz: l.quiz.map(([q, o, a, why]) => ({ q, o, a, why })), sources: l.sources || [] };
 }
+// Check questions, edition 2 (training-private/cyber-quiz-v2.mjs). Replaces each lesson's options, keeps its stem order and `why` text,
+// and puts the correct option at a balanced, repeatable position: in every run of four questions (in lesson order) each position is used once.
+const QUIZ_V2_FILE = path.resolve('training-private/cyber-quiz-v2.mjs');
+export const QUIZ_V2 = fs.existsSync(QUIZ_V2_FILE) ? (await import(QUIZ_V2_FILE)).V2 : null;
+const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const shuffled = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export function applyQuizV2(lessons, v2 = QUIZ_V2) {
+  if (!v2) return lessons;
+  let g = 0;
+  for (const l of lessons.slice().sort((a, b) => Number(a.n) - Number(b.n))) {
+    const items = v2[Number(l.n)];
+    if (!items) continue;
+    if (items.length !== l.quiz.length) throw new Error(`cyber-quiz-v2: lesson ${l.n} has ${items.length} questions, the lesson has ${l.quiz.length}`);
+    const old = l.quiz;
+    l.quiz = items.map(([q, ok, ...bad], i) => {
+      if (bad.length !== 3) throw new Error(`cyber-quiz-v2: lesson ${l.n} question ${i + 1} needs one correct option and three others`);
+      const pos = shuffled([0, 1, 2, 3], rng((Math.floor(g / 4) + 1) * 7919))[g % 4];
+      const rest = shuffled(bad, rng((g + 1) * 104729));
+      const o = [...rest.slice(0, pos), ok, ...rest.slice(pos)];
+      g++;
+      return { q, o, a: pos, why: old[i].why };
+    });
+  }
+  return lessons;
+}
 export const COPY = { tools: [['course/lab/policy/', 'Policy tester'], ['course/lab/trace/', 'Trace spotter'], ['course/lab/kit/', 'Reference lab kit'], ['course/lab/changelog/', 'Changelog']], noun: 'assurance pack', own: 'your own assurance pack', doc: 'Your assurance pack', file: 'assurance-pack.md', extra: 'A model solution for every lab, and a rubric to mark your own work', labFor: 'Build your own agent security assurance pack' };
 export const slug = (s) => s.toLowerCase().replace(/[§·]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -36,6 +61,7 @@ export function load(SITE) {
   if (!cc || !cc.enabled) return null;
   const src = JSON.parse(fs.readFileSync(srcFile, 'utf8'));
   if (FRONTIER) src.lessons.push(...FRONTIER.LESSONS.map(fromCompact));
+  applyQuizV2(src.lessons);
   const site = JSON.parse(fs.readFileSync(path.join(SITE, 'site.json'), 'utf8'));
   const idOf = (title) => slug(title);
 
@@ -202,6 +228,7 @@ export function writeEngine(out, w, SITE) {
 }
 
 const cyberText = (src) => src
+    .replaceAll('Two questions on this lesson.', 'Three questions on this lesson.')
     .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your assurance pack so far: ${started} of 28 sections started.')
     .replaceAll('Your arc42 is yours to keep', 'Your assurance pack is yours to keep').replaceAll("'Open your arc42'", "'Open your pack'")
     .replaceAll('architecture documentation (arc42)', 'agent security assurance pack').replaceAll('-arc42.md', '-assurance-pack.md').replaceAll("|| 'arc42'", "|| 'assurance-pack'")

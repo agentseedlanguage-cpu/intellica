@@ -10,8 +10,10 @@ const src = read('training-private/cybersecurity-source.json');
 const cat = read('site/training/catalog.json');
 const ent = cat.series.courses.find((x) => x.id === 'cybersecurity');
 const { LESSONS } = await import(path.join(root, 'training-private/frontier.mjs'));
-const { fromCompact } = await import(path.join(root, 'tools/cyber-course.mjs'));
+const { fromCompact, applyQuizV2, QUIZ_V2 } = await import(path.join(root, 'tools/cyber-course.mjs'));
+if (typeof applyQuizV2 !== 'function') { console.error('tools/cyber-course.mjs does not have the edition 2 check questions yet. Run: node tools/patch-cyber-cp49.mjs'); process.exit(1); }
 const all = [...src.lessons, ...LESSONS.slice().sort((a, b) => a.n - b.n).map(fromCompact)];
+applyQuizV2(all); // check the questions as learners will see them
 const errs = [];
 const eq = (a, b, m) => { try { assert.deepEqual(a, b); } catch { errs.push(`${m}: page says ${JSON.stringify(a)}, build computes ${JSON.stringify(b)}`); } };
 
@@ -38,6 +40,28 @@ const m = w.match(/cybersecurity:\s*\{([^}]*)\}/);
 const got = m ? Object.fromEntries([...m[1].matchAll(/(\w+):\s*(\d+)/g)].map((x) => [x[1], +x[2]])) : {};
 eq({ lessons: c.lessons, sections: c.sections, checks: c.checks, questions: c.questions }, got, 'certificate rule vs worker/cert-api.js');
 if (!/self-reported/.test(c.attests)) errs.push('the certificate statement must say the record is self-reported');
+
+// Check-question quality (CYB-4). Edition 1 had the correct option longest in 83 of 84 questions and in position B in 74 of 84,
+// so the certificate's 70% mark could be reached without reading. These rules keep that from coming back.
+{
+  const qs = all.flatMap((l) => l.quiz.map((q, i) => ({ ...q, tag: `lesson ${l.n} question ${i + 1}` })));
+  const pos = [0, 0, 0, 0];
+  let strictlyLongest = 0, clearlyLonger = 0;
+  if (!QUIZ_V2) errs.push('training-private/cyber-quiz-v2.mjs is missing: the check questions would fall back to edition 1');
+  for (const q of qs) {
+    if (!Array.isArray(q.o) || q.o.length !== 4 || !Number.isInteger(q.a) || q.a < 0 || q.a > 3) { errs.push(`${q.tag}: needs 4 options and a valid answer`); continue; }
+    if (new Set(q.o.map((x) => x.trim().toLowerCase())).size !== 4) errs.push(`${q.tag}: duplicate options`);
+    if (q.o.some((x) => /^(all|none) of the above$/i.test(x.trim()))) errs.push(`${q.tag}: "all/none of the above" is not allowed`);
+    pos[q.a]++;
+    const others = q.o.filter((_, i) => i !== q.a).map((x) => x.length), ok = q.o[q.a].length, top = Math.max(...others);
+    if (ok > top) strictlyLongest++;
+    if (ok >= top + 8) clearlyLonger++;
+  }
+  const n = qs.length;
+  pos.forEach((c, i) => { if (c < n * 0.15 || c > n * 0.35) errs.push(`correct answers sit in position ${'ABCD'[i]} ${c} times of ${n}: spread them (15% to 35% each)`); });
+  if (strictlyLongest > n * 0.3) errs.push(`the correct option is the longest in ${strictlyLongest} of ${n} questions (limit 30%): lengthen the others or shorten it`);
+  if (clearlyLonger > 5) errs.push(`the correct option is 8 or more characters longer than every other option in ${clearlyLonger} questions (limit 5)`);
+}
 
 // References: every slide ref marker resolves; every lesson has a review date; the changelog is current.
 const refs = new Set(src.refs.map((r) => r.n));

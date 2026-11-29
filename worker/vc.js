@@ -119,6 +119,20 @@ export async function handleVc({ db, env, request, route, now, origin }) {
     await db.prepare('DELETE FROM cert_tier WHERE id = ?').bind(id).run();
     return json({ ok: true, id, tier: 'completion' });
   }
+  // Owner-only privacy routes, for a learner who lost their access code or asks for removal. Same key as assess.
+  if (request.method === 'POST' && (route === 'admin/unlist' || route === 'admin/redact')) {
+    const key = (env.SECRETS && env.SECRETS.adminKey) || '';
+    if (!key || !same(request.headers.get('x-admin-key') || '', key)) return bad('Wrong key.', 403);
+    const { id } = await request.json();
+    if (!ID.test(String(id))) return bad('That is not a credential ID.');
+    const row = await db.prepare('SELECT record FROM certs WHERE id = ?').bind(id).first();
+    if (!row) return bad('No certificate has this ID.', 404);
+    const rec = JSON.parse(row.record); delete rec.listed;
+    // redact also replaces the printed name; the certificate still verifies as issued, so the record of the award stays honest
+    if (route === 'admin/redact') await db.prepare('UPDATE certs SET name = ?, record = ? WHERE id = ?').bind('Name withdrawn', JSON.stringify(rec), id).run();
+    else await db.prepare('UPDATE certs SET record = ? WHERE id = ?').bind(JSON.stringify(rec), id).run();
+    return json({ ok: true, id, action: route.slice(6) });
+  }
   const m = route.match(/^vc\/(IC-[2-9A-HJ-NP-Z]{12})$/);
   if (request.method === 'GET' && m) {
     if (!vcEnabled(env)) return bad('Credential signing is not set up yet.', 503);

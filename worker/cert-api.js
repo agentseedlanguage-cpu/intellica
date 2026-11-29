@@ -38,10 +38,41 @@ async function issue(db, env, body, now) {
   if (!NAME.test(name)) return bad('Enter the name to print on the certificate (2 to 60 characters).');
   const r = body.record || {};
   const rec = { lessons: int(r.lessons), lessonsTotal: rule.lessons, sections: int(r.sections), sectionsTotal: rule.sections, checks: int(r.checks), checksTotal: rule.checks, mastered: int(r.mastered), questions: rule.questions };
+  if (body.listed === true) rec.listed = 1; // the learner's own opt-in to the public Hall of Achievement; nothing else is published
   if (rec.lessons < rule.lessons || rec.sections < rule.sections || rec.checks < rule.checks || rec.mastered < Math.ceil(0.7 * rule.questions)) return bad('The course record does not meet the criteria yet.', 422);
   const id = newId();
   await db.prepare('INSERT INTO certs (id, course, name, issued, record) VALUES (?, ?, ?, ?, ?)').bind(id, body.course, name, now, JSON.stringify(rec)).run();
   return json({ id, issued: now });
+}
+
+// Hall of Achievement: the learner opts in (or out) by holding the same proof that issued the certificate. The flag lives in the record
+// JSON, so no schema change. Only name, course, date and ID are published, and every entry links to its public verify page.
+async function setListed(db, env, body) {
+  const id = String(body.id || '');
+  if (!/^IC-[2-9A-HJ-NP-Z]{12}$/.test(id)) return bad('That is not a credential ID.');
+  const r = await db.prepare('SELECT course, record FROM certs WHERE id = ?').bind(id).first();
+  if (!r) return bad('No certificate has this ID.', 404);
+  const want = await proofFor(env, r.course);
+  if (!want || body.proof !== want) return bad('This browser does not hold a valid access code for that course.', 403);
+  const rec = JSON.parse(r.record);
+  if (body.listed === true) rec.listed = 1; else delete rec.listed;
+  await db.prepare('UPDATE certs SET record = ? WHERE id = ?').bind(JSON.stringify(rec), id).run();
+  return json({ id, listed: body.listed === true });
+}
+
+export async function hall(db, now = Date.now()) {
+  const { results } = await db.prepare("SELECT id, course, name, issued FROM certs WHERE json_extract(record, '$.listed') = 1 ORDER BY issued ASC LIMIT 2000").all();
+  const assessed = new Set(((await db.prepare('SELECT id FROM cert_tier').all().catch(() => ({ results: [] }))).results || []).map((x) => x.id));
+  const by = new Map();
+  for (const c of results) {
+    const key = c.name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+    const e = by.get(key) || { name: c.name, certs: [] };
+    if (!e.certs.some((x) => x.course === c.course)) e.certs.push({ id: c.id, course: c.course, issued: c.issued, assessed: assessed.has(c.id) });
+    by.set(key, e);
+  }
+  const people = [...by.values()].map((e) => ({ name: e.name, count: e.certs.length, assessed: e.certs.filter((x) => x.assessed).length, last: Math.max(...e.certs.map((x) => x.issued)), certs: e.certs }));
+  people.sort((a, b) => b.count - a.count || b.assessed - a.assessed || a.last - b.last);
+  return { people: people.slice(0, 50), listed: results.length, at: now };
 }
 
 async function lookup(db, id, env) {
@@ -58,6 +89,8 @@ export async function handle({ request, env }) {
   try {
     await ensure(db);
     if (request.method === 'POST' && route === 'issue') return await issue(db, env, await request.json(), Date.now());
+    if (request.method === 'GET' && route === 'hall') return json(await hall(db), 200, 'public, max-age=60');
+    if (request.method === 'POST' && route === 'list') return await setListed(db, env, await request.json());
     if (route.startsWith('admin/') || route.startsWith('vc/')) return await handleVc({ db, env, request, route, now: Date.now(), origin: new URL(request.url).origin });
     if (request.method === 'GET' && route) return await lookup(db, route, env);
     return bad('Not found.', 404);

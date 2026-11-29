@@ -24,3 +24,8 @@ Architecture Academy statistics are computed from live levels (no hard-coded lev
 
 ## cp51 (2026-11-29): finished-state wording
 Public pages no longer carry progress or readiness language; the build roadmap and gap register are internal. Training home course cards now generated for Levels 1 to 5 and cyber Level 2.
+
+## cp52 (2026-11-29): Hall of Achievement; pathway generator
+Added `/training/hall/` (opt-in public list of verified certificates; `record.listed` in the certificate record, routes `list` and `hall` in `worker/cert-api.js`) and generalised the pathway page to every academy with at least 3 available courses. Practitioner and Master remain working titles; accounts (ADR-020) remain deferred.
+
+(cp52 addition) Owner privacy routes `admin/unlist` and `admin/redact`, claim-form privacy line, research ledger section 13. The earlier "pathway only with 3 courses" idea was dropped by the owner: pathway pages exist for every academy.

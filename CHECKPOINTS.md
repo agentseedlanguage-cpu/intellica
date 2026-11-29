@@ -1,3 +1,20 @@
+# Checkpoint 52: Hall of Achievement, privacy routes, pathway for every academy
+
+**Install (after cp48 to cp51, and the cyber cp49 with its patch step):**
+
+    unzip -o Intellica_cp52_overlay.zip && rm Intellica_cp52_overlay.zip && git add -A && git commit -m "cp52" && git push && npm run deploy -- home
+
+When the deploy creates generated course files (each course's `cert.js` is regenerated), add: `git add -A && git commit -m "cp52 generated" && git push`.
+**Hall of Achievement.** `/training/hall/`: learners opt in (tickbox when claiming, or a button on the certificate card) and appear with name, course, date and a link to the public verify page. Ranked by distinct courses completed, assessed above equal self-reported, earlier finisher first; "Practitioner standing" and "Master standing" pills use the pathway rules. Worker: `POST /api/cert/list` (same access-code proof as claiming; also withdraws) and `GET /api/cert/hall` in `worker/cert-api.js`; the flag is `record.listed` inside the existing JSON column, so no schema change.
+**Privacy.** The claim form says what becomes public. Owner-only routes in `worker/vc.js`, header `x-admin-key`, body `{"id":"IC-..."}`: `POST /api/cert/admin/unlist` removes a listing; `POST /api/cert/admin/redact` also replaces the printed name with "Name withdrawn" (the certificate still verifies as issued). Research ledger section 13. Get a legal read on the Trinidad and Tobago Data Protection Act 2011 and GDPR before collecting emails.
+**Pathway for every academy.** `tools/build-catalog.mjs` builds `/training/my-pathway/` (Architecture), `/cyber-security/` and `/ai-for-business/`; each academy's sub-navigation links to its page; `training/my-pathway/courses.json` links each certificate page to the right one. A level with no course cannot be counted until its course exists.
+**Tests.** `tools/test-hall.mjs` (9), `tools/test-pathway.mjs` (8). `npm test`, `npm run sync` and `npm run check` pass in a throwaway copy with a temporary key and the cyber patch applied.
+**Limits.** Hall entries merge by name; names are not proof of identity; no profiles or handles. Accounts fix these (ADR-020, `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`).
+**Needed from other chats.** Add each new course id to `ISSUABLE` in `worker/cert-api.js` and the catalogue (an enabled `course` block). Level 6 (`lead-architect`) needs both before its certificate and Master standing work. Cyber and AI for Business: the pathway counts a level only when its course exists.
+**Shared files touched.** `worker/cert-api.js`, `worker/vc.js`, `tools/build-catalog.mjs`, `tools/build-cyber-academy.mjs` and `tools/build-ai-business-academy.mjs` (one link each), `site/training/arc42/course/cert.js` and its regenerated copies, `site/training/certificate/certificate.js`, `site/training/catalog.css`, `package.json`.
+
+---
+
 # Checkpoint 51: finished-state wording for the Architecture Academy and the training pages
 
 **Install cp48, cp49 and cp50 first.**

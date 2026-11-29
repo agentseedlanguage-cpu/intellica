@@ -7,6 +7,8 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Card checkout (Polar) | Polar account, products, secrets | Built cp45, not live |
 | Assessed tier + signed credential | `node tools/vc-keygen.mjs`, deploy | Built cp46, key not made |
 | My pathway page + browser transcript | none | Built cp48 |
+| Pathway pages for Cyber and AI for Business | Courses added to `ISSUABLE` | Built cp52 (pages exist now; levels count when their courses exist) |
+| Hall of Achievement (opt-in, verified certificates) and owner removal routes | none | Built cp52 |
 | All six level courses | Owner (other chats); Level 6 uploaded | In progress |
 | Accounts, D1 tables, email and Google sign-in | Lessons finished; owner decisions (ACCOUNTS-AND-ADMIN-PLAN.md section 5) | Planned, deferred by owner |
 | Progress sync, claim old certificates | Accounts | Planned |
@@ -14,5 +16,6 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Admin page and usage counters | Accounts | Planned |
 | Invite testers and buyers | All of the above | Gate |
 | Hint gating behind a saved attempt | Engine change request | Offered |
-| Verified-score leaderboard, seasons, team boards, artefact gallery | Accounts, admin | Idea (viability round) |
+| Leagues on the weekly points board (tiers from existing columns) | none | Next, platform |
+| Verified-score leaderboard, seasons, team boards, artefact gallery, handles and profiles | Accounts, admin | Idea (viability round) |
 | Waitlist for planned courses | Accounts or an email list | Offered |

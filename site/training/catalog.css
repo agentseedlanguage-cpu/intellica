@@ -198,3 +198,9 @@
 .pw-t-table td:nth-child(2) { min-width: 15rem; }
 .pw-t-table td:nth-child(3) { white-space: nowrap; }
 .pw-t-table td:nth-child(2) .small { word-break: break-all; }
+
+/* Hall of Achievement */
+.hall-row { display: grid; grid-template-columns: 2.2rem 1fr; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: 6px; background: var(--card); list-style: none; }
+.hall-pill { margin-left: var(--s2); }
+.hall-certs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); font-size: var(--text-sm); }
+.hall-certs .pw-st { margin-left: var(--s2); }

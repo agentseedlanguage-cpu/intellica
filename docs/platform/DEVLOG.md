@@ -2,6 +2,7 @@
 
 Newest first. One line per unit of work; the last line says what is next.
 
+- 2026-11-29 cp52: Hall of Achievement (opt-in, `record.listed`, `/api/cert/list`, `/hall`), owner privacy routes (`admin/unlist`, `admin/redact`), claim-form tickbox and privacy line in cert.js (engine source, regenerated per course), pathway pages for all three academies. NEXT: leagues on the weekly board; owner decisions for accounts; legal read on privacy.
 - 2026-11-28 cp48: My pathway page, Practitioner (3) and Master (6) rules, printable transcript, no database. Accounts, email sign-in and admin page written up as ADR-020 and ACCOUNTS-AND-ADMIN-PLAN.md, deferred by owner until lessons are finished. NEXT: owner decisions (Google sign-in, email DNS), Level 6 into ISSUABLE, then accounts.
 - 2026-11-28 cp46: assessed tier + signed credential (worker/vc.js, did.json, owner form). NEXT: waitlist capture for planned courses; hint gating behind a saved attempt (needs engine change in lab.js); opt-in accounts (owner decision).
 - 2026-11-28 cp45: Polar card checkout, research ledger, delta tool.

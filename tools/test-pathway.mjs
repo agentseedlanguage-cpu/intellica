@@ -36,6 +36,12 @@ s = standing(levels, [cert('arc42'), cert('arc42'), cert('not-a-level')]);
 assert.equal(s.count, 1);
 ok('a repeated course counts once and unknown courses are ignored');
 
+const withPlanned = [{ n: 1, id: null }, { n: 2, id: 'cybersecurity' }, { n: 3, id: null }];
+s = standing(withPlanned, [cert('cybersecurity')]);
+assert.equal(s.count, 1); assert.equal(s.next.n, 1); assert.equal(s.total, 3);
+assert.equal(standing(withPlanned, [cert('cybersecurity')], 3).master, false);
+ok('a planned level (no course yet) cannot be counted and keeps Master out of reach');
+
 assert.match(tierText({ tier: 'completion' }), /self-reported/);
 assert.match(tierText({ tier: 'assessed', assessor: 'D. R.', scope: 'lab steps 3, 7', score: 8, max: 10, defence: true }), /Assessed by D\. R\.: lab steps 3, 7, 8 of 10; live defence held/);
 ok('tier text says plainly whether the work was marked');

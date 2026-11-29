@@ -3,7 +3,6 @@ import { $, el } from '/kit/dom.js';
 
 const root = $('[data-cert-body]');
 const msg = (t) => root.replaceChildren(el('p', { class: 'lead', role: 'status' }, t));
-const ARCHITECTURE = new Set(['software-architecture-foundations', 'arc42', 'quality-decisions', 'agentic-architecture', 'architecture-governance', 'lead-architect']);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (ms) => { const d = new Date(ms); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
@@ -33,7 +32,9 @@ async function run() {
   const tierLine = t.tier === 'assessed'
     ? el('p', { class: 'small cert-tier', 'data-tier': 'assessed' }, `Assessed: ${t.assessor} (Intellica Training) marked ${t.scope} against the published rubric, ${t.score} of ${t.max}. Live defence of the work: ${t.defence ? 'held' : 'not held'}.${t.note ? ' ' + t.note : ''}`)
     : el('p', { class: 'small cert-tier', 'data-tier': 'completion' }, "Completion, self-reported: this record came from the learner's own browser. Nobody at Intellica marked the work.");
-  const pathLink = ARCHITECTURE.has(c.course) ? [link('See my pathway and transcript', '/training/my-pathway/')] : [];
+  let paths = {};
+  try { paths = await (await fetch('/training/my-pathway/courses.json')).json(); } catch { /* no link */ }
+  const pathLink = paths[c.course] ? [link('See my pathway and transcript', paths[c.course])] : [];
   const vcLink = c.vc ? [link('Verifiable credential (signed JSON)', `/api/cert/vc/${c.id}`)] : [];
   root.replaceChildren(
     el('article', { class: 'cert-card', 'aria-label': 'Certificate' },

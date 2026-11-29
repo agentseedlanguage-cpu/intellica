@@ -114,3 +114,51 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 3. Human spot-check rate that keeps LLM-assisted marking defensible on professional artefacts (run our own calibration study once the first 30 artefacts exist).
 4. Whether any T&T or Caribbean buyer segment (banks, telcos, ministries) buys team licences: needs interviews, not desk research.
 5. Cohort effect on completion for our own courses: measure after the first run.
+
+## 10. Viability round (2026-11-28)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| arc42.org/learn: free docs and examples; hands-on is paid live seminars | arc42.org/learn | read |
+| Live arc42-adjacent training (iSAQB CPSA-F online, 3 days) EUR 2,100; onsite DE EUR 2,890; advanced modules EUR 1,500-2,200 | trainings.arc42.org, read 2026-11-28 | read |
+| Udemy search surfaced no arc42-specific course (generic architecture courses only); absence not proven | WebSearch | weak |
+| TryHackMe over USD 30M ARR, 7M users, bootstrapped; Hack The Box USD 55M Series B (Carlyle), 69.5M total | earlier fetch | read |
+| Duolingo leagues: no published effect sizes | earlier fetch | read |
+| Sailer and Homner meta-analysis: small effects; motivational/behavioural effects fragile at high rigor | earlier fetch | read |
+| HolonIQ headlines: edtech ~USD 2.6B in 2025; USD 512M in Q1 2026; capital favours AI-enabled, career-aligned platforms | holoniq.com notes (headlines only) | headline |
+| Small course businesses are listed for sale on Acquire.com and Flippa (e.g. an "architect training platform" listing at USD 2.7M); multiples not read | search results | headline |
+| NOT DONE: Execute Program/Laracasts/Frontend Masters revenue; acquisition multiples; leaderboard harm studies (PMC fetch blocked by captcha) | - | open |
+
+## 11. Pathway, transcript and stacking round (2026-11-28)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| CLR 2.0 (1EdTech): a transcript is a signed ClrCredential bundling achievement credentials (Open Badges), can link them, can include several issuers; compatible with W3C VCs | 1edtech.org/standards/clr, read | read |
+| Our OB3 credential (cp46) is the same assertion model, so a signed transcript is a small step, not a new system | derived from the row above | reasoning |
+| Endowed progress (Nunes and Dreze 2006, car-wash loyalty card: pre-stamped card finished more often, about 34% vs 19%) | recalled, fetch blocked | memory, re-read before citing |
+| Stackable credentials: "30% more likely to complete higher credentials", "16% wage rise, 18% per further credential" | completecollege.org, no sources or method on the page | weak, do not cite |
+| Architecture-education review (Hammadamin and Nordin 2024) is about building architecture, not software; experiential learning most common method | preprints.org 202401.1807 | off-topic, do not cite for software |
+| Forum search (Reddit, Blind) returned only listicles and course pages; no learner-complaint evidence gathered | WebSearch | none |
+| OPEN: software-architecture education literature (ICSA/SATrends/ICSE-SEET), employer view of architect certs, Master-tier naming risk | - | open |
+
+## 12. Free-tier data layer (read 2026-11-28)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| D1 Workers Free: 5M rows read/day, 100k rows written/day, 5 GB total across all databases, 10 databases; over a daily limit queries fail until 00:00 UTC, stored data unaffected | developers.cloudflare.com/d1/platform/pricing | read |
+| D1 free daily limits enforced from 2026-09-01 (queries fail, email alert) | Cloudflare changelog 2026-09-01 | read |
+| Pages Functions Free: 100,000 requests/day, shared with Workers, resets 00:00 UTC; behaviour beyond the limit not stated on the page | developers.cloudflare.com/pages/functions/pricing | read |
+| Supabase Free projects pause after about a week of too little activity; warning emails; data kept while paused; recovery window not stated | supabase.com/kb free-project-pausing | read |
+| Supabase free DB size / MAU numbers: search snippets only, page not fetched | search | not verified |
+| Resend Free: 3,000 emails/month, 100/day, 3 domains, no overage | resend.com/pricing.md | read |
+| NOT VERIFIED: D1 Time Travel retention on Free; whether static asset requests count against the 100k; Workers Paid price | - | open |
+
+## 13. Privacy of public certificates and listings (2026-11-29)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Trinidad and Tobago Data Protection Act 2011 (Act 13): only partly in force; opt-in consent model; knowledge and consent before collection, use or disclosure; fines up to TTD 50,000 per violation; enforcement framework described as incomplete. Section-level commencement status not confirmed | consentstack.io/regulations/tt-dpa (one vendor page; DLA Piper page was blocked by robots.txt) | weak, get a lawyer's read before collecting emails |
+| Certificates with public verification URLs "create publicly accessible records linking a person's identity to their educational achievement"; advice: disclose clearly and let students control visibility where possible; legitimate interest may cover completion tracking for certificates | dev.to GDPR for online course creators (blog, not law) | weak |
+| Credly lets an earner set a badge or profile private (default not stated on the page) | support.credly.com privacy article | read |
+| Design response (cp52): Hall is opt-in and withdrawable by the learner; owner routes `admin/unlist` and `admin/redact` for lost-code or removal requests; claim form states what becomes public | this repo | built |
+| OPEN: exact T&T commencement and data-subject rights; GDPR position for EU buyers; whether a redacted certificate is acceptable as erasure; retention period | - | open |

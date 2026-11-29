@@ -35,6 +35,8 @@ Wording rule (cp47): say what a course IS ("independent self-study"). Never writ
 
 Honesty rules (do not weaken): no Intellica academy credential is issued; certificates are self-reported and checked against `ISSUABLE` in `worker/cert-api.js`; Level 1 and Level 4 are independent self-study, and no credit, accreditation or affiliation is claimed; case figures in lessons are invented and labelled Illustrative.
 
+Hall of Achievement (cp52): `/training/hall/`, opt-in via `record.listed`; routes `list`, `hall`, `admin/unlist`, `admin/redact` (`worker/cert-api.js`, `worker/vc.js`). Pathway pages exist for all three academies (`tools/build-catalog.mjs`); a level counts only when its course exists.
+
 Pathway (cp48): `/training/my-pathway/` (rules `site/training/my-pathway/pathway-core.js`) shows six levels, Practitioner at 3, Master at 6, and a printable transcript from certificate IDs held in the browser. Accounts, email sign-in and the admin page are planned but deferred by the owner: `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`, ADR-020. A new level course id must be added to `ISSUABLE` and to `site/training/my-pathway/` data (generated from the catalogue).
 
 Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Level 5 is built (cp47, `docs/CP47-*.md`); next: ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
@@ -76,6 +78,12 @@ Deliver ONE overlay zip: changed files only, paths from the repo root, no keys, 
     unzip -o <zip> && rm <zip> && git add -A && git commit -m "cpNN" && git push && npm run deploy -- home
 
 When the deploy creates generated course files, add a second `git add -A && git commit -m "cpNN generated" && git push`. Claude commits only if asked; if it does, end messages with the attribution lines the session gives.
+
+Install command for EVERY zip (the owner's format; the name and number change, nothing else). The first lines of each `CHECKPOINTS.md` entry repeat it, and a chat that hands over a zip also writes the exact command in its message:
+
+    unzip -o Intellica_cpNN_overlay.zip && rm Intellica_cpNN_overlay.zip && git add -A && git commit -m "cpNN" && git push && npm run deploy -- home
+
+Variants: a zip with a patch step runs it right after unzip (`unzip -o Intellica_cp49_cyber_overlay.zip && node tools/patch-cyber-cp49.mjs && rm Intellica_cp49_cyber_overlay.zip && git add -A && git commit -m "cp49" && git push && npm run deploy -- home`); a fix zip uses its own name (`Intellica_cp47b_fix.zip`, message "cp47b"). Install zips in number order. After a deploy that creates generated files, `git add -A && git commit -m "cpNN generated" && git push`.
 
 ## 6. Rules for parallel chats (one academy per chat)
 

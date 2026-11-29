@@ -105,7 +105,7 @@ export function renderQuiz(box, lesson, quiz, { dueOnly = false } = {}) {
   box.hidden = !items.length; if (!items.length) return;
   box.replaceChildren(
     el('h2', {}, dueOnly ? 'Review: questions due today' : 'Check yourself'),
-    el('p', { class: 'sub' }, dueOnly ? 'These come back on a schedule of 1, 3, 7 and 21 days. Answering on time earns more points and raises your Reviews score.' : 'Two questions on this lesson. Answer from memory: your first answer earns the most points.'),
+    el('p', { class: 'sub' }, dueOnly ? 'These come back on a schedule of 1, 3, 7 and 21 days. Answering on time earns more points and raises your Reviews score.' : 'Three questions on this lesson. Answer from memory: your first answer earns the most points.'),
     ...items.map(({ q, i }) => {
       const name = `q-${lesson}-${i}`;
       const out = el('p', { class: 'qz-out', role: 'status' });

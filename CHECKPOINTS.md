@@ -1,3 +1,14 @@
+# Checkpoint 50: academy wording and counts, both academies
+
+**Install cp48 and cp49 first**, then this zip. Build order for later: Level 5 growth to 16 lessons and Level 6 (`lead-architect`, 16 lessons) follow in cp51 and cp52.
+**Fixed.** Architecture Academy home: the highlights said "81 lessons live across Levels 1 to 3" and "65 lab sections". Lessons now read "across Levels 1 to N" from the live level count, and lab sections now include Level 5. The intro no longer says "three working courses".
+**Wording.** Negative status phrases replaced with neutral, positive ones in both academies ("no credential has been issued", "no accreditation claim", "creators do not endorse", "does not prepare for", "none has been issued"). Meaning is unchanged: nothing claims credit, accreditation or affiliation. Files: `tools/build-arch-academy.mjs`, `tools/arch-academy/{data,levels,meta,sources}.mjs`, `tools/build-cyber-academy.mjs`, `tools/cyber-academy/meta.mjs`. The cyber academy files belong to the cyber chat: it should take these small wording changes into its copy.
+**Checked.** `npm test`, `npm run sync`, `npm run check` pass in a throwaway copy with a temporary key, with cp48 and cp49 applied.
+**Still to reword by the platform chat.** `site/training/certificate/certificate.js` line 55 ("not accredited qualifications"), `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md` line 41.
+**Research so far for cp51 (read 2026-11-28/29).** EU AI Act Omnibus in force since 2026-07-27 (Annex III high-risk 2027-12-02, Annex I 2028-08-02); Cyber Resilience Act vulnerability and incident reporting live since 2026-09-11 (24 hours, 72 hours, final report), full duties 2027-12-11; iSAQB advanced module list read (22 modules incl. EAM, GREEN, SOFT, SWARC4AI, REQ4ARC 2026.1 with an AI chapter).
+
+---
+
 # Checkpoint 48: My pathway, Practitioner and Master rules, printable transcript; accounts planned
 
 **Install cp45, cp46, cp47 and cp47b first**, then this zip.

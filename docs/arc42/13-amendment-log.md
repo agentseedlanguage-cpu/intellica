@@ -18,3 +18,6 @@ Added Level 5 course (engine, health check, tools, tests, wiring). Courses now r
 
 ## cp48 (2026-11-28): pathway without accounts; accounts deferred
 Added `/training/my-pathway/` (six levels, Practitioner at 3, Master at 6, printable transcript) built from certificate IDs in the browser and the public certificate lookup. Added ADR-020 (accounts on D1, deferred) and `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`. Practitioner and Master are working titles and are not issued as signed credentials until accounts exist.
+
+## cp50 (2026-11-29): academy counts and wording
+Architecture Academy statistics are computed from live levels (no hard-coded level range); negative status wording replaced in both academies. Cross-chat finding: cp48 (platform) and cp49 (cyber) were checked together on top of cp47 and cause no file conflicts; cp49 needs a patch step on the shared `tools/cyber-course.mjs`, which makes R-01 and R-07 concrete.

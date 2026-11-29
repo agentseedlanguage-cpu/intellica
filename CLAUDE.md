@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 47 (2026-11-28). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 50 (2026-11-29). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 
@@ -26,6 +26,8 @@ One static website plus three small APIs, published as ONE Cloudflare Pages proj
 | Level 5 Architecture Governance and Evolution (`governance-course.mjs`, `governance-health.js`, `governance-tools/`, `training-private/architecture-governance/`) | Live first edition (cp47): 12 lessons, planned US$299 / TT$2,099. Independent self-study. No outside review yet (gap G12). Storage prefix `iwg-`. |
 | Cyber Academy (`cyber-course.mjs`, `tools/cyber-academy/`, `cyber-tools/`) | Live; Level 2 is 28 lessons, US$399. |
 | AI Business Academy, consulting, industries | Generated pages from `build-ai-business-academy.mjs`, `build-consulting.mjs`, `build-industries.mjs`. |
+
+Cross-chat order (cp48/49): the platform chat owns `my-pathway`, certificates and payments; the cyber chat owns `cyber-*`; this chat owns the Architecture Academy. cp48 expects the Level 6 course id `lead-architect`.
 
 Wording rule (cp47): say what a course IS ("independent self-study"). Never write negative self-descriptions such as "not accredited" or "not an iSAQB course"; accreditation will be sought later. Never claim credit, accreditation or affiliation either.
 

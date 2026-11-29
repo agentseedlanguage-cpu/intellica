@@ -52,7 +52,7 @@ if (new Set(SOURCES.map((s) => s.id)).size !== SOURCES.length) errs.push('duplic
 for (const s of SOURCES) { if (!['verified', 'carried'].includes(s.status)) errs.push(`source ${s.id} has status ${s.status}`); if (!s.pin || !s.note) errs.push(`source ${s.id} lacks a version note`); if (s.status === 'verified' && !s.url) errs.push(`verified source ${s.id} needs a link`); }
 if (new Set(GAPS.map((g) => g.id)).size !== GAPS.length) errs.push('duplicate gap ids');
 if (ROADMAP.filter((r) => r.status === 'active').length !== 1) errs.push('exactly one roadmap phase should be in progress');
-if (!POLICY.some((p) => /No Intellica credential has been issued/.test(p))) errs.push('the policy must say that no credential has been issued');
+if (!POLICY.some((p) => /Academy credentials are being designed/.test(p))) errs.push('the policy must say that academy credentials are still being designed and are not yet awarded');
 
 // claims that must never appear on the pages
 const pages = [];

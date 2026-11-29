@@ -104,7 +104,7 @@ export const POLICY = [
   'We use no protected exam questions, leaked questions, confidential task briefs, logos or marketing claims from any other organisation.',
   'A mapping shows which of our lessons relate to a published objective. It does not mean a level replaces, counts towards or predicts the result of any external exam, and it does not satisfy any experience requirement.',
   'External exam orientation and Intellica assessment stay separate. The first familiarises you with public objectives and exam mechanics. The second measures Intellica\u2019s own published competence standard.',
-  'No Intellica credential has been issued yet. When the scheme launches, the handbook, candidate rules, appeals process and renewal policy will be published first.',
+  'Course completion certificates are live. Academy credentials are being designed; the handbook, candidate rules, appeals process and renewal policy will be published before the first one is awarded.',
 ];
 
 export const ASSESSMENT = [
@@ -113,7 +113,7 @@ export const ASSESSMENT = [
   ['Controls must fail closed', 'Practical tasks include negative tests: an effective control must refuse unauthorised effects, not merely permit the intended use case.'],
   ['Valid, controlled assessment', 'Practice, placement and summative assessment pools remain separate. Assessment items are exposure-tracked, reviewed and retired when compromised.'],
   ['Independent decisions', 'Teaching and certification decisions must be separated. Practical work is double-marked where appropriate, assessor agreement is monitored, and appeals go to an independent reviewer.'],
-  ['Accreditation as a future process', 'ISO/IEC 17024:2026 informs scheme design. Intellica makes no accreditation or conformity claim; any future application requires independent assessment and formal approval.'],
+  ['Accreditation as a future process', 'ISO/IEC 17024:2026 informs scheme design. Any future application for accreditation would follow independent assessment and formal approval.'],
 ];
 
 export const ACADEMIC_DOMAINS = [

@@ -30,9 +30,9 @@ export const LEVELS = [
     assessment: 'Recall questions in every lesson, timed exercises, and a lab with health checks. The certificate shows you finished the course.',
     mapping: [
       ['arc42 template (CC BY-SA 4.0)', 'The template structure is used under its licence. Attribution and the licence link are on every course page.'],
-      ['iSAQB documentation topics', 'Topics overlap with documentation material in the iSAQB programme. There is no automatic credit and no claim of equivalence.'],
+      ['iSAQB documentation topics', 'Topics overlap with documentation material in the iSAQB programme. The mapping shows topic overlap only; credit and equivalence are matters for iSAQB.'],
     ],
-    caveat: 'arc42 is created by Gernot Starke and Peter Hruschka. The creators do not endorse Intellica or this course.',
+    caveat: 'arc42 is created by Gernot Starke and Peter Hruschka. This course is independent teaching material about arc42.',
   },
   {
     n: 3, id: 'level-3', course: 'quality-decisions', short: 'Quality and Decisions',
@@ -88,9 +88,9 @@ export const LEVELS = [
     status: { key: 'planned', label: 'Planned: outline published, course not built' },
     evidence: ['Stakeholder map, business case and a roadmap a board can read in ten minutes', 'Capability map and build, buy or partner decisions', 'An architecture strategy you present and defend'],
     capstone: 'An architecture strategy document, presented and defended against hard questions.',
-    assessment: 'Planned: a portfolio, an oral defence and independent review. A multiple-choice test alone cannot assess this level, so none will be used for it.',
+    assessment: 'Planned: a portfolio, an oral defence and independent review. Assessment will rest on reviewed work and a live defence, because this level is judged on practice, not recall.',
     mapping: [
-      ['iSAQB CPSA-A (Advanced)', 'A separate external route with its own experience and examination rules. Intellica does not prepare for it or award it.'],
+      ['iSAQB CPSA-A (Advanced)', 'A separate external route run by iSAQB, with its own experience and examination rules. This academy is independent study that can sit alongside it.'],
     ],
     caveat: 'This level has no course yet. Any Intellica recognition for it would follow a published, moderated assessment that does not exist yet.',
   },

@@ -1,3 +1,20 @@
+# Checkpoint 54: Level 6 Lead Architect Practice built; Level 5 grown to 16 lessons; sync with cp52 (platform) and cp53 (cyber)
+
+**Install order:** the platform cp52 (`Intellica_cp52_overlay.zip`), then the cyber cp53 (`Intellica_cp53_cyber_overlay.zip` with `node tools/patch-cyber-cp53.mjs`), then this overlay. This chat's earlier docs-only "cp52" was withdrawn and never installed; the number now belongs to the platform chat.
+
+    unzip -o Intellica_cp54_overlay.zip && rm Intellica_cp54_overlay.zip && git add -A && git commit -m "cp54" && git push && npm run deploy -- home
+
+When the deploy creates generated course files add: `git add -A && git commit -m "cp54 generated" && git push`.
+**Level 6 (`lead-architect`).** 24 lessons in 6 modules, US$399 / TT$2,799, lessons 1 and 13 free. Source `training-private/lead-architect/part1-3.mjs` (8 lessons each). Modules: strategy and the business case; people, teams and influence; portfolio and enterprise; AI in the practice; risk, regulation and resilience; leading the practice (capstone: strategy and defence). Engine `tools/lead-course.mjs` (store `iwl-course-code`, prefix `iwl-`), health `tools/lead-health.js` (24 sections, 6 checks: BET lines need OUTCOME and MEASURE, ROAD lines HORIZON, OWNER, REVIEW date, MEMO lines ASK, RECOMMENDATION, DEADLINE date), tools `tools/lead-tools/` (memo and roadmap checkers), test `tools/test-lead.mjs`. Wired: `worker/pay-api.js` OFFERS, `worker/cert-api.js` ISSUABLE (24, 24, 6, 72), `tools/code.mjs`, `tools/test-code.mjs`, `tools/build-course.mjs`, `package.json`, catalogue entry (6 modules, 24 lab steps, course block, benchmark), academy `levels.mjs` and `meta.mjs` (gap G13), training home card.
+**Level 5 grown to 16 lessons** (`part4.mjs`: sustainability as a measured quality, reporting clocks, deadlines that move, records with AI assistance); health 16 sections; ISSUABLE 16/16/6/48.
+**Research read 2026-11-28/29 and used:** METR trial (arXiv 2507.09089), Cursor study (2511.04427), DORA 2025 page, Schmid et al. review (2505.16697), CSA note 2026-04-03, OWASP agentic Top 10, Axios on A2A and the Agentic AI Foundation, Open Group learning paths, iSAQB advanced module list. Marked "not re-read": Rumelt, Hohpe, Team Topologies, Wardley, SEI ATAM, Fisher and Ury, NIS2, Data Act. Gartner 40 percent figure is a search headline only.
+**Wording.** Architecture hero no longer says the credential scheme "is still being built". Case figures are labelled Illustrative.
+**Sync.** Merged by three-way merge with cp52 and cp53: `CLAUDE.md`, `CHECKPOINTS.md`, `worker/cert-api.js` (kept the platform Hall routes and added the two course entries). Cyber wording was not changed here. The content audit of 2026-11-29 (other chat) found remaining progress wording on cyber and AI for Business pages; those belong to their chats.
+**Verified** in a throwaway copy with a temporary key: `npm test`, `npm run sync`, `npm run check` pass (281 pages). The browser test was not completed here (timed out); CI or `npm run verify` runs it.
+**Not done.** Levels 1 to 4 gap-filling beyond Level 5 was not made; no learner trial or outside review (G11 to G13); Level 6 portfolio and oral defence assessment design.
+
+---
+
 # Checkpoint 52: Hall of Achievement, privacy routes, pathway for every academy
 
 **Install (after cp48 to cp51, and the cyber cp49 with its patch step):**

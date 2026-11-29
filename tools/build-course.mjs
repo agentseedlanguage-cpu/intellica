@@ -900,6 +900,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     COPY = g5.COPY;
     buildOne({ w: gv.w, c: gv.c, deck: gv.deck, quiz: gv.quiz, lab: gv.lab, key: deriveKey(master, g5.ID), engine: (out) => g5.writeEngine(out, gv.w, SITE), reading: gv.reading });
   }
+  // Level 6, Lead Architect Practice: built from training-private/lead-architect (see tools/lead-course.mjs)
+  const l6 = await import('./lead-course.mjs');
+  const ld = l6.load(SITE);
+  if (ld) {
+    EXAMPLES = {};
+    COPY = l6.COPY;
+    buildOne({ w: ld.w, c: ld.c, deck: ld.deck, quiz: ld.quiz, lab: ld.lab, key: deriveKey(master, l6.ID), engine: (out) => l6.writeEngine(out, ld.w, SITE), reading: ld.reading });
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}` && BUILT.length) {

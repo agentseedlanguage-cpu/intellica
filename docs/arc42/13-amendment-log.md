@@ -29,3 +29,6 @@ Public pages no longer carry progress or readiness language; the build roadmap a
 Added `/training/hall/` (opt-in public list of verified certificates; `record.listed` in the certificate record, routes `list` and `hall` in `worker/cert-api.js`) and generalised the pathway page to every academy with at least 3 available courses. Practitioner and Master remain working titles; accounts (ADR-020) remain deferred.
 
 (cp52 addition) Owner privacy routes `admin/unlist` and `admin/redact`, claim-form privacy line, research ledger section 13. The earlier "pathway only with 3 courses" idea was dropped by the owner: pathway pages exist for every academy.
+
+## cp54 (2026-11-29): Level 6 built; Level 5 grown
+Added the `lead-architect` course (24 lessons, own engine, health check and two practice tools), grew Level 5 to 16 lessons, wired `OFFERS`, `ISSUABLE`, `COURSES` and the catalogue, and merged with the platform cp52 and cyber cp53 overlays. No ADR changed. The ownership of shared files is unchanged (see section 6 of CLAUDE.md).

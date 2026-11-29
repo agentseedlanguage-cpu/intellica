@@ -670,6 +670,16 @@
               "Auditability and records",
               "Incidents and what they teach"
             ]
+          },
+          {
+            "title": "Regulation, sustainability and records",
+            "note": "Carbon as a quality goal, reporting clocks, regulatory dates that move, and records written with AI assistance.",
+            "lessons": [
+              "Sustainability as a measured quality",
+              "Reporting clocks: designing to detect, decide and tell",
+              "Deadlines that move: managing regulatory change",
+              "Architecture records with AI assistance"
+            ]
           }
         ],
         "lab": {
@@ -687,7 +697,11 @@
             "Write the risk register",
             "Write the compliance map",
             "Define records, retention and an audit trace",
-            "Run an incident review and feed the pack"
+            "Run an incident review and feed the pack",
+            "Set a sustainability target",
+            "Design the reporting path",
+            "Build a regulatory watch list",
+            "Write the rules for assisted records"
           ],
           "checks": [
             "Every principle has a test or a reviewer",
@@ -705,7 +719,7 @@
         "course": {
           "enabled": true,
           "headline": "Keep architecture healthy across many teams and many years.",
-          "lead": "Twelve lessons on principles teams accept, decision review that does not queue, checks and health measures across a portfolio, migrations that finish, debt you can rank, dependencies you can leave, risks that get reviewed, compliance you can evidence and incidents that change the design. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twelve labs you build one governance pack for three systems.",
+          "lead": "Sixteen lessons on principles teams accept, decision review that does not queue, checks and health measures across a portfolio, migrations that finish, debt you can rank, dependencies you can leave, risks that get reviewed, compliance you can evidence incidents that change the design, carbon as a measured quality, reporting clocks, regulatory dates that move and records written with AI assistance. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the sixteen labs you build one governance pack for three systems.",
           "honesty": "This is independent self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics draw on the public description of the iSAQB IMPROVE module and on published practice. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB. Legal topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; the research cited includes single case studies, and their limits are stated.",
           "free": [
             1,
@@ -718,7 +732,7 @@
             },
             {
               "title": "One growing pack",
-              "text": "After every lesson a lab asks you to produce real work for a portfolio of three systems: principles, review path, checks, health measures, migration, debts, dependencies, risks, compliance, records and an incident review. The twelve answers join into one governance pack you download at the end."
+              "text": "After every lesson a lab asks you to produce real work for a portfolio of three systems: principles, review path, checks, health measures, migration, debts, dependencies, risks, compliance, records, an incident review, a sustainability target, a reporting path, a regulatory watch list and rules for assisted records. The sixteen answers join into one governance pack you download at the end."
             },
             {
               "title": "Structure that can be checked",
@@ -726,7 +740,7 @@
             },
             {
               "title": "Built on sources you can open",
-              "text": "Each lesson lists what it was built on, with the date it was read: Fowler on the strangler fig, Harmel-Law on the advice process, the AWS and MADR decision-record guidance, an architectural debt case study, Google's postmortem chapter, EU Data Act exit rules and the iSAQB module description."
+              "text": "Each lesson lists what it was built on, with the date it was read: Fowler on the strangler fig, Harmel-Law on the advice process, the AWS and MADR decision-record guidance, an architectural debt case study, Google's postmortem chapter, EU Data Act exit rules, the Software Carbon Intensity standard, Cyber Resilience Act reporting, the EU AI Act Omnibus, research on large language models in architecture and the iSAQB module description."
             },
             {
               "title": "Practice tools you can run",
@@ -791,56 +805,86 @@
         "id": "lead-architect",
         "title": "Lead Architect Practice",
         "short": "Lead Architect Practice",
-        "lead": "Lead architecture across an organisation: strategy, roadmap, stakeholders and teams, including the AI agents that now work beside them.",
-        "why": "The last step is less about diagrams than about influence: making a case a board can fund, choosing what to build, buy or partner on, and growing a team of engineers and agents. This level is practice, built around one strategy you write and defend.",
+        "lead": "Lead architecture across an organisation: strategy, money, people, portfolio, regulation and the AI agents that now work beside the team.",
+        "why": "The last step is less about diagrams than about influence: making a case a board can fund, choosing what to build, buy or partner on, and running a practice that includes AI. This level is practice, built around one strategy you write and defend.",
         "needs": "Level 5, Architecture Governance and Evolution, or equivalent experience leading architecture work.",
         "outcomes": [
           {
             "title": "Make the case",
-            "text": "Write a business case and roadmap that a board can read in ten minutes."
+            "text": "Write a strategy kernel, a business case with ranges and a roadmap a board can read in ten minutes."
           },
           {
-            "title": "Map the organisation",
-            "text": "Build a capability map and decide what to build, buy or partner on."
+            "title": "Map and rationalise",
+            "text": "Draw a capability map, rationalise a portfolio, decide what to build, buy, partner or keep sovereign, and plan deals."
           },
           {
             "title": "Lead people and agents",
-            "text": "Set up reviews, mentoring and working agreements for teams that include AI agents."
+            "text": "Set ownership, working agreements and an operating model for teams that include AI agents."
           },
           {
             "title": "Defend your strategy",
-            "text": "Present and answer hard questions about your own architecture strategy."
+            "text": "Measure your practice, run reviews, present a strategy and answer hard questions about it."
           }
         ],
         "modules": [
           {
-            "title": "Architecture as leadership",
-            "note": "Influence, communication and money.",
+            "title": "Strategy and the business case",
+            "note": "Diagnosis, capability maps, money and roadmaps.",
             "lessons": [
-              "Stakeholders and how they decide",
-              "Business cases and roadmaps",
-              "Communicating to executives and to engineers",
-              "Running architecture reviews"
+              "Strategy: diagnosis, policy and action",
+              "Capability maps and situational awareness",
+              "Value, cost and the business case",
+              "Roadmaps a board can read"
             ]
           },
           {
-            "title": "The organisation",
-            "note": "Where architecture meets structure.",
+            "title": "People, teams and influence",
+            "note": "Stakeholders, ownership across humans and agents, executives, conflict.",
             "lessons": [
-              "Capability maps and portfolios",
-              "Build, buy or partner",
-              "Teams, platforms and operating models",
-              "Working with AI agents as part of the team"
+              "Stakeholders and the architect elevator",
+              "Teams and ownership across humans and agents",
+              "Communicating with executives and boards",
+              "Conflict, negotiation and saying no"
             ]
           },
           {
-            "title": "Practice",
-            "note": "Apply it and defend it.",
+            "title": "Portfolio and enterprise",
+            "note": "Rationalise, source, build platforms and handle deals.",
             "lessons": [
-              "Writing your architecture strategy",
-              "Mentoring and growing architects",
-              "Handling conflict and trade-offs in public",
-              "Presenting and defending your strategy"
+              "The portfolio view and rationalisation",
+              "Build, buy, partner or sovereign",
+              "Platforms as products and paved roads",
+              "Mergers, acquisitions and divestments"
+            ]
+          },
+          {
+            "title": "AI in the practice",
+            "note": "What the research shows, assisted work, agent operations and protocols.",
+            "lessons": [
+              "What research says about AI-assisted engineering",
+              "AI in the architect’s own work",
+              "An operating model for agents",
+              "Standards and protocols strategy"
+            ]
+          },
+          {
+            "title": "Risk, regulation and resilience",
+            "note": "Appetite, rules, continuity and responsible use.",
+            "lessons": [
+              "Risk appetite and the risk portfolio",
+              "Regulation as a design input across the portfolio",
+              "Resilience, exit and continuity at portfolio level",
+              "Sustainability and responsible AI at portfolio level"
+            ]
+          },
+          {
+            "title": "Leading the practice",
+            "note": "Practice, reviews, measures and your strategy defence.",
+            "lessons": [
+              "Building the architecture practice",
+              "Reviews and the quality system",
+              "Measuring the impact of architecture",
+              "Capstone: the strategy and its defence"
             ]
           }
         ],
@@ -848,12 +892,30 @@
           "title": "Your architecture strategy",
           "text": "Write an architecture strategy for a real or realistic organisation, then present it.",
           "steps": [
-            "Describe the organisation and what it needs",
-            "Draw the capability map",
-            "Decide build, buy or partner for each gap",
-            "Write the roadmap in three horizons",
+            "Write the strategy kernel",
+            "Draw a capability map",
             "Write the business case",
-            "Write the board paper and prepare for questions"
+            "Write the roadmap",
+            "Map your stakeholders",
+            "Map ownership and agreements",
+            "Write the decision memo",
+            "Plan a hard conversation",
+            "Rationalise a portfolio",
+            "Decide build, buy, partner or sovereign",
+            "Design a paved road",
+            "Plan a deal",
+            "Read the research and design a pilot",
+            "Write the assisted-practice policy",
+            "Write the agent operating model",
+            "Set the standards strategy",
+            "Build the risk portfolio",
+            "Build the regulatory map",
+            "Plan continuity",
+            "Set the sustainability and AI-use plan",
+            "Design the practice",
+            "Design the review system",
+            "Measure the practice",
+            "Assemble and defend the strategy"
           ],
           "checks": [
             "Every roadmap item ties to a business need",
@@ -862,7 +924,95 @@
           ],
           "intro": "One project, built in steps after each lesson. Each step has instructions, a finished example, a health check, and saves on your device."
         },
-        "path": "/training/lead-architect/"
+        "path": "/training/lead-architect/",
+        "benchmark": {
+          "label": "The Open Group Open CA path and the iSAQB CPSA-A advanced modules",
+          "url": "https://www.isaqb.org/certifications/level-overview/cpsa-advanced-level/",
+          "note": "Read 2026-11-28 (iSAQB module list) and 2026-11-29 (The Open Group learning paths). The senior levels of both emphasise leading engagements, influencing executives and shaping strategy, which this level practises. Intellica's level is independently designed and also draws on published practice and the research cited in each lesson. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB."
+        },
+        "course": {
+          "enabled": true,
+          "headline": "Lead architecture across the organisation: strategy, money, people and AI.",
+          "lead": "Twenty-four lessons in six modules, the longest course in the academy: strategy and the business case, people and influence, portfolio and enterprise, AI in the practice, risk, regulation and resilience, and leading the practice. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twenty-four labs you build one practice pack and finish with a strategy you present and defend.",
+          "honesty": "This is independent self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics draw on the public learning paths of The Open Group and the iSAQB advanced module list. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB. Legal and regulatory topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; the research cited includes small studies, and their limits are stated. Case figures are invented and labelled Illustrative.",
+          "free": [
+            1,
+            13
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Four focused slides a lesson, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing pack",
+              "text": "After every lesson a lab asks you to produce real work for an organisation you lead or advise: strategy, capability map, business case, roadmap, stakeholder plan, ownership, executive memos, negotiation, portfolio, sourcing, platform, deals, a research-based pilot, assisted-work rules, agent operating model, standards strategy, risk, regulation, continuity, sustainability, practice design, reviews, measures and a strategy defence. The twenty-four answers join into one practice pack you download at the end."
+            },
+            {
+              "title": "Structure that can be checked",
+              "text": "Bets name an outcome and a measure, roadmap items name a horizon, an owner and a review date, and memos name an ask, a recommendation and a deadline. The health check reads those lines, and two practice tools check a decision memo and a roadmap."
+            },
+            {
+              "title": "Built on sources you can open",
+              "text": "Each lesson lists what it was built on, with the date it was read: the METR randomised trial and a repository study of AI editors, the DORA 2025 report page, a systematic review of language models in architecture, the OWASP Top 10 for Agentic Applications, a Cloud Security Alliance note, reporting on the Agentic AI Foundation, EU AI Act and Cyber Resilience Act dates, the Software Carbon Intensity standard, The Open Group learning paths and the iSAQB module list. Where a classic book was not re-read, the lesson says so."
+            },
+            {
+              "title": "Practice tools you can run",
+              "text": "A decision memo checker and a roadmap checker run in your browser. They check structure, not wisdom, and say so."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Three questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Senior architects, principal engineers and engineering leaders who set direction across several systems and teams, make cases to executives and boards, and need to lead a practice that includes AI agents."
+            },
+            {
+              "q": "Do I need the earlier levels?",
+              "a": "No, but Level 5 helps: the labs link to decision logs, risk registers, migration steps and dependency exits. You should be able to describe an organisation of several systems well enough to work on it. The capstone brings the whole course together."
+            },
+            {
+              "q": "Is this Open CA or iSAQB training?",
+              "a": "It covers related topics as independent self-study. Credit towards the CPSA-A scheme is awarded through iSAQB-accredited providers, and certification with The Open Group is taken through its own process."
+            },
+            {
+              "q": "Is this legal or financial advice?",
+              "a": "No. The lessons on regulation, sourcing and business cases explain how to structure your work and where to ask a qualified person. Laws and dates change; each lesson shows the date its sources were read."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 2
+          },
+          "price": {
+            "label": "US$399",
+            "ttd": 2799,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,799 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
       }
     ]
   },

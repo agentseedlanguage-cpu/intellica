@@ -17,6 +17,7 @@
 | R-13 | Handover documents drift from the repo (this happened: the old arc42 described a different system). | Medium | High | `CLAUDE.md` and arc42 updated in every checkpoint; a check that `CLAUDE.md` lists every course in `code.mjs`. |
 | R-14 | Receipt reading by an AI model could be fooled or wrong. | Medium | Low | Already advisory with human approval; keep it so. |
 | R-15 | Level 5 is a first edition with no outside review and no learner trial (academy gap G12). | Medium | Certain | Reviewer; learner pilot. |
+| R-16 | Level 6 is a first edition with no outside review and no learner trial (academy gap G13); several classic sources were not re-read. | Medium | Certain | Reviewer; learner pilot; re-read marked sources. |
 
 ## Standards alignment (what "international standard" means here)
 Documented with arc42 and ADRs; viewpoints per ISO/IEC/IEEE 42010; quality model per ISO/IEC 25010; delivery practice per continuous-delivery principles (single build, verified release, fast rollback) and the twelve-factor idea of config in the environment (ADR-016). Gaps against that bar are R-01, R-02, R-03, R-08, R-10. No claim of formal certification is made.

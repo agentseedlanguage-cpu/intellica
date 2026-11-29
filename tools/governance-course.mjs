@@ -76,7 +76,7 @@ function buildLab(src, lessons, idOf) {
 }
 
 const levelText = (src) => src
-  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your governance pack so far: ${started} of 12 sections started.')
+  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your governance pack so far: ${started} of 16 sections started.')
   .replaceAll('Your arc42 is yours to keep', 'Your governance pack is yours to keep').replaceAll("'Open your arc42'", "'Open your pack'")
   .replaceAll('architecture documentation (arc42)', 'governance pack').replaceAll('-arc42.md', '-governance-pack.md').replaceAll("|| 'arc42'", "|| 'governance-pack'")
   .replaceAll('No arc42 sections found. The file needs headings like "## 1. Introduction and Goals".', 'No sections found. The file needs headings like "## 1. Principles and guardrails".')

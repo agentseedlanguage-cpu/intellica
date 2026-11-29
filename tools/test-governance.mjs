@@ -16,8 +16,8 @@ assert.ok(!D.lintRisks(D.RISK_EXAMPLE.replace('Because', 'Since')).ok, 'a risk n
 const cat = JSON.parse(fs.readFileSync('site/training/catalog.json', 'utf8'));
 const ent = cat.ladder.levels.find((x) => x.id === 'architecture-governance');
 const lessons = [];
-for (const f of ['part1', 'part2', 'part3']) lessons.push(...(await import(`../training-private/architecture-governance/${f}.mjs`)).default);
-assert.equal(lessons.length, 12);
+for (const f of ['part1', 'part2', 'part3', 'part4']) lessons.push(...(await import(`../training-private/architecture-governance/${f}.mjs`)).default);
+assert.equal(lessons.length, 16);
 lessons.forEach((l, i) => {
   assert.equal(l.n, i + 1);
   assert.equal(l.slides.length, 4, l.title); assert.equal(l.quiz.length, 3, l.title); assert.equal(l.rubric.length, 4, l.title); assert.equal(l.lab.tasks.length, 4, l.title);

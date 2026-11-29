@@ -20,6 +20,25 @@ The build pipeline now includes the Cybersecurity Academy:
 - `npm test` includes `test-cyber-academy.mjs`.
 - `npm run check` includes `check-cyber-academy.mjs`.
 
+## CYB-5 / cp53 (29 November 2026): OWASP LLM Top 10 2026 in lesson 3, corrected exam mapping, research ledger
+
+**Baseline:** the full chain cp41 to cp48, cyber cp49 (with its patch step), then cp50 to cp52, built in that order. `npm test` passes in full on that stack. `npm run check` reports 6 errors about missing Level 4 course engine files (`board.css`, `course.css`, `course.js`), which appear identically without any cyber file and are produced by `sync`.
+
+### Why
+A search of the 2026 edition status found that OWASP published the Top 10 for LLM Applications 2026 on 4 August 2026, replacing the 2025 list. The course mentioned neither. Re-checking my own SecAI+ ratings also showed two errors in cp49: the EU AI Act timetable is in the lesson 18 update (my first search did not read updates), and lessons 1 to 20 do cite sources on every slide.
+
+### Changes
+- `tools/patch-cyber-cp53.mjs` (exact-match edits to files other chats also touch; safe to run twice): adds a 2026 update to lesson 3 in `training-private/frontier.mjs`; corrects the SecAI+ notes for 2.1, 4.2 and 4.3 in `tools/cyber-academy/meta.mjs`; adds source S53 (OWASP LLM Top 10 2026, carried) to `tools/cyber-academy/sources.mjs`; appends a cyber section to `docs/platform/research/RESEARCH-LEDGER.md` under the next free number.
+- `training-private/cybersecurity-claims.json`: lesson 3 review date and the Checkpoint 53 changelog entry.
+- `docs/cyber-academy/CYB-4-RESEARCH.md`: corrected the two wrong statements above.
+- Regenerated academy pages.
+
+### Apply
+`unzip -o Intellica_cp53_cyber_overlay.zip && node tools/patch-cyber-cp53.mjs && rm Intellica_cp53_cyber_overlay.zip && git add -A && git commit -m "cp53" && git push && npm run deploy -- home`
+
+### Next
+Write P14; add ISO/IEC 42001 and OECD content to lesson 18; the MIT AI Risk Repository and ML Security Top 10 in lesson 3; P1 and P2 (need `catalog.json` and `worker/cert-api.js` patches from the owner); a person-marked practical for the cyber labs now that the assessed tier exists.
+
 ## CYB-4 / cp49 (29 November 2026): fair check questions, exam mapping with SecAI+, verified GIAC facts
 
 **Baseline:** Intellica repository after checkpoints 41 to 43 and 48. Overlays cp45 to cp47b were not available to this chat, so the full `npm test` could not be run (it needs `tools/test-governance.mjs` from cp47); the cyber, certificate, payment and deploy tests were run one by one. Cyber work was first built as "cp42" and then "cp44", but architecture used those numbers, so this overlay is cp49 (the owner can renumber). This checkpoint changes cyber-owned files only. It does not replace `catalog.json`, `package.json`, `site-manifest.json`, `CHECKPOINTS.md`, `worker/*`, the shared player in `site/training/arc42/course/`, or anything under `tools/arch-academy/`.
@@ -51,7 +70,7 @@ Mastery is stored by lesson and question number. Answers recorded against the ol
 `unzip -o Intellica_cp49_cyber_overlay.zip && node tools/patch-cyber-cp49.mjs && rm Intellica_cp49_cyber_overlay.zip && git add -A && git commit -m "cp49" && git push && npm run deploy -- home`. Lesson data is re-encrypted by the normal `npm run deploy -- home` (it runs `sync` with your key). `npm run training` alone does not rebuild the encrypted lessons.
 
 ### Next slice (not in this checkpoint)
-Per-lesson sources and review dates for lessons 1 to 20; P1 and P2 lessons (model pipelines, fine-tuning and alignment) to close GAIPS gaps, which needs small exact-match patches to `catalog.json` and `worker/cert-api.js`; a scenario-question pool; writing P14; a crosswalk of lesson 3 to the OWASP LLM Top 10, ML Security Top 10 and MIT AI Risk Repository; EU AI Act and ISO AI standards content in lesson 18.
+P1 and P2 lessons (model pipelines, fine-tuning and alignment) to close GAIPS gaps, which needs small exact-match patches to `catalog.json` and `worker/cert-api.js`; a scenario-question pool; writing P14; a crosswalk of lesson 3 to the OWASP LLM Top 10, ML Security Top 10 and MIT AI Risk Repository; EU AI Act and ISO AI standards content in lesson 18.
 
 ## CYB-3 (25 November 2026): unified academy positioning, research refresh and professional training pages
 

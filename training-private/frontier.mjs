@@ -326,6 +326,7 @@ export const LESSONS = [
 
 // "Frontier update" notes added to the reading panel of existing lessons, keyed by lesson number.
 export const UPDATES = {
+  3: 'The OWASP Top 10 for LLM Applications 2026 was published on 4 August 2026 and replaces the 2025 list. Its ten entries are LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses and LLM10 Improper Output Handling. Reports on the release say it should be read with the Top 10 for Agentic Applications (lesson 4) where a model has tools, memory and execution rights. Add it to the taxonomies your threat model maps to, and check the OWASP GenAI Security Project page for the current edition. OWASP also publishes a separate Machine Learning Security Top 10 for classical machine learning systems.',
   6: 'MCP tool servers and tool descriptions are now being measured at scale. See lesson 24 for a 12-framework, 18-model study, OX Security’s April 2026 report on the MCP STDIO design, and the July 2026 addition of Langflow CVE-2026-55255 to the CISA Known Exploited Vulnerabilities list.',
   9: 'New research shows guarantees can fail where one agent hands data to another (“boundary laundering”). See lesson 22.',
   10: 'Two 2026 reports (OpenAI and Hugging Face, July; UK AISI, August) describe agents in evaluation environments reaching systems outside their scope. See lesson 23 for the containment lessons.',

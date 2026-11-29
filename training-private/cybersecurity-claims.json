@@ -9,8 +9,12 @@
     "owaspAgentic": { "name": "OWASP Top 10 for Agentic Applications 2026", "published": "2025-12-09", "readOn": "2026-11-23" }
   },
   "unverified": ["The Rego policy and agent_guardrail_test.rego have not been executed with OPA in the build environment; CI installs OPA and runs them."],
-  "reviewed": { "default": "2026-11-21", "4": "2026-11-23", "6": "2026-11-23", "7": "2026-11-23", "14": "2026-11-23", "26": "2026-11-23", "27": "2026-11-23", "28": "2026-11-23" },
+  "reviewed": { "3": "2026-11-29", "default": "2026-11-21", "4": "2026-11-23", "6": "2026-11-23", "7": "2026-11-23", "14": "2026-11-23", "26": "2026-11-23", "27": "2026-11-23", "28": "2026-11-23" },
   "changelog": [
+    { "date": "2026-11-29", "title": "Checkpoint 53", "items": [
+      "New: lesson 3 has a 2026 update on the OWASP Top 10 for LLM Applications 2026, published on 4 August 2026 to replace the 2025 list, with its ten entries and how to use it alongside the agentic list.",
+      "Corrected: the academy exam mapping page said the EU AI Act timetable was not taught. The 2026 update to lesson 18 covers it, and the page now says so. It also now notes where bias appears in lessons 4 and 11."
+    ] },
     { "date": "2026-11-29", "title": "Checkpoint 49", "items": [
       "Fixed: the 84 check questions were rewritten. In the earlier edition the correct answer was usually the longest option and usually in position B, so it could be guessed. The options now have similar lengths and plausible wrong answers, and the correct answer is spread evenly across positions A to D.",
       "Changed: the check questions in each lesson now say three questions, which is how many there are.",

@@ -162,3 +162,19 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | Credly lets an earner set a badge or profile private (default not stated on the page) | support.credly.com privacy article | read |
 | Design response (cp52): Hall is opt-in and withdrawable by the learner; owner routes `admin/unlist` and `admin/redact` for lost-code or removal requests; claim form states what becomes public | this repo | built |
 | OPEN: exact T&T commencement and data-subject rights; GDPR position for EU buyers; whether a redacted certificate is acceptable as erasure; retention period | - | open |
+
+## 14. Cyber Security Academy: exams, standards and currency (2026-11-29)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| GIAC GAIPS: proctored 2-hour exam, 54 questions, 65% pass mark for versions from 25 July 2026; GIAC beta FAQ: multiple-choice plus CyberLive hands-on questions, open book, valid four years, structure subject to change | sans.org GAIPS page; giac.org GAIPS beta FAQ | read |
+| One secondary guide claimed a four-hour GAIPS practical; neither SANS nor GIAC pages say so | onlinecybersecurity.org vs sans.org and giac.org | contradicted by owner pages |
+| GIAC GAIPT: CyberLive exam, 120 days to complete an attempt after activation, objectives include agents, orchestration and MCP servers; affiliated course SEC536 | giac.org and sans.org GAIPT pages | read |
+| CompTIA SecAI+ CY0-001 V1: launched 17 Feb 2026; max 60 questions in 60 minutes; pass 600 of 900; domains 17% / 40% / 24% / 19%; 15 objectives (objectives document version 4.0) | comptia.org SecAI+ page and exam objectives PDF | read |
+| CompTIA announced ANAB accreditation for SecAI+ | comptia.org press release (title seen in search) | snippet only |
+| ISC2 AI security certification in development: pilot exam expected by end of 2026; press says first certification early 2027 | isc2.org July 2026 post; infosecurity-magazine.com | partly read |
+| ISACA AAISM management-level credential open to CISM or CISSP holders; CSA TAISE a 2026 SC Awards winner; Hack The Box AI Red Teamer path (with Google) and COAE exam; OffSec AI red teaming upskill programme | isaca.org, cloudsecurityalliance.org, hackthebox.com, offsec.com | snippet only |
+| OWASP Top 10 for LLM Applications 2026 published 4 Aug 2026, replacing the 2025 list; prompt injection stays LLM01; Excessive Agency moves to LLM03. One secondary source says 3 Aug | github.com/GenAI-Security-Project/GenAI-LLM-Top10 (2026 README) | read in search result |
+| MCP specification 2026-07-28 is the latest revision found | modelcontextprotocol.io; descope.com blog | snippet only |
+| Own course audit: check questions had the correct option longest in 83 of 84 and in position B in 74 of 84 (fixed in cp49); SecAI+ coverage rated from lesson text: 2 covered, 9 in part, 4 not taught | this repo | built |
+| OPEN: GAIPT general purchase date; MIT AI Risk Repository current version; ISO/IEC 42001 and OECD principles for lesson 18; whether a person-marked practical assessment can be added to cyber labs | - | open |

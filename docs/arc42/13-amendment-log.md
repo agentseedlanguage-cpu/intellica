@@ -21,3 +21,6 @@ Added `/training/my-pathway/` (six levels, Practitioner at 3, Master at 6, print
 
 ## cp50 (2026-11-29): academy counts and wording
 Architecture Academy statistics are computed from live levels (no hard-coded level range); negative status wording replaced in both academies. Cross-chat finding: cp48 (platform) and cp49 (cyber) were checked together on top of cp47 and cause no file conflicts; cp49 needs a patch step on the shared `tools/cyber-course.mjs`, which makes R-01 and R-07 concrete.
+
+## cp51 (2026-11-29): finished-state wording
+Public pages no longer carry progress or readiness language; the build roadmap and gap register are internal. Training home course cards now generated for Levels 1 to 5 and cyber Level 2.

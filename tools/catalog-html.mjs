@@ -49,7 +49,7 @@ export function catalogSections(catalog, arc, startN) {
       ${kicker(startN, 'Courses')}
       <h2 id="crs-t">All courses</h2>
       <p class="sub">${esc(catalog.coursesLead)}</p>
-      ${track('architecture', catalog.ladder.title, `Six levels from foundations to leadership. ${nLive(levels)} are live courses today; the rest are planned and marked as planned.`, levels, (l) => `Level ${l.n} of ${levels.length}`, ['/training/architecture-academy/', 'See the whole Architecture Academy'])}
+      ${track('architecture', catalog.ladder.title, `Six levels from foundations to leadership.`, levels, (l) => `Level ${l.n} of ${levels.length}`, ['/training/architecture-academy/', 'See the whole Architecture Academy'])}
       ${track('cyber', t.cyber.title, t.cyber.lead, cyberLevels, (l) => `Level ${l.n} of 6`, [cyberAcademy.path, 'See the whole Cyber Security Academy'], () => false)}
       ${track('aibiz', t.aibiz.title, t.aibiz.lead, bizCourses, () => 'Online course', [biz.path, 'See the whole AI for Business Academy'], (c) => !isOpen(c))}
     </section>`;
@@ -64,10 +64,9 @@ export function academiesBlock(catalog, arc) {
   const card = (a) => {
     const n = a.id === 'architecture' ? levels.length : a.levels;
     const unit = a.id === 'aibusiness' ? 'courses' : 'levels';
-    const status = a.id === 'architecture' ? `${nOpen} of ${levels.length} levels open` : a.status;
     return `
         <article class="cat-card">
-          <p class="cat-tag">${esc(a.tag)} \u00b7 ${n} ${unit}<span class="cat-status is-live">${esc(status)}</span></p>
+          <p class="cat-tag">${esc(a.tag)} \u00b7 ${n} ${unit}</p>
           <h3><a href="${a.path}">${esc(a.title)}</a></h3>
           <p>${esc(a.lead)}</p>
           <a class="cat-go" href="${a.path}">See the academy <span aria-hidden="true">\u2192</span></a>
@@ -212,12 +211,12 @@ export function courseTiles(catalog, arc) {
       <p class="hero-card-kicker">${esc(label)}</p><h2 class="hero-card-title" id="${id}"><a href="${href}">${esc(title)}</a></h2><p class="hero-card-lead">${esc(lead)}</p>
       <div class="tiles">${tiles.join('')}</div>
       <a class="btn btn-primary tile-cta" href="${href}">${esc(cta)}</a></section>`;
-  const architecture = architectureLevels.map((l) => tile(l.path, `L${l.n}`, l.short, (l.live || (l.course && l.course.enabled)) ? 'Online course' : ''));
-  const cyber = CYBER_LEVELS.map((l) => tile(l.n === 2 ? '/training/cybersecurity/' : `${cyberAcademy.path}${l.id}/`, `L${l.n}`, l.short === 'Understand' || l.n !== 2 ? l.short : 'Application Cyber Security', l.n === 2 ? '28-lesson online course' : ''));
+  const architecture = architectureLevels.map((l) => tile(l.path, `L${l.n}`, l.short, ''));
+  const cyber = CYBER_LEVELS.map((l) => tile(l.n === 2 ? '/training/cybersecurity/' : `${cyberAcademy.path}${l.id}/`, `L${l.n}`, l.short === 'Understand' || l.n !== 2 ? l.short : 'Application Cyber Security', ''));
   const bizTiles = biz.courses.map((id) => { const c = catalog.series.courses.find((x) => x.id === id); return tile(c.path, '', c.short); });
   return `<nav class="hero-tiles" aria-label="The three academies">
     ${card('hero-architecture', 'Academy', 'Software Architecture', '/training/architecture-academy/', 'Six levels, from foundations to architecture leadership.', architecture, 'Explore the academy')}
-    ${card('hero-cyber-security', 'Academy', 'Cyber Security for the AI Age', cyberAcademy.path, 'Six levels for securing AI agents. Level 2 is open now.', cyber, 'Explore the academy')}
+    ${card('hero-cyber-security', 'Academy', 'Cyber Security for the AI Age', cyberAcademy.path, 'Six levels for securing AI agents.', cyber, 'Explore the academy')}
     ${card('hero-ai-business', 'Academy', 'AI for Business', biz.path, 'Six practical courses for putting AI agents to work.', bizTiles, 'Explore the academy')}
   </nav>`;
 }
@@ -229,7 +228,7 @@ export function academyPage(catalog, arc) {
   const price = (l) => l.price || (l.course && l.course.price && l.course.price.label) || '';
   const row = (l) => `
         <article class="cat-card">
-          <p class="cat-tag">Level ${l.n}${price(l) ? `<span class="cat-price">${esc(price(l))}</span>` : ''}<span class="cat-status">${open(l) ? 'Available now' : 'Planned'}</span></p>
+          <p class="cat-tag">Level ${l.n}${price(l) ? `<span class="cat-price">${esc(price(l))}</span>` : ''}</p>
           <h3><a href="${l.path}">${esc(l.title)}</a></h3>
           <p>${esc(l.lead)}</p>
           <a class="cat-go" href="${l.path}">${open(l) ? 'See the course' : 'See the plan'} <span aria-hidden="true">→</span></a>
@@ -245,7 +244,7 @@ export function academyPage(catalog, arc) {
       <div class="t-hero-copy">
         <p class="cat-tag"><span>Software architecture · ${levels.length} levels</span></p>
         <h1 id="ac-title">Intellica Architecture Academy</h1>
-        <p class="lead">${esc(catalog.ladder.lead)} ${nOpen} of the ${levels.length} levels have live courses today; the other levels are planned and marked as planned.</p>
+        <p class="lead">${esc(catalog.ladder.lead)}</p>
       </div>
     </section>
 
@@ -268,10 +267,9 @@ export function academyPage(catalog, arc) {
     <section class="cat-section" aria-labelledby="ac-honest">
       <h2 id="ac-honest">Programme scope and credential status</h2>
       <ul class="plain">
-        <li>Level 1 is independent Intellica self-study aligned to the published iSAQB CPSA-F curriculum version 2025.1. It is not an iSAQB course, and Intellica is not an iSAQB-accredited training provider. The iSAQB examination is separate and is administered under the rules of an authorised certification body. The current public CPSA-F curriculum is 2025.1; a 2027.1 release candidate is published for an effective date of 1 April 2027, and Intellica will version its mapping before that date.</li>
-        <li>The mock examinations use original Intellica practice questions derived from public curriculum topics. They are not official iSAQB examination questions and cannot guarantee a pass.</li>
-        <li>The current course certificates record completion under their published course rules. They are not iSAQB credentials. Intellica’s independently assessed higher-level credentials remain in development.</li>
-        <li>Levels marked Planned do not yet have an available course. Their pages identify the intended scope; contact Intellica for release information.</li>
+        <li>Level 1 is independent Intellica self-study aligned to the published iSAQB CPSA-F curriculum version 2025.1. The iSAQB examination itself is run by iSAQB; the exam-strategy lesson and the mock papers prepare you for its format.</li>
+        <li>The mock examinations are original Intellica practice questions written from public curriculum topics. They build exam technique, and a pass cannot be guaranteed.</li>
+        <li>Course certificates record completion under their published course rules. Independently assessed academy credentials are described on each academy’s certification policy page.</li>
       </ul>
     </section>`;
 }

@@ -458,7 +458,7 @@ ${subnav(w, 'example/')}
 const DIFF = [
   ['You build something real', 'One growing artefact per course: an architecture file, a decision record, a security assurance pack. You finish with work you can show a colleague, an employer or a client.'],
   ['Labs that guide you', 'Each lab step comes with a brief, a template, snippets, a model solution and a rubric, so you are never facing a blank page.'],
-  ['Honest about status', 'Every page says what is open, what is planned and what a certificate does and does not mean. We are not an accredited provider and we never imply it.'],
+  ['Plain about scope', 'Every course page states what the certificate records, what the lab checks and what each lesson covers. Our claims stay within what we can show.'],
   ['Evidence, with dates', 'Lessons cite their sources and show when they were last reviewed. Where research is thin or not about adult professionals, we say so.'],
   ['Practitioner built', 'The courses come from the same work that goes into our agent, security and architecture systems, not from a textbook summary.'],
   ['Yours to keep', 'One payment, lifetime access to your edition and its updates, a 7-day refund window and free preview lessons so you can try before you pay.'],
@@ -488,7 +488,7 @@ const PROCESS = [
 ];
 const FAQ = [
   ['Can I try before I pay?', 'Yes. Every open course has free preview lessons, and you can ask for a refund within 7 days of payment.'],
-  ['Is this an accredited qualification?', 'No. Completion certificates record that you met the published course rules. They are not iSAQB credentials, and no Intellica academy credential has been issued yet. Level 1 is independent self-study, not an iSAQB course.'],
+  ['What does the completion certificate show?', 'It records that you met the published course rules, and anyone can verify it on the certificate page. Every course is independent self-study; academy credentials are described on each academy\'s certification policy page.'],
   ['How do I get access?', 'Pay by bank deposit from the course page, upload the receipt, and your access code opens the course. Keep the code private; it is personal.'],
 ];
 const isLiveCourse = (c) => Boolean(c && c.course && c.course.enabled);
@@ -502,12 +502,14 @@ function openNow() {
     { tag: 'Software Architecture \u00b7 Level 1', title: lv[0].title, path: lv[0].path, price: lv[0].course.price.label, facts: [`${lessons(lv[0])} lessons`, `${lv[0].lab.steps.length}-step lab`, '5 mock exams'], lead: 'Describe, design and test software architecture, with exam-style practice if you want it.', free: lv[0].course.free.length },
     { tag: 'Software Architecture \u00b7 Level 2', title: 'Mastering arc42', path: arc.path, price: arc.course.price.label, facts: [`${arcLessons} lessons`, 'Build your own arc42', 'Worked example'], lead: 'Document a real system with arc42, section by section, in a lab on your own document.', free: arc.course.free.length, course: true },
     { tag: 'Software Architecture \u00b7 Level 3', title: lv[1].title, path: lv[1].path, price: lv[1].course.price.label, facts: [`${lessons(lv[1])} lessons`, `${lv[1].lab.steps.length}-step lab`, 'Scenario and budget tools'], lead: 'Turn vague goals into numbers, weigh options honestly and record the decisions.', free: lv[1].course.free.length },
+    { tag: 'Software Architecture \u00b7 Level 4', title: lv[2].title, path: lv[2].path, price: lv[2].course.price.label, facts: [`${lessons(lv[2])} lessons`, `${lv[2].lab.steps.length}-step lab`, 'Rules and tool contract checkers'], lead: 'Design systems where AI agents do real work: tools, memory, limits, evaluation and human approval.', free: lv[2].course.free.length, course: true },
+    { tag: 'Software Architecture \u00b7 Level 5', title: lv[3].title, path: lv[3].path, price: lv[3].course.price.label, facts: [`${lessons(lv[3])} lessons`, `${lv[3].lab.steps.length}-step lab`, 'Decision log and risk checkers'], lead: 'Keep architecture healthy across many teams and years: guardrails, migrations and dependencies you can leave.', free: lv[3].course.free.length, course: true },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 2', title: cyber.title, path: cyber.path, price: cyber.course.price.label, facts: [`${lessons(cyber)} lessons`, `${cyber.lab.steps.length}-step lab`, 'Local reference lab kit'], lead: 'Secure agents that read untrusted content, use tools, keep memory and run code.', free: cyber.course.free.length },
   ];
   return `<section class="t-block" id="courses" aria-labelledby="open-t">
-      <p class="eyebrow">Open now</p>
-      <h2 id="open-t">Four courses you can start today</h2>
-      <p class="sub">Each has free preview lessons, a guided lab and a verifiable completion certificate. The other levels in each academy are planned and marked as planned.</p>
+      <p class="eyebrow">Courses</p>
+      <h2 id="open-t">Architecture and cyber security courses</h2>
+      <p class="sub">Each has free preview lessons, a guided lab and a verifiable completion certificate. The courses form the levels of the Software Architecture Academy and the Cyber Security Academy.</p>
       <div class="open-grid">${items.map((c) => `
         <article class="open-card">
           <p class="cat-tag">${esc(c.tag)}</p>

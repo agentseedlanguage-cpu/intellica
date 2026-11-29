@@ -1,3 +1,13 @@
+# Checkpoint 51: finished-state wording for the Architecture Academy and the training pages
+
+**Install cp48, cp49 and cp50 first.**
+**Rule from the owner.** Public pages read as the finished academy: no progress or readiness language ("open now", "live today", "planned", "in development", "first edition"). Internal status stays in `CLAUDE.md`, `CHECKPOINTS.md`, docs and `tools/arch-academy/meta.mjs`.
+**Changed.** Architecture Academy: all six level boxes uniform with lesson counts (the old accent highlight on open levels is gone); "The programme in numbers" counts all six levels; the public Roadmap page and gap register are removed (the build deletes `site/training/architecture-academy/roadmap/`); status pills removed; curriculum notes written without "was read on". Training home: course cards now include Levels 4 and 5 (the "Four courses" block was stale); FAQ and "Plain about scope" block reworded. Catalogue pages: status chips, "N of 6 live", "Planned" notes removed.
+**Known leftovers until the matching course exists.** Level 6 pages still show "Planned curriculum" until Level 6 is built (next). AI business pages say "in development" (not this chat's area).
+**Checked.** `npm test`, `npm run sync`, `npm run check` in a throwaway copy with a temporary key.
+
+---
+
 # Checkpoint 50: academy wording and counts, both academies
 
 **Install cp48 and cp49 first**, then this zip. Build order for later: Level 5 growth to 16 lessons and Level 6 (`lead-architect`, 16 lessons) follow in cp51 and cp52.

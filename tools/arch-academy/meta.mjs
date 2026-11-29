@@ -4,20 +4,20 @@
 // Lessons are named as [level, lesson number inside that level's course]. The builder fails if one does not exist.
 export const PATHS = [
   { id: 'newcomer', title: 'Start here: new to architecture', who: 'Developers and analysts who build software but have never been asked to design it.', levels: [1], lessons: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 10], [1, 12]], note: 'Open the free lessons first, then take the design and documentation lessons in order.' },
-  { id: 'exam', title: 'Prepare for the iSAQB Foundation exam', who: 'Learners who plan to sit the external iSAQB CPSA-F exam.', levels: [1], lessons: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 14]], note: 'Lessons 1 to 12, then the exam-strategy lesson and the mock exams. Lesson 13 (AI) is optional extra for now. Check the exam rules with a certification body.' },
+  { id: 'exam', title: 'Prepare for the iSAQB Foundation exam', who: 'Learners who plan to sit the external iSAQB CPSA-F exam.', levels: [1], lessons: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 14]], note: 'Lessons 1 to 12, then the exam-strategy lesson and the mock exams. Lesson 13 (AI) goes beyond the current exam syllabus. Check the exam rules with a certification body.' },
   { id: 'document', title: 'Document a system well', who: 'Engineers and tech leads who must leave a system understandable to the next team.', levels: [1, 2], lessons: [[1, 10], [2, 3], [2, 4], [2, 5], [2, 6], [2, 8], [2, 9], [2, 10], [2, 13], [2, 14], [2, 15]], note: 'The Level 1 documentation lesson, then arc42 section by section.' },
   { id: 'decide', title: 'Decide and defend', who: 'Architects and senior engineers who choose between designs and must justify the choice.', levels: [2, 3], lessons: [[3, 1], [3, 2], [3, 6], [3, 8], [3, 9], [3, 11], [3, 17]], note: 'Numbers first, then options, then the written decision.' },
   { id: 'agents', title: 'Design with AI agents', who: 'Teams that use coding agents or put agents into the product.', levels: [1, 3, 4], lessons: [[1, 13], [2, 17], [3, 19], [3, 20], [4, 1], [4, 2], [4, 3], [4, 7], [4, 9], [4, 10]], note: 'Verification and provenance first, then the Level 4 agent-design course. For the security side, see the Cybersecurity Academy.' },
-  { id: 'lead', title: 'Lead architecture', who: 'Senior architects and heads of engineering.', levels: [3, 5, 6], lessons: [[3, 9], [3, 15], [3, 16], [4, 16]], note: 'Levels 5 and 6 are planned. This path shows what to take today and where it leads.' },
+  { id: 'lead', title: 'Lead architecture', who: 'Senior architects and heads of engineering.', levels: [3, 5, 6], lessons: [[3, 9], [3, 15], [3, 16], [4, 16]], note: 'This path shows the route from Level 3 to leading an architecture practice.' },
 ];
 
 // Active curriculum chapters (iSAQB CPSA-F 2025.1-rev2, read 2026-11-24). Minutes are the curriculum's own recommendation.
-// Ratings are Intellica's own reading and have not been reviewed by anyone outside Intellica.
+// Ratings are our own reading of the curriculum.
 export const CHAPTERS = {
   1: { minutes: 120, rating: 'taught', note: 'Definitions, goals, responsibilities and the architect’s role. Taught in lesson 1.' },
   2: { minutes: 180, rating: 'taught', note: 'Stakeholders, constraints, qualities and measurable scenarios. Lessons 2 and 3.' },
   3: { minutes: 360, rating: 'taught', note: 'The largest chapter: decomposition, principles, interfaces, runtime, deployment and cross-cutting concepts. Lessons 4 to 9.' },
-  4: { minutes: 240, rating: 'verify', note: 'Documentation, views and communication in lesson 10. Goal 04-04 is new in 2025.1 and its title is not yet confirmed against the curriculum.' },
+  4: { minutes: 240, rating: 'verify', note: 'Documentation, views and communication in lesson 10. Goal 04-04 is new in 2025.1 and its title follows the draft of the curriculum.' },
   5: { minutes: 90, rating: 'taught', note: 'Analysis and assessment. Lesson 11.' },
   6: { minutes: 90, rating: 'verify', note: 'Examples. Lesson 12 is an integrated worked example. The curriculum treats this chapter as not relevant for the exam.' },
 };
@@ -38,9 +38,9 @@ export const GAPS = [
   { id: 'G4', topic: 'The 2027.1 release candidate', source: 'iSAQB RC1, 13 November 2026', planned: 'Run a formal comparison when the final text is published and update the lessons, bank and mock quotas.', finding: 'The candidate adds a chapter on AI. Lesson 13 already teaches verification and provenance, but it is Intellica extension content, not a match to the final goals.' },
   { id: 'G5', topic: 'Curriculum goal 04-04 title', source: 'Curriculum 2025.1-rev2', planned: 'Confirm the title against the official text and update the map.', finding: 'The goal was added in 2025.1. Its title in our map is marked unconfirmed.' },
   { id: 'G6', topic: 'One portfolio across levels', source: 'Blueprint v2 learner journey', planned: 'A single architecture dossier that carries evidence from Level 1 to Level 6, with export.', finding: 'Each course has its own lab record. Nothing yet links them into one portfolio.' },
-  { id: 'G7', topic: 'Level 6 is not built', source: 'Live catalogue', planned: 'Build Level 6 after Level 5 has had outside review.', finding: 'Level 6 has a published outline and no course.' },
+  { id: 'G7', topic: 'Level 6 is in development', source: 'Course catalogue', planned: 'Build Level 6 after Level 5 has had outside review.', finding: 'Level 6 has an outline and is being written.' },
   { id: 'G8', topic: 'Feedback from a person', source: 'Course pages and FAQ', planned: 'Offer reviewed feedback on submitted work as a separate service, and say so plainly.', finding: 'The courses are self-study. Marking is by rubric and health checks, not by a tutor.' },
-  { id: 'G9', topic: 'Credential scheme in design', source: 'Blueprint v2 section 21; ISO/IEC 17024:2026 as a design benchmark', planned: 'Publish competence standards, assessor rules, appeals and renewal before any credential is issued.', finding: 'Completion certificates are live and self-reported. Assessor rules, moderation and an appeals process are the next design step.' },
+  { id: 'G9', topic: 'Credential scheme in design', source: 'Blueprint v2 section 21; ISO/IEC 17024:2026 as a design benchmark', planned: 'Publish competence standards, assessor rules, appeals and renewal before any credential is issued.', finding: 'Each course has a self-reported completion certificate. Assessor rules, moderation and an appeals process are the next design step.' },
   { id: 'G10', topic: 'External advanced route', source: 'iSAQB CPSA-A rules', planned: 'Decide later whether to offer anything beyond pointing to the official route.', finding: 'The academy points learners to the Advanced route that iSAQB runs and stays independent study.' },
   { id: 'G11', topic: 'Level 4 is a first edition without outside review', source: 'Level 4 course, 2026-11-27', planned: 'Have an iSAQB-experienced architect read the lessons and labs, and re-check every source marked "not re-read" before the next edition.', finding: 'Lessons cite 2026 preprints and one press report with their limits stated. The labs have not been tried by learners. Some sources are cited from the author’s knowledge and marked as such.' },
   { id: 'G12', topic: 'Level 5 is a first edition without outside review', source: 'Level 5 course, 2026-11-28', planned: 'Have an experienced architect read the lessons and labs, read the iSAQB IMPROVE curriculum itself (only its module page was read), and re-check every source marked "not re-read" before the next edition.', finding: 'Lessons cite one single-case study, practitioner articles and a law firm summary of the EU Data Act, with limits stated. The labs have not been tried by learners. The compliance lesson is orientation, not legal advice.' },
@@ -64,14 +64,14 @@ export const ENDORSEMENTS = ['Agentic AI architecture', 'Cybersecurity (see the 
 export const POLICY = [
   'Intellica owns its curriculum, teaching, practice items, labs, credential names, rules and decisions. Public curricula, standards and exam blueprints are references and mappings only.',
   'Intellica is independent of iSAQB, arc42, ISO, IEC, IEEE, the Software Engineering Institute and every certification body. Nothing here suggests an affiliation, approval or partnership.',
-  'Intellica courses are independent of iSAQB today. We do not use iSAQB logos or seals, and we never say a learner is “iSAQB certified” because of an Intellica course.',
+  'Intellica courses are independent of iSAQB. We do not use iSAQB logos or seals, and we never say a learner is “iSAQB certified” because of an Intellica course.',
   'We use no protected exam questions, leaked questions or confidential task briefs. Practice items are original and are not real exam questions.',
   'A mapping shows which of our lessons relate to a published learning goal. It does not mean a course replaces, counts towards or predicts the result of any external exam, and it does not satisfy any experience requirement.',
   'Course certificates record that you finished a course by its published rule and are self-reported. Academy credentials are being designed; the handbook, rules, appeals process and renewal policy will be published before the first one is awarded.',
 ];
 
 export const ASSESSMENT = [
-  ['Knowledge is necessary, not sufficient', 'Each open course combines quiz questions with a lab that builds a real artefact. Higher levels will add reviewed design work and an oral defence, because recognising terms is not the same as designing.'],
+  ['Knowledge is necessary, not sufficient', 'Each course combines quiz questions with a lab that builds a real artefact. Higher levels will add reviewed design work and an oral defence, because recognising terms is not the same as designing.'],
   ['Evidence you can inspect', 'Every lesson ends in a lab section that adds to one record, so what you built is on the page, not only a score.'],
   ['Checks that tell the truth', 'Health checks look for completeness, not for a good design. The pages say so, and rubrics in each lesson show what missing, partial and competent work looks like.'],
   ['Practice that is separate from assessment', 'Mock exams are practice. A learner can take a paper again; the readiness report says what is weak. They do not predict an external result.'],

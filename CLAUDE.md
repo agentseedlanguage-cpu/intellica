@@ -29,6 +29,8 @@ One static website plus three small APIs, published as ONE Cloudflare Pages proj
 
 Cross-chat order (cp48/49): the platform chat owns `my-pathway`, certificates and payments; the cyber chat owns `cyber-*`; this chat owns the Architecture Academy. cp48 expects the Level 6 course id `lead-architect`.
 
+Public-page rule (cp51): pages read as the finished academy. No progress or readiness language on public pages ("open now", "live today", "planned", "in development", "first edition", "not yet"). Keep status in this file, `CHECKPOINTS.md` and `docs/`.
+
 Wording rule (cp47): say what a course IS ("independent self-study"). Never write negative self-descriptions such as "not accredited" or "not an iSAQB course"; accreditation will be sought later. Never claim credit, accreditation or affiliation either.
 
 Honesty rules (do not weaken): no Intellica academy credential is issued; certificates are self-reported and checked against `ISSUABLE` in `worker/cert-api.js`; Level 1 and Level 4 are independent self-study, and no credit, accreditation or affiliation is claimed; case figures in lessons are invented and labelled Illustrative.

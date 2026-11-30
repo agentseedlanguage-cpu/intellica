@@ -1,0 +1,28 @@
+# cp55 exam and competitor register (read 2026-11-29)
+
+Every row was read on its own page on the date shown. "Not stated" means the page did not say, not that no rule exists.
+
+| Exam | Format (as read) | Source |
+|---|---|---|
+| iSAQB CPSA-F Foundation | Multiple choice, about 40 questions, about 75 minutes, 60 percent of the maximum score to pass, English, German, Italian, Spanish; 90 minutes for non-native speakers on request; price set by each certification body; no waiting period for retakes. A 38-question mock exists on the iSAQB site (not read). | isaqb.org/certifications/cpsa-exams/foundation-level-exam/ |
+| iSAQB CPSA-A Advanced | Not multiple choice. Prerequisites: CPSA-F, three years of IT experience on two or more systems, at least 70 credit points with 10 or more in each of three areas (technological, methodical, communicative), at least 75 percent attendance per course. Part 1: written assignment (about 40 working hours, up to 3 months, 40 pages plus 10 extra, 11 pt, structured by the subtasks; arc42 or similar templates are "explicitly rejected"). Part 2: oral defence by call, 30 to 60 minutes, two examiners. Both parts must pass; third examiner on disagreement; all within 12 months. Fee 2,550 EUR plus VAT; repeat 750 EUR plus VAT; objection 1,500 EUR plus VAT. Task types: information, web or embedded system, 5 to 10 subtasks, case study of 10 to 25 pages. Sample "BigSpender" task: six subtasks (quality requirements as goals and scenarios; solution strategy; technical context; building block view; technology decisions; evaluation against the scenarios). No numeric pass mark or rubric published. | isaqb.org CPSA-A examinations page; Advanced Level Examination Rules EN 2024-09-27; isaqb.org blog on exam tasks |
+| TOGAF EA Part 1 Foundation (OGEA-101) | 40 questions, 60 minutes, 60 percent. Bloom levels 1 and 2. | opengroup.org/certifications/togaf-portfolio-faq |
+| TOGAF EA Part 2 Practitioner (OGEA-102) | 8 scenario case studies, gradient scored (5, 3, 1, 0), 90 minutes, 60 percent, open book built in. Bloom levels 1 to 4. Pearson VUE. | same |
+| Open CA (Open Professions) | No exam. Experience, written evidence, references and a peer review board interview. Three levels: Certified Architect, Master Certified Architect, Distinguished Certified Architect. Fees and interview length not stated on the article read. | help.opengroup.org Open CA article |
+| AWS Solutions Architect Professional SAP-C02 | 65 scored plus 10 unscored questions; multiple choice and multiple response; scaled 100 to 1,000, pass 750; compensatory; domains 26, 29, 25, 20 percent. Duration and cost not on the page read. | docs.aws.amazon.com SAP-C02 guide |
+
+Not read: Azure AZ-305 and Google Professional Cloud Architect pages, SEI certificate pages (blocked earlier), iSAQB FAQ on mock exam content.
+
+## What this means
+1. **The advanced exam is a written design assignment and an oral defence.** The right preparation is practice tasks that mimic the shape (case study with gaps, 5 to 10 subtasks, marked assumptions), a rubric across the three competence areas, and defence questions. Multiple-choice mocks do not prepare for it.
+2. **Credit points come only through accredited training.** Intellica courses are independent self-study and do not award them. Wording stays: credit is awarded through providers accredited by iSAQB.
+3. **Level 1 already prepares for CPSA-F** (206 questions, 5 mocks). Gap: its mocks are 38 to 40 questions? Check shape against the 40-question, 75-minute, 60 percent format.
+4. **TOGAF Practitioner uses gradient-scored scenarios.** A scenario bank with best, second, third and worst answers is a new format we can offer without using TOGAF material (we would write original scenarios about generic enterprise architecture).
+5. **Open CA is evidence-based.** Level 6 labs produce artefacts (strategy, roadmap, memos, risk, measures) that map to the kind of written evidence Open CA asks for; a "portfolio evidence guide" is a good addition.
+6. **Cloud architect professional exams** test product knowledge of a vendor; our content is vendor-neutral, so we can map only the design-principle domains, not the product ones.
+
+## Learning-science and education research read 2026-11-29
+- Karpicke, retrieval-based learning review (2025, Purdue): retrieval beat repeated study in 81 percent of comparisons in Rowland's 2014 meta-analysis (g = 0.50); spaced retrieval beats massed; expanding schedules are not reliably better than equal spacing (g = 0.03 in Latimier 2021); feedback helps and roughly halves wrong-answer intrusions in multiple choice; benefits are larger when initial success is above about 75 percent; open-book quizzes produced more forgetting than closed-book. Limits: much evidence is word lists, mechanisms unresolved, the fetched text was truncated.
+- Pantoja Yepez, Bibbó and Hurtado Alegría, arXiv 2603.11904: case study of two undergraduate software architecture courses (14 and 26 students) using seven training patterns (mini-projects, a monolith-to-microservices project, industry case lectures). Students reported gains in practical experience and decision-making; self-reported, no control group, one term.
+- Sharma and colleagues, arXiv 2609.38951: 203 first-year programming students, 11,093 reported tasks verified by short viva; 98.1 percent demonstrated; overestimation (1.9 percent) concentrated in 22 percent of students and in the hardest tasks (17.6 percent on the last nine). One-sided design, one course.
+- Not re-read (background knowledge only): Sweller on worked examples, cognitive load and the expertise-reversal effect; Bloom's taxonomy as used by The Open Group; Brown and Harris on self-assessment.

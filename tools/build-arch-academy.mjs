@@ -10,6 +10,7 @@ import { LEVELS, REVIEWED } from './arch-academy/levels.mjs';
 import { PATHS, CHAPTERS, RATING, RC, GAPS, ROADMAP, STATUS_LABEL, ENDORSEMENTS, POLICY, ASSESSMENT, CREDENTIALS } from './arch-academy/meta.mjs';
 import { SOURCES } from './arch-academy/sources.mjs';
 import { allLessons, bankStats } from './arch-academy/data.mjs';
+import { AREAS, SUBTASKS, TASKS, RUBRIC, DEFENCE, SCENARIOS, SCENARIO_RULES } from './arch-academy/exam-practice.mjs';
 
 const CHECK = process.argv.includes('--check');
 const stale = [];
@@ -30,7 +31,7 @@ const table = (heads, rows) => `<div class="ac-scroll"><table class="ac-table"><
 const pill = (cls, text) => `<span class="ac-pill ac-${cls}">${esc(text)}</span>`;
 const lessonRow = (l) => `<li><span class="ac-ln">${l.n}</span>${l.url ? `<a href="${l.url}">${esc(l.title)}</a>` : `<span>${esc(l.title)}</span>`}${l.free ? pill('free', 'Free') : ''}${l.planned ? '' : ''}</li>`;
 
-const NAV = [['', 'Overview'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['cpsa/', 'Curriculum mapping'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
+const NAV = [['', 'Overview'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['cpsa/', 'Curriculum mapping'], ['exam-practice/', 'Exam practice'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
 const nav = (cur) => `<nav aria-label="Academy sections"><ul class="ac-nav">${NAV.map(([p, t]) => `<li><a href="${BASE}${p}"${p === cur ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}<li><a href="${BASE}level-1/"${/^level-/.test(cur) ? ' aria-current="page"' : ''}>The six levels</a></li></ul></nav>`;
 const crumb = (label) => `<nav class="subnav" aria-label="Academy"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>${label === 'Academy' ? 'Software Architecture Academy' : `<a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>${esc(label)}`}</p><a class="sn-code" href="/training/my-pathway/">My pathway</a><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
 const hero = (h, lead, actions = '', tag = 'Academy', boxes = '') => `<section class="t-hero ${boxes ? 't-hero-split' : 't-hero-single'}" aria-labelledby="ac-title"><div class="t-hero-copy"><p class="cat-tag"><span>${esc(tag)}</span></p><h1 id="ac-title" class="t-title-sm">${esc(h)}</h1><p class="lead">${esc(lead)}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${boxes ? `<aside class="t-hero-side">${boxes}</aside>` : ''}</section>`;
@@ -161,6 +162,75 @@ emit('certification/', {
     ]))
     + sect('certificate', 'The course completion certificate', null, `<p>Each course issues a completion certificate when you meet its published rule: finish every lesson and lab step, pass its health checks and answer at least 70 percent of the check questions correctly. It is a record of your reported progress against the course rule. See the course pages for exactly what it attests.</p>`),
 });
+
+/* ---------- exam practice ---------- */
+const EX = 'exam-practice/';
+const exBtn = (rel, t, primary) => btn(`${BASE}${EX}${rel}`, t, primary);
+const rotate = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
+emit(EX, {
+  title: 'Exam practice', crumb: 'Exam practice', cur: EX,
+  description: 'Practice for the exam formats architects meet: multiple-choice foundation papers, written design assignments with an oral defence, and gradient-scored enterprise scenarios.',
+  body: hero('Exam practice', 'Three exam formats need three kinds of practice. Multiple-choice papers, a written design assignment with an oral defence, and scenario questions that reward the best of four plausible answers.', exBtn('assignments/', 'Practise an assignment', true) + exBtn('scenarios/', 'Take a scenario mock'), 'Exam practice')
+    + `<div class="ac-note"><p><strong>Independent practice.</strong> Every task and question here is original Intellica work. None is taken from any exam, none is endorsed by an examination body, and no exam result is predicted. The format facts below were read from the bodies’ own pages on 2026-11-29; check the current rules before you book.</p></div>`
+    + sect('formats', 'What the exams ask for', 'Format facts as published.', table(['Exam', 'Format', 'Best practice'], [
+      ['iSAQB CPSA-F, Foundation', 'Multiple choice, about 40 questions, about 75 minutes, 60 percent to pass.', { html: `<a href="${firstOpen}">Level 1 mock papers</a> (206-question bank, five timed mocks)` }],
+      ['iSAQB CPSA-A, Advanced', 'Not multiple choice. A written design assignment of about 40 working hours, returned within three months, then an oral defence of 30 to 60 minutes before two examiners. Credit points come from training with providers accredited by iSAQB.', { html: `<a href="${BASE}${EX}assignments/">Assignment practice</a> and <a href="${BASE}${EX}defence/">defence practice</a>` }],
+      ['TOGAF Enterprise Architecture, Part 2', 'Eight scenario case studies in 90 minutes, gradient scored (best answer 5 points, then 3, 1, 0), 60 percent to pass.', { html: `<a href="${BASE}${EX}scenarios/">Scenario mock</a>, in the same scoring style` }],
+      ['Open CA, The Open Group', 'No exam. Written evidence of architecture work, references and a peer review interview.', { html: `<a href="${BASE}${EX}#evidence">Evidence guide</a> below` }],
+    ]))
+    + sect('how', 'How to practise well', 'What the learning research says, in four rules.', `<ul class="ac-list"><li><strong>Retrieve before you look.</strong> Answer from memory first. Retrieval practice beat repeated study in most comparisons in a 2014 meta-analysis, and open-book quizzes produced more forgetting than closed-book ones in the studies reviewed (Karpicke, 2025).</li><li><strong>Space it out.</strong> Spaced practice beats massed practice. Equal gaps work about as well as growing gaps.</li><li><strong>Get feedback.</strong> Check every answer against the explanation, and write down why each wrong option was wrong.</li><li><strong>Calibrate your marking.</strong> Students tend to overrate the hardest work. In one study of 203 first-year programming students, over-reporting was concentrated in a fifth of the students and in the hardest tasks (Sharma and colleagues, 2026). Ask someone else to read your assignment before you trust your own score.</li></ul>`)
+    + sect('evidence', 'Evidence for an experience-based certification', 'The Open CA route asks for written evidence of real work. Level 6 produces artefacts that you can adapt.', table(['Evidence an applicant usually shows', 'Where Level 6 helps'], [
+      ['An architecture strategy and the reasoning behind it', { html: `<a href="/training/lead-architect/">Lessons 1 to 4</a>: strategy kernel, capability map, business case, roadmap` }],
+      ['Stakeholder and executive engagement', 'Lessons 5, 7 and 8: stakeholder plan, decision memos, negotiation'],
+      ['Governing a portfolio and its risks', 'Lessons 9 to 12 and 17 to 20: rationalisation, sourcing, risk portfolio, regulatory map, continuity'],
+      ['Leading a practice and measuring it', 'Lessons 21 to 24: charter, reviews, measures, strategy defence'],
+    ]) + '<p class="ac-fine">The labs produce your own artefacts about an organisation you lead or advise. Remove confidential detail before you share any of it. Certification with The Open Group is applied for through its own process, and its board decides.</p>')
+    + sect('levels', 'Which level prepares for what', null, table(['Exam topic', 'Levels that help'], [
+      ['Foundation topics: goals, quality scenarios, views, cross-cutting concepts, analysis', { html: `<a href="${BASE}level-1/">Level 1</a>` }],
+      ['Assignment subtasks: quality scenarios, strategy, context, building blocks, decisions, evaluation', { html: `<a href="${BASE}level-2/">Level 2</a> (arc42 views) and <a href="${BASE}level-3/">Level 3</a> (quality scenarios, decisions, evaluation)` }],
+      ['Agentic systems design', { html: `<a href="${BASE}level-4/">Level 4</a>` }],
+      ['Governance, evolution, regulation', { html: `<a href="${BASE}level-5/">Level 5</a>` }],
+      ['Leadership, strategy, portfolio, communication', { html: `<a href="${BASE}level-6/">Level 6</a>` }],
+    ])),
+});
+
+emit(EX + 'assignments/', {
+  title: 'Assignment practice', crumb: 'Assignment practice', cur: EX,
+  description: 'Three original design assignments, one each for an information system, a web system and an embedded system, with six subtasks, a three-area rubric and notes on what a strong answer shows.',
+  body: hero('Assignment practice', 'A written design assignment is the hardest format to practise, because nothing marks it for you. Each task below has a case, inputs with gaps on purpose, six subtasks and a rubric. Allow about six hours for a practice version.', exBtn('defence/', 'Then practise the defence', true), 'Exam practice')
+    + sect('how', 'How to use a task', null, `<ol class="ac-list"><li>Pick one task and set a six-hour limit. Read the case once, then list the gaps in the inputs.</li><li>Write one section for each of the six subtasks, in order. Mark every assumption. Do not copy a documentation template; let the subtasks decide the structure.</li><li>Put it away for a day. Then mark yourself 0, 1 or 2 on each of the nine rubric rows, and write one sentence of evidence for each mark.</li><li>Ask a colleague to mark the same nine rows without seeing your scores. Where you differ by more than one point, rework that part.</li><li>Move on to the <a href="${BASE}${EX}defence/">defence questions</a> and answer aloud.</li></ol>`)
+    + sect('subtasks', 'The six subtasks', 'The same six apply to every task.', table(['#', 'Subtask', 'What to do'], SUBTASKS.map(([t, d], i) => [{ n: i + 1 }, t, d])))
+    + TASKS.map((t) => sect(t.id, `${t.title} (${t.kind})`, null, `<p>${esc(t.case)}</p><h3>Inputs</h3><ul class="ac-list">${t.inputs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><details class="ac-note"><summary>What a strong answer shows (open after you have written yours)</summary><ul class="ac-list">${t.strong.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`)).join('')
+    + sect('rubric', 'Rubric: three areas, nine rows', 'Mark 0, 1 or 2 for each row. 18 is the maximum. As a guide, aim for at least 12 with no row at 0 before you trust your own marking.', AREAS.map((a) => `<h3>${esc(a)}</h3>` + table(['Row', '0: missing', '1: partial', '2: strong'], RUBRIC[a])).join(''))
+    ,
+});
+
+emit(EX + 'defence/', {
+  title: 'Defence practice', crumb: 'Defence practice', cur: EX,
+  description: 'Thirty oral defence practice questions in three areas, each with what a strong answer covers.',
+  body: hero('Defence practice', 'In an oral defence two people challenge your design for 30 to 60 minutes. Thirty questions follow, in the three areas. Say each answer aloud for about 90 seconds before you open the notes.', exBtn('assignments/', 'Back to assignments'), 'Exam practice')
+    + AREAS.map((a) => sect(a.toLowerCase(), `${a} questions`, null, `<ol class="ac-list ac-qs">${DEFENCE.filter((d) => d[0] === a).map(([, q, n]) => `<li><strong>${esc(q)}</strong><details><summary>What a strong answer covers</summary><p>${esc(n)}</p></details></li>`).join('')}</ol>`)).join('')
+    + sect('record', 'Record yourself', null, '<p>Record one answer from each area on your phone and listen back. Count the seconds before you reach the point, the number of times you said “um”, and whether you named a trade-off. Do this again after a week.</p>'),
+});
+
+const mocks = [SCENARIOS.slice(0, SCENARIO_RULES.perMock), SCENARIOS.slice(SCENARIO_RULES.perMock)];
+const mockData = mocks.map((m, mi) => m.map((sc, i) => { const order = rotate([0, 1, 2, 3], (i + mi) % 4); const opts = (i + mi) % 2 ? order.reverse() : order; return { id: sc.id, topic: sc.topic, stem: sc.stem, options: opts.map((k) => ({ t: sc.options[k][0], p: SCENARIO_RULES.points[k], why: sc.options[k][1] })) }; }));
+emit(EX + 'scenarios/', {
+  title: 'Scenario mock', crumb: 'Scenario mock', cur: EX,
+  description: 'Two original mock papers of eight enterprise architecture scenarios each, scored 5, 3, 1 or 0 points per answer in 90 minutes, pass at 60 percent.',
+  body: hero('Scenario mock', 'Each scenario has four plausible answers. The best earns 5 points, the next 3, then 1, and the weakest 0. Take a paper of eight scenarios in 90 minutes. The pass guide is 60 percent, or 24 of 40 points.', '', 'Exam practice')
+    + `<div class="ac-note"><p>This mock follows a published scoring style. It uses original scenarios about general enterprise architecture practice and is not the content of any exam. Your score is for practice only. Nothing is sent anywhere.</p></div>`
+    + `<section class="ac-sec" id="mock" aria-labelledby="mock-h"><h2 id="mock-h">Choose a paper</h2><p class="actions"><button class="btn btn-primary" type="button" data-start="0">Paper 1</button> <button class="btn btn-ghost" type="button" data-start="1">Paper 2</button></p><p class="ac-fine" data-timer role="timer" aria-live="off"></p><div data-paper></div><div data-result aria-live="polite"></div></section>`
+    + `<script type="module" src="${BASE}${EX}scenarios.js"></script>`,
+});
+
+{ // the scenario data is a generated JS module, because the site's content security policy forbids inline data
+  const rel = path.join('exam-practice', 'scenarios-data.js');
+  const js = `// Generated by tools/build-arch-academy.mjs from tools/arch-academy/exam-practice.mjs. Edit the data, not this file.\nexport default ${JSON.stringify({ minutes: SCENARIO_RULES.minutes, pass: SCENARIO_RULES.pass, mocks: mockData })};\n`;
+  const file = path.join(OUT, rel);
+  if (CHECK) { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== js) stale.push(BASE + rel); }
+  else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, js); }
+}
 
 /* The build roadmap and gap register are internal working papers (docs/ and tools/arch-academy/meta.mjs), not a public page. */
 if (!CHECK) fs.rmSync(path.join(OUT, 'roadmap'), { recursive: true, force: true });

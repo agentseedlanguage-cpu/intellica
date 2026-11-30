@@ -29,6 +29,7 @@ export const LEVELS = [
     capstone: 'A complete arc42 document for one system, with its decisions and risks recorded.',
     assessment: 'Recall questions in every lesson, timed exercises, and a lab with health checks. The certificate shows you finished the course.',
     mapping: [
+      ['Written design assignment practice', 'The exam practice section has three original assignments, a rubric and thirty defence questions. They use the views, quality scenarios and decision records taught here. They are independent practice, not exam material.'],
       ['arc42 template (CC BY-SA 4.0)', 'The template structure is used under its licence. Attribution and the licence link are on every course page.'],
       ['iSAQB documentation topics', 'Topics overlap with documentation material in the iSAQB programme. The mapping shows topic overlap only; credit and equivalence are matters for iSAQB.'],
     ],
@@ -44,6 +45,7 @@ export const LEVELS = [
     capstone: 'One quality and decisions record built on top of your arc42 document.',
     assessment: 'Quiz questions in every lesson and a lab with health checks across 20 sections. The certificate shows you finished the course.',
     mapping: [
+      ['Written design assignment practice', 'The exam practice section has three original assignments, a rubric and thirty defence questions. They use the views, quality scenarios and decision records taught here. They are independent practice, not exam material.'],
       ['ISO/IEC 25010:2023 quality model', 'Used as the vocabulary for quality characteristics. Paid standard: we teach the ideas and do not reproduce the text.'],
       ['ATAM (Architecture Tradeoff Analysis Method)', 'Scenario-based evaluation ideas from the Software Engineering Institute inform the review lessons. This is not an ATAM certification.'],
     ],
@@ -90,6 +92,7 @@ export const LEVELS = [
     capstone: 'An architecture strategy, presented and defended against hard questions: one page with diagnosis, guiding policy, bets, roadmap and a specific ask, supported by a pack that marks every estimate.',
     assessment: 'Quiz questions in every lesson and a lab with health checks across 24 sections, including checks that every bet names an outcome and a measure, every roadmap item a horizon, an owner and a review date, and every memo an ask, a recommendation and a deadline. The certificate shows you finished the course.',
     mapping: [
+      ['Evidence for an experience-based certification', 'Level 6 labs produce a strategy, roadmap, memos, risk portfolio and measures that you can adapt as written evidence. See the exam practice evidence guide.'],
       ['The Open Group Open CA learning paths', 'Read 2026-11-29. The senior levels emphasise leading engagements, mentoring, influencing executives and shaping strategy, which this level practises. Certification with The Open Group is taken through its own process.'],
       ['iSAQB CPSA-A advanced modules', 'The module list (read 2026-11-28) includes enterprise architecture management, soft skills, architecture evaluation, improvement and sustainability. The lessons draw on those themes. The modules are topic references; credit towards the CPSA-A scheme is awarded through iSAQB-accredited providers.'],
       ['Cybersecurity academy, Level 6', 'Risk, regulation and accountable decisions overlap with the principal level there. Lessons 15 and 17 to 20 here cover them from the architecture lead\'s side.'],

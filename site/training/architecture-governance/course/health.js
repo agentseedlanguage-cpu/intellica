@@ -1,6 +1,6 @@
 // The governance pack's health check, as a pure function (copied into the course by tools/governance-course.mjs).
 // It checks structure and effort, never "correctness": a pack needs a human reviewer, and the rubric is there for that.
-export const MAIN = Array.from({ length: 12 }, (_, i) => 's' + (i + 1));
+export const MAIN = Array.from({ length: 16 }, (_, i) => 's' + (i + 1));
 const words = (t) => (t.match(/\S+/g) || []).length;
 const own = (t) => t.split('\n').filter((l) => !/^\*\*(Lab|Task \d+|Evidence to include:)(\.|\*\*)/.test(l) && !/^## /.test(l)).join('\n');
 const DATE = /\d{4}-\d{2}-\d{2}|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/;
@@ -10,7 +10,7 @@ export function healthChecks({ text, started, arc42 }) {
   const out = [];
   const t = arc42();
   const miss = MAIN.filter((k) => !new RegExp(`^## ${k.slice(1)}\\. `, 'm').test(text(k)));
-  out.push({ ok: !miss.length, label: 'All 12 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
+  out.push({ ok: !miss.length, label: 'All 16 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const todo = MAIN.filter((k) => !started(k));
   out.push({ ok: !todo.length, label: 'Every section has been started', detail: todo.length ? `Still the template: ${todo.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const open = [];

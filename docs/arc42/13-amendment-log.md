@@ -32,3 +32,6 @@ Added `/training/hall/` (opt-in public list of verified certificates; `record.li
 
 ## cp54 (2026-11-29): Level 6 built; Level 5 grown
 Added the `lead-architect` course (24 lessons, own engine, health check and two practice tools), grew Level 5 to 16 lessons, wired `OFFERS`, `ISSUABLE`, `COURSES` and the catalogue, and merged with the platform cp52 and cyber cp53 overlays. No ADR changed. The ownership of shared files is unchanged (see section 6 of CLAUDE.md).
+
+## cp55 (2026-11-29): exam practice
+Added the exam practice section to the Architecture Academy generator, a scenario mock script, and two research documents. No shared file other than `CLAUDE.md` and `CHECKPOINTS.md` changed.

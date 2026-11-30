@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 54 (2026-11-29). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 55 (2026-11-29). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 
@@ -39,6 +39,8 @@ Honesty rules (do not weaken): no Intellica academy credential is issued; certif
 Hall of Achievement (cp52): `/training/hall/`, opt-in via `record.listed`; routes `list`, `hall`, `admin/unlist`, `admin/redact` (`worker/cert-api.js`, `worker/vc.js`). Pathway pages exist for all three academies (`tools/build-catalog.mjs`); a level counts only when its course exists.
 
 Pathway (cp48): `/training/my-pathway/` (rules `site/training/my-pathway/pathway-core.js`) shows six levels, Practitioner at 3, Master at 6, and a printable transcript from certificate IDs held in the browser. Accounts, email sign-in and the admin page are planned but deferred by the owner: `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md`, ADR-020. A new level course id must be added to `ISSUABLE` and to `site/training/my-pathway/` data (generated from the catalogue).
+
+Exam practice (cp55): `/training/architecture-academy/exam-practice/` from `tools/arch-academy/exam-practice.mjs`. The iSAQB advanced exam is a written assignment plus oral defence, not multiple choice. Audit and ranked backlog: `docs/CP55-PEDAGOGY-AUDIT.md`; format facts: `docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md`.
 
 Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Levels 5 and 6 are built (cp47, cp54); next: the Level 6 portfolio and oral defence design, outside review of Levels 4 to 6 (gaps G11 to G13); ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
 

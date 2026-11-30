@@ -1,3 +1,18 @@
+# Checkpoint 55: exam practice section, format research and pedagogy audit
+
+**Install:** this overlay on top of cp54.
+
+    unzip -o Intellica_cp55_overlay.zip && rm Intellica_cp55_overlay.zip && git add -A && git commit -m "cp55" && git push && npm run deploy -- home
+
+(Then `git add -A && git commit -m "cp55 generated" && git push` if the deploy created generated files.)
+**New pages** (`/training/architecture-academy/exam-practice/`): hub with exam formats, how to practise and an Open CA evidence guide; assignment practice (three original tasks: information, web, embedded; six subtasks; nine-row rubric); defence practice (30 questions); scenario mock (two papers of eight gradient-scored scenarios, 5/3/1/0, 90 minutes, 60 percent). Data: `tools/arch-academy/exam-practice.mjs`; builder: `tools/build-arch-academy.mjs`; browser script: `site/training/architecture-academy/exam-practice/scenarios.js` (tested in Chromium: scores, timer and all four pages load without errors).
+**Research** (`docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md`): iSAQB CPSA-F (about 40 multiple-choice questions, about 75 minutes, 60 percent), CPSA-A (written assignment of about 40 hours plus a 30 to 60 minute oral defence; 70 credit points through accredited training; fees 2,550 EUR plus VAT), TOGAF Part 1 and 2, Open CA (no exam, written evidence and board interview), AWS SAP-C02. Learning science: Karpicke 2025 retrieval review, a 2026 architecture-course case study, a 2026 viva study on self-assessment.
+**Audit** (`docs/CP55-PEDAGOGY-AUDIT.md`): Levels 3 to 6 have 3 recall questions per lesson and no mocks (Level 1 has 5 and 206 bank items); self-marking is uncalibrated; the advanced exam's subtasks match Levels 2 and 3, not Level 6; ranked backlog included.
+**Not done:** the backlog items (extra recall questions, sample answers, bridge tasks, learner pilot, outside review). Not read: Azure and Google architect exam pages, the iSAQB mock exam, SEI pages. Wording: no claim of preparation equivalence, accreditation or result prediction; the pages say the content is original and independent.
+**Verified** in a throwaway copy with a temporary key: `npm test`, `npm run sync`, `npm run check`.
+
+---
+
 # Checkpoint 54: Level 6 Lead Architect Practice built; Level 5 grown to 16 lessons; sync with cp52 (platform) and cp53 (cyber)
 
 **Install order:** the platform cp52 (`Intellica_cp52_overlay.zip`), then the cyber cp53 (`Intellica_cp53_cyber_overlay.zip` with `node tools/patch-cyber-cp53.mjs`), then this overlay. This chat's earlier docs-only "cp52" was withdrawn and never installed; the number now belongs to the platform chat.

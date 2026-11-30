@@ -64,6 +64,22 @@ ${c.engagements.items.map((x) => `        <article class="k-offer" id="${x.id}">
       </aside>
     </section>
 
+    <section class="block" id="work" aria-labelledby="work-title">
+      <p class="kicker-m">${esc(c.work.kicker)}</p>
+      <h2 id="work-title">${esc(c.work.title)}</h2>
+      <p class="lead k-lead">${esc(c.work.lead)}</p>
+${c.work.items.map((x) => `      <article class="k-offer k-work">
+        <header><span class="k-tag">${esc(x.tag)}</span></header>
+        <h3>${esc(x.title)}</h3>
+        <ul>
+${x.points.map((t) => `          <li>${esc(t)}</li>`).join('\n')}
+        </ul>
+        <p class="k-check"><b>How we handle evidence.</b> ${esc(x.check)}</p>
+        <p><a class="btn btn-primary" href="${x.href}">${esc(x.label)}</a></p>
+      </article>`).join('\n')}
+      <p class="muted">${esc(c.work.more)} <a href="#contact">Start a conversation</a>.</p>
+    </section>
+
     <section class="block" id="how" aria-labelledby="how-title">
       <p class="kicker-m">${esc(c.how.kicker)}</p>
       <h2 id="how-title">${esc(c.how.title)}</h2>

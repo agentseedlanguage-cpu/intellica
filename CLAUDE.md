@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 55 (2026-11-29). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 59 (2026-11-30). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 
@@ -44,6 +44,17 @@ Exam practice (cp55): `/training/architecture-academy/exam-practice/` from `tool
 
 Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Levels 5 and 6 are built (cp47, cp54); next: the Level 6 portfolio and oral defence design, outside review of Levels 4 to 6 (gaps G11 to G13); ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
 
+## 2b. Positioning and the finished-product rule (owner decisions of 2026-11-29; every chat must follow them)
+
+Full text: `docs/platform/POSITIONING.md`. Differentiation plan (the Desk, shared reference system, specialist courses): `docs/platform/DIFFERENTIATION.md`. Owner rule: every academy is built to completion and nothing is hidden or relabelled meanwhile. Analysis behind it: `docs/platform/COMPETITIVE-ANALYSIS.md`. Our own pages audited in `docs/platform/CONTENT-AUDIT.md`.
+
+- **Line:** "Vibe coding gets you a demo. Architecture gets you a system." Headline direction for the Training home and Architecture Academy; other academies must fit it.
+- **Standard:** best quality and most effective, not cheapest (a Rolls-Royce). A student's time is worth more than their money, so we guide each learner to the courses that bring most value and say which to skip (`/training/start/`, "Find your path"; rules in `site/training/start/start-core.js`, tests in `tools/test-start.mjs`). Do not claim we beat competitors until there is outcome data; state contents and how they are checked.
+- **Finished-product rule (absolute):** nobody sees the site before it is finished, so every public page reads as the finished product. Never write "coming soon", "in development", "planned", "not yet", "first edition", "open now", "live today", "being built", "in design", "release information". `npm run launch-gate` fails on these and `docs/platform/LAUNCH-BLOCKERS.md` lists the pages (regenerate with `node tools/check-finished.mjs --write`). A hit means the content is missing: write the lesson or course, or remove the page and its links. Never swap in a synonym. Facts about other organisations go in `tools/finished-allow.json` with a reason. Status belongs in this file, `CHECKPOINTS.md` and `docs/platform/ROADMAP.md`, never on a public page. The gate does not block `npm run deploy` (the owner tests unfinished work); it must pass before any tester or buyer is contacted.
+- **Ownership:** the platform chat owns shared templates (home, academy and level page templates, Find your path, pathway, Hall), the pricing page when it exists, the course engine and the launch gate. Each academy chat writes its own copy and lessons inside those templates. Subscriptions and the pricing page wait for accounts and server-held keys.
+- **Player standards for engine work** (from the competitor study, `COMPETITIVE-ANALYSIS.md` sections 4 and 7): one persistent next step; hints as a named ladder (orient, concept, method, scaffold, interpret, model solution), never opened automatically; never imply a lab is saved when only progress is; points only for checked answers and marked criteria; any AI help reads the learner's draft against the rubric and never holds the answer key.
+- **Checkpoint numbers:** chats have collided on numbers (cyber and platform both used 53). Before naming a zip, check the highest number the owner has reported, take the next one, and put it in the overlay notes. Install command format is in section 5.
+
 ## 2a. Reading course content without the key
 
 The key is only needed to ENCRYPT. Every course's plain text is already in the repo: `training-private/<course>/` (Level 1 foundations, Level 3 quality-decisions, Level 4 agentic-architecture, plus `cybersecurity-source.json` and `arc42-quiz.json`) and the Level 2 slide deck at `site/training/arc42/deck-*/slides.js`. A chat given the repo (or just `training-private/` and `site/training/catalog.json`) can read every lesson, quiz and rubric. Do this before writing any new level: read the neighbouring levels and the catalogue, list what they already teach, and avoid overlap (cross-level uniqueness check). Never ship `.course-key`.
@@ -52,6 +63,7 @@ The key is only needed to ENCRYPT. Every course's plain text is already in the r
 ## 3. Commands
 
 - `npm test` runs every unit test. `npm run sync` runs the whole generation chain (needs the course key). `npm run check` validates the site and links. `npm run gate` = test + sync + check. `npm run verify` = gate + Playwright browser test (CI runs this).
+- `npm run launch-gate` lists pages that still read as unfinished (fails if any). `node tools/check-finished.mjs --write` refreshes `docs/platform/LAUNCH-BLOCKERS.md`.
 - `npm run training` regenerates training, catalogue and academy pages WITHOUT needing the course key. Use this in throwaway work.
 - Sync order matters: training, catalog, cyber academy, arch academy, AI business academy, consulting, industries, course, sync-kit, prerender, manifest, assemble.
 - Do not run `npm run sync` in a tree without `.course-key` unless you set a random temporary `COURSE_KEY` in a throwaway copy, and never ship what that produces (ciphertext made with a temporary key would lock out buyers).
@@ -100,6 +112,7 @@ Safe to edit freely inside one academy: its own `training-private/<course>/`, it
 - Course source: `training-private/<course>/` (compact lesson format). Engine: `tools/<course>-course.mjs`. Health check: `tools/<course>-health.js`. Practice tools: `tools/<course>-tools/`. Tests: `tools/test-<course>.mjs`.
 - Adding a new course touches: `build-course.mjs`, `pay-api.js` OFFERS, `cert-api.js` ISSUABLE, `code.mjs` COURSES and `test-code.mjs`, catalogue `course` block and `prices`, `package.json` test script, the academy's level data, kit nav if it needs a path. Copy `agent-course.mjs` as the newest example.
 - Generated and committed (do not hand-edit): ciphertext course directories, generated training/academy pages, sitemap, `site-manifest.json`, product kit copies under `products/*/`.
+- Positioning, competitor study, content audit, launch blockers, roadmap, accounts plan, research ledger: `docs/platform/` (start with `POSITIONING.md`).
 - Architecture documentation: `docs/arc42/` (read 03, 05, 07, 09, 11 first). Plans: `docs/CP41-*.md`, `docs/CP42-*.md`. History: `CHECKPOINTS.md`.
 
 ## 8. Working style for Claude
@@ -109,5 +122,4 @@ Work sequentially, save to disk, no parallel agent fan-outs (one caused a usage-
 Quiz quality (cp56): `node tools/lint-quiz.mjs` reports item-writing defects per course. Level 3 has 5 items per lesson (100) and is clean; Levels 4 to 6 (3 per lesson) still need the same rewrite (correct answer clearly longest in over 90%).
 
 Overview page (cp57): the landing page in `tools/build-arch-academy.mjs` is outcome-led (starting points, artefact ladder, lesson anatomy, closing call to action). Do not add testimonials or counts of invented proof.
-
 Consulting menu (cp58): `CONSULTING_STRIP` in `site/kit/shell.js` lists the consulting pages in the header dropdown. Standalone consulting pages live in `site/consulting/<name>/` with an external stylesheet (CSP forbids inline styles and scripts).

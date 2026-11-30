@@ -98,3 +98,5 @@
 .k-fw { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .k-fw li { padding: var(--s3) 0; border-top: 1px solid var(--line); color: var(--text-hi); font-size: var(--text-sm); }
 .k-fw li:first-child { border-top: 0; }
+.k-work { margin-top: var(--s5); }
+.k-work .btn { margin-top: var(--s3); }

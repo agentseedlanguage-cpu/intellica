@@ -46,7 +46,7 @@ Nobody sees the site before it is finished, so every public page is written as t
 2. The evidence register: the claims a course makes, with sources and review dates.
 3. The verifiable credential and, for the assessed tier, the named assessor and live defence.
 4. The learner's dossier and transcript.
-5. A written service promise (one named person, one working day) once the owner confirms it.
+5. Measured, published responsiveness (real median reply time from the Desk, see `DIFFERENTIATION.md`), never a promise we have not measured.
 
 Testimonials, learner counts and outcome statistics appear only when they are real. Never invent them or imply them.
 
@@ -56,9 +56,8 @@ Testimonials, learner counts and outcome statistics appear only when they are re
 - **Each academy chat:** its own copy and lessons inside the shared templates, its own placement check, and its own claims register. It must keep its pages passing the finished-product rule for the lessons that exist and must write the lessons a page promises.
 - Shared files rule in `CLAUDE.md` section 6 still applies.
 
-## 8. Decisions waiting for the owner
+## 8. Build commitments and open decisions (owner, 2026-11-30)
 
-- Cyber: one story or two. Home calls the 28-lesson course "Level 2"; the academy maps the same lessons across six levels. Decide whether Levels 1 and 3 to 6 become separate courses (needed for the six-level promise and for Master standing).
-- AI for Business: six courses must exist before the academy is shown, or the academy is withdrawn from public navigation until they do.
-- Architecture Level 6: write the course and add `lead-architect` to `ISSUABLE` and the catalogue.
-- Subscription pricing and the assessed-tier price and capacity (hypotheses in `COMPETITIVE-ANALYSIS.md` section 10).
+- **Everything on a page gets built; nothing is hidden or relabelled meanwhile.** Cyber Security Academy has six levels and each becomes a full course. AI for Business gets its six courses. Architecture Level 6 exists (cp54). A new AI Governance Academy is being built in its own chat. Each academy has a core six (the certificate spine) plus further courses (see `DIFFERENTIATION.md` section 6). Work is tracked in `LAUNCH-BLOCKERS.md`, not on public pages.
+- **No service promise** (owner declined). Responsiveness is shown only as measured fact.
+- **Still open:** subscription prices and the assessed-tier price and capacity (hypotheses in `COMPETITIVE-ANALYSIS.md` section 10); accounts upgrade timing.

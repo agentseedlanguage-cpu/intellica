@@ -210,3 +210,14 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | Cohort versus self-paced completion (53.4% vs 41.9%) and platform median course price US$150: one course platform's own data, observational | Ruzuku, as summarised in COMPETITIVE-ANALYSIS.md section 2 | weak; self-selected |
 | Architecture chat's competitor and exam register (iSAQB advanced exam is a written assignment plus oral defence) | docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md | read by its author |
 | NOT VERIFIED: HTB price and recognition of CPTS and CDSA; Pluralsight team pricing and Skill IQ detail; any demand or willingness-to-pay data for Intellica; whether a "best and most effective" claim can be evidenced (no outcome data exists) |  | open |
+
+## 17. Differentiation: instructor presence, anchored questions, AI governance market (2026-11-30)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Durable Objects Free plan: SQLite-backed only; 100,000 requests a day; 13,000 GB-s a day; 5M rows read and 100k rows written a day; 5 GB; WebSocket creation is one request, incoming WebSocket messages count 20 to 1, outgoing and pings are free; hibernation avoids duration charges; operations fail over the limit until 00:00 UTC | developers.cloudflare.com/durable-objects/platform/pricing, read 2026-11-30 | read |
+| Social annotation (Hypothesis page): quantitative claims (RSI up 1,400 to 2,100%, 3x reading time, 2x comprehension) are vendor case studies with no sample sizes or controls; the single peer-reviewed study cited is qualitative | web.hypothes.is, read 2026-11-30 | read; vendor, weak |
+| Instructor presence: one mixed-methods study reports lower dropout (p = .05) and higher success (p < .001) after instructors trained in Community of Inquiry engagement; no sample size or response-time data in the text read | olj.onlinelearningconsortium.org article 2731 | read abstract only |
+| AI governance credentials: IAPP AIGP exam US$799 non-member, 649 member, 100 questions, 2.75 h; ISACA AAIA and AAISM US$599 (459 member) plus US$50, require CISA/CISM/CISSP-type prerequisites; CSA TAISE US$795 with a 10-module course and two attempts; PECB ISO/IEC 42001 Lead exam US$1,000 plus US$500 application; BSI ISO 42001 four-day course about GBP 2,585 to 2,600 plus VAT; GARP RAI US$750 | aipolicydesk.com comparison, checked by that site 2026-10-29 | secondary; recheck on issuer pages |
+| Searches for Perusall, Piazza, Coursera, LinkedIn Learning question-and-answer features returned titles only | WebSearch | not verified |
+| NOT VERIFIED: any learner demand for an instructor desk, an anchored-question feature or a cross-academy standing; response-time effects on completion; privacy law position on storing lab drafts and ticket content in Trinidad and Tobago | | open |

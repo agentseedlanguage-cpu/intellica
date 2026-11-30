@@ -1,3 +1,17 @@
+# Checkpoint 59: platform work (positioning, competitor study, Find your path, launch gate, differentiation plan) and the consulting write-up
+
+**Install:** `unzip -o Intellica_cp59_overlay.zip && rm Intellica_cp59_overlay.zip && git add -A && git commit -m "cp59" && git push && npm run deploy -- home`. Apply on top of cp58 (consulting). No patch step is needed. This one overlay replaces the two platform zips I numbered cp57 and cp58 earlier (the numbers collided with the Architecture and consulting chats); if you already applied either, applying this is safe. It replaces `CLAUDE.md`, `CHECKPOINTS.md` and `docs/platform/research/RESEARCH-LEDGER.md` with merged versions that keep every other chat's entries (including cyber cp53's ledger section 15).
+
+Platform chat, from the owner's decisions of 2026-11-29 and 2026-11-30: line "Vibe coding gets you a demo. Architecture gets you a system"; premium Rolls-Royce standard, time worth more than money; no progress language on public pages; every academy built to completion with nothing hidden meanwhile; no written service promise.
+
+- **Docs:** `docs/platform/POSITIONING.md` (rules every chat writes by), `COMPETITIVE-ANALYSIS.md` (Pluralsight, TryHackMe, Hack The Box, HackerDNA: pricing, feature matrix, gaps G0 to G9, moat ideas, what we will not build), `DIFFERENTIATION.md` (the Desk, one reference system across academies, evidence chips, time-respect, core six plus specialist courses with endorsements, build order), `CONTENT-AUDIT.md` v2 including section 7 (academy overview pages audit), `LAUNCH-BLOCKERS.md` (generated), ledger sections 16 and 17, CLAUDE.md section 2b and commands, ROADMAP rows.
+- **Find your path** (`/training/start/`): two questions, a recommended route, courses to skip (quoting each course's own outcomes) and to leave for later. Rules in `start-core.js`, data `start.json` from the catalogue, tests `tools/test-start.mjs`.
+- **Launch gate:** `npm run launch-gate` (`tools/check-finished.mjs`, allowances in `tools/finished-allow.json`, tests `tools/test-finished.mjs`). It does not block deploy. Pages that still read as unfinished are listed in `LAUNCH-BLOCKERS.md`; all need content, not rewording.
+- **Training home:** the headline is the owner's line, with a lead that links Find your path (`tools/build-training.mjs`). `site/training/catalog.json` academy leads and status lines are in finished-state wording.
+- **Consulting:** a "Published work" section on `/consulting/` (before "How we work") with a write-up of the Open Payments Reform Lab and a link to it (`site/consulting/consulting.json`, `tools/build-consulting.mjs`, `consulting.css`). The header Consulting dropdown (Consulting overview, Open Payments Reform Lab) came with cp58 and was checked: it opens, lists both pages and the page has no horizontal scroll at phone width.
+- **Not done, by design:** pricing page and subscriptions (need accounts and server-held keys); player features G1 to G7 and the Desk (specified, need engine work); linking Find your path from each academy's crumb nav.
+- **Tests:** `npm test`, `npm run check` pass in a throwaway copy with a temporary key.
+
 # Checkpoint 58: Open Payments Reform Lab in Consulting, Consulting menu
 
 **Install:** this overlay on top of cp57.

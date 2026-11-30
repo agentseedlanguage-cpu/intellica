@@ -100,8 +100,8 @@ Arch L1-L5 one-time total: US$1,025. An arc42 live workshop (cohort, 30 January 
 | 2 | Process-led, benefit-light | Open | Move method and citations below the outcomes; lead each level page with "you will be able to" and the artefact; add the evidence register | each academy chat |
 | 3 | Niche not empty; depth is the claim, "best" is unprovable today | Confirmed by competitor read (`COMPETITIVE-ANALYSIS.md` sections 1 and 5) | Claim contents and checking, not superiority, until outcome data exists | all |
 | 4 | Status language leaks | **Now measurable.** `npm run launch-gate` lists 20 pages and about 250 places (`LAUNCH-BLOCKERS.md`): AI for Business (6 course pages plus the academy), Architecture Level 6 and Lead Architect, five Cyber level pages, the Cyber roadmap and exam-mapping pages | Write the missing lessons or remove the pages; do not reword | cyber, AI for Business and architecture chats |
-| 5 | Two cyber stories | Open, needs owner decision (`POSITIONING.md` section 8) | Decide whether Levels 1 and 3 to 6 become separate courses | owner, cyber chat |
-| 6 | AI for Business is a full academy with nothing to buy | Open | Build six courses or withdraw the academy from public navigation until they exist | owner, AI for Business chat |
+| 5 | Cyber home shows one course as "Level 2" while the academy has six levels | Resolved by owner decision 2026-11-30: six levels, each a full course | Build Levels 1 and 3 to 6 as courses; they then count for Master standing | cyber chat |
+| 6 | AI for Business pages exist for courses not yet written | Resolved by owner decision 2026-11-30: the six courses are built; nothing is hidden meanwhile | Write the courses; `LAUNCH-BLOCKERS.md` tracks it | AI for Business chat |
 | 7 | No pricing page, bundle or subscription | Deferred by design | Built with accounts and server-held keys; price hypotheses in `COMPETITIVE-ANALYSIS.md` section 10 | platform, after accounts |
 | 8 | Visuals generic, nothing shows the product | Open | Add real screenshots of the lab editor, health check and a finished artefact; a progression picture on each academy page; fewer navigation pills (Cyber wraps to two rows); a human or proof element once real | platform (shared templates) |
 
@@ -116,3 +116,22 @@ Arch L1-L5 one-time total: US$1,025. An arc42 live workshop (cohort, 30 January 
 ## 6. Method for the next audit
 
 `npm run training && node tools/check-finished.mjs --write` rebuilds the page list and blockers. Page word counts in section 3 come from the generated HTML with scripts and styles removed. Re-run after any content change and update the table in section 5.
+
+## 7. Academy overview pages: audit (2026-11-30, Architecture Academy page and Level 4 page read in full)
+
+What works: the six-level table is clear, lesson counts and prices are visible, "each level ends in an artefact you can inspect" is the right idea, the Level pages list modules with their evidence, and the standards and independence text is honest.
+
+What does not yet work for a premium, benefit-led academy:
+1. **The hero describes the product, not the result.** "Original teaching, a lab at every step, and a published policy for independent credentials" says how, not what you become. It should carry the owner's line and the vibe-coder-to-engineer promise.
+2. **Everyone is sent to Level 1.** The only primary button is "Start with Level 1", which contradicts the route guidance (Find your path) and wastes an experienced reader's time. Offer three entries by situation plus Find your path.
+3. **Progression is a list, not a picture.** Nothing shows Practitioner at three levels, Master at six, or what each certificate is worth. There is no stair, no ribbon.
+4. **The page does not know the learner.** A returning learner sees the same page as a stranger. A ribbon reading "You hold 2 of 6; next is Level 3" can be built now from the pathway data and the browser's saved certificates.
+5. **The numbers block ("Counted from the course files") is internal proof, high on the page.** Move it below outcomes; lead with what the learner leaves with.
+6. **No artefact is shown.** The strongest proof is a real finished artefact (a decision record, a quality scenario set, an agent design) shown as an image or an open sample.
+7. **Level pages use course vocabulary.** "External mapping: Related published material, as references and optional pathways only" and "Capstone evidence" are insider terms. Say "How this lines up with the iSAQB curriculum" and "What you produce".
+8. **No total.** Five levels at US$129 to 299 and Level 6 at US$399 are shown one by one; no academy total, no bundle, no subscription (held for accounts).
+9. **No "skip" guidance on the level page itself** ("You can skip this level if you can already...") and no time view. Reuse the outcomes the Find your path page quotes.
+10. **No cross-academy link in the story.** Level 4 says the security side is taught in the cyber academy, which is the strongest differentiator we have and it is in a footnote.
+11. **Same template problems will repeat in the cyber, AI for Business and new AI Governance academies**, which is why the fix belongs in the shared template and not page by page.
+
+Proposed academy page v2 order: promise and proof strip; progression picture with the learner's own position; three entries by situation plus Find your path; level cards (outcome verb, artefact, who can skip, price); how it is checked; sample lesson and sample artefact; evidence register; the numbers; standards and independence. Owner of the template: platform chat; copy by each academy chat.

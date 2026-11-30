@@ -114,7 +114,7 @@ These are my proposals. None is validated with learners.
 
 **M7. Cross-academy standing.** No competitor spans design and security of AI systems. Add a combined pathway: Architecture Level 4 plus Cyber Level 2 earns a named cross-academy standing, shown on the transcript and Hall. Cheap (the pathway rules exist), and it gives a reason to buy two academies.
 
-**M8. Concierge, in writing.** A single named person answers learner questions inside one working day, and a written service promise says so. A Rolls-Royce buyer pays for being looked after. It scales only to a few hundred learners, which is the right size for a premium brand and an honest capacity limit.
+**M8. Concierge, in writing.** Declined by the owner on 2026-11-30 (no written service promise). Replaced by the Desk in `DIFFERENTIATION.md`, which shows measured reply times rather than promising them.
 
 **M9. Cohort weeks as an add-on.** Optional fixed-start weeks with a peer review round and a live debrief, on top of the self-paced course. The dataset above hints at higher completion with cadence. Only after accounts and only if the owner wants the time commitment.
 

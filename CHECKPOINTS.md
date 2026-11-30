@@ -1,16 +1,14 @@
-# Checkpoint 57: positioning, competitor study, Find your path, launch gate
+# Checkpoint 58: Open Payments Reform Lab in Consulting, Consulting menu
 
-**Install:** `unzip -o Intellica_cp57_overlay.zip && rm Intellica_cp57_overlay.zip && git add -A && git commit -m "cp57" && git push && npm run deploy -- home`. Apply on top of cp56 (and the cyber cp53 overlay plus its patch step, `node tools/patch-cyber-cp53.mjs`, if not yet applied). This overlay replaces `docs/platform/research/RESEARCH-LEDGER.md` and includes cyber cp53's section 15, so apply it after the cyber overlay.
+**Install:** this overlay on top of cp57.
 
-Platform chat, from the owner's decisions of 2026-11-29: line "Vibe coding gets you a demo. Architecture gets you a system"; premium Rolls-Royce standard, time worth more than money; no progress language on public pages.
+Added the Open Payments Reform Lab (arc42 architecture and delivery blueprint for a Trinidad and Tobago merchant gateway) at `/consulting/open-payments-reform-lab/`. The inline `<style>` block was moved to `lab.css` because the site Content-Security-Policy allows only `style-src 'self'`; the page has no scripts. Added a Consulting dropdown (Consulting overview, Open Payments Reform Lab) in `site/kit/shell.js` (kit 0.6.2 to 0.6.3, product copies and manifest regenerated); `tools/browser-test.mjs` now looks for the "Consulting overview" link. To add another consulting page, add it to `CONSULTING_STRIP` in `shell.js` and bump the kit version.
 
-- **Docs:** `docs/platform/POSITIONING.md` (rules every chat writes by), `COMPETITIVE-ANALYSIS.md` (Pluralsight, TryHackMe, Hack The Box, HackerDNA: pricing, feature matrix, gaps G0 to G9, moat ideas M1 to M10, what we will not build), `CONTENT-AUDIT.md` v2 (status of every finding), `LAUNCH-BLOCKERS.md` (generated), ledger section 16, CLAUDE.md section 2b and commands, ROADMAP rows.
-- **Find your path** (`/training/start/`): two questions, a recommended route, courses to skip (quoting each course's own outcomes) and to leave for later. Rules in `start-core.js`, data `start.json` from the catalogue, tests `tools/test-start.mjs`. Linked from the Training home academies block.
-- **Launch gate:** `npm run launch-gate` (`tools/check-finished.mjs`, allowances in `tools/finished-allow.json`, tests `tools/test-finished.mjs`). It does not block deploy. 18 pages still read as unfinished; all need content, not rewording (see `LAUNCH-BLOCKERS.md`).
-- **Training home:** the headline is now the owner's line, with a lead that links Find your path (`tools/build-training.mjs`).
-- **Catalogue wording:** `site/training/catalog.json` academy leads and status lines rewritten in finished-state wording (six edits; the Architecture lead no longer says "Three courses are live today").
-- **Not done, by design:** pricing and plans page and subscriptions (need accounts and server-held keys); player features G1 to G7 (specified, need an engine change request); linking Find your path from each academy's crumb nav (each academy chat adds one link); the 18 blocker pages (academy chats).
-- **Tests:** `npm test`, `npm run check` pass in a throwaway copy with a temporary key.
+# Checkpoint 57: Architecture Academy overview page redesigned
+
+**Install:** this overlay on top of cp56.
+
+The overview (`/training/architecture-academy/`) is rewritten and the "programme in numbers" section is removed. New order: outcome-led hero, "Where are you today?" starting points (six self-selecting cards that lead to a level), a six-level ladder showing the artefact built at each level, what makes the academy different, what one lesson looks like, six ideas, assessment, exam practice, sources, and a closing call to action. No testimonials or invented proof: honesty rules unchanged. Research: course landing-page guidance (outcome-focused headline, clear call to action; Thinkific, read 2026-11-30) and a self-determination study of online learners (competence the strongest predictor of wanting to keep learning; PMC8404548). Files: `tools/build-arch-academy.mjs`, `site/training/architecture-academy/academy.css`, generated `index.html`.
 
 # Checkpoint 56: Level 3 quiz rewrite and item-quality lint
 

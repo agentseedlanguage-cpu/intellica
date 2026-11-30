@@ -489,7 +489,7 @@ await step('every system keeps the Intellica logo (to the home page), and the Co
     assert.equal(await page.locator('.brand').first().getAttribute('href'), '/', id);
     assert.equal(await page.locator('.brand img').first().getAttribute('alt'), 'Intellica', id);
     assert.equal(await page.locator('.bar-nav a', { hasText: 'Training' }).getAttribute('href'), '/training/', id);
-    assert.equal(await page.locator('.bar-nav a', { hasText: 'Consulting' }).getAttribute('href'), '/consulting/', id);
+    assert.equal(await page.locator('.bar-nav a', { hasText: 'Consulting overview' }).getAttribute('href'), '/consulting/', id);
     await page.context().close();
   }
 });

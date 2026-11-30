@@ -109,6 +109,10 @@ const TRAINING_STRIP = [
   { label: 'AI for Business', href: '/training/ai-business-academy/', own: ['/training/ai-business-academy/', '/training/ai-agents-business/', '/training/data-analytics/', '/training/software-development/', '/training/digital-marketing/', '/training/project-operations/', '/training/entrepreneurship/'] },
   { label: 'My courses', href: '/training/my-courses/', own: ['/training/my-courses/'] },
 ];
+const CONSULTING_STRIP = [
+  { label: 'Consulting overview', href: '/consulting/', exact: true },
+  { label: 'Open Payments Reform Lab', href: '/consulting/open-payments-reform-lab/' },
+];
 function primaryNav(site) {
   // Consulting and Training stay in the header on every page, including the systems.
   const links = site.nav && site.nav.length ? site.nav : [{ label: 'Consulting', href: '/consulting/' }, { label: 'Training', href: '/training/' }];
@@ -116,6 +120,12 @@ function primaryNav(site) {
   const p = location.pathname.replace(/index\.html$/, '');
   return el('nav', { class: 'bar-nav', 'aria-label': 'Primary' }, el('ul', {}, links.map((l) => {
     const current = location.pathname.startsWith(l.href);
+    if (l.href === '/consulting/') {
+      const hereC = CONSULTING_STRIP.find((t) => !t.exact && p.startsWith(t.href));
+      return el('li', { class: 'nav-drop-li' }, el('details', { class: 'nav-drop', 'data-nav-drop': '' },
+        el('summary', { class: current ? 'is-current' : '', 'aria-label': 'Consulting menu' }, l.label),
+        el('ul', {}, CONSULTING_STRIP.map((t) => el('li', {}, el('a', { href: t.href, 'aria-current': t === hereC || (t.exact && p === t.href) ? 'page' : null }, t.label))))));
+    }
     if (l.href !== '/training/') return el('li', {}, el('a', { href: l.href, 'aria-current': current ? 'page' : null }, l.label));
     const here = TRAINING_STRIP.find((t) => !t.exact && t.own.some((x) => p.startsWith(x)));
     return el('li', { class: 'nav-drop-li' }, el('details', { class: 'nav-drop', 'data-nav-drop': '' },

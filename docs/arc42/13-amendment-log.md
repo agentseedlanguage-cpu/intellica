@@ -38,3 +38,9 @@ Added the exam practice section to the Architecture Academy generator, a scenari
 
 ## cp56 (2026-11-30): Level 3 quiz rewrite
 Why: the cp55 pedagogy audit found recall questions too shallow and guessable (correct answer longest in about 90% of items). Research read: item-writing guidance (plausible distractors, similar option length, no "all of the above"; CMU summary of Haladyna and Downing). Changed: Level 3 quizzes (100 items), `worker/cert-api.js` Level 3 `questions` 60 to 100, `tools/test-cert-api.mjs`, new `tools/lint-quiz.mjs`, `package.json`. Levels 4 to 6 pending.
+
+## cp57 (2026-11-30): academy overview redesign
+Why: the overview led with counts rather than a reason to act. Changed the landing page in `tools/build-arch-academy.mjs` and `academy.css`; removed the numbers section. No shared files touched.
+
+## cp58 (2026-11-30): consulting blueprint page and menu
+Added `/consulting/open-payments-reform-lab/` (static page, own stylesheet, no scripts) and a Consulting dropdown in the shared kit (0.6.3). Shared file touched: `site/kit/shell.js` and its product copies.

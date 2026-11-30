@@ -50,9 +50,11 @@ export default [
     ['Response', 'None', 'Response without an owner', 'Response with owner and date']
   ],
   quiz: [
-    ['Why mark risks individually before discussing?', ['It saves time.', 'It stops loud voices from steering and pools what each person sees.', 'It is required by arc42.', 'It makes the diagram clearer.'], 1, 'Different people notice different risks; silence first keeps that variety.'],
-    ['Which is a proper risk statement?', ['Payments might fail.', 'Because the provider has one region, an outage there stops all orders.', 'Risk: bad.', 'We need better payments.'], 1, 'It names cause, event and effect.'],
-    ['What must an accepted risk have?', ['Nothing.', 'A named person who accepted it, and a trigger to revisit.', 'A bigger budget.', 'A new tool.'], 1, 'Acceptance is a decision and needs an owner.']
+    ['Why mark risks individually before discussing?', ['It saves time in the meeting by shortening the discussion', 'It is required by the arc42 template for risk sections', 'It makes the diagram cleaner by hiding the minor risks', 'It stops loud voices steering the group and pools what each person sees'], 3, 'Independent marking reduces anchoring.'],
+    ['Which is a proper risk statement?', ['Because the provider runs in one region, an outage there stops all orders', 'Payments might fail at some point during a busy trading day', 'Risk: the payment provider is not a good choice for us', 'We need to improve how the payments are handled overall'], 0, 'A risk has a cause, an event and an effect.'],
+    ['What must an accepted risk have?', ['A larger budget for the project so that it can be absorbed', 'A named person who accepted it, and a trigger to revisit it', 'A new monitoring tool that watches it for the whole team', 'A review date set three years ahead to keep it out of sight'], 1, 'Acceptance needs an owner and a review.'],
+    ['Four people mark the same component red. What should the group do?', ['Move on to the next component, since everyone already agrees', 'Redraw the diagram so that the component stands out more', 'Discuss why it is red and what evidence would lower the risk', 'Rate it amber instead, to keep the discussion diplomatic'], 2, 'Agreement on red is a priority signal.'],
+    ['How should the output of risk storming be used?', ['File the output with the other notes from the meeting', 'Send the full list to all staff for their comments', 'Replace the quality tree with the list of risks found', 'Rank the risks and link the top ones to actions or spikes'], 3, 'Risks need owners and next steps.'],
   ],
   sources: [
     'arc42 documentation, section 11 Risks and Technical Debts. docs.arc42.org/section-11/'
@@ -107,9 +109,11 @@ export default [
     ['Discipline', 'Opinions mixed in', 'Mostly scenario-based', 'Every item ties to a scenario']
   ],
   quiz: [
-    ['What is a trade-off point?', ['A bug.', 'A design choice that affects several qualities in opposite ways.', 'A meeting break.', 'A tool setting.'], 1, 'It is where improving one quality costs another.'],
-    ['Where should a review start?', ['With the code.', 'With the ranked quality scenarios.', 'With the vendor demo.', 'With the org chart.'], 1, 'Scenarios give the review something to be good against.'],
-    ['What should a review do with a step nobody can explain?', ['Skip it.', 'Record it as a risk or a finding with an owner.', 'Delete the scenario.', 'Rename it.'], 1, 'Unexplained steps are where problems hide.']
+    ['What is a trade-off point?', ['A design choice that affects several qualities in opposite ways', 'A defect that was found in the system during acceptance testing', 'A scheduled break in the middle of a long review session', 'A configuration setting that is changed during deployment'], 0, 'Trade-off points are where qualities conflict.'],
+    ['Where should a scenario-based review start?', ['With the code of the main module', 'With the ranked quality scenarios', 'With a vendor demonstration', 'With the organisation chart'], 1, 'Scenarios define what to evaluate.'],
+    ['A reviewer finds a step nobody can explain. What should be done?', ['Skip it and carry on with the rest of the review', 'Delete the scenario that depends on that step', 'Record it as a risk or finding and give it an owner', 'Rename the step so that it sounds clearer to readers'], 2, 'Unknowns are findings.'],
+    ['How long should a first lightweight review take?', ['A full month, so that every scenario is covered thoroughly', 'Ten minutes at the end of a meeting, to keep it light', 'A year, so that full testing is included in the review', 'A few hours up to a day, for the top scenarios'], 3, 'Lightweight reviews focus on the top few scenarios.'],
+    ['Which output is most useful from a review?', ['Risks, sensitivity points and trade-off points tied to scenarios', 'A pass or fail stamp for the whole architecture', 'A list of preferred technologies for the next project', 'A summary of the opinions of each member of the review team'], 0, 'Findings link back to scenarios and decisions.'],
   ],
   sources: [
     'Kazman, Klein, Barbacci, Longstaff, Lipson, Carriere. The Architecture Tradeoff Analysis Method. SEI report CMU/SEI-98-TR-008, 1998. sei.cmu.edu/library/the-architecture-tradeoff-analysis-method',
@@ -165,9 +169,11 @@ export default [
     ['Sponsor case', 'Technical wording', 'Partial', 'A plain sentence tied to money and goals']
   ],
   quiz: [
-    ['What is "interest" on technical debt?', ['A bank charge.', 'The extra time or money each change costs because of the shortcut.', 'The principal.', 'The bug count.'], 1, 'Interest is the ongoing cost of leaving the shortcut.'],
-    ['Principal 16 hours, interest 80 minutes a month. Payback is about...', ['1 month', '6 months', '12 months', '24 months'], 2, '16 h = 960 min; 960 ÷ 80 = 12 months.'],
-    ['How many items should an active list hold?', ['All of them.', 'About ten, ranked, with owners.', 'Exactly one.', 'None.'], 1, 'A long list becomes a graveyard.']
+    ['What is the "interest" on technical debt?', ['A charge that the bank applies to the project\'s loans each year', 'The extra time or money each change costs because of the shortcut', 'The original cost of building the shortcut in the first place', 'The number of bugs that users report in the system each month'], 1, 'Interest recurs on every change that touches the shortcut.'],
+    ['Principal is 16 hours and interest is 80 minutes a month. About how long to pay back?', ['About 1 month', 'About 6 months', 'About 12 months', 'About 24 months'], 2, '16 hours is 960 minutes; 960 divided by 80 is 12.'],
+    ['How many items should the active debt list hold?', ['Every item anyone has ever noticed', 'Exactly one item at a time', 'None, because debt is tracked in code only', 'About ten, ranked, each with an owner'], 3, 'A short ranked list gets acted on.'],
+    ['Which debt item should rank first?', ['High interest and low principal', 'Low interest and high principal', 'Low interest and low principal', 'High principal with unknown interest'], 0, 'Cheap fixes with high recurring cost pay back fastest.'],
+    ['Why record debt as principal and interest rather than as "bad code"?', ['Auditors require those particular words in the register', 'Cost figures let items be compared and decided on', 'It makes the list shorter and quicker for people to scan', 'Developers prefer to talk in financial terms about code'], 1, 'Numbers turn complaints into decisions.'],
   ],
   sources: [
     'arc42 documentation, section 11 Risks and Technical Debts. docs.arc42.org/section-11/'
@@ -223,9 +229,11 @@ export default [
     ['Marking', 'Not marked', 'Marked', 'Marked with reviewer and changes']
   ],
   quiz: [
-    ['What did Gupta and colleagues (EASE 2026) find about context for ADR generation?', ['Context made no difference.', 'Historical ADRs as context improved quality, and a recency window of about 3 to 5 worked best.', 'Only the largest models work.', 'Retrieval always beats recency.'], 1, 'Context strategy mattered more than model scale in their study.'],
-    ['What is the safest use of an assistant for decisions?', ['Letting it choose.', 'Drafting options and critiquing your draft while a person decides.', 'Hiding its use.', 'Skipping review.'], 1, 'The assistant does not know your constraints or appetite for risk unless you tell it.'],
-    ['What status does AgenticAKM have?', ['A product.', 'An arXiv preprint describing a prototype and a user study.', 'An ISO standard.', 'A law.'], 1, 'It is early research and should be treated as such.']
+    ['What did Gupta and colleagues (EASE 2026) find about context for generating ADRs?', ['Context made no real difference to the quality of the output', 'Only the largest models produced drafts that were usable', 'Past ADRs as context improved quality; a recent window of 3 to 5 worked best', 'Retrieving old records always beat using the most recent ones'], 2, 'The lesson cites it with limits; treat it as one study.'],
+    ['What is the safest use of an assistant for decisions?', ['Choosing the best option and recording the final decision', 'Writing the whole record without any review by a person', 'Using the assistant quietly without telling the reviewers', 'Drafting options and critiquing your draft, while a person decides'], 3, 'People remain accountable for decisions.'],
+    ['What is the status of AgenticAKM as described in the lesson?', ['An arXiv preprint describing a prototype and a user study', 'A commercial product with a published certification scheme', 'An ISO standard for recording architecture decisions', 'A legal requirement for using AI in design decisions'], 0, 'Preprints are not peer reviewed and may change.'],
+    ['An assistant drafts an ADR that cites a constraint you do not recognise. What should you do?', ['Keep it, since the rest of the draft reads well and is neat', 'Check where the constraint came from before keeping it', 'Delete the whole record and start the draft again from scratch', 'Ask the assistant to confirm that the constraint is true'], 1, 'Assistants can invent constraints.'],
+    ['Which record detail should always be written by a person?', ['The formatting of the title and of the headings in the record', 'The list of links to related records and documents', 'The decision itself and the consequences accepted with it', 'The date and the numbering of the record in the log'], 2, 'The owner of the decision owns its reasoning.'],
   ],
   sources: [
     'Gupta, Dhar, Feitosa, Vaidhyanathan. Context Matters: Evaluating Context Strategies for Automated ADR Generation Using LLMs. EASE 2026. arxiv.org/abs/2604.03826',
@@ -282,9 +290,11 @@ export default [
     ['Handover', 'None', 'Long summary', 'One page someone outside could use']
   ],
   quiz: [
-    ['Why write decisions as short rules for coding agents?', ['Agents prefer rules to code.', 'Agents only follow decisions that are in files they read or checks they must pass.', 'Rules are shorter than ADRs.', 'It is a standard.'], 1, 'An undocumented decision cannot be followed by a tool.'],
-    ['What makes a rule a guardrail rather than advice?', ['A longer description.', 'A check that fails the build when it is broken.', 'A louder tone.', 'A meeting.'], 1, 'Enforcement turns advice into a guardrail.'],
-    ['What should every High/High scenario have behind it?', ['A diagram.', 'A decision, and a check or revisit trigger, and an owner for its risks.', 'A tool.', 'A budget line.'], 1, 'The final review looks for scenarios with no decision and decisions with no check.']
+    ['Why write decisions as short rules for coding agents?', ['Agents prefer short rules to long program code', 'Rules are always shorter than full decision records are', 'The arc42 template requires decisions to be written as rules', 'Agents follow decisions only in files they read or checks they must pass'], 3, 'If it is not where the agent looks, it will not be followed.'],
+    ['What makes a rule a guardrail rather than advice?', ['A check that fails the build when the rule is broken', 'A longer and more detailed description of the rule', 'A firmer tone in the wording used to state it', 'A reminder about it in the weekly team meeting'], 0, 'Enforcement turns advice into a guardrail.'],
+    ['What should every high-importance, high-difficulty scenario have behind it?', ['A diagram that shows the design of that part of the system', 'A decision, a check or revisit trigger, and an owner for its risks', 'A budget line that pays for the work done on it', 'A monitoring tool that tracks its use in production'], 1, 'Drivers need decisions that can be verified.'],
+    ['An agent breaks a layering rule that is only in a wiki page. What is the lesson?', ['Ask the agent to read the wiki again', 'Remove the layering rule', 'Move the rule into a check the agent runs', 'Add the rule to the next retrospective'], 2, 'Put rules where they can fail a build.'],
+    ['How should a decision rule for agents be reviewed?', ['By the agent itself after each of its runs is complete', 'Only at the moment when a failure causes a visible problem', 'Never, so that the rules stay stable for every agent', 'By a person on a set schedule, with every change recorded'], 3, 'Humans own the rules agents follow.'],
   ],
   sources: [
     'arc42 documentation, sections 9 and 11. docs.arc42.org/section-9/',

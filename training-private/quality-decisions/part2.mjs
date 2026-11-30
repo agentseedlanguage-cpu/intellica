@@ -49,9 +49,11 @@ export default [
     ['Challenge', 'None', 'Question asked, not recorded', 'Question, answer and outcome recorded']
   ],
   quiz: [
-    ['Which is a constraint?', ['We want fast releases.', 'The contract requires data to stay in the region.', 'Users prefer dark mode.', 'The team likes a framework.'], 1, 'A contract duty cannot be traded against other goals.'],
-    ['Why cite a scenario beside each driver?', ['To make the record longer.', 'So the reason for the decision can be traced and re-checked.', 'To satisfy a tool.', 'Scenarios are drivers.'], 1, 'Without a link nobody can tell if the reason still holds.'],
-    ['What should you do with an expensive constraint nobody owns?', ['Ignore it.', 'Ask who set it, why, and whether it still holds.', 'Remove it silently.', 'Add more weight to it.'], 1, 'Constraints are sometimes assumptions in disguise; record the answer.']
+    ['Which is a constraint rather than a preference?', ['Users like the dark mode on the mobile app', 'The team enjoys working with the framework', 'The contract requires data to stay in the region', 'Product wants faster releases next year'], 2, 'Constraints are limits imposed from outside the team\'s choice.'],
+    ['Why cite a scenario beside each decision driver?', ['So that the record looks longer and more thorough', 'So that a tool can generate the diagram automatically', 'So that scenarios and drivers can be treated as the same', 'So the reason for the decision can be traced and re-checked later'], 3, 'Traceability lets a later reader see whether the driver still holds.'],
+    ['An expensive constraint has no owner. What should you do first?', ['Ask who set it, why, and whether it still holds today', 'Treat it as fixed and design every option around the constraint', 'Remove it quietly from the list to save cost in the design', 'Give it more weight in the decision matrix to be on the safe side'], 0, 'Constraints age, and owners can often relax them.'],
+    ['A driver changes from "100 users" to "10,000 users". What follows?', ['Leave everything unchanged, since the system is already running', 'Review the decisions that cited it against the new figure', 'Update only the deployment view to show the larger setup', 'Replace the driver with a constraint to make it harder to change'], 1, 'Decisions rest on drivers; a changed driver triggers a revisit.'],
+    ['Which statement is an assumption?', ['The contract fixes the hosting region to a named country', 'The firewall blocks every inbound port except port 443', 'Peak traffic is expected to stay under 500 requests per minute', 'Users must sign in before they can place any order'], 2, 'Assumptions are things you believe but have not confirmed, and they should be checked.'],
   ],
   sources: [
     'arc42 documentation, sections 2 Constraints, 4 Solution Strategy and 9 Architecture Decisions. docs.arc42.org/section-9/'
@@ -106,9 +108,11 @@ export default [
     ['Consequences', 'Positive only', 'Both listed', 'Worst two, who bears them, revisit trigger']
   ],
   quiz: [
-    ['What should you do when a small change in one weight flips the matrix winner?', ['Pick the higher total.', 'Treat the options as close and read the cell reasons.', 'Change the weights back.', 'Choose at random.'], 1, 'A flip shows the totals are not decisive; the argument matters more.'],
-    ['What does arc42 ask you to record besides the chosen option?', ['The meeting date only.', 'The rejected alternatives and the criteria used to choose.', 'Nothing more.', 'The names of voters.'], 1, 'Section 9 asks for rejected alternatives and criteria.'],
-    ['A good "revisit when" trigger is...', ['Someday.', 'If we are unhappy.', 'If orders exceed 2,000 a minute.', 'After the next release.'], 2, 'A measurable trigger says when new facts should reopen the decision.']
+    ['A small change to one weight flips the winner of your decision matrix. What does that tell you?', ['The matrix is wrong and should be discarded', 'The higher original total should be kept', 'The weights should be changed back to the original', 'The options are close, so read the reasons in the cells'], 3, 'Sensitivity shows closeness; judgement then replaces false precision.'],
+    ['What does arc42 ask you to record besides the chosen option?', ['The alternatives considered and the criteria used to choose between them', 'The names of everyone who attended the meeting that decided it', 'The date of the next review of the supplier\'s contract terms', 'A list of the tools that were tried during the earlier spike'], 0, 'Without the rejected options and criteria, a later reader cannot judge the decision.'],
+    ['Which "revisit when" trigger is best?', ['Someday when the team has time', 'Orders exceed 2,000 a minute for a week', 'If anyone becomes unhappy with it', 'After the next release is shipped'], 1, 'A trigger needs a measurable condition.'],
+    ['Why list criteria before scoring the options?', ['To make the matrix easier to format and to share with others', 'To reduce the number of options that the group has to consider', 'To stop the criteria being chosen to favour a preferred option', 'To avoid a long discussion about cost during the meeting'], 2, 'Criteria set first reduce bias toward a favourite.'],
+    ['Two options score 3.9 and 4.0. What is the honest conclusion?', ['The second option is clearly better because it scored higher', 'The first option should win because it is the cheaper of two', 'The scoring should be repeated until one of them clearly wins', 'They are effectively tied, so let risks and reversibility decide'], 3, 'Small score gaps are within the error of subjective weights.'],
   ],
   sources: [
     'arc42 documentation, section 9 Architecture Decisions. docs.arc42.org/section-9/',
@@ -165,9 +169,11 @@ export default [
     ['Significance', 'Trivial choices recorded', 'Mix', 'Only significant decisions recorded']
   ],
   quiz: [
-    ['What should you do with an ADR when its decision is reversed?', ['Delete it.', 'Edit it to match the new decision.', 'Keep it and mark it superseded by the new record.', 'Move it to an archive that nobody reads.'], 2, 'Nygard: keep the old record and mark it superseded; the history has value.'],
-    ['Which are Nygard\'s five ADR parts?', ['Title, Context, Decision, Status, Consequences', 'Title, Author, Date, Tags, Body', 'Goal, Plan, Risk, Cost, Time', 'Problem, Cause, Fix, Test, Review'], 0, 'Title, Context, Decision, Status and Consequences, as in his 2011 post and arc42 section 9.'],
-    ['Where should ADRs live?', ['In a chat thread.', 'In the repository next to the code.', 'In someone\'s head.', 'In an email folder.'], 1, 'They then change in the same review as the code and can be found by people and tools.']
+    ['A decision is reversed. What should happen to its ADR?', ['Keep it and mark it superseded by the new record', 'Delete it so that nobody follows the old choice', 'Edit it to match the new decision', 'Move it to an archive folder outside the repository'], 0, 'History matters; the new record links back and explains why it changed.'],
+    ['Which five parts are in Nygard\'s original ADR template?', ['Title, Author, Date, Tags and Body of the proposed change', 'Title, Context, Decision, Status and Consequences', 'Goal, Plan, Risk, Cost and Time estimate for the decision', 'Problem, Cause, Fix, Test and Review of the earlier incident'], 1, 'These five parts keep a record short and complete.'],
+    ['Where should ADRs live?', ['In a chat thread that the whole team already uses every day', 'In the head of the lead architect, who explains it on request', 'In the repository, next to the code the decision describes', 'In a shared email folder that is kept for the project'], 2, 'Records beside code are versioned and found with the code.'],
+    ['Which ADR title is best?', ['Adopt a messaging approach for the whole platform eventually', 'Notes from the discussion about the event handling in March', 'Event handling options that the team considered this quarter', 'Use a managed queue for order events'], 3, 'A title states the decision in a short sentence.'],
+    ['A reviewer asks "why not option B?" and the ADR is silent. What is missing?', ['The alternatives considered and the reasons they were rejected', 'A longer context section about the history of the company', 'A list of the people who agreed with the chosen option', 'A diagram of the chosen option and its main components'], 0, 'Rejected options are the most useful part of a record later.'],
   ],
   sources: [
     'Nygard, M. Documenting Architecture Decisions. Cognitect, 15 November 2011. cognitect.com/blog/2011/11/15/documenting-architecture-decisions',
@@ -223,9 +229,11 @@ export default [
     ['Use of result', 'Not linked', 'Mentioned', 'Linked to the ADR and the options changed or confirmed']
   ],
   quiz: [
-    ['Why write the pass mark before the spike?', ['It is a rule of the standard.', 'So you cannot move it to fit the result.', 'It makes the spike longer.', 'It is optional.'], 1, 'A pass mark set afterwards turns evidence into opinion.'],
-    ['What should happen to spike code at the end of the time box?', ['It ships.', 'Write down what you learned, then delete it or label it throwaway.', 'It becomes the prototype.', 'It is hidden.'], 1, 'Keep the learning, not necessarily the code.'],
-    ['Which evidence is cheapest to try first?', ['A full load test.', 'Reading the vendor\'s published limits and asking a user.', 'Rewriting the system.', 'A year of production data.'], 1, 'Take the cheapest evidence that answers the question.']
+    ['Why write the pass mark before the spike starts?', ['Because the standard requires it', 'So you cannot move it to fit the result', 'To make the spike take longer', 'To give the team a bigger target'], 1, 'Pre-set criteria prevent rationalising a result.'],
+    ['The spike time box ends. What should happen to the spike code?', ['Ship it, since the spike code already works well enough', 'Keep it hidden in a side branch in case it is needed later', 'Write down what you learned, then delete it or label it throwaway', 'Turn it into the first version of the real product code'], 2, 'Spikes buy evidence, not production code.'],
+    ['Which evidence is cheapest to gather first?', ['Run a full load test of the new product at expected scale', 'Rewrite a small part of the system using the new product', 'Wait for a year of production data to settle the question', 'Read the vendor\'s published limits and ask an actual user'], 3, 'Start with the cheapest evidence that could change the decision.'],
+    ['A spike takes 3 days and answers a question worth a two-week decision. How should you judge it?', ['Good value, because it is small next to the cost of being wrong', 'Wasted effort, because it produced no feature for the users', 'Too long, since a spike must always fit within one working day', 'Good only if the team keeps the code and builds on it later'], 0, 'Spikes are justified by the cost of a wrong decision.'],
+    ['What should a spike report contain?', ['A summary of the new technology\'s main features and benefits', 'The question, the pass mark, what was done and the result', 'A recommendation to buy the product, with the vendor\'s pricing', 'The spike code itself and a short recorded demonstration'], 1, 'The report closes the question and feeds the decision record.'],
   ],
   sources: [
     'arc42 documentation, section 9 Architecture Decisions. docs.arc42.org/section-9/'
@@ -280,9 +288,11 @@ export default [
     ['Reopening rule', 'None', 'Vague', 'Specific rule tied to triggers']
   ],
   quiz: [
-    ['What should determine how much care a decision gets?', ['How technical it feels.', 'What it costs to reverse.', 'Who proposed it.', 'How long the meeting is.'], 1, 'The cost of reversal tells you how much evidence and ceremony the decision deserves.'],
-    ['The last responsible moment is when...', ['Everyone is ready.', 'The cost of waiting exceeds the value of more information.', 'The deadline has passed.', 'The vendor calls.'], 1, 'Decide late enough to learn, early enough not to have it made for you.'],
-    ['When should a decision be reopened?', ['Whenever someone disagrees.', 'When a revisit trigger fires or a driver changes.', 'Every week.', 'Never.'], 1, 'Otherwise teams burn energy on decisions nothing has challenged.']
+    ['What should determine how much care a decision gets?', ['How technical it feels to the team', 'Who proposed it in the meeting', 'How costly it is to reverse', 'How long the discussion lasts'], 2, 'Hard-to-reverse decisions deserve more evidence.'],
+    ['The last responsible moment is when...', ['Everyone on the team feels ready and comfortable to decide', 'The deadline set in the project plan has already passed', 'The vendor asks for a commitment so that the offer holds', 'The cost of waiting grows larger than the value of more information'], 3, 'Decide when delay costs more than learning is worth.'],
+    ['When should a decision be reopened?', ['When its revisit trigger fires or one of its drivers changes', 'Whenever anyone on the team says that they disagree with it', 'At every weekly meeting, so that nothing is left to drift', 'Never, so that the team avoids churn and endless rework'], 0, 'Triggers and changed drivers justify a review; opinions alone do not.'],
+    ['Which decision is easiest to reverse?', ['Choosing the main database engine', 'Choosing a logging library behind a thin interface', 'Choosing the cloud region for customer data', 'Choosing the public API\'s resource model'], 1, 'Isolation behind an interface lowers the cost of change.'],
+    ['How can you make an irreversible decision cheaper to take?', ['Make it quickly in a meeting so that nobody can question it', 'Document it in much more detail after it has been taken', 'Test the riskiest part with a spike and prepare an exit plan', 'Postpone it for as long as the project plan permits'], 2, 'Reduce uncertainty and prepare the way out.'],
   ],
   sources: [
     'arc42 documentation, section 9 Architecture Decisions. docs.arc42.org/section-9/',

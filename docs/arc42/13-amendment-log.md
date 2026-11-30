@@ -35,3 +35,6 @@ Added the `lead-architect` course (24 lessons, own engine, health check and two 
 
 ## cp55 (2026-11-29): exam practice
 Added the exam practice section to the Architecture Academy generator, a scenario mock script, and two research documents. No shared file other than `CLAUDE.md` and `CHECKPOINTS.md` changed.
+
+## cp56 (2026-11-30): Level 3 quiz rewrite
+Why: the cp55 pedagogy audit found recall questions too shallow and guessable (correct answer longest in about 90% of items). Research read: item-writing guidance (plausible distractors, similar option length, no "all of the above"; CMU summary of Haladyna and Downing). Changed: Level 3 quizzes (100 items), `worker/cert-api.js` Level 3 `questions` 60 to 100, `tools/test-cert-api.mjs`, new `tools/lint-quiz.mjs`, `package.json`. Levels 4 to 6 pending.

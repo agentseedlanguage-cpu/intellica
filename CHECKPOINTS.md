@@ -1,3 +1,11 @@
+# Checkpoint 56: Level 3 quiz rewrite and item-quality lint
+
+**Install:** this overlay on top of cp55.
+
+Level 3 (Quality and Decisions) now has five recall questions per lesson (100, up from 60). Every item was rewritten as a short application question (what would you do, which is the problem) with plausible wrong answers of similar length; correct answers sit at positions 25/25/25/25. New `tools/lint-quiz.mjs` checks all four courses (no "all of the above", no duplicates, an explanation per item, answer positions, length cue) and runs at the start of `npm test` (report only). Certificate rule for Level 3 follows: `ISSUABLE` questions 100 (needs 70 mastered).
+
+**Not done:** Levels 4, 5 and 6 still have three questions per lesson, with the correct answer clearly longer in over 90% of items and (Level 4) bunched answer positions. Same rewrite is the next backlog item.
+
 # Checkpoint 55: exam practice section, format research and pedagogy audit
 
 **Install:** this overlay on top of cp54.

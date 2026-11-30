@@ -49,9 +49,11 @@ export default [
     ['Restraint', 'Splits everything', 'Splits some without reasons', 'Names a split not worth making']
   ],
   quiz: [
-    ['What is the best test of a boundary?', ['How it looks on a diagram.', 'How many blocks a realistic change scenario touches.', 'The number of services.', 'The team size.'], 1, 'Change scenarios show whether related changes stay within one block.'],
-    ['A cycle between two blocks suggests...', ['A healthy design.', 'They are really one block, or a shared concept is missing.', 'A need for more services.', 'A testing gap.'], 1, 'Extract the shared idea or merge the blocks.'],
-    ['Why should a split be tied to a scenario?', ['Scenarios are mandatory.', 'A split adds cost, so it must buy a stated quality.', 'To make the diagram bigger.', 'To use more tools.'], 1, 'Splitting adds network calls and deployment overhead; it should serve a named scenario.']
+    ['What is the best test of a boundary?', ['How tidy and balanced the boundary looks on the diagram', 'The number of separate services that exist in the system', 'The size of the teams that work on each side of it', 'How many blocks a realistic change scenario forces you to touch'], 3, 'A good boundary keeps likely changes inside one block.'],
+    ['Two blocks call each other in a cycle. What does that suggest?', ['They are really one block, or a shared concept is missing', 'The design is healthy and the two blocks are well balanced', 'More services are needed between them to cut the coupling', 'Test coverage is too low on both sides of the dependency'], 0, 'Cycles show hidden coupling.'],
+    ['Why should a split be tied to a scenario?', ['Because scenarios are required by arc42', 'A split has a cost, so it must buy a stated quality', 'Because the diagram would otherwise be too small', 'Because tools only split along scenario lines'], 1, 'Every boundary adds interfaces, so it should earn its place.'],
+    ['A change to the discount rules touches six blocks. What does this suggest?', ['The blocks are well separated and each has a clear purpose', 'The change is too large to be written as a single scenario', 'The discount concept is spread across boundaries and needs one owner', 'The discount rules should be moved into the shared database'], 2, 'Wide changes reveal misplaced responsibilities.'],
+    ['Which pair of blocks should be merged?', ['Two blocks that are owned and maintained by different teams', 'Two blocks that are written in two different languages', 'Two blocks that are released on two different schedules', 'Two blocks that always change together and share the same data'], 3, 'Co-change and shared data signal one concept.'],
   ],
   sources: [
     'arc42 documentation, section 10.2 Quality Scenarios (change scenarios). docs.arc42.org/section-10/',
@@ -107,9 +109,11 @@ export default [
     ['Examples', 'None', 'One or two', 'Three or more runnable examples']
   ],
   quiz: [
-    ['Which change is usually breaking?', ['Adding an optional field.', 'Renaming a field.', 'Adding a new operation.', 'Adding documentation.'], 1, 'Consumers rely on names; renaming or removing breaks them.'],
-    ['How can a server recognise a retried order?', ['By the time of day.', 'By a client-generated ID sent with the order.', 'By IP address.', 'It cannot.'], 1, 'An idempotency key makes retries safe.'],
-    ['What is a consumer-driven contract test?', ['A test written by the provider about itself.', 'A test where each consumer states what it relies on and the provider must keep it passing.', 'A load test.', 'A security audit.'], 1, 'It tells the provider what it must not break.']
+    ['Which change is usually breaking for existing clients?', ['Renaming a field in a response', 'Adding an optional field to a response', 'Adding a new operation', 'Adding documentation to an operation'], 0, 'Clients depend on existing names.'],
+    ['How can a server recognise a retried order?', ['By the time of day at which the request reaches the server', 'By an ID that the client generates and sends with each order', 'By the network address that the request was sent from', 'It cannot be recognised without keeping a user session open'], 1, 'An idempotency key makes retries safe.'],
+    ['What is a consumer-driven contract test?', ['A test that the provider team writes about its own behaviour', 'A load test that each consumer team runs against the provider', 'A test where each consumer states what it relies on, and the provider must keep passing', 'A review of the provider\'s interface by a security auditor'], 2, 'It protects consumers from silent breaks.'],
+    ['A provider wants to remove a field that two consumers use. What is the best path?', ['Remove it now and fix whatever fails in the consumers\' systems', 'Keep it in the interface forever to be on the safe side', 'Rename it in place and keep the old name working unannounced', 'Deprecate it, tell the consumers and remove it once they have moved'], 3, 'Versioning and notice reduce harm.'],
+    ['Why write error responses into the contract?', ['Consumers must handle failures, and they cannot guess them', 'Errors are rare, so they need only a short note in the contract', 'Error handling is a matter for the provider team alone', 'It makes the interface description look complete to reviewers'], 0, 'Failure modes are part of the interface.'],
   ],
   sources: [
     'arc42 documentation, sections 3 Context and Scope and 5 Building Block View. docs.arc42.org/section-5/'
@@ -164,9 +168,11 @@ export default [
     ['Retention', 'None', 'Without source', 'Rule, source and deletion method']
   ],
   quiz: [
-    ['Why should each fact have one owner?', ['To reduce the number of tables.', 'Two writers will eventually disagree.', 'It is faster.', 'Databases require it.'], 1, 'A single source of truth lets other copies be refreshed and checked.'],
-    ['What is a compensation?', ['A payment to users.', 'A step that undoes an earlier step when a later one fails.', 'A bug fix.', 'A test.'], 1, 'Multi-owner flows cannot be one transaction, so they need explicit undo steps.'],
-    ['How should acceptable staleness be written?', ['As "reasonably fresh".', 'As a number, such as up to 30 seconds.', 'It should not be written.', 'As a colour.'], 1, 'A number can be tested and agreed.']
+    ['Why should each fact have one owner?', ['It reduces the number of database tables', 'Two writers will eventually disagree', 'Databases require a single writer', 'It makes queries faster to write'], 1, 'Single ownership avoids conflicting updates.'],
+    ['What is a compensation in a multi-step process?', ['A payment made to affected users after a long service outage', 'A fix for a defect that was found in the previous release', 'A step that undoes an earlier step when a later step fails', 'A test that checks the final state after all steps have run'], 2, 'Compensation replaces a distributed rollback.'],
+    ['How should acceptable staleness be written?', ['As reasonably fresh for most users', 'It should be left to the developers', 'As a colour on the monitoring screen', 'As a number, such as up to 30 seconds old'], 3, 'Measures make consistency testable.'],
+    ['Two services both update the customer address. What is the likely outcome?', ['Their copies will drift and disagree', 'The address stays consistent automatically', 'The update gets faster', 'The database rejects the second write'], 0, 'Dual writers need a conflict rule or one owner.'],
+    ['A report needs data from three services. Which approach keeps ownership clear?', ['A report that writes corrections back into each source service', 'Read-only copies built from the owners\' published events', 'One database shared directly between all three services', 'A manual copy of the three tables taken once a year'], 1, 'Read models preserve single ownership.'],
   ],
   sources: [
     'arc42 documentation, sections 5 Building Block View and 8 Cross-cutting Concepts. docs.arc42.org/section-5/'
@@ -222,9 +228,11 @@ export default [
     ['Link', 'No link', 'Link from check only', 'Link from the ADR and the review checklist']
   ],
   quiz: [
-    ['What is a fitness function?', ['A gym test.', 'An automatic check that an architectural property still holds.', 'A performance review.', 'A UML diagram.'], 1, 'It tests that a decision or quality scenario is still true in the code.'],
-    ['What should you do when a fitness check fails?', ['Delete the check.', 'Decide whether the code drifted or the decision should change, and record which.', 'Ignore it.', 'Rewrite the tests.'], 1, 'Either answer is useful; deleting silently is an unrecorded decision.'],
-    ['Why keep the number of checks small?', ['Checks are expensive.', 'Noisy checks get ignored.', 'Tools allow only ten.', 'To reduce the architecture.'], 1, 'A few meaningful checks are better than many that people stop reading.']
+    ['What is a fitness function?', ['A test that measures how fit and healthy the team members are', 'A performance review that is held for the architect each year', 'An automatic check that an architectural property still holds', 'A diagram that shows the intended structure of the system'], 2, 'It guards a property such as a dependency rule or latency budget.'],
+    ['A fitness check fails. What is the right response?', ['Delete the failing check so that the build can pass again', 'Ignore the failure until the next scheduled release happens', 'Rewrite the related tests so that the failure is hidden', 'Decide whether the code drifted or the decision should change, and record which'], 3, 'A failure is information about code or decision.'],
+    ['Why keep the number of checks small?', ['Noisy checks get ignored', 'Tools allow only a few checks', 'Each check needs a separate server', 'Small numbers reduce the architecture\'s size'], 0, 'Trust in the signal matters more than coverage.'],
+    ['Which rule can be turned into a fitness function?', ['The system should be easy to extend whenever the need arises', 'The orders module may not import anything from the reports module', 'Code in every module should be clean and readable throughout', 'Teams should talk to each other often about their dependencies'], 1, 'It is precise and machine-checkable.'],
+    ['Where should fitness checks run?', ['In a yearly audit of the code carried out by outside reviewers', 'On the architect\'s own laptop before each important review', 'In the build pipeline, so that a break fails fast', 'In production after the release, using live customer traffic'], 2, 'Early feedback keeps drift small.'],
   ],
   sources: [
     'Ford, Parsons, Kua. Building Evolutionary Architectures. O\'Reilly Media. oreilly.com/library/view/building-evolutionary-architectures/9781491986356/ch02.html',

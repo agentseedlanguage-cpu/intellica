@@ -60,12 +60,12 @@ console.log('certificate api: all checks passed');
   const derived = crypto.createHmac('sha256', master).update('course:quality-decisions').digest('base64url');
   const proof = (k) => crypto.createHash('sha256').update('board-v1:' + k).digest('base64url');
   const e2 = { DB, BOARD_PROOF: proof(master.toString('base64url')), SECRETS: { courseKey: master.toString('base64url') } };
-  const q = { course: 'quality-decisions', name: 'Q Buyer', proof: proof(derived), record: { lessons: 20, sections: 20, checks: 6, mastered: 42 } };
+  const q = { course: 'quality-decisions', name: 'Q Buyer', proof: proof(derived), record: { lessons: 20, sections: 20, checks: 6, mastered: 70 } };
   assert.equal((await call('POST', '/api/cert/issue', q, e2)).status, 200);
   assert.equal((await call('POST', '/api/cert/issue', { ...q, record: { ...q.record, checks: 5 } }, e2)).status, 422);
   assert.equal((await call('POST', '/api/cert/issue', { ...q, proof: proof(master.toString('base64url')) }, e2)).status, 403);
   const total = JSON.parse((await import('node:fs')).readFileSync('site/training/quality-decisions/course/data/board-index.json', 'utf8')).total;
-  assert.equal(total, 60, 'quiz total in the Level 3 course matches the certificate rule');
+  assert.equal(total, 100, 'quiz total in the Level 3 course matches the certificate rule');
 }
 {
   // Policy: what a certificate attests is a self-reported record. The public copy and the ledger must say so, and the worker must not claim more.

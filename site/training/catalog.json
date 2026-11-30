@@ -346,7 +346,7 @@
         "course": {
           "enabled": true,
           "headline": "Decide well, and leave a record your team and its AI tools can follow.",
-          "lead": "Twenty lessons on stating quality in numbers, comparing options honestly, recording decisions and reviewing a design before it ships. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twenty labs you build one quality and decisions record for the system you documented in Mastering arc42 (Level 2).",
+          "lead": "Twenty lessons on stating quality in numbers, comparing options honestly, recording decisions and reviewing a design before it ships. Each lesson has four slides you control, a field guide, a worked case, five recall questions and a lab. Across the twenty labs you build one quality and decisions record for the system you documented in Mastering arc42 (Level 2).",
           "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. It follows the topics of arc42 (goals, constraints, strategy, decisions, quality and risks) and is Intellica’s own course.",
           "free": [
             1,

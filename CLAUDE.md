@@ -105,3 +105,5 @@ Safe to edit freely inside one academy: its own `training-private/<course>/`, it
 ## 8. Working style for Claude
 
 Work sequentially, save to disk, no parallel agent fan-outs (one caused a usage-limit failure). State sources and dates for any research used in course content, mark invented figures, never invent real names. Run `npm test` and `npm run check` (with `npm run training`) in a throwaway copy before delivering. Update this file and `CHECKPOINTS.md` in every checkpoint.
+
+Quiz quality (cp56): `node tools/lint-quiz.mjs` reports item-writing defects per course. Level 3 has 5 items per lesson (100) and is clean; Levels 4 to 6 (3 per lesson) still need the same rewrite (correct answer clearly longest in over 90%).

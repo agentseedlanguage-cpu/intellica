@@ -33,3 +33,7 @@ Method: counted what each level's source contains (`training-private/*`), read t
 
 ## Done in cp55
 Exam practice section (hub, assignments, defence, scenario mock) with original content, the format register, and links from Levels 2, 3 and 6.
+
+
+## Status update (cp56)
+Item 1 (recall depth): Level 3 done (5 application items per lesson, lint clean). Levels 4 to 6 pending.

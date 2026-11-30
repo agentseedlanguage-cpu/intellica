@@ -51,9 +51,11 @@ export default [
     ['Link to design', 'No link', 'Mentions the design generally', 'Names which part of the current design is most at risk']
   ],
   quiz: [
-    ['What is the best use of a published quality model such as ISO/IEC 25010 or Q42?', ['Satisfy every characteristic it lists.', 'Use it as a checklist to find qualities you may have missed, then keep only the few that matter.', 'Copy it as your section 10.', 'Skip it, because models are too general to help.'], 1, 'The models are prompts. arc42 itself cites ISO 25010 as a basis for grouping and as a thoroughness checklist.'],
-    ['Which is a leaf of a quality tree?', ['Fast', 'Performance', 'Checkout responds quickly at lunchtime peak', 'The system must be good'], 2, 'A leaf is specific enough that a scenario and a test can be written for it.'],
-    ['Which leaves are the architecture drivers?', ['Low importance, low difficulty', 'High importance, low difficulty', 'High importance, high difficulty', 'Low importance, high difficulty'], 2, 'High/High leaves are important to the business and hard to achieve, so they shape structure.']
+    ['A team pastes all 40 characteristics of a published quality model into its quality tree. What is the most likely result?', ['Nothing is ranked, so no characteristic stands out as a driver', 'Every goal is now covered, so the design needs less review', 'Stakeholders agree faster because the list is a standard', 'Testing becomes simpler because each item is already named'], 0, 'A model is a checklist for finding missed qualities. The tree only helps once you keep the few that matter and rank them.'],
+    ['Which tree leaf can be tested as written?', ['The system is easy to use for every visitor', 'Checkout responds within 2 seconds at the lunchtime peak', 'Performance is a top priority for the whole business', 'Checkout should feel quick and modern to customers'], 1, 'A leaf is a concrete scenario with a number. Adjectives and categories cannot be checked.'],
+    ['A leaf is rated high importance and high difficulty. What does that make it?', ['A routine item that the team can leave to later sprints', 'A constraint that the contract has already fixed for you', 'An architecture driver that deserves early design attention', 'A risk that should be removed from the tree entirely'], 2, 'Importance times difficulty picks the leaves that shape the structure.'],
+    ['Two stakeholders rate the same leaf as high and low importance. What is the best next step?', ['Average the two ratings and carry the result forward as agreed', 'Keep the higher rating so that no stakeholder feels ignored', 'Remove the leaf from the tree until the group agrees on it', 'Ask each to explain the gap, then let the accountable owner set the order'], 3, 'The disagreement holds information about different needs. An owner then decides.'],
+    ['Where should a quality tree sit in arc42 documentation?', ['In the quality requirements section, with scenarios linked to each leaf', 'In the glossary section, because it lists the quality terms used', 'In the deployment view, beside the servers that must deliver it', 'In the appendix, because it rarely changes a design decision'], 0, 'arc42 keeps quality goals and scenarios together so decisions can cite them.'],
   ],
   sources: [
     'arc42 documentation, section 10 Quality Requirements. docs.arc42.org/section-10/',
@@ -110,9 +112,11 @@ export default [
     ['Testability', 'No test thought of', 'Vague test', 'A concrete test or monitor for each scenario']
   ],
   quiz: [
-    ['Which is a usage scenario and which a change scenario? "Add a payment provider in under two weeks" is...', ['A usage scenario.', 'A change scenario.', 'Neither; it is a constraint.', 'A risk.'], 1, 'arc42 distinguishes usage scenarios (runtime reactions) from change scenarios (effort or duration of a modification).'],
-    ['Which response measure is best?', ['Average response is fast.', 'Response under 1 second on average.', '95% of requests complete within 2 seconds at 500 requests a minute.', 'No complaints from users.'], 2, 'It uses a percentile, a threshold and a load, so it can be tested.'],
-    ['A scenario says "99.99% available". What should you add before you rely on it?', ['Nothing; it is a number.', 'How it is measured, where the number comes from, and over what period.', 'A longer name.', 'A colour code.'], 1, 'A number needs a measurement method, a source, and a time window.']
+    ['"Add a new payment provider in under two weeks" is which kind of scenario?', ['A usage scenario, because customers pay with the provider daily', 'A change scenario, because it describes a modification and its effort', 'A constraint, because the two weeks is a fixed contract term', 'A risk, because payment providers can fail without warning'], 1, 'Change scenarios describe a modification to the system and how much effort it may cost.'],
+    ['Which response measure is the strongest?', ['Requests finish quickly under normal load most of the time', 'Average response time stays below 1 second at all times', '95 percent of requests finish within 2 seconds at 500 requests per minute', 'Users do not complain about speed during the first month'], 2, 'It has a percentile, a threshold and a load, so a test can fail it.'],
+    ['A scenario says "99.99 percent available". What must you add before relying on it?', ['A second figure for 99.9 percent as a safe fallback', 'A note that the figure is industry standard', 'The name of the monitoring tool that will report it', 'How it is measured, over what period and who agreed the figure'], 3, 'A number without a method and period cannot be checked or negotiated.'],
+    ['Which part of a scenario names who or what triggers it?', ['The source', 'The artefact', 'The response', 'The environment'], 0, 'Source and stimulus describe what starts the scenario; artefact is the part of the system it hits.'],
+    ['You have 30 scenarios. What is a reasonable next step?', ['Design for all thirty equally so that no owner feels ignored', 'Rank them and design against the few that are important and hard', 'Remove the ones that are hard to measure to keep the list neat', 'Merge them into five general goals that everyone can accept'], 1, 'Ranking turns a long list into drivers; vague merging loses the numbers.'],
   ],
   sources: [
     'arc42 documentation, section 10.2 Quality Scenarios. docs.arc42.org/section-10/',
@@ -168,9 +172,11 @@ export default [
     ['Hidden contributors', 'None', 'Named but not measurable', 'Named with how each would be measured']
   ],
   quiz: [
-    ['Why prefer a percentile to an average for a time goal?', ['It is easier to compute.', 'The average hides the slow requests that users notice.', 'Percentiles are required by ISO.', 'It makes the goal lower.'], 1, 'A few slow requests barely move the average but dominate how the system feels.'],
-    ['Using Little\'s law, 20 requests a second at 0.25 s each gives about how many in flight?', ['2', '5', '20', '80'], 1, '20 × 0.25 = 5 on average.'],
-    ['Why keep a reserve in a latency budget?', ['To pad the report.', 'Percentiles do not simply add, and hidden delays exist.', 'Reserves are free.', 'The database needs it.'], 1, 'Real paths have queues, retries and variance that the hop figures do not show.']
+    ['A page must load in 2 seconds at the 95th percentile. Why is the average a poor measure?', ['Averages are not allowed in performance contracts', 'The average is always lower than the percentile target', 'A few very slow requests can hide behind many fast ones', 'Averages take longer to calculate on big systems'], 2, 'Users notice the slow tail, which the average smooths over.'],
+    ['Using Little\'s law, 40 requests per second at 0.25 seconds each means about how many requests are in flight?', ['4', '40', '160', '10'], 3, 'In flight = arrival rate x time in system = 40 x 0.25.'],
+    ['A latency budget gives 600 ms to three steps of 200 ms each. Why keep a reserve?', ['Percentiles do not add simply and unplanned delays appear', 'The budget must always be rounded up to a whole second', 'Reserves are required by capacity standards', 'Faster steps are paid for with the spare time'], 0, 'The sum of step percentiles is not the end-to-end percentile, so a reserve covers the gap.'],
+    ['Which capacity statement can be tested?', ['The system scales smoothly whenever the level of demand grows', 'Checkout sustains 300 orders a minute for an hour on this hardware', 'The servers are sized generously for all the expected traffic', 'Capacity will be reviewed whenever users report slow responses'], 1, 'It states load, duration and a target that a load test can pass or fail.'],
+    ['A team measures only in a quiet test environment. What is the main risk?', ['Test environments always run slower than production', 'The numbers will be too high to trust for budgets', 'Real load and shared resources may produce much slower results', 'Percentiles cannot be measured outside production'], 2, 'Contention and real data volumes often change latency.'],
   ],
   sources: [
     'arc42 documentation, section 10 Quality Requirements. docs.arc42.org/section-10/',
@@ -226,9 +232,11 @@ export default [
     ['Budget policy', 'No policy', 'Generic policy', 'Specific actions at specific thresholds']
   ],
   quiz: [
-    ['Two serial components each at 99.9% give about...', ['99.99%', '99.9%', '99.8%', '99%'], 2, 'Availabilities multiply for serial dependencies: 0.999 × 0.999 ≈ 0.998.'],
-    ['What is an error budget?', ['The money set aside for incidents.', 'The allowed unreliability for a period, which the team can spend on purpose.', 'The number of bugs in the backlog.', 'The cost of the monitoring tool.'], 1, 'The SRE book defines it as how unreliable the service is allowed to be within a quarter.'],
-    ['A 99.99% yearly target allows how much downtime?', ['About 5 minutes', 'About 52.56 minutes', 'About 8.8 hours', 'About 3.65 days'], 1, 'The SRE book gives 52.56 minutes a year for 99.99%.']
+    ['Two components in series are each 99.9 percent available. Roughly what is the combined availability?', ['99.9 percent', '99.99 percent', '99.0 percent', '99.8 percent'], 3, 'Multiply: 0.999 x 0.999 is about 0.998.'],
+    ['What is an error budget?', ['The unreliability a service may spend in a period, as minutes allowed to fail', 'The money reserved each period to pay for incidents and refunds', 'The count of open defects that the team agrees it may carry', 'The yearly cost of the monitoring and paging tools in use'], 0, 'It turns an availability target into an allowance that the team can spend on change.'],
+    ['A 99.99 percent yearly target allows about how much downtime?', ['About 5 minutes', 'About 53 minutes', 'About 9 hours', 'About 4 days'], 1, '525,600 minutes x 0.0001 is about 52.6 minutes.'],
+    ['The error budget for the month is used up by day 10. What should the team do?', ['Raise the target for the month so that the budget is not exceeded', 'Release faster, since new code will fix the problems that appear', 'Slow risky releases and put effort into reliability until it recovers', 'Stop measuring availability until the next month starts again'], 2, 'The budget exists to balance change against reliability.'],
+    ['Which addition most improves the availability of two serial dependencies?', ['Add a longer description of both dependencies to the interface', 'Move both dependencies onto the same server to simplify them', 'Require more careful release reviews for both dependencies', 'Make one dependency optional or add a fallback path around it'], 3, 'Serial dependencies multiply failure; a fallback breaks the chain.'],
   ],
   sources: [
     'Beyer, Jones, Petoff, Murphy (eds). Site Reliability Engineering, chapter 3 Embracing Risk. sre.google/sre-book/embracing-risk/'
@@ -283,9 +291,11 @@ export default [
     ['Constraints', 'Mixed with goals', 'Listed without sources', 'Listed separately with a source for each']
   ],
   quiz: [
-    ['Which is the better cost goal?', ['Be cheap.', 'Hosting under US$0.40 per thousand orders, reviewed quarterly.', 'Use the cloud.', 'Minimise cost at all times.'], 1, 'It has a unit, a ceiling and a review point.'],
-    ['"Customer data stays in the region" because the contract says so is a...', ['Quality goal', 'Constraint', 'Risk', 'Decision'], 1, 'A legal or contractual duty is a constraint; it goes in section 2 with its source.'],
-    ['What makes a security scenario testable?', ['It mentions the word secure.', 'It names an attacker, an attempt and a measurable response.', 'It lists tools.', 'It is long.'], 1, 'Without an attempt and a measure nobody can tell if it is met.']
+    ['Which is the better cost goal?', ['Hosting stays under US$0.40 per 1,000 orders, reviewed every quarter', 'Hosting costs are kept as low as is reasonably possible each year', 'The system always uses the cheapest cloud services on the market', 'Every spending change is approved by the finance team each month'], 0, 'A cost goal needs a unit, a limit and a review date.'],
+    ['"Customer data must stay in the country" appears in the contract. What is it?', ['A quality goal that the team may trade off', 'A constraint that limits the design options', 'A risk that should be scored each quarter', 'A decision that the architect can revisit'], 1, 'Contractual limits fix the options; goals can be traded off, constraints cannot.'],
+    ['What makes a security scenario testable?', ['It uses the word secure in the title and in the response line', 'It lists the security tools that the team has already installed', 'It names an attacker, an attempt and a measurable response to it', 'It is reviewed by an outside security specialist once a year'], 2, 'Without an attacker and a measurable response there is nothing to test.'],
+    ['A system costs US$900 a month and handles 450,000 orders a month. What is the cost per 1,000 orders?', ['US$0.50', 'US$20.00', 'US$0.20', 'US$2.00'], 3, '900 divided by 450 is 2.'],
+    ['Why record cost as a quality goal next to performance?', ['Tuning for speed often raises cost, so the trade-off must be visible', 'Finance reads the quality section first and wants it complete', 'Cost is easier to measure than performance so it comes first', 'Every published quality model lists cost as a characteristic'], 0, 'Qualities conflict, and cost is often the one traded away silently.'],
   ],
   sources: [
     'arc42 documentation, sections 2 Constraints and 10 Quality Requirements. docs.arc42.org/section-10/',
@@ -341,9 +351,11 @@ export default [
     ['Proof', 'None', 'Scenario without a number', 'Scenario with a number for each resolution']
   ],
   quiz: [
-    ['What makes a conflict resolution actionable?', ['Calling both goals High.', 'A ranking, a threshold, and an owner.', 'A long meeting.', 'A new tool.'], 1, 'Engineers need to know how much of one quality to give up and who decided.'],
-    ['Why did ATAM exist, according to the SEI report?', ['To rank programming languages.', 'To reason about how decisions affect interacting quality attributes.', 'To replace testing.', 'To write requirements.'], 1, 'Improving one quality can harm another, so evaluation looks at their interaction.'],
-    ['Who should decide cost against reliability?', ['Whoever codes it.', 'The person accountable for the budget and the risk, with the architect advising.', 'A vote of all staff.', 'The vendor.'], 1, 'It is a business trade-off; the architect makes the options and consequences clear.']
+    ['Speed and low cost conflict. Which output makes the resolution actionable?', ['Both goals marked as high priority in the tree', 'A ranking, a threshold and a named owner for the call', 'A long workshop that records everyone\'s views', 'A new tool that reports both measures'], 1, 'Someone must choose and say where the line is.'],
+    ['What was the original purpose of ATAM, according to the SEI report?', ['To rank programming languages by their runtime performance', 'To replace system testing with an early inspection of designs', 'To reason about how design decisions affect interacting qualities', 'To write the functional requirements that go into contracts'], 2, 'It evaluates trade-offs between qualities against scenarios.'],
+    ['Who should decide cost against reliability?', ['Whoever writes the code for the feature in the coming sprint', 'A vote of everyone who currently works on the system, equally', 'The vendor that supplies the hosting, using its own default', 'The person accountable for the budget and risk, advised by the architect'], 3, 'Accountable owners make the trade-off; the architect provides options and consequences.'],
+    ['A design change improves security and slows logins by 300 ms. What should you record?', ['The trade-off, the measured cost and the person who accepted it', 'Only the security gain, since improving security was the goal', 'Nothing, because a 300 ms slowdown is too small to be recorded', 'A note that the slowdown is temporary and will be fixed later'], 0, 'Recording the cost of a choice keeps it visible and reviewable.'],
+    ['Two goals conflict and neither owner will give way. What is the best step?', ['Pick the goal that the architect personally prefers and proceed', 'Escalate to whoever owns both budgets, bringing options and consequences', 'Postpone the decision until the system has gone into production', 'Remove the weaker goal from the tree so that the conflict ends'], 1, 'Escalation is for decisions beyond your authority; bring options, not just the dispute.'],
   ],
   sources: [
     'Kazman, Klein, Barbacci, Longstaff, Lipson, Carriere. The Architecture Tradeoff Analysis Method. SEI report CMU/SEI-98-TR-008, 1998. sei.cmu.edu/library/the-architecture-tradeoff-analysis-method'

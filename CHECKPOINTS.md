@@ -1,3 +1,12 @@
+# Checkpoint 60: Consulting menu made robust; Open Payments Reform Lab in the Intellica style
+
+**Install:** `unzip -o Intellica_cp60_overlay.zip && rm Intellica_cp60_overlay.zip && git add -A && git commit -m "cp60" && git push && npm run deploy -- home`. On top of cp59. No patch step.
+
+- **Header dropdown:** `site/kit/shell.js` (kit 0.6.4) now shows the Consulting dropdown for any Consulting link written with or without a trailing slash, so a differently written nav entry in `site.json` can no longer hide it. Product copies and the kit manifest regenerated.
+- **Open Payments Reform Lab restyled:** the page now uses the shared site header, footer, tokens and buttons (`/kit/tokens.css`, `/kit/shell.css`, `shell.js`) and a dark, token-based `lab.css`, so it looks like every other Intellica page. Content, anchors and diagrams are unchanged; the diagrams were recoloured for the dark theme; the page's own header bar and footer were replaced by the shared ones, and the closing note stays at the end of the document.
+- **Consulting page:** the "Published work" card uses its own class (`k-work`), so the six-offer count in the browser test stays 6.
+- **Tests:** `tools/browser-test.mjs`: the consulting and home header checks now read link text with `textContent` (links inside closed dropdowns have no visible text) and check the Consulting dropdown contents and the Published work section. Other browser-test failures (course, lab, board, performance budget) already existed before this change and need the real course key or the budget to be reviewed; they are not touched here.
+
 # Checkpoint 59: platform work (positioning, competitor study, Find your path, launch gate, differentiation plan) and the consulting write-up
 
 **Install:** `unzip -o Intellica_cp59_overlay.zip && rm Intellica_cp59_overlay.zip && git add -A && git commit -m "cp59" && git push && npm run deploy -- home`. Apply on top of cp58 (consulting). No patch step is needed. This one overlay replaces the two platform zips I numbered cp57 and cp58 earlier (the numbers collided with the Architecture and consulting chats); if you already applied either, applying this is safe. It replaces `CLAUDE.md`, `CHECKPOINTS.md` and `docs/platform/research/RESEARCH-LEDGER.md` with merged versions that keep every other chat's entries (including cyber cp53's ledger section 15).

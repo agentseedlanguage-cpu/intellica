@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 59 (2026-11-30). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 60 (2026-11-30). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 

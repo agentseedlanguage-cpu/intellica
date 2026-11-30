@@ -1,12 +1,12 @@
 {
-  "version": "0.6.3",
+  "version": "0.6.4",
   "files": {
-    "VERSION": "c9f56eb9348cbc8345bdaea7ca24c9f960e1598af05472794760a2682ff07a8c",
+    "VERSION": "20c121886eb4f762044c6507745f6494525432ac22b41f5a73a8e5bf15b8b90e",
     "dom.js": "8838b21a934b34e633b3aac5d6f4f414b50dabedb365b1e173f1070fcc78335f",
     "markdown.js": "33718b2a4721fd9490607a42fb7760ae0766d880e353e264c67deda06e868f8e",
     "placeholder-demo.js": "dd8916945752f84b81696a60c0b9571f9a07b2e036cb32bdbde93d9ef2cb0876",
     "shell.css": "98c29c68e2a4d6c983cb036f69846958cc38d4209c29184744438262b8c36b89",
-    "shell.js": "60be8d60ccefc8babe6fb59542a44ee3c7f5cec0c701f4e177848159a3037d0e",
+    "shell.js": "9c8bc609f7c9ae13a221e482f30653cbd537930163b8d161b036faf649554113",
     "theme-init.js": "17984faed533e24b764a7fa7e962eec55b5d041658aa0dd63be7ea530455a886",
     "tokens.css": "f0081b3d71748d2e9dba3a46eafaee52af05ef75e5c288aba200263c5f10c8ca"
   }

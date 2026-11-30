@@ -5,18 +5,25 @@
 <link rel="canonical" href="https://meeting-mind.com/consulting/open-payments-reform-lab/">
 <meta name="description" content="Open Payments Reform Lab — implementation blueprint and arc42 architecture for a Trinidad and Tobago merchant gateway and evidence-led reform platform.">
 <title>Open Payments Reform Lab | Architecture & Delivery Blueprint</title>
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/kit/theme-init.js"></script>
+<link rel="stylesheet" href="/kit/tokens.css">
+<link rel="stylesheet" href="/kit/shell.css">
 <link rel="stylesheet" href="/consulting/open-payments-reform-lab/lab.css">
 </head>
-<body>
-<header><div class="wrap">
-<div class="top"><div class="brand">OPEN PAYMENTS REFORM LAB<small>TRINIDAD &amp; TOBAGO · ENGINEERING · REFORM · DELIVERY</small></div><nav><a href="/consulting/">← Intellica Consulting</a><a href="#delivery">Delivery</a><a href="#gateway-overview">Gateway</a><a href="#reforms">Reforms</a><a href="#sources">Sources</a></nav></div>
-<div class="hero"><div class="eyebrow">Engineering architecture &amp; implementation blueprint · 30 November 2026</div>
-<h1>Build the gateway.<br>Fix the access chain.</h1>
+<body data-tab="consulting" data-section="consulting">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="shell-header"></div>
+<section class="lab-hero container" aria-labelledby="lab-title">
+<p class="eyebrow"><a href="/consulting/">Consulting</a> · Engineering architecture &amp; implementation blueprint · 30 November 2026</p>
+<h1 id="lab-title">Build the gateway.<br>Fix the access chain.</h1>
 <p class="lead">A specific implementation blueprint for a Trinidad and Tobago merchant gateway and payment-facilitation platform, alongside the legal, acquiring, settlement and market-access work required to make it usable.</p>
 <p>This document supersedes the earlier HTML prototype as the architecture handoff. It preserves the previous research-platform requirements while separating them from the payment transaction system. The architecture is documented using all 12 arc42 sections.</p>
-<div class="actions"><a class="btn primary" href="#gateway-overview">Start with the architecture ↓</a><a class="btn secondary" href="#delivery">Step-by-step delivery plan</a><a class="btn secondary" href="https://arc42.org/overview/" target="_blank" rel="noopener">Official arc42 template ↗</a></div>
-</div></div></header>
-<main class="wrap layout">
+<div class="actions"><a class="btn btn-primary" href="#gateway-overview">Start with the architecture ↓</a><a class="btn btn-ghost" href="#delivery">Step-by-step delivery plan</a><a class="btn btn-ghost" href="https://arc42.org/overview/" target="_blank" rel="noopener">Official arc42 template ↗</a></div>
+
+</section>
+<main id="main" class="container lab layout">
 <aside class="sidebar"><h3>Architecture navigation</h3>
 <a href="#overview"><b>00</b>Executive overview</a>
 <a href="#gateway-overview"><b>G</b>Gateway architecture</a>
@@ -219,6 +226,8 @@ Settlement is a separate reconciliation lifecycle; do not equate succeeded with 
 <div class="note warn"><b>Legal caveat:</b> this is an engineering and research specification, not legal advice. Confirm current consolidated legislation, amendments, Gazette commencement, CBTT directions, scheme rules, partner contracts and tax treatment before accepting live payments. In particular, the Exchange Control Act source above is an old consolidation and must not be treated as the complete law in force.</div>
 </div></section>
 
-<footer class="footer"><div class="wrap"><b>OPEN PAYMENTS REFORM LAB</b><p>Engineering architecture and reform delivery blueprint · Trinidad and Tobago · Version 2.0 · 30 November 2026</p><p>Built from the attached OPRL engineering handoff and prior HTML prototype, expanded with current public references. This is a static document; it is not a live payment service or shared contributor platform.</p><a href="#overview">Back to top ↑</a></div></footer>
+<aside class="lab-end"><p><b>Open Payments Reform Lab</b></p><p>Engineering architecture and reform delivery blueprint · Trinidad and Tobago · Version 2.0 · 30 November 2026</p><p>Built from the attached OPRL engineering handoff and prior HTML prototype, expanded with current public references. This is a static document; it is not a live payment service or shared contributor platform.</p><a href="#overview">Back to top ↑</a></aside>
 </div></main>
+<div id="shell-footer"></div>
+<script type="module" src="/kit/shell.js"></script>
 </body></html>

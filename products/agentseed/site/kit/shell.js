@@ -120,7 +120,7 @@ function primaryNav(site) {
   const p = location.pathname.replace(/index\.html$/, '');
   return el('nav', { class: 'bar-nav', 'aria-label': 'Primary' }, el('ul', {}, links.map((l) => {
     const current = location.pathname.startsWith(l.href);
-    if (l.href === '/consulting/') {
+    if (String(l.href).replace(/\/+$/, '') === '/consulting') {
       const hereC = CONSULTING_STRIP.find((t) => !t.exact && p.startsWith(t.href));
       return el('li', { class: 'nav-drop-li' }, el('details', { class: 'nav-drop', 'data-nav-drop': '' },
         el('summary', { class: current ? 'is-current' : '', 'aria-label': 'Consulting menu' }, l.label),

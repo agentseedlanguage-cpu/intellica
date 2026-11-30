@@ -98,5 +98,10 @@
 .k-fw { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .k-fw li { padding: var(--s3) 0; border-top: 1px solid var(--line); color: var(--text-hi); font-size: var(--text-sm); }
 .k-fw li:first-child { border-top: 0; }
-.k-work { margin-top: var(--s5); }
+.k-work { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: var(--s5); margin-top: var(--s5); }
+.k-work:hover { border-color: var(--accent); }
+.k-work header { display: flex; margin-bottom: var(--s3); }
+.k-work h3 { font-size: var(--text-lg); line-height: 1.2; margin: 0 0 var(--s2); color: var(--text-hi); }
+.k-work ul { margin: 0 0 var(--s4); padding-left: 1.1em; color: var(--text); font-size: var(--text-sm); }
+.k-work li { margin: var(--s2) 0; }
 .k-work .btn { margin-top: var(--s3); }

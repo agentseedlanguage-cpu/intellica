@@ -751,8 +751,10 @@ await step('certificate: claim card follows the criteria, issues once, and the c
 });
 await step('consulting: header, six offers, evidence with sources, and the example radar', async () => {
   const page = await open(`${HOME}/consulting/`);
-  assert.equal(await page.locator('.bar-nav a[aria-current="page"]').innerText(), 'Consulting');
+  assert.equal((await page.locator('.bar-nav a[aria-current="page"]').textContent()).trim(), 'Consulting overview');
   assert.equal(await page.locator('.k-offer').count(), 6);
+  assert.equal(await page.locator('.k-work').count(), 1);
+  assert.deepEqual(await page.locator('.bar-nav details.nav-drop').first().locator('a').allTextContents(), ['Consulting overview', 'Open Payments Reform Lab']);
   assert.equal(await page.locator('.k-card').count(), 4);
   assert.ok((await page.locator('.k-sources li').count()) >= 4);
   assert.ok((await page.locator('#k-sample-radar svg polygon').count()) > 4);
@@ -813,8 +815,9 @@ await step('home: leads with AI engineering, links to consulting, and the header
   const page = await open(`${HOME}/`);
   assert.match(await page.locator('h1').innerText(), /AI engineering for work that has to be right/);
   assert.ok(await page.locator('#what a[href="/consulting/"]').count());
-  const nav = (await page.locator('.bar-nav a').allInnerTexts()).join('|');
-  assert.equal(nav, 'Consulting|Training');
+  // Consulting and Training are dropdowns, so their links are hidden until opened: read textContent, not innerText.
+  const nav = (await page.locator('.bar-nav a').allTextContents()).map((t) => t.trim()).join('|');
+  assert.equal(nav, 'Consulting overview|Open Payments Reform Lab|Training home|Software Architecture|Cyber Security for the AI Age|AI for Business|My courses');
   assert.ok(await page.locator('.family summary').count());
   assert.equal(await page.locator('script[type="application/ld+json"]').first().innerText().then((t) => /@/.test(t.replace(/@context|@type/g, ''))), false, 'no email in the structured data');
   await page.context().close();

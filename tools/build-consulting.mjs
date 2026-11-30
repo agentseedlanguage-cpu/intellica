@@ -68,7 +68,7 @@ ${c.engagements.items.map((x) => `        <article class="k-offer" id="${x.id}">
       <p class="kicker-m">${esc(c.work.kicker)}</p>
       <h2 id="work-title">${esc(c.work.title)}</h2>
       <p class="lead k-lead">${esc(c.work.lead)}</p>
-${c.work.items.map((x) => `      <article class="k-offer k-work">
+${c.work.items.map((x) => `      <article class="k-work">
         <header><span class="k-tag">${esc(x.tag)}</span></header>
         <h3>${esc(x.title)}</h3>
         <ul>

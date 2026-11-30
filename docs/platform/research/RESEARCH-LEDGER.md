@@ -163,7 +163,23 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | Design response (cp52): Hall is opt-in and withdrawable by the learner; owner routes `admin/unlist` and `admin/redact` for lost-code or removal requests; claim form states what becomes public | this repo | built |
 | OPEN: exact T&T commencement and data-subject rights; GDPR position for EU buyers; whether a redacted certificate is acceptable as erasure; retention period | - | open |
 
-## 14. Cyber Security Academy: exams, standards and currency (2026-11-29)
+## 14. Positioning, spec-driven development, subscriptions (2026-11-29)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Thoughtworks Radar: spec-driven development is "an emerging approach to AI-assisted coding workflows", ring Assess (Nov 2025); tools named: Kiro (Amazon), GitHub spec-kit, Tessl (private beta Sept 2025); caveats: elaborate, opinionated workflows, spec files hard to review | thoughtworks.com/radar/techniques/spec-driven-development | read |
+| DeepLearning.AI + JetBrains short course "Spec-Driven Development with Coding Agents": 1h26m, 15 videos, beginner, instructor from JetBrains; contrasts vibe coding with spec-driven | deeplearning.ai/short-courses/spec-driven-development-with-coding-agents | read |
+| Pluralsight path "Spec-driven Development": 2 courses, 3 hours, Spec Kit / Kiro / Cursor, no labs listed, no architecture content described | pluralsight.com/paths/spec-driven-development | read |
+| Codecademy live workshop "Beyond the Vibe: engineering production-grade AI code": US$200 (from 250), six one-hour live sessions, builds one flashcard app | codecademy.com workshop page | read |
+| Many Udemy courses on spec-driven development and vibe-coding-to-engineering; Udacity "Vibe Engineering"; JHU Imagine class | search results (titles only) | headline |
+| So the niche is not empty. Existing offers are short and tool-workflow focused. Open ground: architecture-grounded, lab-based, whole-lifecycle (decisions, governance, evaluation) | derived | reasoning |
+| Large study of AI-attributed commits (302.6K commits, 6,299 GitHub repos, 5 assistants): 484,366 introduced issues, 89.3% code smells; for correctness and security AI commits introduced more than they fixed (security about 1.5x); 22.7% of tracked AI-introduced issues survived to HEAD. No human-only baseline; static analysis only; three languages; code-level only (no architectural debt) | huggingface.co/papers/2603.28592 | read, preprint |
+| Subscription comparables: Pluralsight individual Complete/AI+/Cloud+/Data+/Security+ US$29/mo or US$299/yr (Core Tech US$45-49/mo, US$449/yr); TryHackMe Premium US$14/mo (about US$10/mo annual), MAX US$30.73/mo; Hack The Box VIP+ US$25/mo (US$223/yr), Academy Silver US$490/yr, Gold US$1,260/yr; PentesterLab Pro US$19.99/mo | pluralsight.com/individuals/pricing; tryhackme.com blog (vendor, self-interested) | read |
+| TryHackMe blog gives no measured learner outcomes; ROI claim rests on BLS growth figures | same | read |
+| Landing-page guidance searches returned vendor blogs only; no controlled evidence read | search | weak |
+| NOT VERIFIED: Polar subscription product and webhook events; whether a monthly pass would cannibalise lifetime sales; any learner demand data for Intellica | - | open |
+
+## 15. Cyber Security Academy: exams, standards and currency (2026-11-29)
 
 | Finding | Source | Confidence |
 |---|---|---|
@@ -178,3 +194,19 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | MCP specification 2026-07-28 is the latest revision found | modelcontextprotocol.io; descope.com blog | snippet only |
 | Own course audit: check questions had the correct option longest in 83 of 84 and in position B in 74 of 84 (fixed in cp49); SecAI+ coverage rated from lesson text: 2 covered, 9 in part, 4 not taught | this repo | built |
 | OPEN: GAIPT general purchase date; MIT AI Risk Repository current version; ISO/IEC 42001 and OECD principles for lesson 18; whether a person-marked practical assessment can be added to cyber labs | - | open |
+
+## 16. Competitors: Pluralsight, TryHackMe, Hack The Box, HackerDNA, and premium pricing (2026-11-29/30)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| HackerDNA: lab-aware AI coach reads recent terminal commands, output and task progress; flag coach is deliberately not given the flag; coach locked until First Blood; browser Kali terminal inside the lab network; eight ranks 0 to 18,234 XP; Daily Hack; automatic streak freeze earned per 7 streak days; Pro EUR 14.99/mo (8.99 annual), Max EUR 35/mo (21 annual); Pro 2x machine power and 6-hour sessions, Max 8x and 24 hours | owner-supplied report of 2026-11-29 (hackerdna.com pages: how-it-works, features/dna-intelligence, streak-freezes, pro) | report; provider claims, internals not public |
+| TryHackMe AttackBox: cloud Ubuntu VM in a split screen with the room; Free 1 hour a day, Premium unlimited; streak needs three answered questions a day, resets at local midnight, VPN or timezone detection can reset it early | report, citing help.tryhackme.com articles 6721845 and 6596150 | report |
+| HTB Academy: paths, modules, sections; Hint button, optional Reveal, global Show Solutions toggle; 200 free Cubes, Tier 0 free, Tier I 50 Cubes (10 back), II 100 (20), III 500 (100), IV 1,000 (200), Cubes returned as questions are answered; Docker or VM targets; Pwnbox is customised Parrot Security | report, citing help.hackthebox.com articles 12256202, 12741910, 5185608 | report |
+| Pricing re-read: TryHackMe Premium EUR 16.99/mo or 10.50 annual; MAX EUR 29.11 or 17.99 annual; "trusted by 800+ organisations" | tryhackme.com/pricing, read 2026-11-28 | read |
+| Pluralsight individual plans US$29/mo or US$299/yr; Core Tech US$45 to 49/mo or US$449/yr; spec-driven path 2 courses, 3 h, no labs | ledger section 14 | read |
+| Hack The Box VIP+ about US$25/mo or US$223/yr; Academy Silver US$490/yr, Gold US$1,260/yr | vendor and reseller blogs; HTB's own page blocked to the fetch tool | vendor |
+| Systematic review of 172 studies (1 Jan 2015 to 8 Mar 2026): gamification helps when progression, feedback and repeated practice are aligned, not as isolated points and badges | Matus, Berrios and Isla 2026, Applied Sciences 16(12) 6100, via the report | report |
+| Search for HTB certification, TryHackMe SAL1, Pluralsight Skill IQ and premium-course completion pages on 2026-11-29 returned titles only; the fetches of their detail pages were summarised into COMPETITIVE-ANALYSIS.md section 2 and should be re-read before any figure is quoted in public | WebSearch and WebFetch | medium for SAL1 and HTB exam format, weak for Pluralsight features |
+| Cohort versus self-paced completion (53.4% vs 41.9%) and platform median course price US$150: one course platform's own data, observational | Ruzuku, as summarised in COMPETITIVE-ANALYSIS.md section 2 | weak; self-selected |
+| Architecture chat's competitor and exam register (iSAQB advanced exam is a written assignment plus oral defence) | docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md | read by its author |
+| NOT VERIFIED: HTB price and recognition of CPTS and CDSA; Pluralsight team pricing and Skill IQ detail; any demand or willingness-to-pay data for Intellica; whether a "best and most effective" claim can be evidenced (no outcome data exists) |  | open |

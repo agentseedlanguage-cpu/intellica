@@ -1022,8 +1022,8 @@
       "title": "Architecture Academy",
       "tag": "Software architecture",
       "path": "/training/architecture-academy/",
-      "lead": "Six levels from foundations to architecture leadership. Three courses are live today, including a 14-lesson foundations course with five timed mock exams.",
-      "status": "Three courses available"
+      "lead": "Six levels from foundations to architecture leadership, starting with a 14-lesson foundations course and five timed mock exams. Every course ends in a lab and a certificate you can verify.",
+      "status": "Six levels"
     },
     {
       "id": "cybersecurity",
@@ -1034,7 +1034,7 @@
         "cybersecurity"
       ],
       "levels": 6,
-      "status": "28-lesson Level 2 course available",
+      "status": "Six levels",
       "lead": "Six levels for securing AI agents and the systems around them, from foundations to governance. Level 2 is the complete 28-lesson course."
     },
     {
@@ -1051,8 +1051,8 @@
         "entrepreneurship"
       ],
       "levels": 6,
-      "status": "Six courses in development",
-      "lead": "Six practical courses for putting AI agents to work in data, software, marketing, projects and your own business. Each page shows what is planned and what is open."
+      "status": "Six courses",
+      "lead": "Six practical courses for putting AI agents to work in data, software, marketing, projects and your own business. Each course ends in a lab and a certificate you can verify."
     }
   ],
   "series": {
@@ -1836,7 +1836,7 @@
       "lead": "Six practical courses for owners, managers and teams who want AI agents doing real work in data, software, marketing, projects and a business of their own."
     }
   ],
-  "coursesLead": "Every course is online, self-paced and yours to keep. Courses that are not open yet are marked as planned.",
+  "coursesLead": "Every course is online, self-paced and yours to keep.",
   "featured": {
     "id": "cybersecurity",
     "kicker": "Cyber Security Academy · Level 2 course",

@@ -75,7 +75,7 @@ export function academiesBlock(catalog, arc) {
   return `<section class="t-block" id="academies" aria-labelledby="acad-t">
       <p class="eyebrow">Professional development</p>
       <h2 id="acad-t">Explore our academies</h2>
-      <p class="sub">Explore each academy’s progression, available courses and practical outcomes. Start at the level that matches your experience and goals.</p>
+      <p class="sub">Explore each academy’s progression, available courses and practical outcomes. Start at the level that matches your experience and goals, or <a href="/training/start/">let two questions find your route</a>.</p>
       <div class="cat-grid cat-grid-wide">${list.map(card).join('')}
       </div>
     </section>`;

@@ -1,0 +1,8 @@
+{
+  "/training/cybersecurity/academy/standards/": [
+    { "contains": "overlays remain in development", "reason": "NIST's own status for its overlays, quoted from NIST" },
+    { "contains": "profile is in development", "reason": "NIST's own status for the Cyber AI Profile" },
+    { "contains": "isc2 ai security certification (in development)", "reason": "a fact about ISC2's credential, not about this course" },
+    { "contains": "do not present planned overlays", "reason": "guidance about NIST overlays" }
+  ]
+}

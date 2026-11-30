@@ -1,3 +1,17 @@
+# Checkpoint 57: positioning, competitor study, Find your path, launch gate
+
+**Install:** `unzip -o Intellica_cp57_overlay.zip && rm Intellica_cp57_overlay.zip && git add -A && git commit -m "cp57" && git push && npm run deploy -- home`. Apply on top of cp56 (and the cyber cp53 overlay plus its patch step, `node tools/patch-cyber-cp53.mjs`, if not yet applied). This overlay replaces `docs/platform/research/RESEARCH-LEDGER.md` and includes cyber cp53's section 15, so apply it after the cyber overlay.
+
+Platform chat, from the owner's decisions of 2026-11-29: line "Vibe coding gets you a demo. Architecture gets you a system"; premium Rolls-Royce standard, time worth more than money; no progress language on public pages.
+
+- **Docs:** `docs/platform/POSITIONING.md` (rules every chat writes by), `COMPETITIVE-ANALYSIS.md` (Pluralsight, TryHackMe, Hack The Box, HackerDNA: pricing, feature matrix, gaps G0 to G9, moat ideas M1 to M10, what we will not build), `CONTENT-AUDIT.md` v2 (status of every finding), `LAUNCH-BLOCKERS.md` (generated), ledger section 16, CLAUDE.md section 2b and commands, ROADMAP rows.
+- **Find your path** (`/training/start/`): two questions, a recommended route, courses to skip (quoting each course's own outcomes) and to leave for later. Rules in `start-core.js`, data `start.json` from the catalogue, tests `tools/test-start.mjs`. Linked from the Training home academies block.
+- **Launch gate:** `npm run launch-gate` (`tools/check-finished.mjs`, allowances in `tools/finished-allow.json`, tests `tools/test-finished.mjs`). It does not block deploy. 18 pages still read as unfinished; all need content, not rewording (see `LAUNCH-BLOCKERS.md`).
+- **Training home:** the headline is now the owner's line, with a lead that links Find your path (`tools/build-training.mjs`).
+- **Catalogue wording:** `site/training/catalog.json` academy leads and status lines rewritten in finished-state wording (six edits; the Architecture lead no longer says "Three courses are live today").
+- **Not done, by design:** pricing and plans page and subscriptions (need accounts and server-held keys); player features G1 to G7 (specified, need an engine change request); linking Find your path from each academy's crumb nav (each academy chat adds one link); the 18 blocker pages (academy chats).
+- **Tests:** `npm test`, `npm run check` pass in a throwaway copy with a temporary key.
+
 # Checkpoint 56: Level 3 quiz rewrite and item-quality lint
 
 **Install:** this overlay on top of cp55.

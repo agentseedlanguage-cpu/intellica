@@ -540,7 +540,8 @@ function indexPage() {
     <section class="t-hero t-hero-index" aria-labelledby="ti-t">
       <div class="t-hero-copy">
         <p class="eyebrow">Intellica Training</p>
-        <h1 id="ti-t" class="t-title-sm">Choose your academy</h1>
+        <h1 id="ti-t" class="t-title-sm">Vibe coding gets you a demo. Architecture gets you a system.</h1>
+        <p class="lead">Three academies for people who build with AI, secure it and put it to work. Every course ends in a lab and a certificate you can verify. Your time is worth more than the fee, so <a href="/training/start/">two questions find your route</a>, including the courses to skip.</p>
       </div>
       ${courseTiles(catalog, data.workshops[0])}
     </section>

@@ -90,4 +90,26 @@ write('training/hall/index.html', page({
     </section>`,
 }).replace('</head>', '  <meta name="robots" content="noindex">\n</head>').replace('<script type="module" src="/training/training.js"></script>', '<script type="module" src="/training/training.js"></script>\n  <script type="module" src="/training/hall/hall.js"></script>'));
 
+// "Find your path": a two-question guide that recommends the shortest useful route and names the courses to leave out for now.
+// Rules in site/training/start/start-core.js (tests: tools/test-start.mjs); the course facts below come from the catalogue, so nothing is typed twice.
+const startOpen = (c) => Boolean(c.live || (c.course && c.course.enabled));
+const startCourses = [
+  ...levels.map((l) => ({ id: l.id, academy: 'architecture', n: l.n, title: l.title, path: l.path, open: startOpen(l), lessons: l.modules ? lessonCount(l) : 0,
+    needs: l.needs || '', outcomes: (l.outcomes || arc.able || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
+  ...catalog.series.courses.map((c) => ({ id: c.id, academy: c.id === 'cybersecurity' ? 'cybersecurity' : 'aibusiness', n: c.id === 'cybersecurity' ? 2 : aibiz.courses.indexOf(c.id) + 1,
+    title: c.title, path: c.path, open: startOpen(c), lessons: c.modules ? lessonCount(c) : 0, needs: c.needs || '', outcomes: (c.outcomes || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
+];
+write('training/start/start.json', JSON.stringify({ courses: startCourses }));
+write('training/start/index.html', page({
+  title: 'Find your path | Intellica Training', description: 'Two questions, one recommended route, and the courses to leave out for now. Your time is worth more than the course fee.', canonicalPath: '/training/start/', ld: null, css: CSS,
+  body: `
+    <nav class="subnav" aria-label="Find your path"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>Find your path</p></nav>
+    <section class="pw-page st-page" aria-labelledby="st-t">
+      <h1 id="st-t" class="t-title-sm">Find your path</h1>
+      <p class="lead">Your time is worth more than the course fee, so this page gives you the shortest useful route and names the courses to leave out for now. Two questions, nothing is stored.</p>
+      <div data-start><p class="muted" role="status">Loading the guide…</p></div>
+      <noscript><p class="lead">This page needs JavaScript to build your route. Every course page lists what it expects you to know, so you can also read the academies in order.</p></noscript>
+    </section>`,
+}).replace('<script type="module" src="/training/training.js"></script>', '<script type="module" src="/training/training.js"></script>\n  <script type="module" src="/training/start/start.js"></script>'));
+
 console.log(`built catalogue: ${catalog.ladder.levels.length + catalog.series.courses.length} course pages, academy page, certificate page, ${PATHWAYS.length} pathway pages`);

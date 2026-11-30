@@ -15,6 +15,10 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Practitioner and Master as signed credentials, signed CLR transcript | Accounts, Level 6 | Planned |
 | Admin page and usage counters | Accounts | Planned |
 | Invite testers and buyers | All of the above | Gate |
+| Find your path (two-question route, skip and later lists) | none | Built cp57 |
+| Launch gate for unfinished wording | none | Built cp57 (`npm run launch-gate`) |
+| Next-step panel, hint ladder, reset, streak rule, skill map in the player | Engine change request to platform chat | Specified in COMPETITIVE-ANALYSIS.md G1 to G7 |
+| Test-out per level, dossier, assessed headline, claims register, cross-academy standing | Academy chats and accounts | Specified in COMPETITIVE-ANALYSIS.md section 8 |
 | Hint gating behind a saved attempt | Engine change request | Offered |
 | Leagues on the weekly points board (tiers from existing columns) | none | Next, platform |
 | Verified-score leaderboard, seasons, team boards, artefact gallery, handles and profiles | Accounts, admin | Idea (viability round) |

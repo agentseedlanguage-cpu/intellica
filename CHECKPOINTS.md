@@ -1,3 +1,9 @@
+# Checkpoint 61: share image and link preview for the Open Payments Reform Lab page
+
+**Install:** `unzip -o Intellica_cp61_overlay.zip && rm Intellica_cp61_overlay.zip && git add -A && git commit -m "cp61" && git push && npm run deploy -- home`. On top of cp60. No patch step.
+
+Why: the page had no Open Graph (link preview) tags at all, because the site's automatic tag step only covers the home-site tabs, so LinkedIn found no image or title. Added `og:*` and `twitter:*` tags and a dedicated 1200x630 image `site/assets/og-open-payments-reform-lab.png`. After deploy, refresh LinkedIn's cache with its Post Inspector.
+
 # Checkpoint 60: Consulting menu made robust; Open Payments Reform Lab in the Intellica style
 
 **Install:** `unzip -o Intellica_cp60_overlay.zip && rm Intellica_cp60_overlay.zip && git add -A && git commit -m "cp60" && git push && npm run deploy -- home`. On top of cp59. No patch step.

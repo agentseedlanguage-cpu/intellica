@@ -6,9 +6,10 @@ let failed = 0;
 function edit(file, steps) {
   if (!fs.existsSync(file)) { console.error(`PATCH FAILED: ${file} does not exist`); failed++; return; }
   let s = fs.readFileSync(file, 'utf8'), changed = false;
-  for (const { mark, find, replace } of steps) {
+  for (const { mark, find, replace, opt } of steps) {
     if (s.includes(mark)) continue;
     const a = s.indexOf(find);
+    if (a < 0 && opt) continue;
     if (a < 0 || a !== s.lastIndexOf(find)) { console.error(`PATCH FAILED in ${file}: anchor ${a < 0 ? 'not found' : 'not unique'}:\n  ${find.slice(0, 110)}`); failed++; return; }
     s = s.replace(find, () => replace); changed = true;
   }
@@ -17,9 +18,12 @@ function edit(file, steps) {
 edit('tools/catalog-html.mjs', [
   { mark: 'AIGOV_LEVELS', find: "import { LEVELS as CYBER_LEVELS } from './cyber-academy/levels.mjs';", replace: "import { LEVELS as CYBER_LEVELS } from './cyber-academy/levels.mjs';\nimport { LEVELS as AIGOV_LEVELS } from './aigov-academy/levels.mjs';" },
   { mark: "const gov = catalog.academies", find: "  const biz = catalog.academies.find((a) => a.id === 'aibusiness');\n  const tile =", replace: "  const biz = catalog.academies.find((a) => a.id === 'aibusiness');\n  const gov = catalog.academies.find((a) => a.id === 'aigovernance');\n  const tile =" },
-  { mark: "const aigov = gov ?", find: "  const bizTiles =", replace: "  const aigov = gov ? AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${gov.path}${l.id}/`, `L${l.n}`, l.short, '')) : [];\n  const bizTiles =" },
+  { mark: 'const govPath =', find: "  const gov = catalog.academies.find((a) => a.id === 'aigovernance');\n", replace: "  const gov = catalog.academies.find((a) => a.id === 'aigovernance');\n  const govPath = gov ? gov.path : '/training/ai-governance-academy/'; // the card shows even if the catalogue entry is missing\n" },
+  { mark: 'const aigov = AIGOV_LEVELS.map', opt: true, find: "  const aigov = gov ? AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${gov.path}${l.id}/`, `L${l.n}`, l.short, '')) : [];\n", replace: "  const aigov = AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${govPath}${l.id}/`, `L${l.n}`, l.short, ''));\n" },
+  { mark: 'const aigov = AIGOV_LEVELS.map', find: "  const bizTiles =", replace: "  const aigov = AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${govPath}${l.id}/`, `L${l.n}`, l.short, ''));\n  const bizTiles =" },
   { mark: 'four academies', find: 'aria-label="The three academies"', replace: 'aria-label="The four academies"' },
-  { mark: "'hero-ai-governance'", find: "    ${card('hero-ai-business',", replace: "    ${gov ? card('hero-ai-governance', 'Academy', 'AI Governance', gov.path, 'Six levels for governing how an organisation uses AI.', aigov, 'Explore the academy') : ''}\n    ${card('hero-ai-business'," },
+  { mark: "${card('hero-ai-governance'", opt: true, find: "    ${gov ? card('hero-ai-governance', 'Academy', 'AI Governance', gov.path, 'Six levels for governing how an organisation uses AI.', aigov, 'Explore the academy') : ''}\n", replace: "    ${card('hero-ai-governance', 'Academy', 'AI Governance', govPath, 'Six levels for governing how an organisation uses AI.', aigov, 'Explore the academy')}\n" },
+  { mark: "${card('hero-ai-governance'", find: "    ${card('hero-ai-business',", replace: "    ${card('hero-ai-governance', 'Academy', 'AI Governance', govPath, 'Six levels for governing how an organisation uses AI.', aigov, 'Explore the academy')}\n    ${card('hero-ai-business'," },
 ]);
 edit('tools/build-training.mjs', [
   { mark: 'Four academies for people', find: 'Three academies for people who build with AI, secure it and put it to work.', replace: 'Four academies for people who build with AI, secure it, govern it and put it to work.' },

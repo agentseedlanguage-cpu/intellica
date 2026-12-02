@@ -30,3 +30,7 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | iSAQB provider accreditation inquiry (one module first) | Owner decision D3 | Offered |
 | Pilot of about ten learners, published | Slice built, owner decision D4 | Specified |
 | Other academies adopt the kernel | Stage 2 gate | Specified (RANGE-KERNEL-BRIEF.md) |
+| Architecture Academy zips A1 to A4 (question repair, Levels 4, 5, 6, 1) | none | Next (docs/architecture-academy/IMPLEMENTATION-PLAN.md) |
+| Registry and completeness check; Level 2 source comparison (B1, B2) | A1 lint; owner confirms Level 2 authoring source | Specified |
+| Integrate report author's simulators and Level 3 lab pages (D0) | The package and its checkpoint number from the owner | Waiting |
+| Lab standard, lunchtime-spike pack, server verification, other levels (C1 onward, D1 to D3, E1 to E2, F1 to F4) | D0, owner decision D16 | Specified |

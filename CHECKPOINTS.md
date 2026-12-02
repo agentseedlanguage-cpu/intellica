@@ -1,3 +1,17 @@
+# Checkpoint 64: Architecture Academy implementation plan from the owner's master report v7
+
+**Install:** `unzip -o Intellica_cp64_arch_overlay.zip && node tools/patch-arch-cp64.mjs && rm Intellica_cp64_arch_overlay.zip && git add -A && git commit -m "cp64" && git push && npm run deploy -- home`. On top of cp62 and cp63. Docs and one patch script only: no page, lesson, tool or worker file changed, so the deploy republishes the same site. This overlay replaces no shared file; the patch script adds this entry and the lines below with exact-match edits. (First drafted as cp63; renumbered because the AI governance chat shipped its own cp63.)
+
+Platform-level chat, owner's brief of 2026-12-01: read the external Architecture Academy master report (v7) and plan its implementation in zips that fit a usage window, one checkpoint per message.
+
+- **`docs/architecture-academy/MASTER-REPORT-V7.html`:** the owner's report, stored unchanged (1.3 MB).
+- **`docs/architecture-academy/IMPLEMENTATION-PLAN.md`:** claim check against the cp61 repo (`node tools/lint-quiz.mjs`: Level 4 92%, Level 5 92%, Level 6 94%, Level 3 21% of items have the correct option clearly longest); zip roadmap A1 to H2 in dependency order with a status column; ground rules; owner decisions D9 to D16; collision risks.
+- **Findings that change work:** (1) the report's V6 and V7 code (queue simulator, service-network simulator, two Level 3 lab pages, quiz balancer, edits to `package.json`, `tools/build-course.mjs`, `training-private/quality-decisions/part1.mjs`) exists only in the report author's working copy; it needs its own numbered overlay, and no zip from this chat edits those three files until the current copies are supplied. (2) The report's Level 2 "no plaintext source" claim is partly true: deck, quiz and `lab.json` are plaintext, equality with the 19 encrypted lessons is not established. (3) The report's "free to every learner" premise conflicts with the live Polar checkout and is logged as decision D16; checkout is unchanged. (4) The report says the 2026 iSAQB rules reject an arc42-shaped CPSA-A submission; that is the report's reading, not re-verified here.
+- **Owner direction recorded:** accreditation and credit points are a post-launch partner application; build for real skill and exam-format practice.
+- **Number collision:** two chats named a zip cp63. The AI governance chat's cp63 was installed; this one is cp64 and its file name carries the lane (`_arch_`). Rule added to `CLAUDE.md` section 2d.
+- **Shared files touched by the patch:** `CLAUDE.md` (section 2d), `CHECKPOINTS.md`, `docs/platform/ROADMAP.md`, `docs/platform/DEVLOG.md`, `docs/platform/research/RESEARCH-LEDGER.md`, `docs/platform/ARCHITECTURE-RANGE-PLAN.md` (status note in section 6).
+- **Not run:** `npm test` and `npm run check` (docs only). NEXT: zip A1, Level 4 question repair.
+
 # Checkpoint 62: Architecture Range plan (surpassing Hack The Box), range kernel v0, cross-academy brief
 
 **Install:** `unzip -o Intellica_cp62_overlay.zip && rm Intellica_cp62_overlay.zip && git add -A && git commit -m "cp62" && git push && npm run deploy -- home`. On top of cp61. No patch step. Docs and one new standalone tool folder only: no page, lesson, catalogue or worker file changes, so the deploy republishes the same site.

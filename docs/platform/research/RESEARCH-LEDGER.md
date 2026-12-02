@@ -240,3 +240,14 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | Cyber report v7 (2026-12-01): competitor extraction, cyber-range tiers 0 to 4, 2026 studies (T1GER, retrieval and interleaving meta-analysis, AI feedback meta-analyses, simulation education) | owner-supplied HTML | report; studies not re-verified here |
 | NOT VERIFIED: IASA CITA levels and assessment (pages returned no content); SEI ATAM Evaluator certificate (search title only); Azure AZ-305, Google Professional Cloud Architect; iSAQB provider fees and conditions; learner demand for the Range; whether simulator verdicts predict real design skill |  | open |
 
+## 19. Owner-supplied Architecture Academy master report v7 (2026-12-02)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Question cues: Level 4 correct option clearly longest 92% (positions 0/46/2/0 of 48), Level 5 92% of 48, Level 6 94% of 72, Level 3 21% of 100 | `node tools/lint-quiz.mjs` run on the cp61 repo; matches the report | verified here |
+| Level 1 lesson checks: 68 of 70 correct options clearly longest (97%), position B dominates | Report section 40; the lint does not cover Level 1 | report; not re-run |
+| Level 2 plaintext present: workshop deck (112 KB), quiz, `lab.json`; equality with the 19 encrypted lessons not established | repo inspection | verified present; equivalence open |
+| V6 and V7 simulator code, lab pages, quiz balancer and test results (npm test passed in the author's copy) | Report sections 51 and 52 | report; code not seen |
+| iSAQB CPSA-A 2026 rules reject an arc42-shaped submission, with AI constraints and an oral defence; OGEA-102 eight gradient scenarios, 90 minutes, 60%; OGEA-101 40 questions, 60 minutes; Open CA experience-based with peer review | Report sections 41, 42 and 49 (primary pages opened by the report author) | report; not re-opened here |
+| Cloudflare free-tier figures (static assets free, Pages 20,000 files and 25 MiB per file, R2 10 GB-month free) | Report sections 27 to 36 | report; quotas change, recheck before launch |
+| NOT VERIFIED: the simulator code and its tests; the report's reading of the iSAQB rules; the free-launch premise as an owner decision; the Level 1 cue figure |  | open |

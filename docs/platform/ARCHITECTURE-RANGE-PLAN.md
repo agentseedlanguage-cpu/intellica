@@ -125,6 +125,8 @@ How we would know: pilot about ten learners with pre-test, post-test, a four-wee
 
 ## 6. Objective 2: accreditation and exam alignment
 
+Status note, 2026-12-02 (cp64): the owner has set accreditation and credit points aside until after launch (a partner application later). Treat the iSAQB credit-point table below as background only. The build driver for objective 2 is skill coverage: the practice formats and the core skills each external exam tests, as set out in `docs/architecture-academy/IMPLEMENTATION-PLAN.md` and the master report.
+
 Build Practitioner (after Level 3) and Master (after Level 6) backwards from the exams graduates will sit, and copy each exam's format in practice. One dependency is outside our control: the iSAQB advanced exam needs 70 credit points with at least 10 in each of three competence areas, and only iSAQB-accredited providers may offer and conduct advanced-level training (read 2026-12-01, isaqb.org FAQ). Our courses are independent self-study and award none. Everything below is topic overlap and rehearsal, never equivalence, credit or a pass guarantee. Wording rules in `CLAUDE.md` stand.
 
 | External exam | Format (read 2026-11-29 to 2026-12-01) | Instrument | State |

@@ -17,6 +17,7 @@ export const COURSES = {
   'agentic-architecture': { title: 'Agentic AI Architecture, online course', path: '/training/agentic-architecture/course/' },
   'architecture-governance': { title: 'Architecture Governance and Evolution, online course', path: '/training/architecture-governance/course/' },
   'lead-architect': { title: 'Lead Architect Practice, online course', path: '/training/lead-architect/course/' },
+  'ai-governance-foundations': { title: 'AI Governance Foundations, online course', path: '/training/ai-governance-foundations/course/' },
 };
 
 export function makeCode(course, name, master) {

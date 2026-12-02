@@ -8,6 +8,7 @@ export const GOALS = [
   { id: 'lead', label: 'Design systems for a team, or lead architecture', academy: 'architecture', from: { new: 1, builds: 1, designs: 3, leads: 4 } },
   { id: 'exam', label: 'Prepare for the iSAQB Foundation exam', academy: 'architecture', from: { new: 1, builds: 1, designs: 1, leads: 1 }, only: 1 },
   { id: 'secure', label: 'Secure AI agents and the systems around them', academy: 'cybersecurity', from: { new: 1, builds: 1, designs: 1, leads: 1 } },
+  { id: 'govern', label: 'Govern AI use across my organisation and show it is under control', academy: 'aigovernance', from: { new: 1, builds: 1, designs: 1, leads: 1 } },
   { id: 'work', label: 'Put AI agents to work in my business or my job', academy: 'aibusiness', from: { new: 1, builds: 1, designs: 1, leads: 1 } },
 ];
 

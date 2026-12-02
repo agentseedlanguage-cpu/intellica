@@ -908,6 +908,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     COPY = l6.COPY;
     buildOne({ w: ld.w, c: ld.c, deck: ld.deck, quiz: ld.quiz, lab: ld.lab, key: deriveKey(master, l6.ID), engine: (out) => l6.writeEngine(out, ld.w, SITE), reading: ld.reading });
   }
+  // AI Governance Academy, Level 1 AI Governance Foundations: built from training-private/ai-governance-foundations (see tools/aigov-course.mjs)
+  const aigc = await import('./aigov-course.mjs');
+  const aigd = aigc.load(SITE);
+  if (aigd) {
+    EXAMPLES = {};
+    COPY = aigc.COPY;
+    buildOne({ w: aigd.w, c: aigd.c, deck: aigd.deck, quiz: aigd.quiz, lab: aigd.lab, key: deriveKey(master, aigc.ID), engine: (out) => aigc.writeEngine(out, aigd.w, SITE), reading: aigd.reading });
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}` && BUILT.length) {

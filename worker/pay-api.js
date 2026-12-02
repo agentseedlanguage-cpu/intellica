@@ -12,7 +12,8 @@ export const OFFERS = { arc42: { ttd: 899, usd: 129, title: 'Mastering arc42, on
   'quality-decisions': { ttd: 1399, usd: 199, title: 'Quality, Decisions and Evaluation, online course', welcome: '/training/quality-decisions/course/welcome/', learn: '/training/quality-decisions/course/learn/' },
   'agentic-architecture': { ttd: 1749, usd: 249, title: 'Agentic AI Architecture, online course', welcome: '/training/agentic-architecture/course/welcome/', learn: '/training/agentic-architecture/course/learn/' },
   'architecture-governance': { ttd: 2099, usd: 299, title: 'Architecture Governance and Evolution, online course', welcome: '/training/architecture-governance/course/welcome/', learn: '/training/architecture-governance/course/learn/' },
-  'lead-architect': { ttd: 2799, usd: 399, title: 'Lead Architect Practice, online course', welcome: '/training/lead-architect/course/welcome/', learn: '/training/lead-architect/course/learn/' } };
+  'lead-architect': { ttd: 2799, usd: 399, title: 'Lead Architect Practice, online course', welcome: '/training/lead-architect/course/welcome/', learn: '/training/lead-architect/course/learn/' },
+  'ai-governance-foundations': { ttd: 1399, usd: 199, title: 'AI Governance Foundations, online course', welcome: '/training/ai-governance-foundations/course/welcome/', learn: '/training/ai-governance-foundations/course/learn/' } };
 
 // arc42 uses the master key itself; every other course has its own key derived from it, so one course's codes never open another.
 export async function courseKeyFor(masterB64u, course) {

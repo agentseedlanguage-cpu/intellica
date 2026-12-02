@@ -118,6 +118,8 @@ export function coursePage(c, { catalog, levels, kindLabel, series }) {
     ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/">Architecture Academy</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/level-${c.n}/">Level ${c.n}</a></p>`
     : c.id === 'cybersecurity'
       ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/">Cyber Security Academy</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/level-2/">Level 2</a></p>`
+      : c.id === 'ai-governance-foundations'
+        ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/ai-governance-academy/">AI Governance Academy</a><span aria-hidden="true"> / </span><a href="/training/ai-governance-academy/level-1/">Level 1</a></p>`
       : `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/ai-business-academy/">AI for Business Academy</a><span aria-hidden="true"> / </span>${esc(c.short)}</p>`;
   let n = 0;
   return `

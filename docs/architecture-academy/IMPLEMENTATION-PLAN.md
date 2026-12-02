@@ -40,8 +40,8 @@ Each zip is sized to one working window. "Needs" means a dependency outside the 
 | cp62 | Range plan, kernel v0, brief, ledger section 18 | none | Range proof of concept | Installed |
 | cp63 | AI Governance Academy (another chat): Level 1 course, inspection range on the kernel, master spec | cp62 | n/a here | Installed |
 | cp64 | This plan, the report archived, claim check against the repo, decisions; shared docs changed by a patch script | cp62, cp63 | Plan | This checkpoint |
-| A1 | Level 4 question repair: all 48 items rewritten (no length or position cue, distractors that target named misconceptions, rationales); lint rules extended (report 44.3) | none | G1 for Level 4 | Next |
-| A2 | Level 5 question repair, 48 items | A1's lint | G1 for Level 5 | Queued |
+| A1 | Level 4 question repair: all 48 items rewritten (no length or position cue, distractors that target named misconceptions, rationales); lint rules extended (report 44.3) | none | G1 for Level 4 | Built (arch, 2026-12-02); install pending |
+| A2 | Level 5 question repair, 48 items | A1's lint | G1 for Level 5 | Next |
 | A3 | Level 6 question repair, 72 items | A1's lint | G1 for Level 6 | Queued |
 | A4 | Level 1 lesson-check repair (70 items) and the Level 1 bank audit | A1's lint | G1 for Level 1 | Queued |
 | B1 | Stable lesson, lab and question registry for all 109 lessons, with a build-time completeness check (generated JSON plus `tools/check-registry.mjs`) | A1 | G0 | Queued |

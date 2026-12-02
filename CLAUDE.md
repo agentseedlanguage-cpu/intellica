@@ -65,6 +65,10 @@ The owner's external master report is stored at `docs/architecture-academy/MASTE
 
 **Zip naming and numbers (added after two chats shipped a cp63).** Every zip file name carries its lane, for example `Intellica_cp64_arch_overlay.zip`, and the owner states the next number at the start of each message. A chat that edits shared files delivers an exact-match patch script (`tools/patch-<lane>-cpNN.mjs`, idempotent) and replaces no shared file.
 
+## 2e. Working agreement: zips are named by work, not number
+
+The owner no longer carries checkpoint numbers, and two chats once shipped the same number. Name every zip `Intellica_<lane>_<work>_overlay.zip`, every patch script `tools/patch-<lane>-<work>.mjs`, and every `CHECKPOINTS.md` entry by the work and date; commit messages say the work. Do not ask the owner for a number. Shared files are patched with exact-match idempotent scripts and never replaced. Full rules, the install line and the item-writing rules: `docs/platform/WORKING-AGREEMENT.md`. This section overrides any older text in this file that says the owner states the next number.
+
 ## 2a. Reading course content without the key
 
 The key is only needed to ENCRYPT. Every course's plain text is already in the repo: `training-private/<course>/` (Level 1 foundations, Level 3 quality-decisions, Level 4 agentic-architecture, plus `cybersecurity-source.json` and `arc42-quiz.json`) and the Level 2 slide deck at `site/training/arc42/deck-*/slides.js`. A chat given the repo (or just `training-private/` and `site/training/catalog.json`) can read every lesson, quiz and rubric. Do this before writing any new level: read the neighbouring levels and the catalogue, list what they already teach, and avoid overlap (cross-level uniqueness check). Never ship `.course-key`.

@@ -541,7 +541,7 @@ function indexPage() {
       <div class="t-hero-copy">
         <p class="eyebrow">Intellica Training</p>
         <h1 id="ti-t" class="t-title-sm">Vibe coding gets you a demo. Architecture gets you a system.</h1>
-        <p class="lead">Three academies for people who build with AI, secure it and put it to work. Every course ends in a lab and a certificate you can verify. Your time is worth more than the fee, so <a href="/training/start/">two questions find your route</a>, including the courses to skip.</p>
+        <p class="lead">Four academies for people who build with AI, secure it, govern it and put it to work. Every course ends in a lab and a certificate you can verify. Your time is worth more than the fee, so <a href="/training/start/">two questions find your route</a>, including the courses to skip.</p>
       </div>
       ${courseTiles(catalog, data.workshops[0])}
     </section>
@@ -611,7 +611,7 @@ ${certificateBlock(catalog, 7)}
     </section>`;
   return page({
     title: 'Training | Intellica',
-    description: `Hands-on training from Intellica: three academies: software architecture, cyber security for the AI age, and AI for business. Next workshop: ${data.workshops[0].title}, ${data.workshops[0].dateLong}.`,
+    description: `Hands-on training from Intellica: four academies: software architecture, cyber security for the AI age, AI governance, and AI for business. Next workshop: ${data.workshops[0].title}, ${data.workshops[0].dateLong}.`,
     canonicalPath: '/training/',
     ld: null,
     css: ['/training/catalog.css'],

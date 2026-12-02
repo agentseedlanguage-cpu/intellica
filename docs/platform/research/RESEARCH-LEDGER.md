@@ -251,3 +251,11 @@ Bastani PNAS full text; Kizilcec PNAS full text; Blume 2010; Kirkpatrick/Phillip
 | iSAQB CPSA-A 2026 rules reject an arc42-shaped submission, with AI constraints and an oral defence; OGEA-102 eight gradient scenarios, 90 minutes, 60%; OGEA-101 40 questions, 60 minutes; Open CA experience-based with peer review | Report sections 41, 42 and 49 (primary pages opened by the report author) | report; not re-opened here |
 | Cloudflare free-tier figures (static assets free, Pages 20,000 files and 25 MiB per file, R2 10 GB-month free) | Report sections 27 to 36 | report; quotas change, recheck before launch |
 | NOT VERIFIED: the simulator code and its tests; the report's reading of the iSAQB rules; the free-launch premise as an owner decision; the Level 1 cue figure |  | open |
+
+## 20. Multiple-choice item writing, applied to Level 4 (2026-12-02)
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Item-writing guidelines (Haladyna, Downing and Rodriguez 2002): options of similar length, plausible distractors, no all or none of the above, one idea per item | Haladyna et al. 2002 as summarised in the CMU and Penn State guides (search results seen 2026-12-02; the full papers were not opened in this session) | summary level |
+| Correct option clearly longest: Level 4 92% before, 27% after the rewrite; positions 0/46/2/0 before, 12/12/12/12 after | `node tools/lint-quiz.mjs` on the repo before and after | verified here |
+| NOT VERIFIED: that the rewritten items discriminate between learners (needs response data from a pilot); the iSAQB CPSA-A examination rules and exam-task examples were found by search but not opened, so the report's reading of them is still unchecked |  | open |

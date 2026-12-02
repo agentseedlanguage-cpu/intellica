@@ -34,3 +34,4 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Registry and completeness check; Level 2 source comparison (B1, B2) | A1 lint; owner confirms Level 2 authoring source | Specified |
 | Integrate report author's simulators and Level 3 lab pages (D0) | The package and its checkpoint number from the owner | Waiting |
 | Lab standard, lunchtime-spike pack, server verification, other levels (C1 onward, D1 to D3, E1 to E2, F1 to F4) | D0, owner decision D16 | Specified |
+| Architecture Academy question repair Level 4 done (arch, 2026-12-02); next Level 5 | none | Level 4 built; Level 5 next |

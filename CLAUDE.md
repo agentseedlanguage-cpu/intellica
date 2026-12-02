@@ -1,6 +1,6 @@
 # CLAUDE.md: state transfer for any new chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 60 (2026-11-30). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 62 (2026-12-01). If it disagrees with the code, the code wins; fix this file in the same change.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
 
@@ -42,7 +42,7 @@ Pathway (cp48): `/training/my-pathway/` (rules `site/training/my-pathway/pathway
 
 Exam practice (cp55): `/training/architecture-academy/exam-practice/` from `tools/arch-academy/exam-practice.mjs`. The iSAQB advanced exam is a written assignment plus oral defence, not multiple choice. Audit and ranked backlog: `docs/CP55-PEDAGOGY-AUDIT.md`; format facts: `docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md`.
 
-Pending work, in order: (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Levels 5 and 6 are built (cp47, cp54); next: the Level 6 portfolio and oral defence design, outside review of Levels 4 to 6 (gaps G11 to G13); ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
+Pending work, in order: (0) cp62 Range plan, stage 2 first vertical slice (plan section 8); (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Levels 5 and 6 are built (cp47, cp54); next: the Level 6 portfolio and oral defence design, outside review of Levels 4 to 6 (gaps G11 to G13); ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
 
 ## 2b. Positioning and the finished-product rule (owner decisions of 2026-11-29; every chat must follow them)
 
@@ -54,6 +54,10 @@ Full text: `docs/platform/POSITIONING.md`. Differentiation plan (the Desk, share
 - **Ownership:** the platform chat owns shared templates (home, academy and level page templates, Find your path, pathway, Hall), the pricing page when it exists, the course engine and the launch gate. Each academy chat writes its own copy and lessons inside those templates. Subscriptions and the pricing page wait for accounts and server-held keys.
 - **Player standards for engine work** (from the competitor study, `COMPETITIVE-ANALYSIS.md` sections 4 and 7): one persistent next step; hints as a named ladder (orient, concept, method, scaffold, interpret, model solution), never opened automatically; never imply a lab is saved when only progress is; points only for checked answers and marked criteria; any AI help reads the learner's draft against the rubric and never holds the answer key.
 - **Checkpoint numbers:** chats have collided on numbers (cyber and platform both used 53). Before naming a zip, check the highest number the owner has reported, take the next one, and put it in the overlay notes. Install command format is in section 5.
+
+## 2c. Architecture Range plan (cp62, owner brief of 2026-12-01; every chat reads it)
+
+Full plan: `docs/platform/ARCHITECTURE-RANGE-PLAN.md`; per-chat actions and data shapes: `docs/platform/RANGE-KERNEL-BRIEF.md`. Short version: labs become executable. A learner writes a design as a model, the Range kernel (`tools/range/kernel.mjs`, v0.1.0, seeded and deterministic, tested by `node tools/range/test-kernel.mjs`) runs it under load, failure and change, hidden scenarios are the flags, the server re-runs a submission to confirm it, and a run receipt feeds the dossier. Three tiers of proof: executed, evidenced (calibrated rubric with weak, partial, strong samples), defended (viva). One kernel serves four ranges (Architecture, Cyber browser tier, AI for Business operations, AI Governance inspection). Exam rehearsal copies each external exam's format (iSAQB CPSA-F and CPSA-A written plus oral, TOGAF gradient scenarios, Open CA evidence board). Credit points for CPSA-A come only through iSAQB-accredited providers; we award none and claim none (decision D3). Open decisions D1 to D8 are in the plan section 8. Do not claim we beat any competitor until the pilot reports.
 
 ## 2a. Reading course content without the key
 

@@ -23,3 +23,10 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Leagues on the weekly points board (tiers from existing columns) | none | Next, platform |
 | Verified-score leaderboard, seasons, team boards, artefact gallery, handles and profiles | Accounts, admin | Idea (viability round) |
 | Waitlist for planned courses | Accounts or an email list | Offered |
+| Range kernel v0 (seeded simulator, judge, receipt, variants) | none | Built cp62 (`tools/range/`), not in `npm test` yet |
+| Range first vertical slice (one Level 3 lab end to end) | Kernel v0, platform engine panel, scenario pack | Next (ARCHITECTURE-RANGE-PLAN.md section 8, stage 2) |
+| Server re-run of a learner run and receipt in dossier | Kernel, `worker/cert-api.js` route (decision D6), accounts for sync | Specified |
+| Calibration layer (weak, partial, strong samples; viva generator; recall to 5 above Level 3) | Academy chats | Specified (CP55 backlog 1 to 3) |
+| iSAQB provider accreditation inquiry (one module first) | Owner decision D3 | Offered |
+| Pilot of about ten learners, published | Slice built, owner decision D4 | Specified |
+| Other academies adopt the kernel | Stage 2 gate | Specified (RANGE-KERNEL-BRIEF.md) |

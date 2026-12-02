@@ -1,3 +1,16 @@
+# Checkpoint 62: Architecture Range plan (surpassing Hack The Box), range kernel v0, cross-academy brief
+
+**Install:** `unzip -o Intellica_cp62_overlay.zip && rm Intellica_cp62_overlay.zip && git add -A && git commit -m "cp62" && git push && npm run deploy -- home`. On top of cp61. No patch step. Docs and one new standalone tool folder only: no page, lesson, catalogue or worker file changes, so the deploy republishes the same site.
+
+Platform-level chat, from the owner's brief of 2026-12-01: use the cyber report's learnings across the whole system, starting with the Architecture Academy, to surpass Hack The Box and the other leaders. Two objectives: (1) labs, interactive content and exams that let anyone learn by doing the practitioner's work; (2) Levels 3 and 6 that prepare for practitioner and master accreditation and exams.
+
+- **`docs/platform/ARCHITECTURE-RANGE-PLAN.md`:** HTB teardown from its own pages; repo gap table; the Architecture Range (executable design, deterministic simulator, hidden scenarios, server re-run, run receipts); seven lab families and the Range by level; learning-science upgrades with evidence and limits; exam alignment (iSAQB CPSA-F and CPSA-A, TOGAF, Open CA, SEI, AWS) with the iSAQB advanced-module credit-point table and the accreditation lever; how the cyber patterns and one kernel serve all four academies; decisions D1 to D8; build order by gate.
+- **`docs/platform/RANGE-KERNEL-BRIEF.md`:** what each chat does next and the kernel's data shapes.
+- **`tools/range/kernel.mjs`, `tools/range/test-kernel.mjs`:** seeded one-second-tick simulator, scenario judge, per-learner variants, receipt. `node tools/range/test-kernel.mjs` passes. Not yet in the `package.json` test script (shared file; platform chat adds it).
+- **Shared files touched (merged, other chats' lines kept):** `CLAUDE.md` (section 2c and the pending list), `CHECKPOINTS.md`, `docs/platform/ROADMAP.md` (rows), `docs/platform/DEVLOG.md`, `research/RESEARCH-LEDGER.md` (section 18).
+- **Not done, by design:** no lab, lesson or player change; the Range panel, server re-run route, scenario packs and pilot are the next steps in the plan's section 8. IASA CITA, SEI ATAM Evaluator and iSAQB provider requirements were not verified.
+- **Tests:** `node tools/range/test-kernel.mjs` passes. The full `npm test` and `npm run check` were not run in this chat (no repo key or Node toolchain set up); no existing file read by them was changed except the shared docs above.
+
 # Checkpoint 61: share image and link preview for the Open Payments Reform Lab page
 
 **Install:** `unzip -o Intellica_cp61_overlay.zip && rm Intellica_cp61_overlay.zip && git add -A && git commit -m "cp61" && git push && npm run deploy -- home`. On top of cp60. No patch step.

@@ -26,7 +26,7 @@ for (const c of catalog.ladder.levels) {
 for (const c of catalog.series.courses) {
   write(`training/${c.id}/index.html`, page({
     title: `${c.title} | Intellica Training`, description: c.lead, canonicalPath: c.path, ld: null, css: CSS,
-    body: coursePage(c, { catalog, levels: null, kindLabel: c.id === 'cybersecurity' ? 'Cyber Security Academy · Level 2' : c.id === 'ai-governance-foundations' ? 'AI Governance Academy · Level 1' : 'The agentic era' }),
+    body: coursePage(c, { catalog, levels: null, kindLabel: c.academy === 'cybersecurity' ? `Cyber Security Academy · Level ${c.level}` : c.id === 'ai-governance-foundations' ? 'AI Governance Academy · Level 1' : 'The agentic era' }),
   }));
 }
 
@@ -55,7 +55,7 @@ const PATHWAYS = [
   { slug: '', academy: { id: 'architecture', name: 'Software Architecture Academy', home: '/training/architecture-academy/', credential: 'Architecture' },
     levels: levels.map((l) => ({ n: l.n, id: l.id, title: l.title, short: l.short, path: l.path, capstone: archCapstone[l.n] || '' })) },
   { slug: 'cyber-security/', academy: { id: 'cybersecurity', name: 'Cyber Security Academy', home: '/training/cybersecurity/academy/', credential: 'Cyber Security' },
-    levels: cyberLevels.map((l) => ({ n: l.n, id: l.n === 2 ? 'cybersecurity' : null, title: l.title, short: l.short, path: `/training/cybersecurity/academy/${l.id}/`, capstone: l.capstone || '' })) },
+    levels: cyberLevels.map((l) => ({ n: l.n, id: ((cc) => (cc ? cc.id : null))(catalog.series.courses.find((x) => x.academy === 'cybersecurity' && x.level === l.n)), title: l.title, short: l.short, path: `/training/cybersecurity/academy/${l.id}/`, capstone: l.capstone || '' })) },
   { slug: 'ai-governance/', academy: { id: 'aigovernance', name: 'AI Governance Academy', home: '/training/ai-governance-academy/', credential: 'AI Governance' },
     levels: aigovLevels.map((l) => ({ n: l.n, id: l.course, title: l.title, short: l.short, path: `/training/ai-governance-academy/${l.id}/`, capstone: l.capstone || '' })) },
   { slug: 'ai-for-business/', academy: { id: 'aibusiness', name: 'AI for Business Academy', home: '/training/ai-business-academy/', credential: 'AI for Business' },
@@ -99,7 +99,7 @@ const startOpen = (c) => Boolean(c.live || (c.course && c.course.enabled));
 const startCourses = [
   ...levels.map((l) => ({ id: l.id, academy: 'architecture', n: l.n, title: l.title, path: l.path, open: startOpen(l), lessons: l.modules ? lessonCount(l) : 0,
     needs: l.needs || '', outcomes: (l.outcomes || arc.able || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
-  ...catalog.series.courses.map((c) => ({ id: c.id, academy: c.id === 'cybersecurity' ? 'cybersecurity' : c.id === 'ai-governance-foundations' ? 'aigovernance' : 'aibusiness', n: c.id === 'cybersecurity' ? 2 : c.id === 'ai-governance-foundations' ? 1 : aibiz.courses.indexOf(c.id) + 1,
+  ...catalog.series.courses.map((c) => ({ id: c.id, academy: c.academy === 'cybersecurity' ? 'cybersecurity' : c.id === 'ai-governance-foundations' ? 'aigovernance' : 'aibusiness', n: c.academy === 'cybersecurity' ? c.level : c.id === 'ai-governance-foundations' ? 1 : aibiz.courses.indexOf(c.id) + 1,
     title: c.title, path: c.path, open: startOpen(c), lessons: c.modules ? lessonCount(c) : 0, needs: c.needs || '', outcomes: (c.outcomes || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
 ];
 write('training/start/start.json', JSON.stringify({ courses: startCourses }));

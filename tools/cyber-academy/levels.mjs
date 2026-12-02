@@ -40,7 +40,7 @@ export const LEVELS = [
     tagline: 'The disciplined baseline: security principles, how agents are built, and the first threat model you can defend.',
     audience: 'Career changers, junior security practitioners, developers moving into security, and technical managers who need a baseline they can reason from.',
     prereq: 'None. An entry diagnostic decides whether a short networking, operating-systems or programming bridge comes first.',
-    status: { key: 'partial', label: 'Core lessons live; bridge and assessment in design' },
+    status: { key: 'partial', label: 'Level 1 course available; academy assessment in development' },
     core: [1, 2, 3, 4], planned: ['P9', 'P11'],
     modules: [
       ['Cyber Security principles for agentic systems', 'Apply CIA, safety, trust boundaries, assets, threat, vulnerability and risk; explain defence in depth and shared responsibility.', 'Asset inventory and security boundary map'],

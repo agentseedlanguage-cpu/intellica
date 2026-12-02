@@ -497,6 +497,7 @@ function openNow() {
   const lv = catalog.ladder.levels;
   const lessons = (c) => c.modules.reduce((n, m) => n + m.lessons.length, 0);
   const cyber = catalog.series.courses.find((c) => c.id === 'cybersecurity');
+  const cyber1 = catalog.series.courses.find((c) => c.id === 'cyber-foundations');
   const arcLessons = arc.course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const items = [
     { tag: 'Software Architecture \u00b7 Level 1', title: lv[0].title, path: lv[0].path, price: lv[0].course.price.label, facts: [`${lessons(lv[0])} lessons`, `${lv[0].lab.steps.length}-step lab`, '5 mock exams'], lead: 'Describe, design and test software architecture, with exam-style practice if you want it.', free: lv[0].course.free.length },
@@ -505,6 +506,7 @@ function openNow() {
     { tag: 'Software Architecture \u00b7 Level 4', title: lv[2].title, path: lv[2].path, price: lv[2].course.price.label, facts: [`${lessons(lv[2])} lessons`, `${lv[2].lab.steps.length}-step lab`, 'Rules and tool contract checkers'], lead: 'Design systems where AI agents do real work: tools, memory, limits, evaluation and human approval.', free: lv[2].course.free.length, course: true },
     { tag: 'Software Architecture \u00b7 Level 5', title: lv[3].title, path: lv[3].path, price: lv[3].course.price.label, facts: [`${lessons(lv[3])} lessons`, `${lv[3].lab.steps.length}-step lab`, 'Decision log and risk checkers'], lead: 'Keep architecture healthy across many teams and years: guardrails, migrations and dependencies you can leave.', free: lv[3].course.free.length, course: true },
     { tag: 'Software Architecture \u00b7 Level 6', title: lv[4].title, path: lv[4].path, price: lv[4].course.price.label, facts: [`${lessons(lv[4])} lessons`, `${lv[4].lab.steps.length}-step lab`, 'Decision memo and roadmap checkers'], lead: 'Lead architecture across an organisation: strategy, money, people, regulation and AI, ending in a strategy you defend.', free: lv[4].course.free.length, course: true },
+    { tag: 'Cyber Security for the AI Age \u00b7 Level 1', title: cyber1.title, path: cyber1.path, price: cyber1.course.price.label, facts: [`${lessons(cyber1)} lessons`, `${cyber1.lab.steps.length}-step lab`, 'Packet, permission and evidence tools'], lead: 'The baseline for securing AI agents: hosts, networks, cloud, identity, cryptography, vulnerabilities and your first full security review.', free: cyber1.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 2', title: cyber.title, path: cyber.path, price: cyber.course.price.label, facts: [`${lessons(cyber)} lessons`, `${cyber.lab.steps.length}-step lab`, 'Local reference lab kit'], lead: 'Secure agents that read untrusted content, use tools, keep memory and run code.', free: cyber.course.free.length },
   ];
   return `<section class="t-block" id="courses" aria-labelledby="open-t">

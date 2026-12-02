@@ -33,8 +33,8 @@ export function catalogSections(catalog, arc, startN) {
   const sr = catalog.series;
   const cyberAcademy = catalog.academies.find((a) => a.id === 'cybersecurity');
   const biz = catalog.academies.find((a) => a.id === 'aibusiness');
-  const cyberCourse = sr.courses.find((c) => c.id === 'cybersecurity');
-  const cyberLevels = CYBER_LEVELS.map((l) => l.n === 2 ? { ...cyberCourse, n: 2, title: l.title, lead: l.tagline } : { n: l.n, title: l.title, lead: l.tagline, path: `${cyberAcademy.path}${l.id}/`, cta: 'See the level' });
+  const cyberCourseFor = (n) => sr.courses.find((c) => c.academy === 'cybersecurity' && c.level === n);
+  const cyberLevels = CYBER_LEVELS.map((l) => cyberCourseFor(l.n) ? { ...cyberCourseFor(l.n), n: l.n, title: l.title, lead: l.tagline } : { n: l.n, title: l.title, lead: l.tagline, path: `${cyberAcademy.path}${l.id}/`, cta: 'See the level' });
   const bizCourses = biz.courses.map((id) => sr.courses.find((c) => c.id === id));
   const nLive = (arr) => arr.filter(isOpen).length;
   const track = (id, title, lead, items, tag, more, planned) => `
@@ -116,8 +116,8 @@ export function coursePage(c, { catalog, levels, kindLabel, series }) {
   const interest = wa(`Hello, I would like to hear when "${c.title}" opens.`);
   const nav = levels
     ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/">Architecture Academy</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/level-${c.n}/">Level ${c.n}</a></p>`
-    : c.id === 'cybersecurity'
-      ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/">Cyber Security Academy</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/level-2/">Level 2</a></p>`
+    : c.academy === 'cybersecurity'
+      ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/">Cyber Security Academy</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/level-${c.level}/">Level ${c.level}</a></p>`
       : c.id === 'ai-governance-foundations'
         ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/ai-governance-academy/">AI Governance Academy</a><span aria-hidden="true"> / </span><a href="/training/ai-governance-academy/level-1/">Level 1</a></p>`
       : `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/ai-business-academy/">AI for Business Academy</a><span aria-hidden="true"> / </span>${esc(c.short)}</p>`;
@@ -217,7 +217,7 @@ export function courseTiles(catalog, arc) {
       <div class="tiles">${tiles.join('')}</div>
       <a class="btn btn-primary tile-cta" href="${href}">${esc(cta)}</a></section>`;
   const architecture = architectureLevels.map((l) => tile(l.path, `L${l.n}`, l.short, ''));
-  const cyber = CYBER_LEVELS.map((l) => tile(l.n === 2 ? '/training/cybersecurity/' : `${cyberAcademy.path}${l.id}/`, `L${l.n}`, l.short === 'Understand' || l.n !== 2 ? l.short : 'Application Cyber Security', ''));
+  const cyber = CYBER_LEVELS.map((l) => tile(((cc) => (cc ? cc.path : `${cyberAcademy.path}${l.id}/`))(catalog.series.courses.find((x) => x.academy === 'cybersecurity' && x.level === l.n)), `L${l.n}`, l.short === 'Understand' || l.n !== 2 ? l.short : 'Application Cyber Security', ''));
   const aigov = AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${govPath}${l.id}/`, `L${l.n}`, l.short, ''));
   const bizTiles = biz.courses.map((id) => { const c = catalog.series.courses.find((x) => x.id === id); return tile(c.path, '', c.short); });
   return `<nav class="hero-tiles" aria-label="The four academies">

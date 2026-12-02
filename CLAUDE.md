@@ -124,6 +124,7 @@ Safe to edit freely inside one academy: its own `training-private/<course>/`, it
 
 ## 7. Where things are
 
+- Cyber Security Academy level courses (cp62 on): `tools/cyber-level-course.mjs` (generic, one `LEVELS` entry per level), `training-private/cyber-level-<n>/`, catalogue entries with `academy: 'cybersecurity'` and `level`. Plan: `docs/cyber-academy/BUILD-PLAN-V7.md`.
 - Course source: `training-private/<course>/` (compact lesson format). Engine: `tools/<course>-course.mjs`. Health check: `tools/<course>-health.js`. Practice tools: `tools/<course>-tools/`. Tests: `tools/test-<course>.mjs`.
 - Adding a new course touches: `build-course.mjs`, `pay-api.js` OFFERS, `cert-api.js` ISSUABLE, `code.mjs` COURSES and `test-code.mjs`, catalogue `course` block and `prices`, `package.json` test script, the academy's level data, kit nav if it needs a path. Copy `agent-course.mjs` as the newest example.
 - Generated and committed (do not hand-edit): ciphertext course directories, generated training/academy pages, sitemap, `site-manifest.json`, product kit copies under `products/*/`.

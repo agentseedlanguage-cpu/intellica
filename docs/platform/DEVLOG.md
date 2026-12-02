@@ -2,6 +2,7 @@
 
 Newest first. One line per unit of work; the last line says what is next.
 
+- 2026-12-02 cyber: Level 1 course (cyber-foundations) built and wired. NEXT: Level 2 (trim cybersecurity to 14 lessons), then Levels 3 to 6, then rewrite academy pages in finished wording.
 - 2026-12-02 arch: rewrote the 48 Level 4 quiz items (correct option clearly longest 92% to 27%, positions balanced), extended the quiz lint, added docs/platform/WORKING-AGREEMENT.md (zips named by work, not number). NEXT: Level 5 question repair.
 - 2026-12-02 cp64: read the owner master report v7, archived it, wrote the zip-by-zip Architecture Academy plan with a claim check against the repo; renumbered from cp63 after a collision with the AI governance chat. Docs only. NEXT: A1 Level 4 question repair; need the report author's simulator package and its checkpoint number; owner decision D16.
 - 2026-12-01 cp62: Architecture Range plan, kernel v0 (`tools/range/`, tested), kernel brief for all chats, ledger section 18. Docs only. NEXT: owner decisions D1 to D8; stage 2 vertical slice (one Level 3 lab); platform wires the kernel test and a Range panel.

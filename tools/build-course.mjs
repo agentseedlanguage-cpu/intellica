@@ -867,6 +867,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     COPY = cy.COPY;
     buildOne({ w: built.w, c: built.c, deck: built.deck, quiz: built.quiz, lab: built.lab, key: deriveKey(master, 'cybersecurity'), engine: (out) => cy.writeEngine(out, built.w, SITE), reading: built.reading });
   }
+  // Cyber Security Academy Level 1: built from training-private/cyber-level-1 (see tools/cyber-level-course.mjs)
+  const c1 = await import('./cyber-level-course.mjs');
+  const cf = await c1.loadLevel(SITE, 1);
+  if (cf) {
+    EXAMPLES = {};
+    COPY = c1.COPY;
+    buildOne({ w: cf.w, c: cf.c, deck: cf.deck, quiz: cf.quiz, lab: cf.lab, key: deriveKey(master, c1.ID), engine: (out) => c1.writeLevelEngine(out, cf.w, SITE, 1), reading: cf.reading });
+  }
   // Level 1, Software Architecture Foundations: built from training-private/foundations (see tools/foundations-course.mjs)
   const f1 = await import('./foundations-course.mjs');
   const fd = await f1.load(SITE);

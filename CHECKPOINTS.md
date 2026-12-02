@@ -1,3 +1,16 @@
+# Checkpoint: Level 1 course, Agentic Cyber Security Foundations (cyber, 2026-12-02)
+
+**Install:** `unzip -o Intellica_cyber_level1-course_overlay.zip && node tools/patch-cyber-level1-course.mjs && rm Intellica_cyber_level1-course_overlay.zip && git add -A && git commit -m "cyber: Level 1 course, Agentic Cyber Security Foundations" && git push && npm run deploy -- home`. Needs nothing beyond the repo at 2026-12-02 (works alongside the AI Governance wiring). The deploy creates generated files for the new course, so then `git add -A && git commit -m "cyber: Level 1 generated" && git push`.
+
+**Next step:** Level 2 (14 lessons: 8 live plus 6 new), trimming the 28-lesson `cybersecurity` course. Plan: `docs/cyber-academy/BUILD-PLAN-V7.md`. **Open questions:** price of Level 1 (set at US$199 / TT$1,399 by scaling the other levels); the academy pages still carry old wording and are rewritten in the last cyber checkpoint.
+
+- **New course, id \`cyber-foundations\`:** 12 lessons in four modules, 52 check questions, 12-step lab that builds one security dossier, six-item health check. Lessons 1, 2, 9 and 10 are live lessons 1 to 4 reused by reference; eight are new (hosts, networks, cloud, identity, cryptography, vulnerabilities, logs and evidence, foundation practical), each with five slides, field guide, worked case, lab with model solution, rubric and five questions.
+- **Three practice tools:** Packet trace detective, Permission matrix tester, Evidence hasher (browser SubtleCrypto). Synthetic data only.
+- **Engine:** \`tools/cyber-level-course.mjs\` is generic for the later level courses; \`tools/cyber-l1-health.js\`; source in \`training-private/cyber-level-1/\`; tests in \`tools/test-cyber-l1.mjs\`.
+- **Patch step (exact-match, idempotent):** catalogue entry plus \`academy\`/\`level\` fields, build-course, pay OFFERS, cert ISSUABLE (12/12/6/52), code COURSES, test-code, lint-quiz, package.json test script, shell nav, catalogue and tile pages, the Level 1 academy page button and status label, CLAUDE.md line, DEVLOG line.
+- **Not done (deliberate):** academy pages keep earlier wording, \`cybersecurity\` is still the 28-lesson course, \`browser-test.mjs\` has no Level 1 steps.
+- **Verified in a throwaway copy:** \`npm test\`, \`npm run sync\`, \`npm run check\`; browser smoke test of the three tools, the course pages and a free lesson.
+
 # Checkpoint: Level 4 question repair and the working agreement (arch, 2026-12-02)
 
 **Install:** `unzip -o Intellica_arch_level4-repair.zip && node tools/patch-arch-level4-question-repair.mjs && node tools/patch-platform-training-home-aigov-tile.mjs && rm Intellica_arch_level4-repair.zip && npm run training && git add -A && git commit -m "arch: Level 4 quiz repair, working agreement, AI Governance tile on Training home" && git push && npm run deploy -- home`. Needs nothing else installed (the plan-status edit is skipped with a warning if the Architecture plan docs are not there yet). The deploy re-encrypts Level 4 with the new questions; course, lesson and certificate IDs are unchanged.

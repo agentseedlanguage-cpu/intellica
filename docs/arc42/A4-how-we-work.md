@@ -1,10 +1,10 @@
 # Appendix D. How we work
 
-The process layer. Rules live in `CLAUDE.md`; naming and delivery are in `docs/platform/WORKING-AGREEMENT.md`; this file is the walk-through and the templates. If this file and the working agreement disagree on naming or delivery, the working agreement wins.
+The process layer. Rules live in `CLAUDE.md`; naming and delivery are in `docs/platform/WORKING-AGREEMENT.md`; this file is the walk-through and the templates. Naming: zip `Intellica_cpNN_<lane>_<work>_overlay.zip`, patch `tools/patch-<lane>-cpNN.mjs`, commit `cpNN <lane>: <work>`, checkpoint `# Checkpoint NN: <work> (<lane>, date)`. If this file and the working agreement disagree on naming or delivery, this file (the later amendment) wins.
 
 ## D.1 The people and chats
 
-- **Owner:** one maintainer. Commits, deploys, decides. Does not carry checkpoint numbers.
+- **Owner:** one maintainer. Commits, deploys, decides. States the next checkpoint number (cpNN) at the start of a message; the owner tracks chats by it. If none is given, take the highest number in `CHECKPOINTS.md` plus one and say so.
 - **Chats:** contributors with no memory between sessions. They cannot push. They work in a scratch copy of the repository and ship one usable zip per message.
 - **Lanes:** `platform` (engine, accounts, commerce, kernel, docs), `arch`, `cyber`, `aibiz`, `aigov`. A chat stays in its lane and asks the platform lane for engine changes (an engine change request in its checkpoint entry).
 
@@ -28,14 +28,14 @@ End:
 ## D.3 What a zip contains
 
 - Changed files only, paths from the repository root; no keys, no `dist/`, no `site/site-manifest.json`, no ciphertext.
-- A patch script `tools/patch-<lane>-<work>.mjs` for any shared file: exact-match, idempotent, all-or-nothing per file, tolerant of another zip's text (skip with a warning, do not fail).
-- A `CHECKPOINTS.md` entry titled `# Checkpoint: <work> (<lane>, YYYY-MM-DD)` with: install line, what it needs, next step and open questions at the top, then what changed, the state changes, what was verified and what was not.
+- A patch script `tools/patch-<lane>-cpNN.mjs` for any shared file: exact-match, idempotent, all-or-nothing per file, tolerant of another zip's text (skip with a warning, do not fail).
+- A `CHECKPOINTS.md` entry titled `# Checkpoint NN: <work> (<lane>, YYYY-MM-DD)` with: install line, what it needs, next step and open questions at the top, then what changed, the state changes, what was verified and what was not.
 - Docs-only zips say so, because the deploy republishes the same site.
 
 ## D.4 Owner install line
 
 ```
-unzip -o <zip> && node tools/patch-<lane>-<work>.mjs && rm <zip> && git add -A && git commit -m "<lane>: <work>" && git push && npm run deploy -- home
+unzip -o <zip> && node tools/patch-<lane>-cpNN.mjs && rm <zip> && git add -A && git commit -m "cpNN <lane>: <work>" && git push && npm run deploy -- home
 ```
 When the deploy creates generated files for a new course, a second commit and push follows. The owner's key is used only by the owner's deploy; chats build with a throwaway key.
 

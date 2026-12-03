@@ -79,7 +79,7 @@ Quality gate for every template (from the report and the kernel brief): positive
 
 Proposed targets (inference; the owner adjusts them): every lesson has one kata and one workbench step; each level adds machine templates at Level 1: 2, Level 2: 6, Level 3: 8, Level 4: 10, Level 5: 12, Level 6: 14, each playable at several seeds and difficulty settings. These are targets, never public claims.
 
-## 6. Prototype gate (first thing to build)
+## 6. Prototype gate (first thing to build; an engineering check, not an owner approval)
 
 One Linux guest boots in a browser tab served from a Pages deployment, from chunked images under 25 MiB, on a low-end laptop; a second guest on the same virtual network is reachable from the first; the page injects a per-learner seed at boot; a challenge token issued by a Worker verifies a derived answer; reload resets the machine; the whole thing leaves the free tier untouched. Measure boot time, memory, image size and whether a learner on a modest phone or Chromebook can finish the first win in ten minutes. If networking between guests or boot time fails, fall back to one guest plus kernel mocks, and record the result in `docs/arc42/11-risks-and-technical-debt.md`.
 

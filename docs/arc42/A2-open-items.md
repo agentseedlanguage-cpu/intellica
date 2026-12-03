@@ -15,9 +15,14 @@
 
 13. Accounts, email sign-in and admin page (ADR-020): owner decisions on Google sign-in, email DNS and privacy wording; see `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md` section 6.
 
-## Owner decisions open as of 2026-12-02
-1. Subscription terms: provider (Polar or another merchant of record), prices per academy, monthly or annual, trial, cancellation and grace, refund rule, and whether Trinidad and Tobago learners get card subscriptions or prepaid terms bought by bank deposit.
-2. Revenue trigger for hosted cohort live-fire (T5) and for any paid licence.
-3. Whether to approve the browser-machine prototype gate as the first build (CYBER-RANGE-PLAN section 6).
-4. Google sign-in yes or no; Resend and DNS; privacy wording (ACCOUNTS-AND-ADMIN-PLAN section 5).
+## Owner decisions of 2026-12-02 (none blocks the build; amend before launch)
+The owner decided to proceed with defaults and tie up loose ends before launch. Defaults are recorded in ADR-030.
+1. Subscription terms: defaults in ADR-030(a). Amend before launch.
+2. Revenue trigger for hosted live-fire (T5): default in ADR-030(c).
+3. Browser-machine prototype: an engineering gate the build runs first (CYBER-RANGE-PLAN section 6); no approval needed.
+4. Google sign-in: later. Email sign-in first; Resend and DNS; privacy wording (ACCOUNTS-AND-ADMIN-PLAN section 5).
 5. Level 4 and 5 live-fire demand: confirm after the pilot.
+6. Trinidad and Tobago learners get whatever checkout is available at the time (card through Polar, bank deposit for one-offs and prepaid terms); amend to suit.
+
+## Before launch (loose ends list)
+Confirm every ADR-030 figure; real Polar account and products; accounts and entitlement Worker live; outside reviews of Levels 4 to 6; accreditation inquiry decision (D3).

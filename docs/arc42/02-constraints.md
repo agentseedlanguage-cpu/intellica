@@ -18,7 +18,7 @@
 - Card payments, when live, go through a merchant of record; bank deposit stays for one-off purchases (ADR-022).
 
 ## Delivery rules (all chats)
-- Zips, patch scripts, commit messages and checkpoint entries are named by lane and work, never by number (`docs/platform/WORKING-AGREEMENT.md`).
+- Zips, patch scripts, commit messages and checkpoint entries carry the checkpoint number the owner gives, plus the lane and the work (`Intellica_cpNN_<lane>_<work>_overlay.zip`); the owner tracks chats by number (`docs/platform/WORKING-AGREEMENT.md`, as amended 2026-12-02).
 - Shared files are patched with exact-match idempotent scripts, never replaced.
 - Every chat message ends with a usable zip, tested where the toolchain allows.
 

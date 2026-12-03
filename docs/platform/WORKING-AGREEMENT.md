@@ -1,5 +1,7 @@
 # Working agreement: how every chat ships work
 
+> **Amendment (cp65, 2026-12-02):** the owner restored checkpoint numbers. Section 1 below no longer applies to naming. Use zip `Intellica_cpNN_<lane>_<work>_overlay.zip`, patch `tools/patch-<lane>-cpNN.mjs`, checkpoint title `# Checkpoint NN: <work> (<lane>, date)`, commit `cpNN <lane>: <work>`. The owner states the next number. See `CLAUDE.md` section 2e. Everything else here still applies.
+
 For every chat on this project (platform, Architecture, Cyber, AI for Business, AI Governance). Written 2026-12-02 after two chats shipped a "cp63" in the same week. Read with `CLAUDE.md` sections 2 and 5. This file wins on naming; the rest of `CLAUDE.md` still applies.
 
 ## 1. The owner does not carry numbers

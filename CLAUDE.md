@@ -1,6 +1,6 @@
 # CLAUDE.md: the constitution and index for every chat
 
-Read this first, then `docs/arc42/A4-how-we-work.md`. It lets a new chat work exactly as the owner and earlier chats do, without the whole repo being uploaded. Last updated: platform design-state update (2026-12-02). If it disagrees with the code, the code wins; fix this file in the same change. Detail lives in the documents it points to; this file holds the rules that must never be missed.
+Read this first, then `docs/arc42/A4-how-we-work.md`. It lets a new chat work exactly as the owner and earlier chats do, without the whole repo being uploaded. Last updated: cp65 (platform, 2026-12-02). If it disagrees with the code, the code wins; fix this file in the same change. Detail lives in the documents it points to; this file holds the rules that must never be missed.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. The owner works in plain language: spell out acronyms, keep replies short, end every message with a usable zip.
 
@@ -8,12 +8,13 @@ Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https:/
 
 Objectives O1 to O9 are in `docs/arc42/01-introduction-and-goals.md` section 1.4. In short: the best-quality academies for architecture, cyber security, AI governance and AI for business, built to completion, with executable labs, verified proof of skill, and one shared engine. Decisions in force (owner, 2026-12-02):
 1. **Engineering-sound over cheap, but zero running cost until launch.** Free means free to operate (Cloudflare free tier, static assets, learner-side compute). Nothing may add a recurring bill before launch.
-2. **All courses are paid; each academy has a subscription** that unlocks all its courses. Subscriptions need accounts and a Worker that releases the course key to active entitlements (ADR-021, ADR-022). Access codes cannot be recalled; do not sell subscriptions on codes. Card checkout (`worker/intl-pay.js`) serves buyers outside Trinidad and Tobago; T&T subscribers use prepaid terms by deposit unless the owner changes this.
+2. **All courses are paid; each academy has a subscription** that unlocks all its courses. Subscriptions need accounts and a Worker that releases the course key to active entitlements (ADR-021, ADR-022). Access codes cannot be recalled; do not sell subscriptions on codes. Working terms of record (ADR-030): US$29 a month or US$249 a year per academy, card checkout through Polar for every country, bank deposit for one-offs and prepaid terms; amend before launch, never let it block building.
 3. **No hosted lab fleet.** Real Linux machines run in the learner's browser (v86 WebAssembly emulator), with per-learner seeds, Worker-issued challenge tokens, and assessment by report, viva, seeded variants and server-checked derived answers. Hosted live-fire (tier T5) is revenue-gated (ADR-025). Plan: `docs/platform/CYBER-RANGE-PLAN.md`.
 4. **Match and surpass Hack The Box** on everything except community; community is built after launch. Parity matrix: Range plan section 3.
 5. **All work gets done.** Order is a sequence, never a cut. Range-first sequencing, nothing dropped.
 6. **One universe** (ADR-026): Asterion Group is the holding company; Doubles-to-Go and ClinicBook are business units. Case studies across academies use it.
-7. **Design state is communicated one way** (A3 register, vocabulary below). Every chat updates it.
+7. **Do not stop for small decisions.** Take the default recorded in ADR-030 or the nearest sensible one, record it, and keep building; loose ends are tied before launch (A2 "Before launch" list). The goal now is a professional, complete product to show testers and investors.
+8. **Design state is communicated one way** (A3 register, vocabulary below). Every chat updates it.
 
 Design-state vocabulary (use exactly): **Built live / Built not live / Specified / Planned / Decision needed.** Evidence labels in lessons: Illustrative, vendor, report, read (dated), inference, not re-read. Register of what is in each state: `docs/arc42/A3-design-state-register.md`.
 
@@ -25,7 +26,7 @@ Design-state vocabulary (use exactly): **Built live / Built not live / Specified
 - **Shared files are patched, never replaced** (exact-match, idempotent script). One exception: whole-file replacement of this file is allowed only through a guarded patch that checks the base hash.
 - **Quiz quality:** `node tools/lint-quiz.mjs` must pass (correct option longest in at most 35%). Level 1 and above follow the item-writing rules in the working agreement.
 - **Sequential work**, no parallel agent fan-outs, save to disk, verify in a throwaway copy.
-- **Naming by lane and work, never numbers** (section 2e).
+- **Naming: `cpNN` plus lane and work** (section 2e). The owner gives the number.
 
 ## 0b. Lanes and who owns what
 
@@ -84,9 +85,9 @@ Full text: `docs/platform/POSITIONING.md`. Differentiation plan (the Desk, share
 
 The Architecture Range plan (kernel, tiers of proof, D1 to D8) and the Architecture Academy implementation plan (D9 to D16) are in the documents listed in section 0c. The cyber Range plan (browser machines, HTB parity) supersedes the earlier cyber-browser-tier sketch. Do not edit `package.json`, `tools/build-course.mjs` or `training-private/quality-decisions/part1.mjs` for Architecture work until the current copies from the report author's package are in hand.
 
-## 2e. Working agreement: zips are named by work, not number
+## 2e. Working agreement: cpNN naming (restored 2026-12-02, cp65)
 
-The owner no longer carries checkpoint numbers, and two chats once shipped the same number. Name every zip `Intellica_<lane>_<work>_overlay.zip`, every patch script `tools/patch-<lane>-<work>.mjs`, and every `CHECKPOINTS.md` entry by the work and date; commit messages say the work. Do not ask the owner for a number. Shared files are patched with exact-match idempotent scripts and never replaced. Full rules, the install line and the item-writing rules: `docs/platform/WORKING-AGREEMENT.md`. This section overrides any older text in this file that says the owner states the next number.
+The owner tracks chats by checkpoint number and states the next one at the start of a message (the highest number in the repo is cp65 after this one, so the next is 66 unless told otherwise; if no number is given, take the highest in `CHECKPOINTS.md` plus one and say so). Every zip carries the number, the lane and the work: zip `Intellica_cpNN_<lane>_<work>_overlay.zip`; patch script `tools/patch-<lane>-cpNN.mjs`; `CHECKPOINTS.md` entry `# Checkpoint NN: <work> (<lane>, YYYY-MM-DD)`; commit `cpNN <lane>: <work>`; DEVLOG line `- YYYY-MM-DD cpNN <lane>: <work>. NEXT: ...`. Shared files are patched with exact-match idempotent scripts and never replaced. This amends and overrides the by-work-only rule in `docs/platform/WORKING-AGREEMENT.md`; the rest of that file (item-writing rules, every message ends with a usable zip) still applies.
 
 ## 2a. Reading course content without the key
 
@@ -120,11 +121,11 @@ Needs env: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and the course key.
 
 ## 5. How work is delivered (the owner commits and deploys; Claude cannot push)
 
-Deliver ONE overlay zip per message: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Name it `Intellica_<lane>_<work>_overlay.zip`. Install line (the first lines of each `CHECKPOINTS.md` entry repeat it, and the message states it):
+Deliver ONE overlay zip per message: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Name it `Intellica_cpNN_<lane>_<work>_overlay.zip`. Install line (the first lines of each `CHECKPOINTS.md` entry repeat it, and the message states it):
 
-    unzip -o <zip> && node tools/patch-<lane>-<work>.mjs && rm <zip> && git add -A && git commit -m "<lane>: <work>" && git push && npm run deploy -- home
+    unzip -o <zip> && node tools/patch-<lane>-cpNN.mjs && rm <zip> && git add -A && git commit -m "cpNN <lane>: <work>" && git push && npm run deploy -- home
 
-Leave out the `node` step when the zip has no patch script. When the deploy creates generated course files, add a second `git add -A && git commit -m "<lane>: <work> generated" && git push`. Docs-only zips say so. Claude commits only if asked; if it does, end messages with the attribution lines the session gives.
+Leave out the `node` step when the zip has no patch script. When the deploy creates generated course files, add a second `git add -A && git commit -m "cpNN <lane>: <work> generated" && git push`. Docs-only zips say so. Claude commits only if asked; if it does, end messages with the attribution lines the session gives.
 
 ## 6. Rules for parallel chats (one academy per chat)
 

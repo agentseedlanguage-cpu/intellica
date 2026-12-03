@@ -13,7 +13,7 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | Encrypted course engine, per-course keys | Built, live | `tools/build-course.mjs`, `*-course.mjs` | Registry and completeness check (specified) |
 | Access codes (perpetual, not recallable) | Built, live | `tools/code.mjs`, `worker/pay-api.js` | Stay for one-off purchases (ADR-022) |
 | Bank-deposit purchase, receipt reading, owner approval | Built, live | `worker/pay-api.js` | none |
-| Card checkout (Polar), buyers outside Trinidad and Tobago | Built, not live | `worker/intl-pay.js` | Polar account, products, secrets |
+| Card checkout (Polar); built for buyers outside Trinidad and Tobago, extended to all countries by ADR-030(b) | Built, not live | `worker/intl-pay.js` | Polar account, products, secrets |
 | Certificates, leaderboard, Hall of Achievement | Built, live | `worker/cert-api.js`, `board-api.js` | none |
 | Assessed tier and signed credential | Built, not live | `worker/vc.js`, `tools/vc-keygen.mjs` | Run key generation, deploy |
 | My pathway page and transcript (browser) | Built, live | `site/training/my-pathway/` | Signed transcript after accounts |
@@ -39,10 +39,10 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | Calibration samples and viva generator | Specified | ROADMAP | Academy chats |
 | Architecture Level 3 vertical slice | Specified | ARCHITECTURE-RANGE-PLAN section 8 | Slice build |
 | Pilot of about ten learners | Specified | ROADMAP | Slice; owner decision D4 |
-| Browser machine lab prototype (gate) | Specified | CYBER-RANGE-PLAN section 6 | Owner approval (A2 item 3) |
+| Browser machine lab prototype (gate) | Specified | CYBER-RANGE-PLAN section 6 | none (engineering gate, ADR-030(e)) |
 | Cyber katas, workbenches, machine templates, enterprise mocks | Specified | CYBER-RANGE-PLAN | Gate; kernel extensions |
 | Own-machine lab kit (T4) | Built (earlier lab kit) | `tools/cyber-tools/lab-kit.mjs` | Upgrade with challenge tokens |
-| Hosted cohort live-fire (T5) | Decision needed, revenue-gated | CYBER-RANGE-PLAN section 4 | Owner revenue trigger |
+| Hosted cohort live-fire (T5) | Planned, revenue-gated | CYBER-RANGE-PLAN section 4 | Revenue trigger in ADR-030(c) |
 | Fictional universe bible | Planned | ADR-026 | `docs/platform/UNIVERSE.md` |
 
 ## C.3 Architecture Academy (lane: arch)

@@ -1,12 +1,13 @@
-# Checkpoint: Design state docs and cyber Range plan (platform, 2026-12-02)
+# Checkpoint 65: Design state docs, defaults and cyber Range plan (platform, 2026-12-02)
 
-**Install:** `unzip -o Intellica_platform_design-state_overlay.zip && node tools/patch-platform-design-state.mjs && rm Intellica_platform_design-state_overlay.zip && git add -A && git commit -m "platform: design-state docs and cyber Range plan" && git push && npm run deploy -- home`. Docs only; the deploy republishes the same site. Needs the repository at the Level 1 cyber commit or later.
+**Install:** `unzip -o Intellica_cp65_platform_design-state_overlay.zip && node tools/patch-platform-cp65.mjs && rm Intellica_cp65_platform_design-state_overlay.zip && git add -A && git commit -m "cp65 platform: design-state docs, defaults, cyber Range plan" && git push && npm run deploy -- home`. Docs only; the deploy republishes the same site. Needs the repository at the Level 1 cyber commit or later.
 
-**Next step:** owner decisions in `docs/arc42/A2-open-items.md` (subscription terms, revenue trigger for hosted live-fire, approval of the browser-machine prototype gate, Google sign-in, card or prepaid terms for Trinidad and Tobago); then the Level 2 cyber course. **Open questions:** as A2.
+**Next step:** the browser-machine prototype (engineering gate), then the Level 2 cyber course. **Open questions:** none blocking; the loose-ends list for launch is in `docs/arc42/A2-open-items.md`. Working defaults (subscription prices from the Hack The Box and TryHackMe pages read 2026-12-02, Polar for all countries, T5 trigger) are ADR-030 and can be amended.
 
 - **arc42:** objectives O1 to O9, state vocabulary, constraints, ADR-021 to ADR-029, risks R-20 to R-28, runtime and deployment views for subscriptions and the Range, glossary, amendment log.
 - **New:** `A3-design-state-register.md`, `A4-how-we-work.md`, `docs/platform/CYBER-RANGE-PLAN.md`.
 - **CLAUDE.md** rewritten as constitution and index (guarded by a hash of the previous file; otherwise written as `CLAUDE.md.proposed`). Old deploy, commands and where-things-are sections kept; stale academy table and pending-work list replaced by pointers to A3 and the ROADMAP.
+- **Naming:** back to `cpNN` plus lane and work; the next number is 66. `docs/platform/WORKING-AGREEMENT.md` gets an amendment note at the top.
 - **Not verified:** no code changed; the machine-lab figures in the Range plan are read facts or inference as labelled there.
 
 # Checkpoint: Level 1 course, Agentic Cyber Security Foundations (cyber, 2026-12-02)

@@ -18,5 +18,5 @@
 - **One universe.** Asterion Group is the holding company; Doubles-to-Go and ClinicBook are business units. Existing lessons keep their cases; new Range and capstone content uses Asterion systems (ADR-026).
 - **Quiz quality.** `tools/lint-quiz.mjs` rules apply to every lane (WORKING-AGREEMENT section 7).
 - **Safe labs.** Synthetic data only; default-deny network in guests; no real exploit chains or malware in ordinary labs; the Range plan safety list applies.
-- **Naming and delivery.** By lane and work, never by number; patch shared files; one usable zip per message (WORKING-AGREEMENT).
+- **Naming and delivery.** `cpNN` number from the owner plus lane and work; patch shared files; one usable zip per message (WORKING-AGREEMENT).
 - **Communicating state.** The state vocabulary, the A3 register and the session protocol in A4 are how every chat and the owner see current and future design (ADR-029).

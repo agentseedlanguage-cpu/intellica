@@ -35,9 +35,9 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Integrate report author's simulators and Level 3 lab pages (D0) | The package and its checkpoint number from the owner | Waiting |
 | Lab standard, lunchtime-spike pack, server verification, other levels (C1 onward, D1 to D3, E1 to E2, F1 to F4) | D0, owner decision D16 | Specified |
 | Architecture Academy question repair Level 4 done (arch, 2026-12-02); next Level 5 | none | Level 4 built; Level 5 next |
-| Subscriptions per academy (accounts, entitlement Worker releases course key, prepaid terms for Trinidad and Tobago) | Accounts, ADR-021/022, owner terms | Specified (arc42 5.7, 6.8; open item 1) |
-| Browser machine lab prototype gate (v86, one chunked image, seed injection, challenge token) | Owner approval | Decision needed (CYBER-RANGE-PLAN.md section 6) |
+| Subscriptions per academy (accounts, entitlement Worker releases course key, prepaid terms for Trinidad and Tobago) | Accounts, ADR-021/022, ADR-030 terms | Specified (arc42 5.7, 6.8) |
+| Browser machine lab prototype gate (v86, one chunked image, seed injection, challenge token): an engineering check, built first | Kernel v0 | Next (CYBER-RANGE-PLAN.md section 6, ADR-030(e)) |
 | Cyber Range: lab families by level, machine catalogue, tiers T0 to T4 | Kernel v0, prototype gate | Specified (CYBER-RANGE-PLAN.md) |
-| Hosted cohort live-fire (tier T5) | Revenue trigger, owner decision | Planned, revenue-gated |
+| Hosted cohort live-fire (tier T5) | Revenue trigger in ADR-030(c) | Planned, revenue-gated |
 | Universe bible (Asterion Group, Doubles-to-Go, ClinicBook) in `docs/platform/UNIVERSE.md` | none | Specified (ADR-026), document to write |
 | Design-state register and process docs (arc42 A3, A4; CLAUDE.md constitution) | none | Built (platform, 2026-12-02) |

@@ -3,6 +3,9 @@
 ## 2026-12-02 (platform): design state and commercial model
 Owner answers on the Architecture Range plan recorded as ADR-021 to ADR-029: all courses paid with a subscription per academy; D7 resolved with learner-side machines; one universe; range-first sequencing with nothing cut; parity with Hack The Box except community; a single way to communicate design state. Added objectives (1.4), state vocabulary (1.5), layers (1.6), academies table (5.5), Range and entitlement blocks (5.6, 5.7), scenarios (6.6 to 6.9), the free-tier envelope (7.5), crosscutting rules, quality scenarios, risks R-20 to R-28, glossary terms, and appendices A3 (state register) and A4 (how we work). Companion: `docs/platform/CYBER-RANGE-PLAN.md`.
 
+## cp65 (2026-12-02, platform): defaults recorded, cpNN naming restored
+The owner asked that open items not block the build. ADR-030 records working defaults (subscription prices from the Hack The Box and TryHackMe pages, Polar for all countries, T5 trigger, Google sign-in later, prototype as an engineering gate). Naming returns to `cpNN` plus lane and work, with the owner supplying the number (this one is 65; 64 was already taken by the Architecture Academy implementation plan). Supersedes the by-work-only rule in the working agreement.
+
 ## cp43 (2026-11-27): architecture review and rewrite
 Why: the arc42 set was written early and still described subdomain-per-product, no backend, no build step and manual payment. The system grew by functional need into one static build, three D1-backed APIs and four course engines. The documents were replaced, not patched.
 

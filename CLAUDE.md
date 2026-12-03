@@ -1,35 +1,60 @@
-# CLAUDE.md: state transfer for any new chat
+# CLAUDE.md: the constitution and index for every chat
 
-Read this first. It lets a new chat start work without the whole repo being uploaded. Last updated: checkpoint 62 (2026-12-01). If it disagrees with the code, the code wins; fix this file in the same change.
+Read this first, then `docs/arc42/A4-how-we-work.md`. It lets a new chat work exactly as the owner and earlier chats do, without the whole repo being uploaded. Last updated: platform design-state update (2026-12-02). If it disagrees with the code, the code wins; fix this file in the same change. Detail lives in the documents it points to; this file holds the rules that must never be missed.
 
-Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. Owner works in plain language: spell out acronyms, keep replies short.
+Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. The owner works in plain language: spell out acronyms, keep replies short, end every message with a usable zip.
 
-## 1. What the system is
+## 0. Objectives and owner decisions in force
 
-One static website plus three small APIs, published as ONE Cloudflare Pages project (`intellica-web`) on the domain meeting-mind.com.
-- `site/` is the company home, training pages, academy pages, consulting, industries, `site/kit/` (shared shell: styles, scripts, version).
-- `products/<name>/site/` are product sites (verichain, vericrypt, sovereign-erp, omc, agentseed). They are copied into the one build under `/<name>/`. There are no subdomains.
-- `tools/assemble.mjs` builds `dist/` (git-ignored). `tools/manifest.mjs` writes `site-manifest.json` (a fingerprint of every served file). `/verify-site/` lets anyone check it.
-- `functions/api/{board,cert,pay}/[[route]].js` are thin wrappers over `worker/{board,cert,pay}-api.js`. They use Cloudflare D1 (`env.DB`), Workers AI (`env.AI`), `env.SECRETS`, `env.BOARD_PROOF`. Those bindings are set in the Cloudflare dashboard (not in the repo).
-- Paid courses are encrypted (AES-256-GCM) lesson files committed to git. The master key is NOT in the repo: `.course-key` (git-ignored) or env `COURSE_KEY`. Per-course keys are derived from it (`course:<id>`); the arc42 course uses the master key directly. Never ask the owner to paste the key.
-- Payment is bank deposit: buyer uploads a receipt, an AI vision model reads it, the owner approves on a review page, an access code is issued (`tools/code.mjs`). Phone alerts via ntfy.
+Objectives O1 to O9 are in `docs/arc42/01-introduction-and-goals.md` section 1.4. In short: the best-quality academies for architecture, cyber security, AI governance and AI for business, built to completion, with executable labs, verified proof of skill, and one shared engine. Decisions in force (owner, 2026-12-02):
+1. **Engineering-sound over cheap, but zero running cost until launch.** Free means free to operate (Cloudflare free tier, static assets, learner-side compute). Nothing may add a recurring bill before launch.
+2. **All courses are paid; each academy has a subscription** that unlocks all its courses. Subscriptions need accounts and a Worker that releases the course key to active entitlements (ADR-021, ADR-022). Access codes cannot be recalled; do not sell subscriptions on codes. Card checkout (`worker/intl-pay.js`) serves buyers outside Trinidad and Tobago; T&T subscribers use prepaid terms by deposit unless the owner changes this.
+3. **No hosted lab fleet.** Real Linux machines run in the learner's browser (v86 WebAssembly emulator), with per-learner seeds, Worker-issued challenge tokens, and assessment by report, viva, seeded variants and server-checked derived answers. Hosted live-fire (tier T5) is revenue-gated (ADR-025). Plan: `docs/platform/CYBER-RANGE-PLAN.md`.
+4. **Match and surpass Hack The Box** on everything except community; community is built after launch. Parity matrix: Range plan section 3.
+5. **All work gets done.** Order is a sequence, never a cut. Range-first sequencing, nothing dropped.
+6. **One universe** (ADR-026): Asterion Group is the holding company; Doubles-to-Go and ClinicBook are business units. Case studies across academies use it.
+7. **Design state is communicated one way** (A3 register, vocabulary below). Every chat updates it.
 
-## 2. Academies and courses (status at cp42/cp43)
+Design-state vocabulary (use exactly): **Built live / Built not live / Specified / Planned / Decision needed.** Evidence labels in lessons: Illustrative, vendor, report, read (dated), inference, not re-read. Register of what is in each state: `docs/arc42/A3-design-state-register.md`.
 
-| Area | State |
+## 0a. Absolute rules (never weaken)
+
+- **Finished-product rule:** public pages read as the finished product; see section 2b. Status goes in docs, never on a public page.
+- **Honesty:** no Intellica credential is issued; certificates are self-reported and checked against `ISSUABLE`; no accreditation, credit or affiliation is claimed; invented case figures are labelled Illustrative; never invent real names; never claim to beat a competitor without outcome data.
+- **Secrets:** never ask the owner for the course key, never commit keys, never ship `dist/`, `site-manifest.json` or ciphertext made with a temporary key.
+- **Shared files are patched, never replaced** (exact-match, idempotent script). One exception: whole-file replacement of this file is allowed only through a guarded patch that checks the base hash.
+- **Quiz quality:** `node tools/lint-quiz.mjs` must pass (correct option longest in at most 35%). Level 1 and above follow the item-writing rules in the working agreement.
+- **Sequential work**, no parallel agent fan-outs, save to disk, verify in a throwaway copy.
+- **Naming by lane and work, never numbers** (section 2e).
+
+## 0b. Lanes and who owns what
+
+`platform` (engine, accounts, commerce, Range kernel, docs, launch gate), `arch`, `cyber`, `aibiz`, `aigov`. A chat stays in its lane; engine change requests go in its checkpoint entry. Shared-file list: section 6.
+
+## 0c. Document map (what to read for what)
+
+| Need | Read |
 |---|---|
-| Architecture Academy (`tools/arch-academy/`, `build-arch-academy.mjs`) | All six levels are built as courses (cp54): 109 lessons. Platform foundations, beta, outside review and credential launch are later. |
-| Level 1 Foundations (`foundations-course.mjs`, `training-private/foundations/`) | Live. Question bank is 206 and there are 5 mock papers (cp44). The 82 added items (`bank-c1n.mjs`, `bank-c3n.mjs`, `bank-c4n.mjs`) were written by Claude in cp44 WITHOUT owner review; the owner reviews them while taking the course and reports problems. The owner's older 82 questions (`bank-c1x/c3x/c4x.mjs`) were never found and are replaced by these. Independent self-study. |
-| Level 2 Mastering arc42 | Live (arc42 course, master key used directly). |
-| Level 3 Quality, Decisions, Evaluation (`level-course.mjs`) | Live, 20 lessons, US$199. |
-| Level 4 Agentic AI Architecture (`agent-course.mjs`, `agent-health.js`, `agent-tools/`, `training-private/agentic-architecture/`) | Live first edition (cp42): 16 lessons, US$249 / TT$1,749. Independent self-study. No outside review yet (gap G11). Lessons 1 and 7 free. |
-| Level 5 Architecture Governance and Evolution (`governance-course.mjs`, `governance-health.js`, `governance-tools/`, `training-private/architecture-governance/`) | Live, grown to 16 lessons in cp54 (lessons 13 to 16: sustainability, reporting clocks, moving regulatory dates, assisted records), US$299 / TT$2,099. Independent self-study. No outside review yet (gap G12). Storage prefix `iwg-`. |
-| Level 6 Lead Architect Practice (`lead-course.mjs`, `lead-health.js`, `lead-tools/`, `training-private/lead-architect/`, course id `lead-architect`) | Built in cp54: 24 lessons in 6 modules (the longest course), US$399 / TT$2,799, lessons 1 and 13 free, six-check health (bets, roadmap, memos), memo and roadmap checkers, prefix `iwl-`, store `iwl-course-code`. Independent self-study. No outside review yet (gap G13). Part files `part1`-`part3` (8 lessons each). |
-| Cyber Academy (`cyber-course.mjs`, `tools/cyber-academy/`, `cyber-tools/`) | Live; Level 2 is 28 lessons, US$399. |
-| AI Governance Academy (`tools/aigov-academy/`, `build-aigov-academy.mjs`, `aigov-course.mjs`, `aigov-health.js`, `aigov-tools/`, `training-private/ai-governance-foundations/`, course id `ai-governance-foundations`, prefix `iag-`, pack `ai-governance-pack.md`) | Built in cp63 by the AI governance chat: academy hub, six level pages, pathways, sector overlays, crosswalk and source register; Level 1 course of 12 lessons, US$199 / TT$1,399, lessons 1 and 2 free, six-check health (inventory, obligations and controls registers), two checkers. Levels 2 to 6 are designed (90 lessons in all, curricula in `tools/aigov-academy/levels.mjs`); their courses come in later checkpoints. Inspection range v0.1 in `tools/aigov-range/` (seeded, deterministic, receipts; reuses `tools/range/kernel.mjs` rng and canonical JSON). Master spec: `docs/ai-governance-academy/MASTER-SPEC.md`. Not the same as Arch Level 5 `architecture-governance` (`iwg-`). Notes: `CHECKPOINTS-AIGOV.md`, `docs/ai-governance-academy/`. |
-| AI Business Academy, consulting, industries | Generated pages from `build-ai-business-academy.mjs`, `build-consulting.mjs`, `build-industries.mjs`. |
+| How we work, session protocol, templates | `docs/arc42/A4-how-we-work.md`, `docs/platform/WORKING-AGREEMENT.md` |
+| What is built, live, planned (current) | `docs/arc42/A3-design-state-register.md`, `docs/platform/ROADMAP.md` |
+| Objectives, constraints, ADRs, risks, glossary | `docs/arc42/` chapters 01 to 12; open owner decisions in `A2-open-items.md`; amendment log `13` |
+| Cyber Range and machines, HTB parity | `docs/platform/CYBER-RANGE-PLAN.md` |
+| Architecture Range and kernel | `docs/platform/ARCHITECTURE-RANGE-PLAN.md`, `RANGE-KERNEL-BRIEF.md` |
+| Cyber academy build | `docs/cyber-academy/BUILD-PLAN-V7.md` |
+| Architecture academy plan | `docs/architecture-academy/IMPLEMENTATION-PLAN.md` |
+| AI Governance academy | `docs/ai-governance-academy/MASTER-SPEC.md`, `CHECKPOINTS-AIGOV.md` |
+| Positioning, competitors, launch blockers | `docs/platform/POSITIONING.md`, `COMPETITIVE-ANALYSIS.md`, `LAUNCH-BLOCKERS.md` |
+| History | `CHECKPOINTS.md`, `docs/platform/DEVLOG.md` (newest first) |
 
-Cross-chat order (cp48/49): the platform chat owns `my-pathway`, certificates and payments; the cyber chat owns `cyber-*`; this chat owns the Architecture Academy. Level 6 uses the course id `lead-architect` (cp48 expectation met in cp54; in `ISSUABLE`, `OFFERS`, `COURSES`).
+## 0d. Session protocol (short form)
+
+Start: read this file, the lane plan, the A3 rows for your work, the newest CHECKPOINTS entries and the DEVLOG top; confirm the repo's newest commit against your base. Say in one sentence what you will do. End: one zip; update the A3 rows, the ROADMAP row, the DEVLOG line and a CHECKPOINTS entry (install line, needs, next step and open questions at the top); reply with what changed state, what was and was not tested, the install line, the next step, and any owner decisions needed. Full text: A4 section D.2.
+
+## 2. Academy state (summary; the register is authoritative)
+
+Five academies: Architecture (six levels built as courses, 109 lessons, Levels 4 to 6 still need question repair), Cyber Security (Level 1 `cyber-foundations` built; Level 2 is the existing 28-lesson `cybersecurity` course to be trimmed to 14 lessons; Levels 3 to 6 and the Range are next), AI Governance (Level 1 built, Levels 2 to 6 designed), AI for Business (pages generated, courses not enabled), and the shared platform. Per-course status, prices, lesson counts and wiring: `docs/arc42/A3-design-state-register.md` (section 5.5 of arc42 has the building blocks). Catalogue and prices: `site/training/catalog.json`.
+
+Cross-chat ownership: the platform chat owns `my-pathway`, certificates, payments, subscriptions, the Range kernel and the shared templates; each academy chat owns its own `tools/<academy>/`, course engines, `training-private/<course>/` and copy.
 
 Public-page rule (cp51): pages read as the finished academy. No progress or readiness language on public pages ("open now", "live today", "planned", "in development", "first edition", "not yet"). Keep status in this file, `CHECKPOINTS.md` and `docs/`.
 
@@ -43,7 +68,7 @@ Pathway (cp48): `/training/my-pathway/` (rules `site/training/my-pathway/pathway
 
 Exam practice (cp55): `/training/architecture-academy/exam-practice/` from `tools/arch-academy/exam-practice.mjs`. The iSAQB advanced exam is a written assignment plus oral defence, not multiple choice. Audit and ranked backlog: `docs/CP55-PEDAGOGY-AUDIT.md`; format facts: `docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md`.
 
-Pending work, in order: (0) cp62 Range plan, stage 2 first vertical slice (plan section 8); (1) fix Level 1 questions the owner flags; (2) Levels 1 to 3 improvements (`docs/CP41-RESEARCH-AND-BUILD-PLAN.md` section 4); (3) Levels 5 and 6 are built (cp47, cp54); next: the Level 6 portfolio and oral defence design, outside review of Levels 4 to 6 (gaps G11 to G13); ownership guard ADR-019, then ADR-018 and ADR-015; (4) marketing-eye audit of all training/academy sub pages; (5) outside review of Level 4; (6) the architecture improvements in `docs/arc42/11-risks-and-technical-debt.md` and `docs/arc42/09-architecture-decisions.md` (ADR-014 to ADR-019).
+Pending work is kept in `docs/platform/ROADMAP.md` and the A3 register, not here.
 
 ## 2b. Positioning and the finished-product rule (owner decisions of 2026-11-29; every chat must follow them)
 
@@ -54,17 +79,10 @@ Full text: `docs/platform/POSITIONING.md`. Differentiation plan (the Desk, share
 - **Finished-product rule (absolute):** nobody sees the site before it is finished, so every public page reads as the finished product. Never write "coming soon", "in development", "planned", "not yet", "first edition", "open now", "live today", "being built", "in design", "release information". `npm run launch-gate` fails on these and `docs/platform/LAUNCH-BLOCKERS.md` lists the pages (regenerate with `node tools/check-finished.mjs --write`). A hit means the content is missing: write the lesson or course, or remove the page and its links. Never swap in a synonym. Facts about other organisations go in `tools/finished-allow.json` with a reason. Status belongs in this file, `CHECKPOINTS.md` and `docs/platform/ROADMAP.md`, never on a public page. The gate does not block `npm run deploy` (the owner tests unfinished work); it must pass before any tester or buyer is contacted.
 - **Ownership:** the platform chat owns shared templates (home, academy and level page templates, Find your path, pathway, Hall), the pricing page when it exists, the course engine and the launch gate. Each academy chat writes its own copy and lessons inside those templates. Subscriptions and the pricing page wait for accounts and server-held keys.
 - **Player standards for engine work** (from the competitor study, `COMPETITIVE-ANALYSIS.md` sections 4 and 7): one persistent next step; hints as a named ladder (orient, concept, method, scaffold, interpret, model solution), never opened automatically; never imply a lab is saved when only progress is; points only for checked answers and marked criteria; any AI help reads the learner's draft against the rubric and never holds the answer key.
-- **Checkpoint numbers:** chats have collided on numbers (cyber and platform both used 53). Before naming a zip, check the highest number the owner has reported, take the next one, and put it in the overlay notes. Install command format is in section 5.
 
-## 2c. Architecture Range plan (cp62, owner brief of 2026-12-01; every chat reads it)
+## 2c. Range and academy plans
 
-Full plan: `docs/platform/ARCHITECTURE-RANGE-PLAN.md`; per-chat actions and data shapes: `docs/platform/RANGE-KERNEL-BRIEF.md`. Short version: labs become executable. A learner writes a design as a model, the Range kernel (`tools/range/kernel.mjs`, v0.1.0, seeded and deterministic, tested by `node tools/range/test-kernel.mjs`) runs it under load, failure and change, hidden scenarios are the flags, the server re-runs a submission to confirm it, and a run receipt feeds the dossier. Three tiers of proof: executed, evidenced (calibrated rubric with weak, partial, strong samples), defended (viva). One kernel serves four ranges (Architecture, Cyber browser tier, AI for Business operations, AI Governance inspection). Exam rehearsal copies each external exam's format (iSAQB CPSA-F and CPSA-A written plus oral, TOGAF gradient scenarios, Open CA evidence board). Credit points for CPSA-A come only through iSAQB-accredited providers; we award none and claim none (decision D3). Open decisions D1 to D8 are in the plan section 8. Do not claim we beat any competitor until the pilot reports.
-
-## 2d. Architecture Academy implementation plan (cp64)
-
-The owner's external master report is stored at `docs/architecture-academy/MASTER-REPORT-V7.html`; the zip-by-zip plan, claim check, ground rules and decisions D9 to D16 are in `docs/architecture-academy/IMPLEMENTATION-PLAN.md` (its status column is updated every checkpoint). Order: question repair for Levels 4, 5, 6 and 1 (A1 to A4; confirmed defect: the correct option is clearly longest in 92%, 92% and 94% of items), registry and Level 2 source check (B1, B2), integration of the report author's simulator package (D0, waiting for it), then the lab standard, the Level 3 lunchtime-spike pack, server verification and the other levels. Do not edit `package.json`, `tools/build-course.mjs` or `training-private/quality-decisions/part1.mjs` for this work until the current copies from the report author's package are in hand. Accreditation and credit points are a post-launch partner application, not a build driver.
-
-**Zip naming and numbers (added after two chats shipped a cp63).** Every zip file name carries its lane, for example `Intellica_cp64_arch_overlay.zip`, and the owner states the next number at the start of each message. A chat that edits shared files delivers an exact-match patch script (`tools/patch-<lane>-cpNN.mjs`, idempotent) and replaces no shared file.
+The Architecture Range plan (kernel, tiers of proof, D1 to D8) and the Architecture Academy implementation plan (D9 to D16) are in the documents listed in section 0c. The cyber Range plan (browser machines, HTB parity) supersedes the earlier cyber-browser-tier sketch. Do not edit `package.json`, `tools/build-course.mjs` or `training-private/quality-decisions/part1.mjs` for Architecture work until the current copies from the report author's package are in hand.
 
 ## 2e. Working agreement: zips are named by work, not number
 
@@ -73,7 +91,6 @@ The owner no longer carries checkpoint numbers, and two chats once shipped the s
 ## 2a. Reading course content without the key
 
 The key is only needed to ENCRYPT. Every course's plain text is already in the repo: `training-private/<course>/` (Level 1 foundations, Level 3 quality-decisions, Level 4 agentic-architecture, plus `cybersecurity-source.json` and `arc42-quiz.json`) and the Level 2 slide deck at `site/training/arc42/deck-*/slides.js`. A chat given the repo (or just `training-private/` and `site/training/catalog.json`) can read every lesson, quiz and rubric. Do this before writing any new level: read the neighbouring levels and the catalogue, list what they already teach, and avoid overlap (cross-level uniqueness check). Never ship `.course-key`.
-
 
 ## 3. Commands
 
@@ -103,17 +120,11 @@ Needs env: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and the course key.
 
 ## 5. How work is delivered (the owner commits and deploys; Claude cannot push)
 
-Deliver ONE overlay zip: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Always give the command in the owner's format:
+Deliver ONE overlay zip per message: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Name it `Intellica_<lane>_<work>_overlay.zip`. Install line (the first lines of each `CHECKPOINTS.md` entry repeat it, and the message states it):
 
-    unzip -o <zip> && rm <zip> && git add -A && git commit -m "cpNN" && git push && npm run deploy -- home
+    unzip -o <zip> && node tools/patch-<lane>-<work>.mjs && rm <zip> && git add -A && git commit -m "<lane>: <work>" && git push && npm run deploy -- home
 
-When the deploy creates generated course files, add a second `git add -A && git commit -m "cpNN generated" && git push`. Claude commits only if asked; if it does, end messages with the attribution lines the session gives.
-
-Install command for EVERY zip (the owner's format; the name and number change, nothing else). The first lines of each `CHECKPOINTS.md` entry repeat it, and a chat that hands over a zip also writes the exact command in its message:
-
-    unzip -o Intellica_cpNN_overlay.zip && rm Intellica_cpNN_overlay.zip && git add -A && git commit -m "cpNN" && git push && npm run deploy -- home
-
-Variants: a zip with a patch step runs it right after unzip (`unzip -o Intellica_cp49_cyber_overlay.zip && node tools/patch-cyber-cp49.mjs && rm Intellica_cp49_cyber_overlay.zip && git add -A && git commit -m "cp49" && git push && npm run deploy -- home`); a fix zip uses its own name (`Intellica_cp47b_fix.zip`, message "cp47b"). Install zips in number order. After a deploy that creates generated files, `git add -A && git commit -m "cpNN generated" && git push`.
+Leave out the `node` step when the zip has no patch script. When the deploy creates generated course files, add a second `git add -A && git commit -m "<lane>: <work> generated" && git push`. Docs-only zips say so. Claude commits only if asked; if it does, end messages with the attribution lines the session gives.
 
 ## 6. Rules for parallel chats (one academy per chat)
 

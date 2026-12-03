@@ -1,0 +1,90 @@
+# Appendix C. Design state register
+
+The single list of every element of the system, its state and what moves it on. Vocabulary: arc42 section 1.5. Updated in every zip that changes an element; each zip's `CHECKPOINTS.md` entry names the rows it changed. Nothing is ever deleted from this register; an element that is dropped by the owner is marked "Dropped (owner, date)".
+
+First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/training/catalog.json`, the Architecture master report v7 and the cyber v7 report. Where a row says "report", it comes from a report and has not been re-verified. "Built, live" means built, tested and on the main branch as of the repository state above; whether the owner has deployed it is the owner's to confirm.
+
+## C.1 Platform and commerce (lane: platform)
+
+| Element | State | Where | Next or gate |
+|---|---|---|---|
+| Static site build, fingerprint, `/verify-site/` | Built, live | `tools/build-*.mjs`, `site/` | none |
+| One deploy path to the main domain | Built, live | `npm run deploy -- home` | none |
+| Encrypted course engine, per-course keys | Built, live | `tools/build-course.mjs`, `*-course.mjs` | Registry and completeness check (specified) |
+| Access codes (perpetual, not recallable) | Built, live | `tools/code.mjs`, `worker/pay-api.js` | Stay for one-off purchases (ADR-022) |
+| Bank-deposit purchase, receipt reading, owner approval | Built, live | `worker/pay-api.js` | none |
+| Card checkout (Polar), buyers outside Trinidad and Tobago | Built, not live | `worker/intl-pay.js` | Polar account, products, secrets |
+| Certificates, leaderboard, Hall of Achievement | Built, live | `worker/cert-api.js`, `board-api.js` | none |
+| Assessed tier and signed credential | Built, not live | `worker/vc.js`, `tools/vc-keygen.mjs` | Run key generation, deploy |
+| My pathway page and transcript (browser) | Built, live | `site/training/my-pathway/` | Signed transcript after accounts |
+| Find your path, launch gate | Built, live | `site/training/start/`, `npm run launch-gate` | none |
+| Accounts, sign-in, enrolments, progress sync | Specified | `docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md` | Owner decisions A2 item 4; lessons finished |
+| Admin page and usage counters | Specified | same | Accounts |
+| Subscriptions per academy and revocable entitlement | Specified | ADR-021, ADR-022 | Accounts; owner decision A2 item 1 |
+| Ownership guard (`OWNERS.json`) | Specified | ADR-019 | Platform |
+| Registry-driven catalogue (one source for prices and offers) | Specified | ADR-018 | Platform |
+| Player upgrades: next step, hint ladder, reset, streak rule, skill map | Specified | `COMPETITIVE-ANALYSIS.md` G1 to G7 | Engine change request |
+| Leagues on the weekly board | Planned | ROADMAP | Platform |
+| Team and cohort features | Specified | COMPETITIVE-ANALYSIS G8 | Accounts |
+| Team boards, handles, profiles, seasons (community) | Planned, after launch | ROADMAP | Launch |
+| Waitlist for planned courses | Decision needed | ROADMAP | Accounts or an email list |
+
+## C.2 Range (lanes: platform owns kernel and panel; academies own scenario packs)
+
+| Element | State | Where | Next or gate |
+|---|---|---|---|
+| Range kernel v0 (seed, judge, receipt, variants) | Built, live as a tool, not in `npm test` | `tools/range/` | Add to tests; browser build check; text model form |
+| Engine Range panel in the player | Specified | RANGE-KERNEL-BRIEF | Engine change request |
+| Server re-run of receipts | Specified | ADR-024, `worker/cert-api.js` | Kernel in tests; accounts for sync |
+| Calibration samples and viva generator | Specified | ROADMAP | Academy chats |
+| Architecture Level 3 vertical slice | Specified | ARCHITECTURE-RANGE-PLAN section 8 | Slice build |
+| Pilot of about ten learners | Specified | ROADMAP | Slice; owner decision D4 |
+| Browser machine lab prototype (gate) | Specified | CYBER-RANGE-PLAN section 6 | Owner approval (A2 item 3) |
+| Cyber katas, workbenches, machine templates, enterprise mocks | Specified | CYBER-RANGE-PLAN | Gate; kernel extensions |
+| Own-machine lab kit (T4) | Built (earlier lab kit) | `tools/cyber-tools/lab-kit.mjs` | Upgrade with challenge tokens |
+| Hosted cohort live-fire (T5) | Decision needed, revenue-gated | CYBER-RANGE-PLAN section 4 | Owner revenue trigger |
+| Fictional universe bible | Planned | ADR-026 | `docs/platform/UNIVERSE.md` |
+
+## C.3 Architecture Academy (lane: arch)
+
+| Element | State | Next |
+|---|---|---|
+| Six level courses (L1 to L6) and the arc42 course | Built, live | Quiz repair: Level 4 done, Level 5 next (zips A1 to A4) |
+| Academy pages, pathways, exam practice, consulting blueprint | Built, live | none |
+| Range slice, lab standard, server verification | Specified | After the kernel is in tests |
+| iSAQB provider inquiry | Decision needed (D3) | Owner |
+
+## C.4 Cyber Security Academy (lane: cyber)
+
+| Element | State | Where | Next |
+|---|---|---|---|
+| Level 1 course `cyber-foundations` (12 lessons, 52 questions, dossier lab, three practice tools) | Built, live once deployed | `tools/cyber-level-course.mjs`, `training-private/cyber-level-1/` | Seed and receipt the tools |
+| Level 2 course `cybersecurity` (28 lessons today) | Built, live | `training-private/cybersecurity-source.json` | Trim to the 14-lesson Level 2; move lessons to their levels |
+| Levels 3 to 6 courses | Planned (report plan: 16, 18, 20, 22 lessons) | `docs/cyber-academy/BUILD-PLAN-V7.md` | One level per zip, each with a Range slice |
+| Academy pages (levels, pathways, standards, roadmap) | Built, live, with earlier wording | `site/training/cybersecurity/academy/` | Rewrite in finished wording in the last cyber zip |
+| Practice tools (packet, matrix, hash, trace, policy and others) | Built, live | `tools/cyber-tools/`, `tools/cyber-l1-tools/` | Seeded katas |
+| Exam mapping and launch gate for cyber | Planned | | Last cyber zip |
+| Cyber Range (T0 to T4) | Specified | CYBER-RANGE-PLAN | Prototype gate |
+
+## C.5 AI Governance Academy (lane: aigov)
+
+| Element | State | Next |
+|---|---|---|
+| Level 1 course `ai-governance-foundations` (12 lessons) | Built, live | Per the aigov plan |
+| Levels 2 to 6 (90 lessons in the plan) | Specified | Per the aigov plan |
+| Governance Range (`tools/aigov-range/`, an inspector so far) | Built (first piece) | Adopt the kernel |
+
+## C.6 AI for Business Academy (lane: aibiz)
+
+| Element | State | Next |
+|---|---|---|
+| Academy and six course pages | Built, live | none |
+| Course engines for the six courses | Planned | aibiz lane |
+
+## C.7 Documentation and process
+
+| Element | State |
+|---|---|
+| `CLAUDE.md`, working agreement, arc42, this register, A4 | Built (2026-12-02) |
+| `CHECKPOINTS.md`, `DEVLOG.md`, `ROADMAP.md` | Built, in use |
+| Source and research ledgers | Built, in use |

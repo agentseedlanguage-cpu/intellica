@@ -105,7 +105,7 @@ function familyMenu(site, family) {
 const TRAINING_STRIP = [
   { label: 'Training home', href: '/training/', own: [], exact: true },
   { label: 'Software Architecture', href: '/training/architecture-academy/', own: ['/training/architecture-academy/', '/training/software-architecture-foundations/', '/training/arc42/', '/training/quality-decisions/', '/training/agentic-architecture/', '/training/architecture-governance/', '/training/lead-architect/'] },
-  { label: 'Cyber Security for the AI Age', href: '/training/cybersecurity/academy/', own: ['/training/cybersecurity/'] },
+  { label: 'Cyber Security for the AI Age', href: '/training/cybersecurity/academy/', own: ['/training/cybersecurity/', '/training/cyber-foundations/'] },
   { label: 'AI Governance', href: '/training/ai-governance-academy/', own: ['/training/ai-governance-academy/', '/training/ai-governance-foundations/'] },
   { label: 'AI for Business', href: '/training/ai-business-academy/', own: ['/training/ai-business-academy/', '/training/ai-agents-business/', '/training/data-analytics/', '/training/software-development/', '/training/digital-marketing/', '/training/project-operations/', '/training/entrepreneurship/'] },
   { label: 'My courses', href: '/training/my-courses/', own: ['/training/my-courses/'] },

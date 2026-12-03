@@ -18,3 +18,16 @@ Reliability (a deploy never publishes a wrong or stale site) · Security (confid
 | Q-09 | Any page tries to load a third-party script | Blocked by CSP and caught by check | Met |
 | Q-10 | A learner enters a wrong access code | Lesson stays encrypted; clear message | Met |
 | Q-11 | Change to the shared engine text | Every dependent engine still builds; tests fail otherwise | Partly met (tests exist per course; patch strings unchecked, R-07) |
+
+## 10.3 Range, commerce and communication scenarios (added 2026-12-02)
+
+| ID | Scenario | Response measure | Today |
+|---|---|---|---|
+| Q-R1 | A learner opens a machine lab on a low-end laptop | First win inside ten minutes; reload resets; no server compute used | Specified; prototype gate |
+| Q-R2 | A learner copies a published walkthrough | Seeded variants and a viva make the copied answer fail or be exposed | Specified |
+| Q-R3 | A learner tampers with a machine flag on their device | The result is labelled practice; assessed results need report, viva and server-checked derived answers | Specified |
+| Q-R4 | The assessed receipt is re-run on the server | Same model and seed give the same verdicts or the receipt is rejected | Kernel built; route specified |
+| Q-C1 | A subscription lapses | Key release stops at period end; certificates stay verifiable | Specified |
+| Q-C2 | Free-tier usage nears a limit | Admin page warns at 70 percent; leave-the-free-tier triggers are written down | Specified |
+| Q-M1 | A new chat starts cold | It can state current state, owner decisions and next step after reading `CLAUDE.md`, the lane plan and the A3 rows (about ten minutes) | Specified (A4) |
+| Q-M2 | Two chats ship in the same week | No number clash, no lost shared-file edits | Met for naming (working agreement); ownership guard still proposed |

@@ -21,3 +21,17 @@
 
 ## Standards alignment (what "international standard" means here)
 Documented with arc42 and ADRs; viewpoints per ISO/IEC/IEEE 42010; quality model per ISO/IEC 25010; delivery practice per continuous-delivery principles (single build, verified release, fast rollback) and the twelve-factor idea of config in the environment (ADR-016). Gaps against that bar are R-01, R-02, R-03, R-08, R-10. No claim of formal certification is made.
+
+## Risks added 2026-12-02
+
+| ID | Risk or debt | Impact | Likelihood | Action |
+|---|---|---|---|---|
+| R-20 | In-browser machines are slow, memory-hungry and 32-bit only | Medium | High | Prototype gate; kernel-only alternative for every machine lab; labs say what they cannot show |
+| R-21 | A machine on the learner's device can be read or altered by the learner | Medium | High | Layered assessment; never claim a flag alone proves skill |
+| R-22 | Subscriptions cannot work with non-revocable access codes | High | Certain | ADR-022 design; accounts first |
+| R-23 | Card revenue is not live; subscription timing depends on accounts, provider choice and owner decisions | High | Medium | Keep bank deposit for one-offs; sequence accounts early |
+| R-24 | Image size and the 20,000-file Pages limit | Medium | Medium | Chunking, shared base images, R2 |
+| R-25 | Catalogue by generation produces shallow variants | Medium | Medium | Quality gate per template; pilot with real learners; calibration samples |
+| R-26 | Chats drift from the design because documents disagree | High | Medium | Layers and precedence (section 1.6), A3 register, session protocol |
+| R-27 | Cyber Level 1 labs are still self-marked | Medium | Certain today | Seed and receipt the three tools; calibration samples; viva |
+| R-28 | Fixed costs creep in (licences, hosted events) against the zero-cost rule | Medium | Medium | Revenue gate; owner decision for each |

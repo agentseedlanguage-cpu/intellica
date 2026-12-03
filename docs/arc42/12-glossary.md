@@ -22,3 +22,13 @@
 | PROOF | Value gating the leaderboard: sha256 of `board-v1:` + key. |
 | Sync | The generation chain run by `npm run sync`. |
 | Workers AI | Cloudflare's hosted model service; reads receipts. |
+| Kata | A short deterministic Range exercise (5 to 25 minutes) with a receipt. |
+| Workbench | A longer Range exercise with page tools, such as a detection rule against seeded logs. |
+| Machine lab | A lab where a real guest operating system runs in the learner's browser. |
+| Receipt | Model hash, seed, kernel version and verdicts of a Range run, re-checkable on the server. |
+| Viva | A short oral-style defence generated from the learner's own artefact. |
+| Entitlement | A record that a learner may open a course or an academy's courses for a period (subscription) or for good (purchase). |
+| Merchant of record | A payment provider that sells to the customer in its own name and handles sales tax, paying the seller out. |
+| Lane | A workstream owned by one chat: platform, arch, cyber, aibiz, aigov. |
+| Design state | One of Built live, Built not live, Specified, Planned, Decision needed (section 1.5). |
+| Asterion Group | The fictional holding company for all invented cases; Doubles-to-Go and ClinicBook are business units. |

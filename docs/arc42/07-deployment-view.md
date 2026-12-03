@@ -20,3 +20,17 @@ There is exactly one production target: `home` in `tools/deploy.config.json` = `
 
 ## 7.4 Not in code
 D1 schema, bindings, custom domain attachment and the API token are in the dashboard/owner machine with no infrastructure-as-code (risk R-02). A `wrangler.toml` plus migrations folder is proposed (ADR-017).
+
+## 7.5 Free-tier envelope (read 2026-12-02 unless marked)
+
+| Resource | Free allowance | Use here |
+|---|---|---|
+| Cloudflare Pages | 25 MiB per asset; 20,000 files per site | Machine images must be chunked under 25 MiB; watch the file count |
+| Cloudflare R2 | 10 GB-month storage; 1 million Class A and 10 million Class B operations a month; no egress fee | Overflow store for image chunks |
+| Cloudflare D1 and Workers | See ACCOUNTS-AND-ADMIN-PLAN section 3 for the budgets used (writes, reads, requests, emails; report, not re-read today) | Accounts, entitlements, receipts |
+| Polar | No monthly fee on the Starter plan; 5% + 50 cents a transaction (Early Member organisations created before 2026-05-27: 4% + 40 cents, plus 0.5% on subscriptions); +1.5% on international cards; payouts via Stripe: $2 a month active, 0.25% + $0.25 each, 0.25% to 1% conversion | Card checkout and subscriptions: a revenue-share cost, not a fixed one |
+
+The leave-the-free-tier triggers in ACCOUNTS-AND-ADMIN-PLAN section 3 item 8 remain.
+
+## 7.6 Where Range assets live
+Kernel and scenario packs ship in the static site. Machine images ship as chunked static assets with an immutable, versioned manifest (image digest, package versions, seeds, hashes). No lab asset is ever fetched from a third party at run time.

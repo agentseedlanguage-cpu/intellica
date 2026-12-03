@@ -1,3 +1,14 @@
+# Checkpoint: Design state docs and cyber Range plan (platform, 2026-12-02)
+
+**Install:** `unzip -o Intellica_platform_design-state_overlay.zip && node tools/patch-platform-design-state.mjs && rm Intellica_platform_design-state_overlay.zip && git add -A && git commit -m "platform: design-state docs and cyber Range plan" && git push && npm run deploy -- home`. Docs only; the deploy republishes the same site. Needs the repository at the Level 1 cyber commit or later.
+
+**Next step:** owner decisions in `docs/arc42/A2-open-items.md` (subscription terms, revenue trigger for hosted live-fire, approval of the browser-machine prototype gate, Google sign-in, card or prepaid terms for Trinidad and Tobago); then the Level 2 cyber course. **Open questions:** as A2.
+
+- **arc42:** objectives O1 to O9, state vocabulary, constraints, ADR-021 to ADR-029, risks R-20 to R-28, runtime and deployment views for subscriptions and the Range, glossary, amendment log.
+- **New:** `A3-design-state-register.md`, `A4-how-we-work.md`, `docs/platform/CYBER-RANGE-PLAN.md`.
+- **CLAUDE.md** rewritten as constitution and index (guarded by a hash of the previous file; otherwise written as `CLAUDE.md.proposed`). Old deploy, commands and where-things-are sections kept; stale academy table and pending-work list replaced by pointers to A3 and the ROADMAP.
+- **Not verified:** no code changed; the machine-lab figures in the Range plan are read facts or inference as labelled there.
+
 # Checkpoint: Level 1 course, Agentic Cyber Security Foundations (cyber, 2026-12-02)
 
 **Install:** `unzip -o Intellica_cyber_level1-course_overlay.zip && node tools/patch-cyber-level1-course.mjs && rm Intellica_cyber_level1-course_overlay.zip && git add -A && git commit -m "cyber: Level 1 course, Agentic Cyber Security Foundations" && git push && npm run deploy -- home`. Needs nothing beyond the repo at 2026-12-02 (works alongside the AI Governance wiring). The deploy creates generated files for the new course, so then `git add -A && git commit -m "cyber: Level 1 generated" && git push`.

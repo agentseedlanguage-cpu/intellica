@@ -51,3 +51,24 @@ Adding or changing a course touches these shared places. This is the main reason
 | `tools/arch-academy/*` or `cyber-academy/*` | Level status, evidence, counts |
 
 Proposed target (ADR-015, ADR-018): each course declares itself in one manifest file `courses/<id>/course.json` (price, certificate rules, paths, catalogue fragment, owner), and the shared files read a generated registry instead of being edited by hand.
+
+## 5.5 Academies and courses (read from `site/training/catalog.json`, 2026-12-02)
+
+| Academy | Courses (id, price list in US$) | State |
+|---|---|---|
+| Architecture | L1 software-architecture-foundations 149; L2 arc42 129; L3 quality-decisions 199; L4 agentic-architecture 249; L5 architecture-governance 299; L6 lead-architect 399; bundle 999 | Courses built and enabled; Range and quiz repair in progress (arch lane) |
+| Cyber Security | L1 cyber-foundations 199 (12 lessons); L2 cybersecurity 399 (28 lessons today, to be trimmed to the Level 2 set); L3 to L6 not built | L1 and L2 built; the rest planned behind the Range plan |
+| AI Governance | L1 ai-governance-foundations 199 (12 lessons); L2 to L6 designed | L1 built; the rest in the aigov lane |
+| AI for Business | ai-agents-business 249, data-analytics 199, software-development 299, digital-marketing 149, project-operations 199, entrepreneurship 149 | Academy and course pages built; course engines not yet enabled |
+
+## 5.6 Range and machines (specified; kernel v0 built)
+
+- **Range kernel** (`tools/range/kernel.mjs`, built, not yet in `npm test`): seeded deterministic simulator, judge, receipt, variants. Runs in a Web Worker in the browser and in Node on the server for re-runs.
+- **Katas and workbenches** (T0, T1): small kernel scenarios per lesson. The three Level 1 cyber practice tools are the first, not yet seeded.
+- **Machine lab** (T2, specified): browser emulator, chunked immutable images, virtual network between guests, per-learner seed injection, challenge tokens from a Worker.
+- **Enterprise mocks** (T3), **own-machine lab kit** (T4, `tools/cyber-tools/lab-kit.mjs` exists), **cohort live-fire** (T5, revenue-gated).
+See `docs/platform/CYBER-RANGE-PLAN.md` for tiers, parity matrix and the prototype gate.
+
+## 5.7 Entitlement (specified)
+
+Accounts (D1) record enrolments and subscription periods. A Worker releases a course's decryption key to a signed-in learner with an active entitlement; one-off purchases keep the access-code route and remain perpetual. Lessons stay static ciphertext (ADR-022).

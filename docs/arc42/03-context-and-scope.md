@@ -22,3 +22,14 @@
 
 ## 3.3 Scope boundary
 In scope: the repository and the one Pages project. Out of scope: Cloudflare account settings and DNS (they matter: see risk R-02), the owner's bank, the ntfy service.
+
+## 3.4 Context additions (2026-12-02)
+
+| Neighbour | Role | State |
+|---|---|---|
+| Polar (merchant of record) | Card checkout for buyers outside Trinidad and Tobago (built) and, per ADR-022, subscriptions; handles sales tax; paid out through Stripe Connect Express (Trinidad and Tobago is listed as a supported payout country, read 2026-12-02) | Checkout built, not live; subscriptions specified |
+| In-browser x86 emulator (v86, BSD-2-Clause) | Runs real Linux machines in the learner's tab for cyber labs; shipped as static files | Specified; prototype gate (ADR-025) |
+| Cloudflare R2 | Optional store for large machine-image chunks inside the free allowance | Planned |
+| Learner's device | Where machines run and where progress is the working copy | In use for progress; machines specified |
+
+Scope addition: Intellica does not run learner-facing servers for labs. Anything a learner attacks runs on their own device.

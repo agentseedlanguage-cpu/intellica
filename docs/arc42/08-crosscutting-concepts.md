@@ -11,3 +11,12 @@
 - **Privacy.** No analytics or third-party calls. Server stores only what purchases, certificates and the board need (names, emails or receipts as entered by users).
 - **Configuration.** Prices and offers live in `pay-api.js` and the catalogue and must agree (checked; proposed to derive one from the other, ADR-018).
 - **Documentation as code.** arc42 in `docs/arc42/`, ADRs in section 9, `CLAUDE.md` for session hand-over, `CHECKPOINTS.md` for history.
+- **Proof layers.** Completion (watched, answered), executed (a kernel run with receipt, server re-run), evidenced (a dossier with receipts), defended (a viva generated from the learner's own artefact) and assessed (a named assessor). Each is labelled for what it proves; none is described as an accredited qualification (ADR-023).
+- **What a result proves.** Every lab states what it simulates and what it cannot prove. A flag from a machine on the learner's device is practice evidence, not sole proof of skill.
+- **Learner-side compute.** Anything a learner runs or attacks runs on their device; our servers only deliver static files and issue and check tokens.
+- **Honesty labels.** Illustrative (invented cases), vendor, report, read, inference, not re-read (section 1.5).
+- **One universe.** Asterion Group is the holding company; Doubles-to-Go and ClinicBook are business units. Existing lessons keep their cases; new Range and capstone content uses Asterion systems (ADR-026).
+- **Quiz quality.** `tools/lint-quiz.mjs` rules apply to every lane (WORKING-AGREEMENT section 7).
+- **Safe labs.** Synthetic data only; default-deny network in guests; no real exploit chains or malware in ordinary labs; the Range plan safety list applies.
+- **Naming and delivery.** By lane and work, never by number; patch shared files; one usable zip per message (WORKING-AGREEMENT).
+- **Communicating state.** The state vocabulary, the A3 register and the session protocol in A4 are how every chat and the owner see current and future design (ADR-029).

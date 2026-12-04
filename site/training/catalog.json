@@ -1032,6 +1032,7 @@
       "path": "/training/cybersecurity/academy/",
       "courses": [
         "cyber-foundations",
+        "cyber-application",
         "cybersecurity"
       ],
       "levels": 6,
@@ -1332,8 +1333,183 @@
         }
       },
       {
-        "id": "cybersecurity",
+        "id": "cyber-application",
         "title": "Application Cyber Security for Agentic Environments",
+        "short": "Application Security",
+        "academy": "cybersecurity",
+        "level": 2,
+        "lead": "Build and verify secure applications around agents: the attack surface, tool and identity controls, memory and data, the model lifecycle, privacy and logging, and verification. Fourteen lessons, two practice tools and one growing security dossier.",
+        "why": "Once the basics are in place, the failures that matter are in the application around the model: an API that trusts its caller, a console that renders model output as page code, a pipeline that ships unsigned weights, a log that keeps a card number. This level teaches how to find those, fix them and prove the fix with tests that fail when a control is missing.",
+        "needs": "Level 1 (Agentic Cyber Security Foundations) or equivalent: comfort with hosts, networks, identity and basic cryptography, and the idea of a threat model.",
+        "outcomes": [
+          {
+            "title": "Test an API for authorisation flaws",
+            "text": "Ask the five authorisation questions of every endpoint and keep a regression set that fails when a control is removed."
+          },
+          {
+            "title": "Secure the web layer around an agent",
+            "text": "Encode model output, restrict what a fetch tool may reach and confirm an agent’s actions before they happen."
+          },
+          {
+            "title": "Control tools, identity and memory",
+            "text": "Design delegated identity, test an MCP server’s authorisation, register skills and secure retrieval and memory."
+          },
+          {
+            "title": "Secure the model lifecycle",
+            "text": "Gate a model pipeline with signing and evaluation, and compare customised models with their base before release."
+          },
+          {
+            "title": "Protect data and read the exam map",
+            "text": "Redact logs, set retention that reaches every copy, and map your evidence to published certification objectives."
+          }
+        ],
+        "modules": [
+          {
+            "title": "Agent application attack surface",
+            "note": "Injection, tools, APIs and the web layer.",
+            "lessons": [
+              "Prompt Injection and Cognitive Exploitation",
+              "Tool, API and MCP Security",
+              "Secure API design and authorisation testing",
+              "Web application security for agent-connected systems"
+            ]
+          },
+          {
+            "title": "Tool, protocol and identity controls",
+            "note": "Who the agent acts as, and which tools it can trust.",
+            "lessons": [
+              "Agentic Identity and Access Management",
+              "MCP Authorization: Audience, Discovery and Mix-Up Defence",
+              "Skills and Tool Trust: The Behavioural Supply Chain"
+            ]
+          },
+          {
+            "title": "Memory, data and model lifecycle",
+            "note": "What the agent remembers, where the model came from and where data goes.",
+            "lessons": [
+              "Memory, RAG and Data Security",
+              "AI Supply Chain and Model Security",
+              "Model pipelines: data, training, registry and signing",
+              "Fine-tuning, adapters and alignment: poisoning, backdoors and limits",
+              "Privacy, sensitive data and logging in agent systems"
+            ]
+          },
+          {
+            "title": "Verification and orientation",
+            "note": "Isolate, test and map your evidence to external objectives.",
+            "lessons": [
+              "Code Execution, Sandboxing and Isolation",
+              "External exam orientation: published objectives and exam mechanics"
+            ]
+          }
+        ],
+        "lab": {
+          "title": "Write the application security dossier for one system",
+          "text": "Across the course you build one security dossier for an agent application you know: one lab section per lesson, fourteen in all. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
+          "steps": [
+            "Lesson 1: Run a safe prompt-injection defense tabletop",
+            "Lesson 2: Review an MCP server’s trust and authorization posture",
+            "Lesson 3: Test an API for authorisation flaws, repair it and keep the regression set",
+            "Lesson 4: Review an agent-connected console and write the controls",
+            "Lesson 5: Design delegated identity and least-privilege grants",
+            "Lesson 6: Write the authorization test plan for an MCP server",
+            "Lesson 7: Build a skill and tool register with review rules",
+            "Lesson 8: Design a secure RAG and memory lifecycle",
+            "Lesson 9: Create an AI supply-chain inventory and release gate",
+            "Lesson 10: Find the pipeline flaws, build the promotion gate and prove it with negative tests",
+            "Lesson 11: Compare adapters with the base model and decide",
+            "Lesson 12: Redact a log, map the data and prove deletion",
+            "Lesson 13: Write a sandbox security profile and test plan",
+            "Lesson 14: Build a dated crosswalk and a study plan"
+          ],
+          "checks": [
+            "All 14 section headings are present",
+            "Every section has been started",
+            "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
+            "The API test, model comparison, retention and study-plan sections contain numbers",
+            "Section 3 has a regression table with at least five test rows",
+            "Nothing in the dossier looks confidential"
+          ],
+          "intro": "One dossier, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the dossier is complete, has real answers, numbers where numbers matter and a working regression table. It does not judge whether your security thinking is right; that needs a human reviewer."
+        },
+        "path": "/training/cyber-application/",
+        "track": "cyber",
+        "academyPosition": "This is the online course for Level 2 of the Cyber Security Academy. It builds on Level 1 and shares eight lessons with the complete 28-lesson course.",
+        "course": {
+          "enabled": true,
+          "headline": "Secure the application around the agent, and prove it with tests.",
+          "lead": "Fourteen concise lessons across four modules, each with a worked case, a field guide, check questions and a guided lab. The fourteen lab steps build one security dossier. Two practice tools let you test an API for authorisation flaws and tune log redaction in your browser.",
+          "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. Practice tools use made-up data and test nothing real.",
+          "free": [
+            1,
+            3
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing dossier",
+              "text": "After every lesson a lab asks you to do real security work on a synthetic case, then apply it to a system you know. The fourteen sections join into one dossier you download at the end."
+            },
+            {
+              "title": "Practice tools",
+              "text": "An API authorisation test bench and a log redaction workbench run in your browser on made-up, seeded data, so you practise finding, fixing and proving without touching a real system."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check only confirms the dossier is complete."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Security engineers, developers and technical leads who build or review applications that use AI agents, and who have the Level 1 basics."
+            },
+            {
+              "q": "Do I need Level 1 first?",
+              "a": "You need its ideas, not the course itself: hosts, networks, identity, cryptography and threat modelling. If those are new to you, start with Level 1."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "Will it be updated?",
+              "a": "Yes. Each lesson shows the date it was last reviewed. Updates are free to buyers and are delivered on the page you already use; keep your access code."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 3
+          },
+          "price": {
+            "label": "US$249",
+            "ttd": 1749,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$1,749 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
+      },
+      {
+        "id": "cybersecurity",
+        "title": "Agentic Cyber Security: the complete 28-lesson course",
         "short": "Agentic Cyber Security",
         "lead": "A professional 28-lesson course in application cyber security for agentic environments. Learn to secure agents that interpret untrusted content, use tools, retain memory, delegate tasks and execute code. This is the online course for Level 2 of Intellica’s Cyber Security Academy.",
         "why": "Agents read untrusted text and then act: they send, spend, change records and run code. That makes the model the wrong place to rely on for safety. This course is built on one rule: the model may propose an action, but independently enforced policy decides whether that action is allowed to affect the world.",
@@ -1547,9 +1723,10 @@
           },
           "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
         },
-        "academyPosition": "This is the complete 28-lesson Level 2 course in the Cyber Security Academy. Selected lessons also support learning outcomes elsewhere in the six-level pathway; the course remains one integrated course.",
+        "academyPosition": "The complete 28-lesson course, covering the ground of Levels 2 to 6 in one place. Level 2 is now its own 14-lesson course, Application Cyber Security for Agentic Environments, which shares eight of these lessons.",
         "academy": "cybersecurity",
-        "level": 2
+        "level": 2,
+        "supersededBy": "cyber-application"
       },
       {
         "id": "data-analytics",
@@ -2173,7 +2350,8 @@
     "digital-marketing": 149,
     "project-operations": 199,
     "entrepreneurship": 149,
-    "cyber-foundations": 199
+    "cyber-foundations": 199,
+    "cyber-application": 249
   },
   "tracks": [
     {

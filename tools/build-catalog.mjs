@@ -26,7 +26,7 @@ for (const c of catalog.ladder.levels) {
 for (const c of catalog.series.courses) {
   write(`training/${c.id}/index.html`, page({
     title: `${c.title} | Intellica Training`, description: c.lead, canonicalPath: c.path, ld: null, css: CSS,
-    body: coursePage(c, { catalog, levels: null, kindLabel: c.academy === 'cybersecurity' ? `Cyber Security Academy · Level ${c.level}` : c.id === 'ai-governance-foundations' ? 'AI Governance Academy · Level 1' : 'The agentic era' }),
+    body: coursePage(c, { catalog, levels: null, kindLabel: c.academy === 'cybersecurity' ? `Cyber Security Academy · ${c.supersededBy ? 'Complete course' : 'Level ' + c.level}` : c.id === 'ai-governance-foundations' ? 'AI Governance Academy · Level 1' : 'The agentic era' }),
   }));
 }
 
@@ -99,7 +99,7 @@ const startOpen = (c) => Boolean(c.live || (c.course && c.course.enabled));
 const startCourses = [
   ...levels.map((l) => ({ id: l.id, academy: 'architecture', n: l.n, title: l.title, path: l.path, open: startOpen(l), lessons: l.modules ? lessonCount(l) : 0,
     needs: l.needs || '', outcomes: (l.outcomes || arc.able || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
-  ...catalog.series.courses.map((c) => ({ id: c.id, academy: c.academy === 'cybersecurity' ? 'cybersecurity' : c.id === 'ai-governance-foundations' ? 'aigovernance' : 'aibusiness', n: c.academy === 'cybersecurity' ? c.level : c.id === 'ai-governance-foundations' ? 1 : aibiz.courses.indexOf(c.id) + 1,
+  ...catalog.series.courses.filter((c) => !c.supersededBy).map((c) => ({ id: c.id, academy: c.academy === 'cybersecurity' ? 'cybersecurity' : c.id === 'ai-governance-foundations' ? 'aigovernance' : 'aibusiness', n: c.academy === 'cybersecurity' ? c.level : c.id === 'ai-governance-foundations' ? 1 : aibiz.courses.indexOf(c.id) + 1,
     title: c.title, path: c.path, open: startOpen(c), lessons: c.modules ? lessonCount(c) : 0, needs: c.needs || '', outcomes: (c.outcomes || []).slice(0, 2).map((o) => ({ title: o.title, text: o.text })) })),
 ];
 write('training/start/start.json', JSON.stringify({ courses: startCourses }));

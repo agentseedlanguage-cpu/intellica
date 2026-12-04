@@ -1,3 +1,16 @@
+# Checkpoint 67: Level 2 course, Application Cyber Security for Agentic Environments (cyber, 2026-12-03)
+
+**Install:** `unzip -o Intellica_cp67_cyber_level2_overlay.zip && node tools/patch-cyber-cp67.mjs && rm Intellica_cp67_cyber_level2_overlay.zip && git add -A && git commit -m "cp67 cyber: Level 2 course" && git push && npm run deploy -- home`. Install the cp66 documentation overlay first if you have not already; this patch does not touch the arc42 files. The deploy creates generated files for the new course, so then `git add -A && git commit -m "cp67 cyber: Level 2 generated" && git push`.
+
+**Next step:** Level 3 (16 lessons, 10 new) with its Range slice; the browser-machine prototype; seeded receipts and server re-run. **Open questions:** price of Level 2 (set at US$249 / TT$1,749 to match the 16-lesson Level 4 Architecture course); the old 28-lesson course stays until Levels 3 to 6 exist and is then retired.
+
+- **New course, id \`cyber-application\`:** 14 lessons in four modules, 54 check questions, a 14-step lab that builds one security dossier, a six-item health check (including a regression table in section 3). Eight lessons are live lessons 5, 6, 7, 8, 10, 11, 26 and 27 reused by reference; six are new (secure API design and authorisation testing; web security for agent-connected systems; model pipelines; fine-tuning and alignment limits; privacy and logging; external exam orientation), each with five slides, field guide, worked case, lab with model solution, rubric, five questions and dated sources.
+- **Two practice tools:** API authorisation test bench and Log redaction workbench, seeded and synthetic (\`tools/cyber-l2-tools/\`).
+- **Old course:** \`cybersecurity\` is marked \`supersededBy\`, retitled "the complete 28-lesson course", labelled "Complete course" on its page and left out of the pathway picker; it is still sold and still builds.
+- **Wiring (exact-match, idempotent):** catalogue entry and price, build-course, pay OFFERS (US$249 / TT$1,749), cert ISSUABLE (14/14/6/54), code COURSES, test-code, lint-quiz, package.json test script, shell nav, catalogue pages, Training home tile, Level 2 academy page button and status, CHECKPOINTS, DEVLOG.
+- **Facts used:** OWASP API Security Top 10 2023, OWASP Top 10:2025, OWASP LLM02 and LLM05 2025, Hugging Face pickle documentation, Sigstore model signing v1.0, Anthropic's October 2025 poisoning study, Sleeper Agents abstract, GIAC GAIPS and CompTIA SecAI+ pages, GDPR Article 5, all read 2026-12-03 and dated in each lesson's sources. Not re-read and labelled so: LoRA paper, cookie same-site specification, OWASP API item pages.
+- **Not done (deliberate):** academy pages keep earlier wording apart from Level 2, Levels 3 to 6 not built, \`browser-test.mjs\` has no Level 2 steps, no Range kernel changes.
+
 # Checkpoint 66 — Complete-system ARC 42 design and research baseline (2026-12-03)
 
 **Overlay:** documentation/specification only. No application source, generated site, production configuration, database or deployment files changed.

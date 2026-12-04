@@ -3,7 +3,7 @@
 // a1 (Level 4 repair): also flags repeated stems, and the per-course limit for a clearly longest correct option is now 35% (report v7, section 44.4).
 // Usage: node tools/lint-quiz.mjs [--strict]    Prints a report per course; with --strict exits 1 when any course is over a limit.
 import fs from 'node:fs';
-const COURSES = { 'cyber-level-1': 'Cyber Level 1 (new lessons)', 'quality-decisions': 'Level 3', 'agentic-architecture': 'Level 4', 'architecture-governance': 'Level 5', 'lead-architect': 'Level 6' };
+const COURSES = { 'cyber-level-1': 'Cyber Level 1 (new lessons)', 'cyber-level-2': 'Cyber Level 2 (new lessons)', 'quality-decisions': 'Level 3', 'agentic-architecture': 'Level 4', 'architecture-governance': 'Level 5', 'lead-architect': 'Level 6' };
 export function lintItems(items) {
   const r = { total: items.length, longest: 0, aota: 0, dup: 0, dupStem: 0, noWhy: 0, pos: [0, 0, 0, 0], skew: 0, ratioSum: 0 };
   const stems = new Set();

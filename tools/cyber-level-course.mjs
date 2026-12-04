@@ -15,14 +15,14 @@ const NEW_REVIEWED = '2026-12-01';
 
 /* One entry per level course. `reuse` maps a lesson's number in the live 28-lesson course to its position in this level's course. */
 export const LEVELS = {
-  1: { id: 'cyber-foundations', dir: 'training-private/cyber-level-1', prefix: 'iwf-', health: 'tools/cyber-l1-health.js', sections: 12, reuse: { 1: 1, 2: 2, 3: 9, 4: 10 },
+  1: { id: 'cyber-foundations', dir: 'training-private/cyber-level-1', prefix: 'iwx-', health: 'tools/cyber-l1-health.js', sections: 12, reuse: { 1: 1, 2: 2, 3: 9, 4: 10 },
     copy: { noun: 'security dossier', own: 'your own security dossier', doc: 'Your security dossier', file: 'security-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
-      labFor: 'Build your own security dossier', store: 'iwf-course-code', sysEx: 'e.g. Quayside Cafe refund assistant', head: 'Dossier header', example: 'Quayside Cafe refund assistant',
+      labFor: 'Build your own security dossier', store: 'iwx-course-code', sysEx: 'e.g. Quayside Cafe refund assistant', head: 'Dossier header', example: 'Quayside Cafe refund assistant',
       tools: [['course/lab/packets/', 'Packet trace detective'], ['course/lab/matrix/', 'Permission matrix tester'], ['course/lab/hash/', 'Evidence hasher']] },
     sectionsWord: 'sections', headingExample: '## 1. Security Foundations for the Agentic Era', toolDir: 'tools/cyber-l1-tools' },
-  2: { id: 'cyber-application', dir: 'training-private/cyber-level-2', prefix: 'iwa-', health: 'tools/cyber-l2-health.js', sections: 14, reuse: { 5: 1, 6: 2, 7: 5, 26: 6, 27: 7, 8: 8, 11: 9, 10: 13 },
+  2: { id: 'cyber-application', dir: 'training-private/cyber-level-2', prefix: 'iwy-', health: 'tools/cyber-l2-health.js', sections: 14, reuse: { 5: 1, 6: 2, 7: 5, 26: 6, 27: 7, 8: 8, 11: 9, 10: 13 },
     copy: { noun: 'security dossier', own: 'your own security dossier', doc: 'Your security dossier', file: 'security-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
-      labFor: 'Build your own security dossier', store: 'iwa-course-code', sysEx: 'e.g. Quayside Repairs refund assistant', head: 'Dossier header', example: 'Quayside Repairs refund assistant',
+      labFor: 'Build your own security dossier', store: 'iwy-course-code', sysEx: 'e.g. Quayside Repairs refund assistant', head: 'Dossier header', example: 'Quayside Repairs refund assistant',
       tools: [['course/lab/apitest/', 'API authorisation test bench'], ['course/lab/redact/', 'Log redaction workbench']] },
     sectionsWord: 'sections', headingExample: '## 1. Prompt Injection and Cognitive Exploitation', toolDir: 'tools/cyber-l2-tools', writeTools: writeTools2 },
 };

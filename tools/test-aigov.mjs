@@ -33,6 +33,11 @@ raw.forEach((l, i) => {
   assert.ok(!/not (an? )?(iSAQB|accredited)|no (iSAQB|accreditation)/i.test(JSON.stringify(l)), `${l.title}: state what the course is, not what it lacks`);
   assert.ok(!/\b(coming soon|in development|under development|first edition|open now|live today)\b/i.test(JSON.stringify(l)), `${l.title}: no progress language`);
 });
+// Lesson 1 is a work order in the range-lab format: ticket, scope, acceptance, fidelity, a range receipt and a debrief
+const l1 = raw[0];
+for (const k of ['Ticket:', 'Scope:', 'Baseline:', 'Hypothesis:', 'Action:', 'Acceptance:', 'Stop and reset:', 'Fidelity:']) assert.ok(l1.lab.intro.includes(k), `lesson 1 work order needs ${k}`);
+assert.ok(/sweep/i.test(l1.lab.tasks[1]) && /debrief/i.test(l1.lab.tasks[3]), 'lesson 1 tasks run the sweep and end with a debrief');
+assert.match(l1.lab.model, /SWEEP aigov-sweep-\d+\.\d+\.\d+ seed \d+ hash [0-9a-f]{8}: found \d+ of \d+/, 'the model solution shows a receipt line');
 // the quiz as the learner sees it: positions spread, no length cue, no all-of-the-above
 const built = await lessonsFromSource();
 assert.equal(built.length, 12);

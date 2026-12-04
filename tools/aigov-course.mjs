@@ -9,7 +9,7 @@ import { fromCompact, slug, applyQuizV2, engineFiles } from './cyber-course.mjs'
 export const ID = 'ai-governance-foundations';
 export const COPY = { noun: 'governance pack', own: 'your own governance pack', doc: 'Your governance pack', file: 'ai-governance-pack.md',
   extra: 'A model solution for every lab, and a rubric to mark your own work', labFor: 'Build your own governance pack', store: 'iag-course-code', sysEx: 'e.g. Doubles-to-Go: a food-ordering business with 140 staff, a call centre and three software systems',
-  tools: [['course/lab/inventory/', 'AI inventory checker'], ['course/lab/controls/', 'Control checker']] };
+  tools: [['course/lab/sweep/', 'AI sweep (range lab)'], ['course/lab/inventory/', 'AI inventory checker'], ['course/lab/controls/', 'Control checker']] };
 const DIR = path.resolve('training-private/ai-governance-foundations');
 
 /* The lessons as the engine wants them. Quiz items in the source are [question, correct, wrong, wrong, wrong, why]; the correct option is placed at a balanced, repeatable position. */
@@ -99,7 +99,9 @@ function writeTools(out, w) {
   const base = `${w.path}course/lab/`, put = (rel, txt) => { const f = path.join(out, 'lab', rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
   const src = path.resolve('tools/aigov-tools');
   put('tools/data.js', fs.readFileSync(path.join(src, 'data.mjs'), 'utf8'));
-  for (const f of ['inventory.js', 'controls.js']) put(`tools/${f}`, fs.readFileSync(path.join(src, f), 'utf8'));
+  for (const f of ['inventory.js', 'controls.js', 'sweep.js']) put(`tools/${f}`, fs.readFileSync(path.join(src, f), 'utf8'));
+  put('tools/sweep-core.js', fs.readFileSync(path.resolve('tools/aigov-range/sweep.mjs'), 'utf8').replace("'../range/kernel.mjs'", "'./kernel.js'"));
+  put('tools/kernel.js', fs.readFileSync(path.resolve('tools/range/kernel.mjs'), 'utf8'));
   put('tools/tools.css', fs.readFileSync(path.resolve('tools/cyber-tools/tools.css'), 'utf8') + '\n.xt textarea { min-height: 140px; background: transparent; color: var(--text-hi); border: 1px solid var(--line-hi); border-radius: 4px; padding: var(--s2); font: inherit; }\n.xt pre { white-space: pre-wrap; margin: 0 0 var(--s2); font: inherit; }\n');
   const nav = (here) => `<nav class="subnav" aria-label="Practice tools"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${w.path}">${xesc(w.title)}</a><span aria-hidden="true"> / </span>${here}</p><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
   const css = [`${base}tools/tools.css`];
@@ -116,6 +118,18 @@ function writeTools(out, w) {
       <p class="muted small">The checker looks for the parts of a line, not for whether the tier is right. Use it as a first pass before the committee reviews the inventory.</p>
     </div>
     <script type="module" src="${base}tools/inventory.js"></script>`;
+  const sweep = `${nav('AI sweep')}
+    <section class="t-hero t-hero-single"><div class="t-hero-copy"><p class="eyebrow">Range lab · Lesson 1 and 2</p><h1>AI sweep</h1><p class="lead">The owner of Doubles-to-Go, an invented company, asks where AI is used. You have the same four kinds of ordinary evidence you would have in your own organisation: card lines, sign-in lists, supplier letters and a staff survey, plus a project list. Mark each line, then check your sweep.</p></div></section>
+    <div class="xt" data-sweep>
+      <h2>Work order</h2>
+      <p><strong>Ticket.</strong> Find every AI use in this company, say how it arrived (purchased tool, switched-on feature, staff account, own build) and which kind of data it touches. <strong>Scope.</strong> The 13 lines below. <strong>Acceptance.</strong> You find at least 75 percent of the uses, raise no more than one false alarm and name the route correctly for at least 75 percent of those you find. <strong>Stop.</strong> Press Check; press New case for a different company file (same rules, different lines).</p>
+      <p class="muted">Case <strong data-seed></strong> · <button class="btn btn-ghost" type="button" data-new>New case</button></p>
+      <ol class="cases" data-table></ol>
+      <p><button class="btn btn-primary" type="button" data-check>Check my sweep</button></p>
+      <div data-out aria-live="polite"></div>
+      <p class="muted small"><strong>What this range models.</strong> Spotting AI use from ordinary evidence in an invented company, with some lines that only sound like AI. <strong>What it cannot show.</strong> What AI your own organisation uses, or that you would find it. Your own sweep needs your own evidence: the same four sources, in your own records. The answers appear after you check, because this is practice. Nothing is uploaded.</p>
+    </div>
+    <script type="module" src="${base}tools/sweep.js"></script>`;
   const ctl = `${nav('Control checker')}
     <section class="t-hero t-hero-single"><div class="t-hero-copy"><p class="eyebrow">Practice tool</p><h1>Control checker</h1><p class="lead">A control is a rule with an owner, evidence and a review date. Paste your controls, one per line, and see which are finished, then judge four examples yourself.</p></div></section>
     <div class="xt" data-ctrl>
@@ -129,6 +143,7 @@ function writeTools(out, w) {
       <p class="muted small">The checker looks at structure: an action, an owner, evidence and a dated review. It cannot tell whether the control is strong enough for the risk.</p>
     </div>
     <script type="module" src="${base}tools/controls.js"></script>`;
+  put('sweep/index.html', page({ title: 'AI sweep | AI Governance Foundations', description: 'A range lab: find the AI uses hidden in an invented company\'s ordinary records, then classify how each arrived.', canonicalPath: `${base}sweep/`, body: sweep, css }));
   put('inventory/index.html', page({ title: 'AI inventory checker | AI Governance Foundations', description: 'Check that each AI use in your inventory has an owner, a purpose, the data it touches and a risk tier.', canonicalPath: `${base}inventory/`, body: inv, css }));
   put('controls/index.html', page({ title: 'Control checker | AI Governance Foundations', description: 'Check that each control has an owner, evidence and a review date.', canonicalPath: `${base}controls/`, body: ctl, css }));
 }

@@ -70,9 +70,9 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 
 | Element | State | Next |
 |---|---|---|
-| Level 1 course `ai-governance-foundations` (12 lessons) | Built, live | Per the aigov plan |
+| Level 1 course `ai-governance-foundations` (12 lessons; lesson 1 is a range-lab work order, cp69) | Built, live | Lessons 2 to 12 as work orders (aigov ROUND-PLAN R2 to R4) |
 | Levels 2 to 6 (90 lessons in the plan) | Specified | Per the aigov plan |
-| Governance Range (`tools/aigov-range/`, an inspector so far) | Built (first piece) | Adopt the kernel |
+| Governance Range (`tools/aigov-range/`: the inspector and the AI sweep, both on kernel 0.1 `rng` and `canonical`; Level 1 lesson 1 runs the sweep) | Built (two pieces) | A range lab per Level 1 lesson, R2 onward (aigov ROUND-PLAN) |
 
 ## C.6 AI for Business Academy (lane: aibiz)
 

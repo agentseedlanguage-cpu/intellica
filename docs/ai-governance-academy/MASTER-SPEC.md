@@ -57,3 +57,6 @@ Gates per course: coverage matrix row complete; sources dated; tools tested with
 Sequence: Level 2 with the rule-clock and crosswalk tools; Level 3 with impact and supplier tools; range extensions 1 and 2; Level 4 with agent permission checks; Level 5 built around inspection day; Level 6 with sector overlays; dossier and exams across all.
 Risks: rules move faster than editions (currency register, update policy); outside reviewers hard to find per sector; overlap with Architecture Level 5 and cyber Level 6 (reference, do not repeat); a range that over-claims (fidelity boundary line in every lab).
 Decisions for the owner: price ladder for Levels 2 to 6; sectors in order after the first four; whether Level 1 retrofits stages 6 to 8 before Level 2 ships; reviewer recruitment per sector.
+
+## 13. Amendment 2026-12-02 (round R1): range labs
+The Hack The Box type format is now the default for every lesson in this academy: each lab is a work order run against a seeded range that returns a receipt (see `ROUND-PLAN.md` sections 1 and 2). Built: the inspection range v0.1 and the AI sweep range (`tools/aigov-range/sweep.mjs`), which Lesson 1's mission uses. The lesson anatomy in section 6 stands; stages 5 (verify) and 6 (debrief) are now part of every work order from Lesson 1 onward, and Level 1 lessons 2 to 12 are converted in rounds R2 to R4.

@@ -2235,7 +2235,7 @@
           "title": "Build the governance pack for your whole organisation",
           "text": "Across the course you write one governance pack for your organisation: one lab section per lesson, 12 in all. The labs are practical work with a model solution and a rubric for each. You work with your own organisation’s real AI uses, owners, numbers and dates, and nothing is uploaded.",
           "steps": [
-            "Lesson 1: Define AI governance and name the accountable executive",
+            "Lesson 1: Mission: sweep for AI and name who answers for it",
             "Lesson 2: Build the AI inventory",
             "Lesson 3: Tier every use and set the red lines",
             "Lesson 4: Write the charter and the acceptable use policy",
@@ -2256,7 +2256,7 @@
             "Inventory lines, obligations and controls have their required fields",
             "Nothing in the pack looks confidential"
           ],
-          "intro": "One pack, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the pack is complete, that the inventory, obligations and controls have the right fields and that no secrets are in it. It does not judge whether your decisions are right; that needs a human reviewer."
+          "intro": "One pack, built in steps after each lesson. Each step is a work order (ticket, scope, action, acceptance, stop and reset, debrief) with instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the pack is complete, that the inventory, obligations and controls have the right fields and that no secrets are in it. It does not judge whether your decisions are right; that needs a human reviewer."
         },
         "path": "/training/ai-governance-foundations/",
         "track": "aigov",
@@ -2295,8 +2295,8 @@
               "text": "Each lesson lists its sources with the day each was read or seen, and says when a rule or date is still to be rechecked at the primary text."
             },
             {
-              "title": "Practice tools you can run",
-              "text": "An AI inventory checker and a control checker run in your browser and check structure: owners, evidence, tiers and dates."
+              "title": "Range labs and practice tools you can run",
+              "text": "An AI sweep range lab (find the AI hidden in an invented company’s ordinary records, scored with a receipt), an AI inventory checker and a control checker run in your browser. They check structure and evidence: owners, routes, tiers and dates."
             },
             {
               "title": "Mark your own work",

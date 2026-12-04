@@ -38,6 +38,7 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Subscriptions per academy (accounts, entitlement Worker releases course key, prepaid terms for Trinidad and Tobago) | Accounts, ADR-021/022, ADR-030 terms | Specified (arc42 5.7, 6.8) |
 | Browser machine lab prototype gate (v86, one chunked image, seed injection, challenge token): an engineering check, built first | Kernel v0 | Next (CYBER-RANGE-PLAN.md section 6, ADR-030(e)) |
 | Cyber Range: lab families by level, machine catalogue, tiers T0 to T4 | Kernel v0, prototype gate | Specified (CYBER-RANGE-PLAN.md) |
+| AI Governance range labs: a work order and range per Level 1 lesson (sweep built cp69; inspector built cp63) | Kernel 0.1, `docs/ai-governance-academy/ROUND-PLAN.md` | Lesson 1 built cp69; lessons 2 to 12 in R2 to R4 |
 | Hosted cohort live-fire (tier T5) | Revenue trigger in ADR-030(c) | Planned, revenue-gated |
 | Universe bible (Asterion Group, Doubles-to-Go, ClinicBook) in `docs/platform/UNIVERSE.md` | none | Specified (ADR-026), document to write |
 | Design-state register and process docs (arc42 A3, A4; CLAUDE.md constitution) | none | Built (platform, 2026-12-02) |

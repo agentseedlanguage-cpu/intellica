@@ -24,7 +24,7 @@ export default {
     text: 'Across the course you write one governance pack for your organisation: one lab section per lesson, 12 in all. The labs are practical work with a model solution and a rubric for each. You work with your own organisation’s real AI uses, owners, numbers and dates, and nothing is uploaded.',
     steps: lessons.map((l) => `Lesson ${l.n}: ${l.lab.title}`),
     checks: ['All 12 section headings are present', 'Every section has been started', 'Every task in a started section has a real answer (12 words or more) and no placeholder is left', 'Risk appetite, monitoring and reporting sections contain numbers', 'Inventory lines, obligations and controls have their required fields', 'Nothing in the pack looks confidential'],
-    intro: 'One pack, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the pack is complete, that the inventory, obligations and controls have the right fields and that no secrets are in it. It does not judge whether your decisions are right; that needs a human reviewer.',
+    intro: 'One pack, built in steps after each lesson. Each step is a work order (ticket, scope, action, acceptance, stop and reset, debrief) with instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the pack is complete, that the inventory, obligations and controls have the right fields and that no secrets are in it. It does not judge whether your decisions are right; that needs a human reviewer.',
   },
   path: '/training/ai-governance-foundations/', track: 'aigov',
   course: {
@@ -38,7 +38,7 @@ export default {
       { title: 'Short lessons you control', text: 'Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like.' },
       { title: 'One growing governance pack', text: 'After every lesson a lab asks you to write real governance work for your own organisation: inventory, tiers, charter, decision rights, obligations, controls, monitoring and report. The 12 sections join into one pack you download at the end.' },
       { title: 'Dated sources', text: 'Each lesson lists its sources with the day each was read or seen, and says when a rule or date is still to be rechecked at the primary text.' },
-      { title: 'Practice tools you can run', text: 'An AI inventory checker and a control checker run in your browser and check structure: owners, evidence, tiers and dates.' },
+      { title: 'Range labs and practice tools you can run', text: 'An AI sweep range lab (find the AI hidden in an invented company’s ordinary records, scored with a receipt), an AI inventory checker and a control checker run in your browser. They check structure and evidence: owners, routes, tiers and dates.' },
       { title: 'Mark your own work', text: 'Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check confirms the pack is complete.' },
       { title: 'Pause and recall', text: 'Five application questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only.' },
     ],

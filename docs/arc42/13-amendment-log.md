@@ -50,3 +50,10 @@ Why: the overview led with counts rather than a reason to act. Changed the landi
 
 ## cp58 (2026-11-30): consulting blueprint page and menu
 Added `/consulting/open-payments-reform-lab/` (static page, own stylesheet, no scripts) and a Consulting dropdown in the shared kit (0.6.3). Shared file touched: `site/kit/shell.js` and its product copies.
+
+## cp66 amendment — 2026-12-03
+
+| 2026-12-03 | cp66 | 1–12, A2–A4 and supporting specs | Reframed arc42 as complete finished-system target, not constrained MVP. Added complete academy, learning science, assessment, hybrid Range, community, enterprise, AI-agent governance, global deployment, security, privacy, accessibility, credentials, SRE and research architecture. Added measurable quality targets and documented payment/Range/security discrepancies. Supersedes earlier target exclusions for community and hosted labs. |
+| 2026-12-02 and earlier | prior checkpoints | Historical | Retained in repository history. |
+
+Future changes append date, checkpoint, sections, reason, ADRs, evidence and implementation-state impact. Never erase history; supersede with a new ADR.

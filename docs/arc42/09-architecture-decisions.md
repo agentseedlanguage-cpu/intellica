@@ -37,3 +37,48 @@ Format: context, decision, consequences, status. ADR-001 to ADR-013 record decis
 
 ## Sequencing of the proposals
 1. ADR-019 (ownership guard) first: small, protects immediately. 2. ADR-018 then ADR-015: do one course (Level 4) as the pilot, then migrate others one per checkpoint, each with unchanged built output (compare manifest root before and after). 3. ADR-016 and ADR-017 need the owner at the Cloudflare dashboard.
+
+## cp66 target decisions — ADR-031 through ADR-051
+
+
+Historical ADR-001 to ADR-030 remain in the record. The following target decisions explicitly supersede conflicting historical constraints. A target decision does not mean implemented.
+
+| ID | Decision | Status |
+|---|---|---|
+| ADR-031 | Complete-system ambition: parity/superiority across every material dimension of cyber training, learning, assessment, community and enterprise. Community, hosted labs, enterprise and catalogue scale are first-class target capabilities. | Accepted as owner direction, cp66 |
+| ADR-032 | Domain-modular architecture with bounded contexts and versioned contracts; deployment splits only for measured quality/security/scale/ownership needs. | Proposed target |
+| ADR-033 | Hybrid Range: browser simulation/WASM, local runner, hosted ephemeral isolation, multi-host enterprise labs and cohort/live-fire. Supersedes ADR-025's no-hosted-VM target constraint. | Proposed target |
+| ADR-034 | Separate control, execution, content and evidence planes; execution is untrusted; evidence independently verifiable. | Proposed target |
+| ADR-035 | Assessed attempts bind challenge/version, learner/session, seed, environment/image digest, kernel/runtime, scenario, policy, input/artifact digests, event sequence and verifier version in a signed evidence envelope. | Proposed target |
+| ADR-036 | Manifest-driven registries and schema-validated contracts; remove source-text patching as an extension mechanism. | Proposed; advances ADR-015/018 |
+| ADR-037 | Runtime-managed, purpose-separated, versioned and rotated production secrets/keys; never write to tracked source or public artifacts. | Proposed; advances ADR-016 |
+| ADR-038 | Payment confirmation and entitlement are separate. AI receipt extraction is advisory. Bank deposits require human confirmation; card payments require authenticated provider confirmation/reconciliation. Review state never grants paid access. | Required corrective decision; code diverges |
+| ADR-039 | Shared competency ontology and evidence schema across four academies; domain-specific competence/rubrics remain academy-owned. | Proposed target |
+| ADR-040 | Mastery- and transfer-oriented learning; completion/activity alone is not competence. | Proposed target |
+| ADR-041 | High-stakes assessment requires validity, reliability/calibration, fairness, accommodations, exposure control, moderation and appeals. | Proposed target |
+| ADR-042 | Portable credentials using Open Badges 3.0, CLR 2.0 and W3C VC 2.0 as appropriate, with precise claim, issuer, criteria, evidence, status and verification. | Proposed target |
+| ADR-043 | Certification governance separate from course delivery; ISO/IEC 17024:2026 informs design, but no accreditation claim without external accreditation. | Proposed target |
+| ADR-044 | Community is a first-class domain with moderation, safety, appeals, anti-abuse and transparent reputation. | Proposed target |
+| ADR-045 | Enterprise workforce development is first-class: multi-tenancy, SSO, SCIM, role pathways, private ranges, cohorts, reporting and integrations. | Proposed target |
+| ADR-046 | AI uses model gateway and governed agent runtime with scoped identities, tool policy, provenance, evaluation, memory controls and human approval. | Proposed target |
+| ADR-047 | Security verification maps OWASP ASVS 5.0, AISVS 1.0, NIST SSDF and threat models to tests/evidence. | Proposed target |
+| ADR-048 | Quality requirements trace to ISO/IEC 25010:2023 and 25019:2023. | Proposed target |
+| ADR-049 | Global architecture supports regional residency, multi-region resilience, internationalisation, accessibility and tenant retention policies. | Proposed target |
+| ADR-050 | Research, standards and competitor capability maintained as dated evidence registers with confidence, limitations and review triggers. | Proposed target |
+| ADR-051 | Architecture evolution governed by fitness functions, architecture/contract tests, threat-model updates, SLOs and evidence-backed ADR review. | Proposed target |
+
+## ADR-031 — Complete-system ambition
+
+Earlier language excluded community from parity during build and treated hosted execution as a cost-gated exception. The owner clarified that this design exercise defines the complete finished system. Decision: design all community, hosted lab, enterprise, assessment, content-scale, AI and global operating capabilities. Delivery may be staged, but target scope is not reduced. Competitor matrix covers every dimension; cost/staffing are operating-model concerns.
+
+## ADR-033 — Hybrid Range
+
+Browser-only execution cannot support every realistic cyber/cloud/identity/AI/multi-host task; hosted-only excludes low-bandwidth/offline/local learning. Decision: multiple execution modes under one challenge contract. Select mode by learning objective, fidelity, threat, device, network and assessment strength. Requires scheduler, artifact supply chain, isolation runtime, network fabric, cleanup, regional capacity, quotas, abuse controls and fidelity statements. ADR-030(c) remains historical commercial sequencing, not a reason to exclude hosted live-fire or hosted labs from the finished-system target; funding, rollout and packaging are delivery/operating-model decisions.
+
+## ADR-038 — Payment integrity
+
+Current `worker/pay-api.js` marks a positive AI receipt judgement `paid`; `claim()` returns a key for both `paid` and `review`. This contradicts documented owner approval and permits provisional access. Decision: AI is advisory. Only authenticated provider confirmation or human-verified bank settlement confirms payment. Entitlement is a separate transition. Review never releases a paid key. Update state machine, tests, UI, audit, notifications, idempotency, reconciliation, refunds/disputes and review existing access records.
+
+## Decision governance
+
+Every ADR records context, alternatives, decision, consequences, status, owner, evidence, reversibility, security/privacy impact and revisit trigger. Historical decisions are superseded, not erased.

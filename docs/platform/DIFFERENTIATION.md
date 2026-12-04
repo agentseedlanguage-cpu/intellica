@@ -73,3 +73,21 @@ Direction from the owner: more academies (AI Governance is being built), and eac
 ## 8. What I have and have not verified
 
 Read: Cloudflare Durable Objects pricing page (free-plan limits quoted above); Hypothesis's own page on social annotation research (vendor claims, no sample sizes); an Online Learning Journal abstract on instructor presence (no sample size or response-time data in what I could read); one AI governance certification comparison article (not issuer pages). Search results for Perusall, Piazza, Coursera and LinkedIn Learning Q&A features returned titles only, so statements about what those products do or do not offer are inference. No learner demand data exists for any of these ideas; the cheapest test is to show a clickable mock of the Desk to five target learners.
+
+## cp66 complete-system target
+
+
+**Amended:** cp66, 2026-12-03. This describes the finished-system target, not current implementation.
+
+Intellica aims to surpass leading platforms across every material dimension: cyber training, Range, curriculum, assessment, credentials, community, enterprise workforce, AI learning, accessibility, global reach and learner outcomes. No category is excluded because it is expensive or not yet built.
+
+1. Four connected academies share competency/evidence architecture while retaining disciplinary depth.
+2. Asterion Group provides a persistent enterprise universe for integrated cases, multi-domain labs and capstones.
+3. Hybrid Range spans browser simulation/WASM, signed local runner, hosted ephemeral machines, multi-host networks, enterprise ranges and cohort live-fire.
+4. Evidence-centred competence combines artefacts, execution, calibrated assessment, defence and portable achievements.
+5. AI-native support is accountable through provenance, bounded tools, independent policy and human approval.
+6. Community is core: teams, guilds, mentors, events, competitions, authorship, reputation and moderation.
+7. Enterprise workforce development includes private pathways/ranges, federation, integrations and competency reporting.
+8. Research-to-requirements traceability connects claims to sources, limitations, requirements, assessments and quality evidence.
+
+Superiority is an ambition until demonstrated. Use `docs/architecture/COMPETITIVE-EXCELLENCE-AND-BENCHMARK-SPEC.md`; public claims require reproducible comparison or independent validation. Current implementation state remains in A3.

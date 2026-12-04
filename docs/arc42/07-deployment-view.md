@@ -1,36 +1,45 @@
 # 7. Deployment view
 
-## 7.1 Infrastructure
+## 7.1 Target topology
 
-| Node | What runs | Managed in |
-|---|---|---|
-| Cloudflare Pages project `intellica-web` | Static files from `dist/` and Functions from `functions/` | Wrangler direct upload (code); dashboard (domain, bindings) |
-| D1 database | Tables for purchases, codes, certificates, board | Dashboard |
-| Workers AI | Vision model | Dashboard binding `AI` |
-| GitHub | Source, CI (`.github/workflows/check.yml` runs `npm run verify`) | Repository |
-| Owner machine | Course key, API token, deploys | Local |
+The target is a globally distributed control and learning platform with regional data and execution planes, multi-provider capability and dedicated execution capacity.
 
-There is exactly one production target: `home` in `tools/deploy.config.json` = `{dir:'dist', project:'intellica-web'}`.
+```mermaid
+flowchart TB
+ U[Global users] --> EDGE[Global edge, CDN, WAF and DDoS controls]
+ EDGE --> WEB[Web experience and API gateway]
+ WEB --> CTRL[Regional control plane]
+ CTRL --> CORE[Identity, curriculum, learning, commerce, community, assessment]
+ CTRL --> SCHED[Range scheduler and policy]
+ SCHED --> EX1[Regional isolated execution pool A]
+ SCHED --> EX2[Regional isolated execution pool B]
+ EX1 --> EV[Evidence ingestion and verification]
+ EX2 --> EV
+ CORE --> DATA[Regional data services and event bus]
+ EV --> DATA --> VAULT[Encrypted evidence/object vault]
+ CTRL --> OPS[Observability, security operations and audit]
+ EX1 --> OPS
+ EX2 --> OPS
+```
 
-## 7.2 The one allowed deploy path
-`npm run deploy -- home` (branch main, project from config). Safeguards in `deploy.mjs` (cp43): a non-main branch needs `--preview`; another project needs `--allow-other-project`; a checkout behind `origin/main` is refused; success is claimed only when the live manifest root hash equals the upload. Branch main of the production project is the production deployment; any other branch or project yields a separate `*.pages.dev` address that visitors do not use. Past mistakes came from uploading to such addresses.
+## 7.2 Execution substrates
 
-## 7.3 Secrets during deploy
-`worker/secrets.js` (`SECRETS = null`) and `worker/proof.js` (`PROOF = ''`) are committed as placeholders. The deploy tool writes the real values, uploads, then restores the placeholders. Risk R-03: an interrupted deploy can leave real values in the working tree. Proposed fix (ADR-016): read secrets from Pages environment bindings only, so no file is rewritten.
+Browser simulation; browser WASM; signed local runner; hosted ephemeral microVM; hosted multi-host virtual network; instructor-controlled cohort/live-fire; tenant-specific enterprise private range. Each mode has explicit fidelity, resource, isolation and evidence contract.
 
-## 7.4 Not in code
-D1 schema, bindings, custom domain attachment and the API token are in the dashboard/owner machine with no infrastructure-as-code (risk R-02). A `wrangler.toml` plus migrations folder is proposed (ADR-017).
+## 7.3 Security zones
 
-## 7.5 Free-tier envelope (read 2026-12-02 unless marked)
+Public edge; application services; identity/key zone; tenant data zones; assessment/credential zone; evidence vault; build/release zone; Range control plane; isolated execution zones; security monitoring; privileged administration. Admin access requires strong authentication, just-in-time elevation and audited approval.
 
-| Resource | Free allowance | Use here |
-|---|---|---|
-| Cloudflare Pages | 25 MiB per asset; 20,000 files per site | Machine images must be chunked under 25 MiB; watch the file count |
-| Cloudflare R2 | 10 GB-month storage; 1 million Class A and 10 million Class B operations a month; no egress fee | Overflow store for image chunks |
-| Cloudflare D1 and Workers | See ACCOUNTS-AND-ADMIN-PLAN section 3 for the budgets used (writes, reads, requests, emails; report, not re-read today) | Accounts, entitlements, receipts |
-| Polar | No monthly fee on the Starter plan; 5% + 50 cents a transaction (Early Member organisations created before 2026-05-27: 4% + 40 cents, plus 0.5% on subscriptions); +1.5% on international cards; payouts via Stripe: $2 a month active, 0.25% + $0.25 each, 0.25% to 1% conversion | Card checkout and subscriptions: a revenue-share cost, not a fixed one |
+Lab guests have no implicit route to control-plane services, other learners, production or unrestricted internet. Egress is deny-by-default and permitted destinations pass through a controlled proxy. Guest-to-guest communication exists only inside assigned lab networks. No secrets in reusable images.
 
-The leave-the-free-tier triggers in ACCOUNTS-AND-ADMIN-PLAN section 3 item 8 remain.
+## 7.4 Data placement
 
-## 7.6 Where Range assets live
-Kernel and scenario packs ship in the static site. Machine images ship as chunked static assets with an immutable, versioned manifest (image digest, package versions, seeds, hashes). No lab asset is ever fetched from a third party at run time.
+Classify data public/internal/confidential/restricted/highly restricted. Place identity, submissions, assessments, payment references, telemetry and evidence according to purpose, legal basis, retention and residency. Support regional and tenant residency policies where contracted. Synthetic lab data is default.
+
+## 7.5 Reliability
+
+Multi-zone services, regional failover for critical services, encrypted and immutable backups, point-in-time recovery where supported, restore tests, key recovery, graceful degradation and incident command. RTO/RPO targets are design objectives until exercised.
+
+## 7.6 Current topology
+
+Current `site/`, `functions/`, `worker/`, `tools/assemble.mjs`, `tools/deploy.mjs` and Cloudflare Pages are the first implementation topology. Preserve deploy guards and manifest verification. Target adds provider-neutral deployment, IaC, managed secrets, migration-managed stores, isolated execution, signed artifacts and operational telemetry. No claim these target elements exist today.

@@ -1,74 +1,60 @@
 # 5. Building block view
 
-## 5.1 Level 1: the system
+## 5.1 Level 1
 
+```mermaid
+flowchart TB
+ subgraph UX[Experience]
+  L[Learner portal]; I[Instructor and assessor]; E[Enterprise console]; C[Community and author studio]; P[Public sites]
+ end
+ subgraph D[Domain platform]
+  ID[Identity and tenancy]; CUR[Academy and curriculum]; LEARN[Learning and mastery]; RNG[Range orchestration]; ASM[Assessment]; EV[Evidence and credentials]; COM[Commerce]; COMU[Community]; AI[AI gateway and agents]; ANA[Analytics and research]
+ end
+ subgraph P[Platform planes]
+  CONTENT[Immutable content/artifact registry]; EXEC[Isolated execution fabric]; DATA[Data and event platform]; OPS[Security, observability and operations]
+ end
+ UX --> D --> P
 ```
- repo ──(npm run sync)──> generated files ──(assemble)──> dist/ ──(deploy)──> Cloudflare Pages: meeting-mind.com
-                                                                          └─ Functions: /api/board  /api/cert  /api/pay  ── D1, Workers AI, secrets
-```
 
-| Block | Folder | Responsibility |
-|---|---|---|
-| Shared shell (kit) | `site/kit/` | Tokens, shell CSS/JS, markdown renderer, theme init. Versioned (`VERSION`), copied into each product by `sync-kit`. |
-| Company site | `site/` | Home, training, academies, consulting, industries, verify-site. |
-| Product sites | `products/<name>/site/` | One static site per product, assembled under `/<name>/`. |
-| Build tools | `tools/` (about 60 files) | Generators, checks, tests, deploy. |
-| Course sources | `training-private/<course>/` | Lesson source in compact format. |
-| APIs | `functions/api/*`, `worker/*` | Board (leaderboard), cert (certificates), pay (purchases). |
-| Documentation | `docs/`, `CLAUDE.md`, `CHECKPOINTS.md` | Architecture, plans, history, state transfer. |
+## 5.2 Bounded contexts
 
-## 5.2 Level 2: build tools by concern
-
-| Concern | Files |
+| Context | Owns |
 |---|---|
-| Assemble and fingerprint | `assemble.mjs`, `manifest.mjs`, `sync-kit.mjs`, `prerender.mjs` |
-| Pages and catalogue | `build-training.mjs`, `build-catalog.mjs`, `catalog-html.mjs`, `training-shell.mjs`, `my-courses-html.mjs`, `lab-html.mjs` |
-| Academies | `build-cyber-academy.mjs` + `cyber-academy/`; `build-arch-academy.mjs` + `arch-academy/` (`levels`, `meta`, `sources`, `data`); `build-ai-business-academy.mjs`; `build-consulting.mjs`; `build-industries.mjs` |
-| Course engine | `build-course.mjs` (encrypt, emit, dispatch to each course), `cyber-course.mjs` (shared engine files and helpers), `foundations-course.mjs`, `level-course.mjs`, `agent-course.mjs` |
-| Per course | `*-health.js` (pure checks), `*-tools/` (practice tools), `test-*.mjs` |
-| Access | `code.mjs` (COURSES list, access codes), `course-code.mjs`, `course-check.mjs` |
-| Quality gates | `check.mjs`, `check-links.mjs`, `check-cyber-claims.mjs`, `check-*-academy.mjs`, `browser-test.mjs` (Playwright) |
-| Release | `deploy.mjs`, `deploy-lib.mjs` (pure, tested), `deploy.config.json`, `doctor.mjs`, `serve.mjs` |
+| Identity & Access | Accounts, authenticators, sessions, MFA, federation, roles, attributes and service identities. |
+| Organisation & Tenancy | Organisations, groups, memberships, tenant policies, data boundaries and provisioning. |
+| Academy & Curriculum | Academies, programmes, pathways, competencies, course/lesson versions and framework mappings. |
+| Learning Experience | Progress events, study plans, mastery estimates, hints, retrieval schedules and accessibility preferences. |
+| Content & Knowledge | Authoring, source registry, media, localisation, immutable release packages and licences. |
+| Challenge & Range | Challenge/scenario definitions, environments, orchestration, execution policy and session lifecycle. |
+| Assessment | Blueprints, item banks, rubrics, attempts, marking, moderation, accommodations and appeals. |
+| Evidence & Credentials | Evidence envelopes, provenance, dossiers, achievements, issuance, status, verification and revocation. |
+| Commerce & Entitlements | Offers, orders, payment states, refunds, disputes, subscriptions and grants. |
+| Community & Contribution | Profiles, teams, forums, guilds, events, reputation, user content and moderation. |
+| Enterprise Workforce | Workforce maps, assignments, cohorts, reporting, HR/LMS integrations and private programmes. |
+| AI & Agent Services | Model routing, RAG, agent runtime, tool registry, memory policy, evaluation and human approvals. |
+| Analytics & Research | Event schemas, dashboards, learning evaluation, item analysis and research governance. |
+| Platform Operations | Deployment, configuration, SRE, security operations, incidents, backups, key custody and audit. |
 
-## 5.3 Level 2: the course engine pattern
+## 5.3 Academy model
 
-`cyber-course.mjs` holds the shared browser engine files (`engineFiles`), the compact lesson parser (`fromCompact`) and `slug`. `foundations`, `level` and `agent` modules import them and adapt wording by `replaceAll` on the engine source (a text patch, see risk R-07). `build-course.mjs` calls each module's `load(SITE)` and `buildOne(...)` with that course's derived key. The newest instance is `agent-course.mjs` (Level 4).
+Each academy owns disciplinary taxonomy, competency graph, pathways, curriculum versions, sources, scenarios, rubrics, assessment blueprints, safety boundaries and expert review. It consumes shared identity, learning, Range, assessment, evidence, credential, community and analytics services. Cross-academy paths combine competencies without flattening disciplinary differences.
 
-## 5.4 Where the per-course registries are (the coupling map)
+## 5.4 Core learning entities
 
-Adding or changing a course touches these shared places. This is the main reason independent chats collide (risk R-01):
+Academy, Programme, Pathway, Competency/Version, FrameworkMapping, Course/Release, Module, Lesson, LearningOutcome, Prerequisite, Activity, Resource, Lab, AssessmentBlueprint, Item, Rubric/Criterion, Capstone, Source, Review and Localisation. Outcomes are observable and mapped to competencies. Labs include environment, artefact, acceptance criteria, safety, rubric and fidelity boundary.
 
-| Shared place | What a course adds |
-|---|---|
-| `tools/build-course.mjs` | An import block and a `buildOne` call |
-| `worker/pay-api.js` | Entry in `OFFERS` (price, welcome and learn paths) |
-| `worker/cert-api.js` | Entry in `ISSUABLE` (lessons, sections, checks, questions) |
-| `tools/code.mjs`, `tools/test-code.mjs` | Entry in `COURSES` and the expected list |
-| `site/training/catalog.json` | Modules, lab, outcomes, `course` block, `prices` |
-| `site/kit/shell.js` (about line 107) | Course path list for navigation |
-| `package.json` | Test script entry; sync chain if a new generator |
-| `tools/browser-test.mjs` | Cases for the course |
-| `tools/arch-academy/*` or `cyber-academy/*` | Level status, evidence, counts |
+## 5.5 Range components
 
-Proposed target (ADR-015, ADR-018): each course declares itself in one manifest file `courses/<id>/course.json` (price, certificate rules, paths, catalogue fragment, owner), and the shared files read a generated registry instead of being edited by hand.
+Challenge registry; scenario registry; signed image/artifact registry; resource-aware scheduler; execution controller; microVM/hardened isolation runtime; isolated network fabric; challenge broker; evidence collector; server verifier and assessor integration. Execution modes: deterministic simulator, browser WASM, signed local runner, hosted single-learner workspace, hosted multi-host, cohort/live-fire and private enterprise range.
 
-## 5.5 Academies and courses (read from `site/training/catalog.json`, 2026-12-02)
+## 5.6 Assessment and credentials
 
-| Academy | Courses (id, price list in US$) | State |
-|---|---|---|
-| Architecture | L1 software-architecture-foundations 149; L2 arc42 129; L3 quality-decisions 199; L4 agentic-architecture 249; L5 architecture-governance 299; L6 lead-architect 399; bundle 999 | Courses built and enabled; Range and quiz repair in progress (arch lane) |
-| Cyber Security | L1 cyber-foundations 199 (12 lessons); L2 cybersecurity 399 (28 lessons today, to be trimmed to the Level 2 set); L3 to L6 not built | L1 and L2 built; the rest planned behind the Range plan |
-| AI Governance | L1 ai-governance-foundations 199 (12 lessons); L2 to L6 designed | L1 built; the rest in the aigov lane |
-| AI for Business | ai-agents-business 249, data-analytics 199, software-development 299, digital-marketing 149, project-operations 199, entrepreneurship 149 | Academy and course pages built; course engines not yet enabled |
+Support diagnostic, formative, summative, practical, oral/defence, portfolio, peer, workplace and team assessment. High-stakes decisions require blueprint, identity controls, accommodations, item exposure controls, assessor authorisation, moderation, appeals and audit. Credentials distinguish completion, execution, rubric-assessed competence, defended competence and external certification.
 
-## 5.6 Range and machines (specified; kernel v0 built)
+## 5.7 Community and enterprise
 
-- **Range kernel** (`tools/range/kernel.mjs`, built, not yet in `npm test`): seeded deterministic simulator, judge, receipt, variants. Runs in a Web Worker in the browser and in Node on the server for re-runs.
-- **Katas and workbenches** (T0, T1): small kernel scenarios per lesson. The three Level 1 cyber practice tools are the first, not yet seeded.
-- **Machine lab** (T2, specified): browser emulator, chunked immutable images, virtual network between guests, per-learner seed injection, challenge tokens from a Worker.
-- **Enterprise mocks** (T3), **own-machine lab kit** (T4, `tools/cyber-tools/lab-kit.mjs` exists), **cohort live-fire** (T5, revenue-gated).
-See `docs/platform/CYBER-RANGE-PLAN.md` for tiers, parity matrix and the prototype gate.
+Community: discussion spaces, teams, cohorts, mentorship, office hours, events, competitions, seasonal ladders, challenge publishing, peer review, reporting, appeals, reputation and contribution recognition. Enterprise: multi-tenant isolation, SSO, SCIM, group sync, role pathways, private labs, custom assessment, cohort analytics, dashboards, APIs, exports and retention controls.
 
-## 5.7 Entitlement (specified)
+## 5.8 Current mapping
 
-Accounts (D1) record enrolments and subscription periods. A Worker releases a course's decryption key to a signed-in learner with an active entitlement; one-off purchases keep the access-code route and remain perpetual. Lessons stay static ciphertext (ADR-022).
+Current `site/`, `site/kit/`, `tools/`, `training-private/`, `worker/`, `functions/`, `products/` and Cloudflare deployment are implementation adapters, not final domain boundaries. See `docs/architecture/IMPLEMENTATION-MAPPING.md`.

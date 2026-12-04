@@ -41,3 +41,27 @@ Sequenced by dependency and gates, not calendar. Full vision kept; nothing cut.
 | Hosted cohort live-fire (tier T5) | Revenue trigger in ADR-030(c) | Planned, revenue-gated |
 | Universe bible (Asterion Group, Doubles-to-Go, ClinicBook) in `docs/platform/UNIVERSE.md` | none | Specified (ADR-026), document to write |
 | Design-state register and process docs (arc42 A3, A4; CLAUDE.md constitution) | none | Built (platform, 2026-12-02) |
+
+## cp66 complete-system target and sequencing
+
+
+**Amended:** cp66, 2026-12-03. Roadmap sequences implementation; it does not reduce target scope. Complete target is in `docs/arc42/`, `docs/architecture/TARGET-ARCHITECTURE.md` and `COMPLETE-SYSTEM-CAPABILITY-CATALOGUE.md`.
+
+## Design baseline
+
+cp66 establishes target architecture, academy standard, assessment/credential standard, Range specification, security/privacy/trust, competitive benchmark, requirements traceability, operations/resilience and research/standards registers. These are design artifacts, not implemented capabilities.
+
+## Dependency-led implementation sequence
+
+1. Correct payment approval/access, runtime secrets, Range evidence binding, strict assessment gates and kernel CI coverage.
+2. Establish requirements, schemas, academy/course/lab manifests, bounded-context contracts and ownership.
+3. Establish identity/tenancy, entitlements, event/data model, audit, IaC, CI/CD provenance, observability and restore.
+4. Build Range control plane and hybrid execution fabric: browser/WASM, local runner, hosted microVM, network fabric, evidence/verifier and authoring.
+5. Complete all academy curricula/labs to common standard, with cross-academy capstones and research traceability.
+6. Build governed assessment, psychometric evaluation, assessor workflow, appeals and portable credentials.
+7. Build full community: teams, forums, guilds, mentorship, events, seasons, tournaments, author ecosystem and moderation.
+8. Build enterprise workforce: SSO/SCIM, tenant isolation, private pathways/ranges, integrations and analytics.
+9. Build AI tutor/coach, author/assessor copilots and secure agent workbench.
+10. Validate global scale, accessibility, reliability, privacy, security, learner outcomes and comparative superiority.
+
+A capability is complete only when requirement-specific acceptance and evidence exist. Implemented ≠ Verified ≠ Operationally-validated ≠ Independently-assured. Public copy uses actual state.

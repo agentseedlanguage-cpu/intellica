@@ -1,33 +1,46 @@
 # 10. Quality requirements
 
-## 10.1 Quality tree (ISO/IEC 25010 headings)
-Reliability (a deploy never publishes a wrong or stale site) · Security (confidentiality of lessons and keys; integrity of purchases) · Maintainability (modularity, modifiability, testability across academies) · Performance efficiency (static, fast first load) · Compatibility (older browsers with Web Crypto) · Usability (plain language, accessibility) · Functional suitability (claims match product).
+## 10.1 Quality model
 
-## 10.2 Scenarios
+Use ISO/IEC 25010:2023's nine product-quality characteristics and ISO/IEC 25019:2023 quality-in-use model. The nine product characteristics are functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety. Do not reuse the 2011 taxonomy as current. Add explicit safety, privacy, educational validity and operational resilience requirements.
 
-| ID | Scenario | Response measure | Today |
-|---|---|---|---|
-| Q-01 | Owner deploys; domain still serves an older build | Deploy ends NOT LIVE YET and exit code 3; never prints VERIFIED | Met (cp43; was weak: kit version compared) |
-| Q-02 | Deploy typed with a preview branch or another project | Refused before upload | Met (cp43) |
-| Q-03 | Deploy from a checkout behind origin/main | Refused with instruction | Met (cp43) when origin is reachable |
-| Q-04 | A chat adds a course while another edits a different academy | Neither overlay overwrites the other's lines | Not met (shared files, R-01); target ADR-019, ADR-015 |
-| Q-05 | A new course is added | At most one new folder and one manifest; no edits to shared files | Not met (9 shared places); target ADR-015 |
-| Q-06 | Deploy interrupted | No real secret left in the working tree | Not met (R-03); target ADR-016 |
-| Q-07 | Text claims a lesson count or status | Build fails if it disagrees with data | Met for academies and catalogue |
-| Q-08 | Rebuild the environment from nothing | Documented steps, under half a day | Not met (bindings are manual, R-02) |
-| Q-09 | Any page tries to load a third-party script | Blocked by CSP and caught by check | Met |
-| Q-10 | A learner enters a wrong access code | Lesson stays encrypted; clear message | Met |
-| Q-11 | Change to the shared engine text | Every dependent engine still builds; tests fail otherwise | Partly met (tests exist per course; patch strings unchecked, R-07) |
+## 10.2 Scenario format
 
-## 10.3 Range, commerce and communication scenarios (added 2026-12-02)
+Each scenario has ID, stakeholder, stimulus, environment, response, measurable criterion, verification, owner and evidence. The targets below are design objectives, not current production SLO claims or contractual commitments.
 
-| ID | Scenario | Response measure | Today |
-|---|---|---|---|
-| Q-R1 | A learner opens a machine lab on a low-end laptop | First win inside ten minutes; reload resets; no server compute used | Specified; prototype gate |
-| Q-R2 | A learner copies a published walkthrough | Seeded variants and a viva make the copied answer fail or be exposed | Specified |
-| Q-R3 | A learner tampers with a machine flag on their device | The result is labelled practice; assessed results need report, viva and server-checked derived answers | Specified |
-| Q-R4 | The assessed receipt is re-run on the server | Same model and seed give the same verdicts or the receipt is rejected | Kernel built; route specified |
-| Q-C1 | A subscription lapses | Key release stops at period end; certificates stay verifiable | Specified |
-| Q-C2 | Free-tier usage nears a limit | Admin page warns at 70 percent; leave-the-free-tier triggers are written down | Specified |
-| Q-M1 | A new chat starts cold | It can state current state, owner decisions and next step after reading `CLAUDE.md`, the lane plan and the A3 rows (about ten minutes) | Specified (A4) |
-| Q-M2 | Two chats ship in the same week | No number clash, no lost shared-file edits | Met for naming (working agreement); ownership guard still proposed |
+## 10.3 Target scenarios
+
+| ID | Attribute | Design objective |
+|---|---|---|
+| Q-AV-01 | Availability | Critical identity, enrolment, course access and evidence services target 99.95% monthly availability. |
+| Q-AV-02 | Recovery | Regional failure recovery target RTO ≤60 minutes and RPO ≤5 minutes for critical transactions, subject to validation. |
+| Q-PERF-01 | Performance | At target load, p95 ordinary read API ≤250 ms and write ≤500 ms, excluding external/long-running operations. |
+| Q-PERF-02 | Experience | Core learner pages meet agreed Core Web Vitals targets on representative mid-range mobile/desktop; budgets tested in CI and RUM. |
+| Q-PERF-03 | Range | Hosted lab usable state p95 ≤60 seconds warm and ≤180 seconds cold for defined classes; publish task-specific targets. |
+| Q-SCALE-01 | Capacity | Initial envelope: 1M registered, 100k monthly active, 10k concurrent interactive sessions and 2k concurrent hosted labs; load-test and model costs. |
+| Q-SEC-01 | Security | Critical exploitable findings block release; high findings require documented authorised risk acceptance. |
+| Q-SEC-02 | Isolation | Lab cannot reach other learners, control plane, host management, credential vault or prohibited egress; negative tests per substrate. |
+| Q-SEC-03 | Identity | Privileged access uses phishing-resistant MFA where supported, JIT elevation, least privilege and tamper-evident audit. |
+| Q-SEC-04 | Supply chain | Every production release has SBOM, signed artifact/provenance, dependency result and source revision. |
+| Q-PRIV-01 | Privacy | Learners can inspect/export core data and request deletion where lawful; exceptions documented/audited. |
+| Q-PRIV-02 | Privacy | AI/analytics are purpose-limited and minimised; learner submissions not used to train third-party models by default. |
+| Q-ACCESS-01 | Accessibility | All learner flows conform to WCAG 2.2 AA via automated and manual assistive-tech tests. |
+| Q-INT-01 | Interoperability | Achievements export in supported Open Badges/CLR/VC formats and verify independently. |
+| Q-LEARN-01 | Learning | Each academy measures pre/post competency, delayed retention and transfer; completion alone is insufficient. |
+| Q-ASSESS-01 | Validity | Every summative assessment has blueprint, validity argument, fairness review and evidence it measures intended competence. |
+| Q-ASSESS-02 | Reliability | High-stakes performance uses calibrated rubrics, anchor responses, assessor training and inter-rater monitoring. |
+| Q-RANGE-01 | Integrity | Assessed results are server-verifiable or independently human-assessed; browser claims do not prove server execution. |
+| Q-RANGE-02 | Safety | Every lab tests scope, egress, resource limits, emergency stop, reset and teardown. |
+| Q-MAINT-01 | Maintainability | Add course/academy through manifests/contracts without hand-editing unrelated registries; fitness tests enforce it. |
+| Q-MAINT-02 | Changeability | API/event/content migrations have compatibility tests and deprecation windows. |
+| Q-OBS-01 | Observability | Critical learner journeys have traces, SLIs, SLOs, dashboards and runbooks. |
+| Q-COMM-01 | Community safety | Reports, moderation, appeals, abuse response and repeat-offender controls have measurable targets and audit. |
+| Q-FAIR-01 | Fairness | Assessments reviewed for differential performance/access barriers where sample sizes permit; disparity triggers investigation. |
+
+## 10.4 Educational outcomes
+
+Measure competency attainment; pre/post performance with equivalent non-identical tasks; 30/60/90-day retention where feasible; unseen transfer; artefact quality; practical success/remediation/safety; item difficulty/discrimination and DIF when assumptions permit; accessibility/device/bandwidth effects; learner experience; and workplace/mentor validation. Do not claim causal employment impact without suitable design.
+
+## 10.5 Competitive outcomes
+
+Quarterly dated competitor matrix records capability, plan/tier, region, user type, source, caveat and verification date. Claim superiority only with repeatable benchmarks, user studies, independent review or feature verification. Compare catalogue depth, fidelity, session latency, concurrency, assessment integrity, credential portability, community safety, enterprise integration, accessibility, learner outcomes and support.

@@ -1,28 +1,78 @@
 # 6. Runtime view
 
-## 6.1 Build and release
-1. Author edits sources. 2. `npm run gate`: tests, `sync` (generate in the fixed order, encrypt courses, prerender, fingerprint, assemble `dist/`), `check`. 3. `npm run deploy -- home`: upload `dist/` to the project on branch main. 4. The tool fetches `https://meeting-mind.com/site-manifest.json` and compares its `root` hash with the local one; only equal means VERIFIED.
+## 6.1 Learner discovery and pathway
 
-## 6.2 Learning a paid lesson
-Browser loads the course page, the learner enters an access code (`base64url({v:1,b:name,k:key})`), the browser derives the key and decrypts the lesson file it fetched (AES-256-GCM, Web Crypto). Free lessons are not encrypted. The access code is kept in the browser (storage key per course, for example `iwa-course-code`); lesson text is never decrypted on the server.
+```mermaid
+sequenceDiagram
+ actor Learner
+ participant Portal
+ participant Identity
+ participant Curriculum
+ participant Diagnostic
+ participant Planner
+ Learner->>Portal: Choose role goal
+ Portal->>Identity: Authenticate or browse public
+ Portal->>Curriculum: Fetch outcomes and pathways
+ Learner->>Diagnostic: Complete diagnostic tasks
+ Diagnostic->>Planner: Evidence, confidence and recency
+ Planner->>Curriculum: Resolve prerequisites and alternatives
+ Planner-->>Portal: Explainable personalised plan
+ Portal-->>Learner: Gaps, activities, workload and outcomes
+```
 
-## 6.3 Buying a course
-Buyer picks an offer (`OFFERS` in `pay-api.js`), pays by bank deposit, uploads a receipt. `pay-api` stores the request in D1, asks Workers AI to read the receipt, sends an ntfy alert. The owner opens the review page, approves, and the access code is issued (`tools/code.mjs` builds codes from the course keys). Amounts are checked against `OFFERS`.
+The plan explains recommendations, distinguishes measured evidence from inference, permits learner override and avoids opaque high-stakes profiling. Prior learning requires reviewed evidence, not self-assertion alone.
 
-## 6.4 Certificate and leaderboard
-The learner's browser reports progress; `cert-api` checks it against `ISSUABLE` (lesson, section, check, question counts) and records a self-reported certificate. The leaderboard accepts entries only from browsers holding a real access code: the gate value `PROOF` is sha256 of `board-v1:` + key, written into the uploaded Function at deploy time.
+## 6.2 Study and retention
 
-## 6.5 Verifying a visit
-`/verify-site/` fetches `site-manifest.json` and re-hashes the served files so anyone can see that the deployed site matches what the owner built.
+The learner loads a versioned package; progress events are recorded; formative retrieval gives feedback; a scheduler selects later review based on performance, importance, recency and preference. Related scenarios are interleaved where useful. Measure delayed retention and transfer, not only completion. AI assistance is labelled and can be disabled for unaided practice.
 
-## 6.6 Running a kata or workbench (specified; kernel built)
-The page builds a scenario from a seed, the learner works, the kernel runs in a Web Worker and returns verdicts and a receipt (model hash, seed, kernel version, verdicts). For an assessed run the Worker re-runs the same model on the same seed and compares (ADR-024).
+## 6.3 Range session
 
-## 6.7 Running a machine lab (specified; prototype gate)
-The page fetches the lab manifest, loads the guest images in chunks, starts the attacker and target guests on a virtual network, writes the learner's seed into the guests, and watches for evidence. Reload resets. Practice results stay on the device. For an assessed attempt the Worker issues a time-boxed challenge token and later checks derived answers; the report and viva complete the result (CYBER-RANGE-PLAN section 2).
+```mermaid
+sequenceDiagram
+ actor Learner
+ participant Portal
+ participant API as Range API
+ participant Policy
+ participant Scheduler
+ participant Runtime
+ participant Evidence
+ participant Verifier
+ Learner->>Portal: Start challenge version
+ Portal->>API: Request session
+ API->>Policy: Check identity, scope, risk, entitlement and quota
+ Policy-->>API: Signed execution policy
+ API->>Scheduler: Select region and substrate
+ Scheduler->>Runtime: Provision isolated environment
+ Runtime-->>API: Session attestation
+ API-->>Portal: Short-lived session token
+ Learner->>Runtime: Perform task
+ Runtime->>Evidence: Signed events and artifact digests
+ Learner->>API: Submit
+ API->>Verifier: Verify manifest, events, seed and outputs
+ Verifier-->>Evidence: Signed result and limitations
+ Evidence-->>Portal: Dossier reference
+ API->>Runtime: Terminate and erase ephemeral state
+```
 
-## 6.8 Subscribing (specified)
-Learner signs in, chooses an academy plan, pays by card through the merchant of record, the provider's webhook creates or renews an entitlement row, and the Worker releases keys while the entitlement is active. Where card checkout is not offered (today, Trinidad and Tobago), a bank deposit buys a prepaid term and the entitlement ends at the term's end unless renewed. Cancel or lapse: key release stops at period end; completed certificates stay verifiable.
+The browser is not trusted to attest server execution. Tokens are short-lived and bound to learner, session, challenge, version, expiry and policy. Cleanup is verified; orphaned resources are reconciled.
 
-## 6.9 A chat session working on the repository (process)
-Start: read `CLAUDE.md`, the lane's plan, the A3 register rows for the work, and the newest `CHECKPOINTS.md` entries. Work in a scratch copy, test, then ship one zip with a patch script and a checkpoint entry that states state changes. End: say in the reply what changed state and what is next (A4).
+## 6.4 Payment and entitlement
+
+Buyer selects an authoritative offer; order stores immutable amount/currency/product snapshot and idempotency key. Card payments require authenticated provider webhook and reconciliation. Bank deposits require human confirmation against authoritative bank evidence. AI extracts fields and flags discrepancies only. State transitions include created, pending, evidence submitted, review required, confirmed, rejected, refunded, disputed, expired and reversed, with actor/time/reason. Entitlement is derived separately from confirmed payment, subscription, scholarship or enterprise grant. Review state never releases paid access. Previously decrypted content cannot be recalled and is a documented residual risk.
+
+## 6.5 Assessment and credential
+
+Published blueprint selects versioned tasks; identity and accommodations are verified; attempt binds versions and evidence; machine checks return bounded facts; human assessors judge professional reasoning. High-stakes work is moderated/double-marked as required. Appeals are available. Credential issuance requires rules, prerequisites, identity, evidence, assessor authority and quality gates. Status and revocation are verifiable; learner exports portable records.
+
+## 6.6 Community moderation
+
+Posts, challenges and events pass policy triage. Automated classification can assist but policy-governed moderators decide sanctions. Challenge publication requires technical, licence, safety and accessibility review. Appeals are independent from original moderation. Reputation never substitutes for assessed competence.
+
+## 6.7 AI tutor/agent
+
+Retrieve approved versioned sources; generate response with citations; evaluate safety; mediate tools through gateway checking identity, scope, tenant, data class, budget and policy. High-impact actions require human confirmation. Memory is purpose-bound, inspectable and retention-controlled. Assessment mode follows published AI-use rules.
+
+## 6.8 Release and rollback
+
+Reviewed source → scans → immutable artifacts/SBOM/provenance → tests/security gates → signatures → staged deployment → health/synthetic checks → progressive rollout/SLO monitoring → rollback to known artifact and compatible data state. Database migrations are forward/backward planned and restore-tested.

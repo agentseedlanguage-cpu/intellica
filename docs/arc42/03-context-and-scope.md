@@ -1,35 +1,44 @@
 # 3. Context and scope
 
-## 3.1 Business context
+## 3.1 Ecosystem
 
-| Partner | Direction | Content |
-|---|---|---|
-| Visitor / learner | in, out | Pages, lessons (decrypted in the browser with an access code), practice tools, certificate request, leaderboard entry. |
-| Buyer | in | Chooses an offer, pays by bank deposit, uploads a receipt. |
-| Owner | in | Reviews receipts on the owner review page, approves, receives phone alerts. |
-| Search engines | out | `sitemap.xml`, `robots.txt`, prerendered pages. |
+Intellica connects learners, instructors, assessors, challenge authors, mentors, employers, enterprise administrators, payment and identity providers, cloud/infrastructure providers, standards frameworks and independent assurance parties.
 
-## 3.2 Technical context
+```mermaid
+flowchart TB
+ L[Learners] <--> I[Intellica]
+ T[Instructors and assessors] <--> I
+ A[Authors and mentors] <--> I
+ E[Employers and enterprise admins] <--> I
+ P[Payment and identity providers] <--> I
+ X[Cloud, lab and AI providers] <--> I
+ S[Standards, research and assurance] <--> I
+ C[Community and partners] <--> I
+```
 
-| Neighbour | Interface | Notes |
-|---|---|---|
-| Cloudflare Pages | Wrangler direct upload of `dist/` (branch main) | Serves everything on meeting-mind.com. Direct upload bypasses the GitHub integration. |
-| Cloudflare D1 | `env.DB` | Purchases, codes, certificates, leaderboard. |
-| Cloudflare Workers AI | `env.AI`, model `@cf/meta/llama-3.2-11b-vision-instruct` | Reads receipt images. Output is advisory; the owner approves. |
-| ntfy | HTTPS push | Phone alerts to the owner. |
-| GitHub | git push; Actions workflow `check.yml` | CI runs `npm run verify`. CI does not deploy. |
-| iSAQB, arXiv, vendor pages | Read by authors only | Sources cited in lessons; none loaded at run time. |
+## 3.2 Actors
 
-## 3.3 Scope boundary
-In scope: the repository and the one Pages project. Out of scope: Cloudflare account settings and DNS (they matter: see risk R-02), the owner's bank, the ntfy service.
+| Actor | Principal interaction |
+|---|---|
+| Visitor | Discover academies, inspect curricula, access previews and public community material. |
+| Learner | Diagnose, enrol, study, practise, collaborate, submit artefacts, request assessment, manage credentials and export records. |
+| Instructor | Author/review content, manage cohorts, assign learning and provide feedback. |
+| Assessor | Mark against rubrics, record evidence, moderate and handle reassessment. |
+| Challenge author | Build, validate, version and publish challenges/environments. |
+| Mentor/community member | Participate, review, advise, host sessions and contribute. |
+| Enterprise administrator | Configure tenant, identity, groups, pathways, private ranges, reporting and retention. |
+| Certification authority | Govern schemes, assessor authorisation, examination integrity, appeals and renewal. |
+| Operator/security team | Operate services, investigate incidents and enforce controls. |
+| AI agent | Assist within scoped permissions; cannot self-authorise privileged or consequential actions. |
 
-## 3.4 Context additions (2026-12-02)
+## 3.3 External interfaces
 
-| Neighbour | Role | State |
-|---|---|---|
-| Polar (merchant of record) | Card checkout for buyers outside Trinidad and Tobago (built) and, per ADR-022, subscriptions; handles sales tax; paid out through Stripe Connect Express (Trinidad and Tobago is listed as a supported payout country, read 2026-12-02) | Checkout built, not live; subscriptions specified |
-| In-browser x86 emulator (v86, BSD-2-Clause) | Runs real Linux machines in the learner's tab for cyber labs; shipped as static files | Specified; prototype gate (ADR-025) |
-| Cloudflare R2 | Optional store for large machine-image chunks inside the free allowance | Planned |
-| Learner's device | Where machines run and where progress is the working copy | In use for progress; machines specified |
+Replaceable adapters for OIDC/OAuth, SAML, WebAuthn/passkeys, SCIM; payment provider/merchant of record; LTI 1.3/Advantage, xAPI, Open Badges 3.0, CLR 2.0 and W3C Verifiable Credentials 2.0; NICE, ATT&CK and curriculum frameworks; cloud, artifact/image registries, KMS/HSM, secrets managers and observability; DOI and standards/research metadata sources. Vendor choice is not a domain dependency. Every integration has contract tests, failure handling and an exit plan.
 
-Scope addition: Intellica does not run learner-facing servers for labs. Anything a learner attacks runs on their own device.
+## 3.4 Scope boundaries
+
+Intellica owns learner experience, curriculum, challenge specifications, orchestration policy, assessment design, evidence semantics, credential claims, community rules and platform governance. Providers may supply identity, payment settlement, compute, model inference, email, telemetry or delivery; their output does not replace Intellica validation/accountability. Intellica does not claim to replace universities, regulators, legal counsel, accredited certification bodies or production security testing.
+
+## 3.5 Trust boundaries
+
+Public internet/edge; anonymous/authenticated; tenant/tenant; control plane/untrusted execution; guest/host/other guest/egress; AI model/agent/tool/memory/data; authoring/published artifacts; practice/summative assessment; assessor/confidential submission; issuer/holder/verifier; production/build supply chain. Every boundary has threat model, identity model, data classification, permitted flows, logging and negative tests.

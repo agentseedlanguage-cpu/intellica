@@ -12,7 +12,7 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | One deploy path to the main domain | Built, live | `npm run deploy -- home` | none |
 | Encrypted course engine, per-course keys | Built, live | `tools/build-course.mjs`, `*-course.mjs` | Registry and completeness check (specified) |
 | Access codes (perpetual, not recallable) | Built, live | `tools/code.mjs`, `worker/pay-api.js` | Stay for one-off purchases (ADR-022) |
-| Bank-deposit purchase, receipt reading, owner approval | Built, live | `worker/pay-api.js` | none |
+| Bank-deposit purchase, receipt reading and owner review UI | Built, but implementation diverges from documented approval policy | `worker/pay-api.js` | AI positive result currently marks paid; `claim()` releases key for review. Correct under ADR-038. |
 | Card checkout (Polar); built for buyers outside Trinidad and Tobago, extended to all countries by ADR-030(b) | Built, not live | `worker/intl-pay.js` | Polar account, products, secrets |
 | Certificates, leaderboard, Hall of Achievement | Built, live | `worker/cert-api.js`, `board-api.js` | none |
 | Assessed tier and signed credential | Built, not live | `worker/vc.js`, `tools/vc-keygen.mjs` | Run key generation, deploy |
@@ -88,3 +88,35 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | `CLAUDE.md`, working agreement, arc42, this register, A4 | Built (2026-12-02) |
 | `CHECKPOINTS.md`, `DEVLOG.md`, `ROADMAP.md` | Built, in use |
 | Source and research ledgers | Built, in use |
+
+## cp66 — Target capability state model
+
+Implementation state remains as above. Target states are `Target-defined`, `Specified`, `Implemented`, `Verified`, `Operationally-validated`, `Independently-assured`; they must never be inferred from implementation filenames.
+
+## C.2 Complete target capability register
+
+All entries are target-defined, not implementation claims.
+
+| Capability | Owner | Acceptance evidence |
+|---|---|---|
+| Four complete academies and competency ontology | Academy/Curriculum | Published maps, reviewed curricula, outcome evidence. |
+| Adaptive diagnostic/pathway planner | Learning | Validated placement, explainable plans, learner override and transfer. |
+| Research/source currency engine | Content/Knowledge | Dated primary sources, review triggers and traceability. |
+| Authoring/release workflow | Content/Knowledge | Schema validation, review, immutable releases and rollback. |
+| Browser/WASM/local/hosted/cohort Range | Challenge/Range | Isolation, fidelity, performance and evidence tests per mode. |
+| Multi-host enterprise/cloud/identity labs | Challenge/Range | Reproducible scenarios, isolated network, reset/teardown. |
+| AI-agent practical environments | Range/AI | AISVS/agent threat coverage and safe test evidence. |
+| Signed evidence protocol | Evidence/Credentials | Independent verifier accepts valid evidence and rejects tampering/replay. |
+| Psychometric assessment governance | Assessment | Blueprint, pilot, item analysis, calibration, fairness and appeals. |
+| Open Badges/CLR/VC interoperability | Credentials | Conformance and external verifier tests. |
+| Certification scheme governance | Certification | Impartiality, assessor competence, scheme rules and external assurance. |
+| Global community/contribution economy | Community | Safety, moderation, appeals, abuse controls and outcome measures. |
+| Enterprise workforce platform | Enterprise | SSO/SCIM, isolation, reporting, integrations and private labs. |
+| AI tutor and governed agents | AI | Grounded evaluations, red-team, policy and approval tests. |
+| Multi-region reliability/residency | Operations | Failover, restore, residency and operational exercises. |
+| Accessibility/localisation | Experience | WCAG 2.2 AA, assistive tech, language and RTL tests. |
+| Secure supply chain | Operations | SBOM, signed provenance, vulnerability gates and reproducible release. |
+
+## C.3 State-change rule
+
+Design-only overlays update target state, never implementation state. Any implementation state change names exact tests/deployment/assurance evidence. Nothing is silently deleted; owner-dropped items remain in history.

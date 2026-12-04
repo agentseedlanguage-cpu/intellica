@@ -152,3 +152,29 @@ These are my proposals. None is validated with learners.
 ## 12. Sources
 
 Read: TryHackMe pricing page; TryHackMe SAL1 details page; Hack The Box Academy certifications help article; Pluralsight feature post (2026-new-features-integrations-ilt); Ruzuku course success index. Report: the owner's `competitive_product_intelligence_lab_guidance_report.md` (HackerDNA pages; TryHackMe and HTB help articles; Matus, Berrios and Isla 2026). Vendor: price figures for Hack The Box and Pluralsight individual plans as recorded in the ledger. Full list with dates and confidence: `research/RESEARCH-LEDGER.md` section 16.
+
+## cp66 complete-system benchmark addendum
+
+
+**Amended:** cp66, 2026-12-03. Community and hosted environments are part of the target.
+
+Intellica designs to surpass leading platforms across every relevant capability. HTB is a key benchmark, not the only benchmark or ceiling. Compare with TryHackMe, OffSec, INE, SANS/NetWars, RangeForce and relevant LMS/LXP, credential, community and enterprise platforms.
+
+| Dimension | Target |
+|---|---|
+| Catalogue | Broad, deep, continuously refreshed four-academy curriculum with expert quality gates. |
+| Pathways | Competency-based, role-relevant and framework-mapped with traceability. |
+| Labs | Katas through multi-day enterprise ranges. |
+| Execution | Browser, local, hosted, multi-host and private enterprise. |
+| Realism | Versioned environments, telemetry, identity/cloud/app systems and fidelity boundaries. |
+| Assessment | Valid/reliable practical assessment, defended artefacts, calibration and appeals. |
+| Credentials | Portable/verifiable with clear claim semantics and external scheme governance. |
+| Skill reporting | Explainable competency maps, evidence dossiers and role gaps. |
+| AI | Grounded tutoring, adaptive coaching, safe agent tooling and AI-specific labs. |
+| Community | Forums, teams, guilds, mentors, events, seasons, competitions, authors and moderation. |
+| Enterprise | SSO, SCIM, private cohorts, tenant isolation, ranges, integrations and workforce analytics. |
+| Accessibility/global | WCAG 2.2 AA, localisation, low-bandwidth and inclusive alternatives. |
+| Reliability/support | Measured SLOs, status, incident response and support. |
+| Outcomes | Demonstrated retention, transfer, performance and workplace relevance. |
+
+Vendor counts are not independent facts; absent public descriptions do not prove absence. Use dated source, plan/tier, region, hands-on verification, confidence and caveats. Superiority claims require reproducible comparison.

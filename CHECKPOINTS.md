@@ -1,3 +1,50 @@
+# Checkpoint 66 — Complete-system ARC 42 design and research baseline (2026-12-03)
+
+**Overlay:** documentation/specification only. No application source, generated site, production configuration, database or deployment files changed.
+
+## Purpose
+
+Complete the design of the finished Intellica system without reducing ambition to current budget, implementation capacity or an MVP. Target includes four complete academies, global learning platform, hybrid browser/local/hosted Range, practical assessment, portable credentials, full community, enterprise workforce, AI-native learning/agents, global operations, security, privacy, accessibility and research governance.
+
+## Files
+
+The prior checkpoint history is preserved below this cp66 entry.
+
+- Replaced arc42 sections 01–13 and appendices A2/A3/A4.
+- Added `docs/architecture/` target architecture, academy standard, assessment/credential standard, Range, security/privacy/trust, competitive benchmark, traceability, operations/resilience, capability catalogue, implementation mapping, data/event, API/integration, identity/tenancy, commerce/entitlement, AI/agent, community/enterprise, content/release, security verification, academic governance and target requirements specifications.
+- Added `docs/research/` standards/frameworks, research evidence and source bibliography.
+- Updated platform differentiation, competitive analysis and roadmap.
+
+## Verified discrepancies recorded
+
+- `worker/pay-api.js`: positive AI receipt judgement currently marks paid; `claim()` returns course key for review as well as paid.
+- `tools/range/kernel.mjs`: receipt hash currently excludes seed from hashed canonical object.
+- Range test exists but is not in `npm test`.
+- Quiz linter is invoked without strict mode.
+- Secret handling and text-patched engine customisation require remediation.
+
+## Decisions
+
+ADR-031–ADR-051. Community and hosted labs are first-class target capabilities; hybrid Range supersedes the previous no-hosted-VM target constraint; payment confirmation is separate from AI receipt extraction and entitlement release.
+
+## Validation
+
+Documentation-only overlay. ZIP integrity and expected paths checked. Source repository validation on the supplied snapshot:
+
+- `npm test`: passed. The quiz linter ran in non-strict mode; OPA-specific test was skipped because OPA was not installed in this environment.
+- `node tools/lint-quiz.mjs --strict`: failed. Level 5 has 92% and Level 6 has 94% of correct answers clearly longest, against the configured 35% ceiling.
+- `npm run launch-gate`: failed. 18 pages contain 234 unfinished-state references.
+- No source files were modified and no deployment was attempted.
+
+These are existing product/readiness blockers, not defects introduced by this documentation-only overlay. Re-run repository gates after merge; no deploy is required solely for docs.
+
+## Owner action
+
+Extract at repository root, review manifest and ADR supersession statements, inspect A3 actual-vs-target state, then commit.
+
+
+---
+
 # Checkpoint 65: Design state docs, defaults and cyber Range plan (platform, 2026-12-02)
 
 **Install:** `unzip -o Intellica_cp65_platform_design-state_overlay.zip && node tools/patch-platform-cp65.mjs && rm Intellica_cp65_platform_design-state_overlay.zip && git add -A && git commit -m "cp65 platform: design-state docs, defaults, cyber Range plan" && git push && npm run deploy -- home`. Docs only; the deploy republishes the same site. Needs the repository at the Level 1 cyber commit or later.

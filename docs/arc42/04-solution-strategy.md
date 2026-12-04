@@ -1,16 +1,42 @@
 # 4. Solution strategy
 
-| Goal | Approach |
-|---|---|
-| Trustworthiness | Data-driven pages (catalogue, academy data) plus checks that fail the build when text and data disagree (`check*.mjs`, per-course tests). |
-| Integrity of delivery | One `dist/` build, a content fingerprint (`site-manifest.json`), a single deploy command that verifies the live fingerprint (ADR-004, ADR-014). |
-| Confidentiality | AES-256-GCM lesson files; keys derived per course; secrets injected only into the uploaded Function and restored (ADR-007, ADR-016). |
-| Changeability | Course engine pattern: one engine, many course modules (ADR-008). Academy ownership and a registry are proposed to remove shared-file collisions (ADR-015, ADR-018). |
-| Simplicity | Plain Node scripts, no framework, static output, three small APIs. |
-| Proving skill | Layered proof: executed (deterministic kernel, receipt, server re-run), evidenced (dossier), defended (viva), assessed (named assessor); credential levels kept separate (ADR-023, ADR-024). |
-| Real machines at zero cost | Compute on the learner's device (WebAssembly emulator, static images), server only issues and checks tokens (ADR-025). |
-| Revocable access for subscriptions | Accounts plus a Worker that releases the course key to active entitlements; lesson ciphertext stays static (ADR-022). |
-| Catalogue scale | Generate variants from authored templates behind a quality gate instead of authoring each lab (CYBER-RANGE-PLAN section 5). |
-| Shared understanding across chats | Layered documents, one state vocabulary, a state register and a session protocol (ADR-029). |
+## 4.1 Architecture strategy
 
-Key shape: build time does the heavy work (generate, encrypt, prerender, fingerprint); run time is static files plus three small APIs.
+The complete system is a domain-modular, evidence-centred, AI-native learning and cyber-range platform. It separates control, execution, content, evidence and experience concerns, supports multiple execution substrates and regional deployments, and preserves common identity, competency, challenge and evidence contracts. The logical target is complete even when delivery is staged.
+
+## 4.2 Strategies
+
+| Concern | Strategy |
+|---|---|
+| Domain structure | Bounded contexts, explicit ownership and versioned contracts. |
+| Deployment | Modular monolith where appropriate; extract services for measured security, scale, availability or ownership needs. |
+| Range | Browser, WASM, signed local runner, hosted ephemeral, multi-host and cohort execution. |
+| Untrusted execution | Hardened microVM/sandbox, dedicated worker pools, deny-by-default network and short-lived credentials. |
+| Evidence | Immutable, versioned, cryptographically bound, independently verifiable evidence envelope. |
+| Learning | Competency graph, diagnostic placement, mastery estimates, retrieval, spacing, interleaving and transfer. |
+| Assessment | Multi-method blueprint, validated machine checks and calibrated human judgement. |
+| Credentials | Open Badges/CLR and W3C VC-compatible portable records with precise claim semantics. |
+| AI | Model gateway, RAG provenance, tool policy, agent identity, evaluation and human approval. |
+| Community | First-class product domain with safety, governance, moderation and contributor incentives. |
+| Enterprise | Multi-tenant identity, data boundaries, private pathways/ranges and integrations. |
+| Security | Continuous threat modelling, secure contracts, supply-chain provenance and incident response. |
+| Data | Classification, regional policy, retention, export, deletion and minimisation. |
+| Research | Evidence register and curriculum-to-requirements traceability. |
+
+## 4.3 Architecture planes
+
+- **Control:** identity, tenancy, enrolment, entitlements, scheduling, policies, orchestration, audit and administration.
+- **Execution:** browser simulators, WASM machines, local runner, hosted microVMs, multi-host networks, cloud/identity mocks and live-fire ranges.
+- **Evidence:** attempt events, artifact manifests, attestations, logs, hashes, assessor decisions, moderation, credentials and verification.
+- **Content:** immutable courses, challenges, machine images, datasets, rubrics, questions and sources with versions, signatures and licences.
+- **Experience:** learner, instructor, assessor, author, employer, enterprise, community and public experiences.
+
+Execution is untrusted even when Intellica provisions it. Browser assertions cannot prove server execution.
+
+## 4.4 Quality-driven design
+
+Every material choice has a quality scenario stating stimulus, environment, response and measurable criterion. Section 10 defines targets. ADRs record alternatives, consequences, evidence, reversibility and review triggers.
+
+## 4.5 Technology selection
+
+Select against security isolation, interoperability, operability, accessibility, scale cost, performance, portability, licensing, support and exit strategy. New technologies require a proof of concept, threat model, operating model, licence review, exit plan and acceptance tests. No fashionable pattern is mandatory without evidence.

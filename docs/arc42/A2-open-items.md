@@ -26,3 +26,7 @@ The owner decided to proceed with defaults and tie up loose ends before launch. 
 
 ## Before launch (loose ends list)
 Confirm every ADR-030 figure; real Polar account and products; accounts and entitlement Worker live; outside reviews of Levels 4 to 6; accreditation inquiry decision (D3).
+
+## cp66 — Complete-system design addendum
+
+

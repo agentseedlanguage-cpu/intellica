@@ -1,6 +1,6 @@
 # CLAUDE.md: the constitution and index for every chat
 
-Read this first, then `docs/arc42/A4-how-we-work.md`. It lets a new chat work exactly as the owner and earlier chats do, without the whole repo being uploaded. Last updated: cp65 (platform, 2026-12-02). If it disagrees with the code, the code wins; fix this file in the same change. Detail lives in the documents it points to; this file holds the rules that must never be missed.
+Read this first, then `docs/arc42/A4-how-we-work.md`. It lets a new chat work exactly as the owner and earlier chats do, without the whole repo being uploaded. Last updated: cp70 (platform, 2026-12-03). If it disagrees with the code, the code wins; fix this file in the same change. Detail lives in the documents it points to; this file holds the rules that must never be missed.
 
 Repo `agentseedlanguage-cpu/intellica`, package `intellica-web`, live at https://meeting-mind.com. The owner works in plain language: spell out acronyms, keep replies short, end every message with a usable zip.
 
@@ -49,7 +49,19 @@ Design-state vocabulary (use exactly): **Built live / Built not live / Specified
 
 ## 0d. Session protocol (short form)
 
-Start: read this file, the lane plan, the A3 rows for your work, the newest CHECKPOINTS entries and the DEVLOG top; confirm the repo's newest commit against your base. Say in one sentence what you will do. End: one zip; update the A3 rows, the ROADMAP row, the DEVLOG line and a CHECKPOINTS entry (install line, needs, next step and open questions at the top); reply with what changed state, what was and was not tested, the install line, the next step, and any owner decisions needed. Full text: A4 section D.2.
+Start: read this file, then run `node tools/docs-brief.mjs <lane>` and read only the reading path it prints; confirm the repo's newest commit against your base. Say in one sentence what you will do. End: one zip with one handoff file `docs/handoffs/cpNN-<lane>.md` (install line, state changes, needs, next step) and your A3 rows by patch; run `node tools/check-overlay.mjs <zip> --base .`; reply with what changed state, what was and was not tested, the install line, the next step, and any owner decisions needed. Full text: `docs/platform/KNOWLEDGE-PROTOCOL.md` sections 5 and 7.
+
+## 0e. Knowledge protocol (cp70; binding from cp71)
+
+Why: documents had spread to 130 files with several homes per topic and chats overwrote each other. Research basis, formats and checks: `docs/platform/KNOWLEDGE-PROTOCOL.md`. Index of every document: `docs/INDEX.md`.
+
+- **Precedence:** when any document disagrees with the code or the tests, follow the code and say so in your reply; fix the document in the same change. (A stale instruction file otherwise wins over working code.)
+- **Read:** run `node tools/docs-brief.mjs <lane>` and read only its reading path. Do not read the other documents unless a handoff, a request or the manifest sends you there.
+- **Write:** one new file per checkpoint, `docs/handoffs/cpNN-<lane>.md`, from the template in `docs/platform/templates/`. Cross-lane asks and owner questions are `docs/board/REQ-NNNN-<slug>.md`. Research is a new dated file `docs/research/<lane>-<slug>-<date>.md`. `CHECKPOINTS.md`, `docs/platform/DEVLOG.md` and the research ledger are frozen history.
+- **Never:** replace a shared file; add files at the repository root (no README, UPLOAD-INSTRUCTIONS or manifest files in a zip); create a folder under `docs/`; reuse or remove an ADR or risk number; use a design state other than the five.
+- **Numbers:** ADR and risk numbers come from your lane block in `docs/registry/owners.json`.
+- **Before sending:** `node tools/check-overlay.mjs <zip> --base .` must print "ok to install". `npm test` runs `node tools/check-docs.mjs`.
+- Where sections 0d, 2e and 5 below mention `CHECKPOINTS.md` or the DEVLOG, this section wins.
 
 ## 2. Academy state (summary; the register is authoritative)
 
@@ -87,7 +99,7 @@ The Architecture Range plan (kernel, tiers of proof, D1 to D8) and the Architect
 
 ## 2e. Working agreement: cpNN naming (restored 2026-12-02, cp65)
 
-The owner tracks chats by checkpoint number and states the next one at the start of a message (the highest number in the repo is cp65 after this one, so the next is 66 unless told otherwise; if no number is given, take the highest in `CHECKPOINTS.md` plus one and say so). Every zip carries the number, the lane and the work: zip `Intellica_cpNN_<lane>_<work>_overlay.zip`; patch script `tools/patch-<lane>-cpNN.mjs`; `CHECKPOINTS.md` entry `# Checkpoint NN: <work> (<lane>, YYYY-MM-DD)`; commit `cpNN <lane>: <work>`; DEVLOG line `- YYYY-MM-DD cpNN <lane>: <work>. NEXT: ...`. Shared files are patched with exact-match idempotent scripts and never replaced. This amends and overrides the by-work-only rule in `docs/platform/WORKING-AGREEMENT.md`; the rest of that file (item-writing rules, every message ends with a usable zip) still applies.
+The owner tracks chats by checkpoint number and states the next one at the start of a message (the highest number in the repo is cp65 after this one, so the next is 66 unless told otherwise; if no number is given, take the highest in `CHECKPOINTS.md` plus one and say so). Every zip carries the number, the lane and the work: zip `Intellica_cpNN_<lane>_<work>_overlay.zip`; patch script `tools/patch-<lane>-cpNN.mjs`; handoff file `docs/handoffs/cpNN-<lane>.md` (replaces the `CHECKPOINTS.md` entry and the DEVLOG line, both frozen after cp69); commit `cpNN <lane>: <work>`. Shared files are patched with exact-match idempotent scripts and never replaced. This amends and overrides the by-work-only rule in `docs/platform/WORKING-AGREEMENT.md`; the rest of that file (item-writing rules, every message ends with a usable zip) still applies.
 
 ## 2a. Reading course content without the key
 
@@ -121,7 +133,7 @@ Needs env: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and the course key.
 
 ## 5. How work is delivered (the owner commits and deploys; Claude cannot push)
 
-Deliver ONE overlay zip per message: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Name it `Intellica_cpNN_<lane>_<work>_overlay.zip`. Install line (the first lines of each `CHECKPOINTS.md` entry repeat it, and the message states it):
+Deliver ONE overlay zip per message: changed files only, paths from the repo root, no keys, no `dist/`, no ciphertext course directories made with a temporary key, no `site-manifest.json`. Name it `Intellica_cpNN_<lane>_<work>_overlay.zip`. Install line (the handoff file repeats it, and the message states it):
 
     unzip -o <zip> && node tools/patch-<lane>-cpNN.mjs && rm <zip> && git add -A && git commit -m "cpNN <lane>: <work>" && git push && npm run deploy -- home
 

@@ -23,7 +23,7 @@ Each risk has owner, likelihood, impact, exposure, treatment, due trigger and re
 | R-17 | Malicious or unlicensed lab assets | Provenance, licence review, scanning, sandbox validation and takedown. |
 | R-18 | Untested scale assumptions | Capacity model, load tests, autoscaling, quotas and graceful degradation. |
 | R-19 | Single-maintainer fragility | Defined roles, succession, runbooks, external reviewers and dual control. |
-| R-20 | Research misapplied across populations | Evidence grading, population limits, local evaluation and replication. |
+| R-30 | Research misapplied across populations | Evidence grading, population limits, local evaluation and replication. |
 
 ## 11.1 Verified implementation discrepancies in the supplied snapshot
 
@@ -38,3 +38,17 @@ Each risk has owner, likelihood, impact, exposure, treatment, due trigger and re
 ## 11.2 Risk acceptance
 
 Only designated owners accept residual risk within authority. Critical learner safety, payment, key custody, isolation, credential and privacy risks require independent review and owner/executive approval. Acceptance expires and must be revisited.
+
+## Risks added 2026-12-02 (restored at cp70; the cp66 overlay had dropped them)
+
+| ID | Risk or debt | Impact | Likelihood | Action |
+|---|---|---|---|---|
+| R-20 | In-browser machines are slow, memory-hungry and 32-bit only | Medium | High | Prototype gate; kernel-only alternative for every machine lab; labs say what they cannot show |
+| R-21 | A machine on the learner's device can be read or altered by the learner | Medium | High | Layered assessment; never claim a flag alone proves skill |
+| R-22 | Subscriptions cannot work with non-revocable access codes | High | Certain | ADR-022 design; accounts first |
+| R-23 | Card revenue is not live; subscription timing depends on accounts, provider choice and owner decisions | High | Medium | Keep bank deposit for one-offs; sequence accounts early |
+| R-24 | Image size and the 20,000-file Pages limit | Medium | Medium | Chunking, shared base images, R2 |
+| R-25 | Catalogue by generation produces shallow variants | Medium | Medium | Quality gate per template; pilot with real learners; calibration samples |
+| R-26 | Chats drift from the design because documents disagree | High | Medium | Layers and precedence (section 1.6), A3 register, session protocol |
+| R-27 | Cyber Level 1 labs are still self-marked | Medium | Certain today | Seed and receipt the three tools; calibration samples; viva |
+| R-28 | Fixed costs creep in (licences, hosted events) against the zero-cost rule | Medium | Medium | Revenue gate; owner decision for each |

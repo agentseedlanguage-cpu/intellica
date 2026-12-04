@@ -1,3 +1,5 @@
+> Frozen after cp69. From cp70 each checkpoint is one file in `docs/handoffs/` (see `docs/platform/KNOWLEDGE-PROTOCOL.md`).
+
 # Checkpoint 69: Level 1 lesson 1 as a range-lab work order, AI sweep range (aigov, 2026-12-04)
 
 **Install:** `unzip -o Intellica_cp69_aigov_l1-range-lab_overlay.zip && node tools/patch-aigov-cp69.mjs && rm Intellica_cp69_aigov_l1-range-lab_overlay.zip && git add -A && git commit -m "cp69 aigov: Level 1 range lab" && git push && npm run deploy -- home`. Needs the AI governance wiring (cp63) installed; the patch stops with a message if the catalogue entry is missing. The deploy re-encrypts the course (lesson 1's lab text changes for buyers); course, lesson and certificate IDs and the rule (12 lessons, 12 sections, 6 checks, 60 questions) are unchanged. Then `git add -A && git commit -m "cp69 aigov: Level 1 range lab generated" && git push` if the deploy creates generated files.

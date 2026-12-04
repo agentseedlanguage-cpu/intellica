@@ -52,9 +52,9 @@ export default [
     ['Scaffolding', 'Not mentioned', 'Named without an owner', 'Named with owner and removal date']
   ],
   quiz: [
-    ['What is a seam in a legacy system?', ['A place where old and new can be separated', 'A bug', 'A database table', 'A release date'], 0, 'Seams are where you can cut off one piece to replace it without changing the rest.'],
-    ['Which is true of the transitional architecture in a strangler migration?', ['It is permanent', 'It is unnecessary', 'It is temporary overhead that needs a removal date', 'It belongs to the old system'], 2, 'Old and new run together for a while, and the scaffolding should be removed on purpose.'],
-    ['What must a migration step have before it runs?', ['A measure of success and a way back', 'A new tool', 'Approval from the board', 'A celebration'], 0, 'Without a measure you cannot tell if it works, and without a rollback a failure is costly.']
+    ['What is a seam in a legacy system?', ['A place where behaviour can be redirected, so old and new can be separated.', 'A defect at the boundary between two modules written by different teams.', 'A database table shared by two systems that must be split before migration.', 'A planned release date at which the old system will be switched off.'], 0, 'Seams are where you can cut off one piece and replace it without changing the rest. A seam is not a defect, a shared table or a date.'],
+    ['Which statement about the transitional architecture in a strangler migration is true?', ['It becomes the permanent integration layer between old and new systems.', 'It is temporary overhead and needs a planned removal date.', 'It is unnecessary if the new system is built to the same interfaces.', 'It belongs to the old system and is retired together with it.'], 1, 'Old and new run together for a while, and the scaffolding that connects them should be removed on purpose. Keeping it forever, skipping it or assuming it disappears with the old system all leave unmanaged overhead.'],
+    ['What must a migration step have before it runs?', ['Approval from the architecture board and the budget owner.', 'A completed test of every feature in the old system.', 'A measure of success and a way back.', 'A freeze on all other changes until the step has finished.'], 2, 'Without a measure you cannot tell whether it worked, and without a rollback a failure is costly. Approvals, exhaustive tests and freezes do not give you either.']
   ],
   sources: [
     'Fowler, Strangler Fig (martinfowler.com/bliki, modified 22 August 2024). martinfowler.com/bliki/StranglerFigApplication.html (read 2026-11-28)',
@@ -111,9 +111,9 @@ export default [
     ['Plan', 'No plan', 'A plan without a budget', 'Budget, chosen items and accepted debts with owners and dates']
   ],
   quiz: [
-    ['What is the interest on architectural debt?', ['A bank charge', 'The cost of the first fix', 'The age of the code', 'The extra effort every later change pays because of the flaw'], 3, 'Interest is what you keep paying while the debt stays.'],
-    ['How should you rank debts for repayment?', ['By how ugly they are', 'By goal blocked, interest and cost to repay', 'By age', 'By the loudest team'], 1, 'Value comes from what a debt blocks and costs, compared with the cost to remove it.'],
-    ['A debt you decide not to repay should become what?', ['A secret', 'A feature', 'A deleted item', 'An accepted risk with an owner and a review date'], 3, 'Accepting a debt is a decision, so record who owns it and when it is reviewed.']
+    ['What is the interest on architectural debt?', ['The cost of the first fix, plus the cost of testing it.', 'The age of the flawed code, which grows each year.', 'The share of the budget the team loses to unplanned work.', 'The extra effort every later change pays while the flaw remains.'], 3, 'Interest is what you keep paying while the debt stays. The cost of the first fix is the principal, age is not a cost, and unplanned work is a symptom that can have other causes.'],
+    ['How should you rank debts for repayment?', ['By how many engineers complain about each one in retrospectives.', 'By the age of the code, oldest first.', 'By the goal each blocks, the interest it charges and the cost to repay.', 'By the severity assigned by the team that created it.'], 2, 'Value comes from what a debt blocks and costs compared with the cost to remove it. Complaints, age and the creator\'s own rating are not measures of that.'],
+    ['A debt you decide not to repay should become what?', ['An accepted risk with an owner and a review date.', 'A backlog item with no date, to be picked up when capacity allows.', 'A note in the code explaining why it was left.', 'A closed item, since the decision not to repay settles it.'], 0, 'Accepting a debt is a decision, so record who owns it and when it is reviewed. An undated backlog item, a code comment or a closed item lets the debt be forgotten.']
   ],
   sources: [
     'Nayebi, Cai, Kazman, Ruhe, Feng, Carlson and Chew, A longitudinal study of identifying and paying down architectural debt, arXiv 1811.12904 (read 2026-11-28; one company, limits stated by the authors)',
@@ -170,9 +170,9 @@ export default [
     ['Concentration and AI', 'Not considered', 'Concentration noted', 'Portfolio risk raised and a way to test a replacement model']
   ],
   quiz: [
-    ['When should you write an exit plan for a dependency?', ['During an outage', 'Only after the contract ends', 'Before you need it', 'Never; it is the provider’s job'], 2, 'An exit plan written under pressure is slow and error-prone.'],
-    ['Why keep an evaluation set when you use a hosted AI model?', ['To test whether a new or replacement model performs as well', 'To train the model', 'To reduce cost', 'To satisfy the provider'], 0, 'Models change, and a repeatable test turns the change into a measured decision.'],
-    ['What is concentration risk?', ['Too few developers', 'A large database', 'Several systems depending on one provider or region', 'A slow release'], 2, 'Many small dependencies on one provider add up to one large risk no team sees alone.']
+    ['When should you write an exit plan for a dependency?', ['At contract renewal, when the supplier is willing to discuss terms.', 'As soon as the provider announces a price rise or a change of terms.', 'After the first serious outage, when the risk is clearest.', 'Before you need it, while the relationship is still good.'], 3, 'An exit plan written under pressure is slow and error-prone. Waiting for renewal, a price rise or an outage means writing it when options are already narrowed.'],
+    ['Why keep an evaluation set when you use a hosted AI model?', ['To fine-tune the hosted model on your own examples at no cost.', 'To test whether a new or replacement model performs as well on your own tasks.', 'To lower your bill by sending fewer calls to the provider.', 'To show the provider that your use case is within its terms.'], 1, 'Models change, and a repeatable test turns the change into a measured decision. An evaluation set does not train the model, cut calls or satisfy terms.'],
+    ['What is concentration risk?', ['Too much knowledge about a system held by one engineer.', 'A large share of data stored in one very big database.', 'Many releases scheduled in the same week.', 'Several systems depending on one provider or one region.'], 3, 'Many small dependencies on one provider add up to one large risk no single team sees. Key-person risk, data size and release timing are different risks.']
   ],
   sources: [
     'DLA Piper, Cloud exit under the EU Data Act (2026). dlapiper.com/en/insights/publications/law-in-tech/2026/cloud-exit-under-the-eu-data-act (read 2026-11-28; orientation, not legal advice)',
@@ -229,9 +229,9 @@ export default [
     ['Decision', 'No record', 'Choice without accepted costs', 'Driver, options, choice, work accepted and review date']
   ],
   quiz: [
-    ['Which is a good reason to choose an open source component?', ['It is free', 'A driver such as exit risk or control that the option meets', 'It is popular', 'Everyone else uses it'], 1, 'Choose by a driver you can state and check, not by slogan.'],
-    ['What cost does self-hosting add?', ['No new cost', 'Only a licence fee', 'Nothing if the software is open source', 'Operating, patching and being on call'], 3, 'Open source removes a fee but moves the work to you.'],
-    ['What does a sovereignty review ask?', ['Which logo the provider uses', 'Where data sits, under whose law, who operates it and how you can leave', 'How big the provider is', 'Which language the code uses'], 1, 'Those four questions turn a slogan into answers you can check.']
+    ['Which is a good reason to choose an open source component?', ['It has no licence fee, which lowers the total cost of ownership.', 'It has many stars and contributors, so it is safe to adopt.', 'A stated driver, such as exit risk or control, that the option meets.', 'It is used by larger companies, so it must fit our needs too.'], 2, 'Choose by a driver you can state and check. Price ignores the cost of running it, popularity is not fitness, and other companies\' needs are not yours.'],
+    ['What cost does self-hosting add?', ['A licence fee for the hosted features that the vendor keeps.', 'Operating, patching and being on call for the service.', 'Nothing extra if the software itself is open source.', 'A one-off migration cost, after which running costs fall to zero.'], 1, 'Open source removes a fee but moves the work to you. Running costs continue after migration, and they are not zero.'],
+    ['What does a sovereignty review ask?', ['Where the data sits, under whose law, who operates it and how you can leave.', 'Which country the provider is headquartered in and who owns it.', 'Whether the provider holds an international security certificate.', 'Whether the service is available in every region you operate in.'], 0, 'Those four questions turn a slogan into answers you can check. Ownership, a certificate and availability are useful but do not settle control over your data.']
   ],
   sources: [
     'DLA Piper, Cloud exit under the EU Data Act (2026). dlapiper.com/en/insights/publications/law-in-tech/2026/cloud-exit-under-the-eu-data-act (read 2026-11-28; orientation, not legal advice)',

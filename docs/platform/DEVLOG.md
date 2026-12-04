@@ -2,6 +2,8 @@
 
 Newest first. One line per unit of work; the last line says what is next.
 
+Frozen after cp69. From cp70 see `docs/handoffs/`.
+
 - 2026-12-04 cp69 aigov: Level 1 lesson 1 as a range-lab work order and the AI sweep range (`tools/aigov-range/sweep.mjs`, page, tests, calibration on 12 seeds); round plan R1 to R24 in the range-lab format. NEXT: R2, lessons 2 to 4 (inventory build, tier challenge, rule tester).
 - 2026-12-03 cp68 arch: built Range engine 0.2 (request-level seeded simulator) and the first learner-facing lab, the Level 3 lunchtime spike, with tests in npm test and a kernel receipt-hash fix. NEXT: Level 5 and 6 question repair.
 - 2026-12-03 cp67 cyber: Level 2 course (cyber-application, 14 lessons, 6 new, two tools) built and wired. NEXT: Level 3 with its Range slice, browser-machine prototype, then Levels 4 to 6.

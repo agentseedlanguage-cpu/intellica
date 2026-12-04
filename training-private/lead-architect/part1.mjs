@@ -53,9 +53,9 @@ export default [
     ['Learning', 'No review', 'Review dates only', 'A stop sign and a review date for each bet']
   ],
   quiz: [
-    ['What are the three parts of the kernel of a good strategy?', ['Diagnosis, guiding policy and coherent actions', 'Vision, mission and values', 'Budget, schedule and scope', 'Goals, tasks and owners'], 0, 'The kernel names the challenge, chooses an approach and gives actions that fit together.'],
-    ['What test shows that a guiding policy is a real choice?', ['It sounds ambitious', 'It is long', 'It rules out at least one project or request', 'It mentions technology'], 2, 'A policy that stops nothing has not chosen anything.'],
-    ['Why give each bet a stop sign?', ['So the strategy can be learned from and corrected', 'To avoid doing the work', 'To reduce the budget', 'It is required by a standard'], 0, 'A strategy is a hypothesis, and a stop sign says what would show it is wrong.']
+    ['A strategy document lists ten initiatives and no obstacle. What is missing?', ['A vision statement that the initiatives can be said to serve.', 'A diagnosis that names the challenge the initiatives are meant to overcome.', 'A budget line for each initiative, so the board can compare cost.', 'A named owner for the document, who updates it every quarter.'], 1, 'A strategy starts by naming the challenge, so actions can be judged against it. A vision, costs and an owner do not say what problem is being solved.'],
+    ['Which guiding policy is a real choice?', ['We will deliver excellent, secure and scalable solutions.', 'We will use modern technology to support the business.', 'We will align technology with business goals across the portfolio.', 'We will not build custom software for payments, billing or identity; we will buy and integrate.'], 3, 'A real policy rules something out, so it settles disputes. The other three are true of almost any plan and would stop nothing.'],
+    ['What does a stop sign on a bet record?', ['The result that would show the bet is wrong, and the point at which you will review it.', 'The person who may cancel the bet if it overruns its budget.', 'The date after which the bet stops receiving any funding.', 'The risks the team will accept without escalating them to the board.'], 0, 'A strategy is a hypothesis, and a stop sign says in advance what evidence would change your mind. An owner, a funding date and accepted risks do not do that.']
   ],
   sources: [
     'Rumelt, Good Strategy Bad Strategy (2011), the kernel of good strategy. Not re-read in this edition; a NASA APPEL summary of the kernel was read 2026-11-29 (appel.nasa.gov).',
@@ -112,9 +112,9 @@ export default [
     ['Ownership', 'Not shown', 'Systems or owners only', 'Systems and owners, with gaps flagged']
   ],
   quiz: [
-    ['What is a capability?', ['A product name', 'A server', 'A budget line', 'Something the business can do, such as taking payments'], 3, 'Capabilities are abilities, independent of the systems that support them.'],
-    ['How should you treat the placement of a capability on an evolution scale?', ['As an exact measurement', 'As a judgement to discuss and revise', 'As a legal fact', 'As irrelevant'], 1, 'Placements depend on who draws them, so they are argued over and dated.'],
-    ['Who should draw the map?', ['The architect alone', 'An outside vendor only', 'Nobody', 'The people who run the capabilities, with the architect'], 3, 'The people closest to the capabilities know their maturity and gaps.']
+    ['What does a capability describe?', ['A system or product that the business runs, such as the payments service.', 'A team and its skills, such as the payments engineering group.', 'Something the business can do, such as taking payments, whichever systems support it.', 'A project the business has funded, such as the payments rebuild.'], 2, 'Capabilities are abilities and stay stable while systems change. Systems, teams and projects are ways of delivering a capability, not the capability itself.'],
+    ['Two people place the same capability at different points on the evolution scale. What follows?', ['The more senior person\'s placement is used, since maps need one view.', 'The placements are averaged to give a neutral position.', 'A discussion of the evidence behind each placement, then a dated decision.', 'The capability is left off the map until the placements agree.'], 2, 'Placements are judgements, so the disagreement is useful and is settled by evidence. Seniority, averaging and omission hide the information the map is for.'],
+    ['Who should be in the room when a map is drawn?', ['The people who run the capabilities, together with the architect.', 'The architect alone, to keep the map consistent across the portfolio.', 'The executive sponsor, who decides what the map will be used for.', 'An external adviser, who brings a neutral view of the market.'], 0, 'Those closest to a capability know its maturity and gaps. A solo architect, a sponsor or an outsider would draw a map from the outside.']
   ],
   sources: [
     'iSAQB, CPSA-A module list, including enterprise architecture management. isaqb.org/certifications/level-overview/cpsa-advanced-level. Read 2026-11-28.',
@@ -171,9 +171,9 @@ export default [
     ['Ask', 'Unclear', 'A recommendation with no ask', 'A two-sentence recommendation and a specific ask']
   ],
   quiz: [
-    ['Why include "do nothing" as an option?', ['To make the case longer', 'It is always chosen', 'Because it has its own cost and is the baseline other options must beat', 'Boards forbid it'], 2, 'Doing nothing has a cost, and showing it makes the comparison honest.'],
-    ['What did the 2025 METR trial of experienced developers find?', ['Tasks took 19 percent longer with AI tools, though the developers believed they were faster', 'Tasks took half the time', 'No developers were tested', 'AI tools had no effect on belief'], 0, 'It was a small randomised trial of 16 developers with early-2025 tools, so it is a caution, not a rule.'],
-    ['How should a claimed AI benefit appear in a business case?', ['As a fact', 'Left out', 'As an assumption with a pilot and a stop rule', 'As the main argument'], 2, 'Reported gains vary by setting, so test before committing.']
+    ['Why include do nothing as an option in a business case?', ['It is the option the board will choose if the others look expensive.', 'It makes the case look more balanced and so easier to approve.', 'It is a formal requirement of most investment committees.', 'It has its own cost and sets the baseline every other option must beat.'], 3, 'Doing nothing is rarely free, and stating its cost makes the comparison honest. Treating it as a fallback, a gloss on balance or a rule misses that.'],
+    ['A vendor claims its AI tool makes developers twice as fast. How should this appear in your business case?', ['As a fact, with the vendor\'s name given as the source.', 'As an assumption to test in a pilot, with a stop rule if the gain does not appear.', 'As the main argument for the investment, with a risk note beside it.', 'Left out, since vendor claims are unreliable in every case.'], 1, 'Reported gains vary by setting, so test before committing. A vendor claim presented as fact, or as the main argument, is unsupported; leaving it out loses an option worth testing.'],
+    ['Which cost belongs in the business case in addition to the purchase price?', ['Only the licence and implementation fees quoted by the supplier.', 'The marketing spend needed to announce the change internally.', 'The cost of the previous system, which is already sunk.', 'Integration, running costs, training and the cost of changing course later.'], 3, 'The price is a small part of what an option costs over its life. Sunk costs and marketing are not costs of choosing the option.']
   ],
   sources: [
     'METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv 2507.09089. Read 2026-11-29. 16 developers, 246 tasks.',
@@ -230,9 +230,9 @@ export default [
     ['Change', 'None', 'A review date', 'A rhythm, kept versions and recorded reasons']
   ],
   quiz: [
-    ['Which is an outcome rather than an output?', ['Build payments service v2', 'A new payment method in 7 weeks', 'Hire a contractor', 'Write a design'], 1, 'An outcome is a change the business will see.'],
-    ['What does the now horizon mean?', ['Possible one day', 'Cancelled', 'Done', 'Committed and funded, with owners and dates'], 3, 'Now items are committed; later items are options.'],
-    ['Why show previous versions of the roadmap?', ['To hide changes', 'So the board can see what changed and why', 'To fill space', 'They are legally required'], 1, 'A visible history builds trust and shows how plans respond to evidence.']
+    ['Which roadmap item is an outcome rather than an output?', ['Build version two of the payments service.', 'Hire a contractor for the integration team.', 'Customers can pay with a new method within seven weeks of signing up.', 'Write the design for the new payment flow.'], 2, 'An outcome is a change the business will see. The other three describe work, which may or may not produce that change.'],
+    ['What does an item on the now horizon tell the board?', ['It is the team\'s current favourite and likely to be funded soon.', 'It is committed and funded, with an owner and a date.', 'It is already in progress and cannot be stopped or changed.', 'It has been approved in principle but still needs a business case.'], 1, 'Now means committed. Items on later horizons are options, and a favourite or an approval in principle is not a commitment.'],
+    ['Why keep previous versions of the roadmap available to the board?', ['So the board can see what changed and why, which builds trust in the plans.', 'So that any later change can be compared with the original promise.', 'So that the team can show it was right about earlier changes.', 'So that the board does not have to ask for each update.'], 0, 'A visible history shows how plans respond to evidence. Holding people to the original promise, defending the team and saving questions are not what it is for.']
   ],
   sources: [
     'Intellica Level 5, lessons 5 and 6, on migration steps and ranked debt, which a roadmap must include.',
@@ -289,9 +289,9 @@ export default [
     ['Engagement', 'Ad hoc', 'Rhythm without purpose', 'Rhythm, channel and purpose, and a review date']
   ],
   quiz: [
-    ['What does the architect elevator image describe?', ['Moving between the boardroom and the engine room and translating at each level', 'A lift in a building', 'A deployment tool', 'A hiring plan'], 0, 'It describes connecting levels of the organisation and translating between them.'],
-    ['What is a good way to treat a stakeholder map?', ['As a list of enemies', 'As public gossip', 'As a tool to be more helpful, kept factual and private', 'As optional'], 2, 'The map exists to understand needs, not to manipulate.'],
-    ['When should you build trust with a sceptic?', ['Before you need it, through small reliable deliveries', 'Only when you need a decision', 'Never', 'After the project ends'], 0, 'Trust grows from small, kept commitments.']
+    ['What does the architect elevator describe?', ['Moving between the boardroom and the engine room and translating at each level.', 'A tool that deploys changes from development through to production.', 'A career path from engineer through to chief architect.', 'A way of ranking decisions by how far they reach in the organisation.'], 0, 'The elevator image is about connecting levels of the organisation and carrying meaning between them. It is not a tool, a career ladder or a ranking.'],
+    ['How should you handle a stakeholder map?', ['Share it with the team so everyone knows whom to influence.', 'Use it to be more helpful, keep it factual and private, and update it.', 'Use it to plan how to move sceptics towards your position.', 'Keep it only for the stakeholders who can block the work.'], 1, 'The map is for understanding needs. Sharing it, using it to manipulate and limiting it to blockers all turn it into something else.'],
+    ['When should you start building trust with a sceptical executive?', ['When you bring a proposal, by presenting the evidence in full.', 'After the first disagreement, once you know their concerns.', 'Before you need a decision, through small commitments that you keep.', 'When a sponsor asks you to, so the effort is supported.'], 2, 'Trust grows from small, kept commitments over time. Asking for it with a proposal, after a conflict or on request comes too late.']
   ],
   sources: [
     'Hohpe, The Architect Elevator (2020). Not re-read in this edition.',
@@ -348,9 +348,9 @@ export default [
     ['Agreements', 'Informal', 'Agreements without checks', 'Five agreements with checks for humans and agents']
   ],
   quiz: [
-    ['Who can be accountable for an AI agent’s actions?', ['The agent itself', 'Nobody', 'The vendor only', 'A named person or team who owns its scope and permissions'], 3, 'Accountability stays with people.'],
-    ['What does the 2025 DORA report page say about the role of AI?', ['It fixes all delivery problems', 'It is an amplifier of an organisation’s existing strengths and weaknesses', 'It has no effect', 'It replaces platform teams'], 1, 'Returns on AI depend more on the surrounding system than on the tools.'],
-    ['What is a sign that a team’s cognitive load is too high?', ['It ships fast', 'It has a backup owner', 'It has a platform', 'It owns more than it can improve and keeps firefighting'], 3, 'A team that only firefights cannot improve what it owns.']
+    ['An agent deletes records it was not asked to touch. Who is accountable?', ['The agent, as the system that carried out the deletion.', 'The vendor of the model, as the maker of the technology.', 'The person who gave the last instruction in the session.', 'A named person or team who owns the agent\'s scope and permissions.'], 3, 'Accountability stays with people, and a named owner set the scope and permissions. An agent cannot be held to account, and the vendor and the last instruction giver do not own the setup.'],
+    ['The DORA 2025 report describes AI as what?', ['A fix for delivery problems that existing practices cannot solve.', 'A substitute for platform teams in smaller organisations.', 'An amplifier of an organisation\'s existing strengths and weaknesses.', 'A factor with little effect once practices are mature.'], 2, 'Returns depend on the system around the tool. AI does not repair weak practice, replace platforms or become irrelevant in mature teams.'],
+    ['Which sign shows that a team\'s cognitive load is too high?', ['It owns more than it can improve and spends its time firefighting.', 'It ships often but with a small number of changes in each release.', 'It has a backup owner for each of its main systems.', 'It uses a platform that handles part of its operational work.'], 0, 'A team that only firefights cannot improve what it owns. A backup owner and a platform lower load, and frequent small releases are usually healthy.']
   ],
   sources: [
     'DORA, 2025 report page: AI as an amplifier. dora.dev/dora-report-2025. Read 2026-11-29; the page excerpt did not include the report’s figures.',
@@ -407,9 +407,9 @@ export default [
     ['Questions', 'None', 'Questions without answers', 'Ten hard questions with short answers']
   ],
   quiz: [
-    ['What should come first in a decision memo?', ['Background', 'A diagram', 'The ask, the recommendation and the deadline', 'Acknowledgements'], 2, 'Lead with what you need so a busy reader can act.'],
-    ['Why give more than one option?', ['A single option is an announcement, not a decision', 'To confuse the board', 'It is shorter', 'It is a rule of law'], 0, 'Real choices let the board decide.'],
-    ['What should you do if you do not know the answer to a board question?', ['Guess', 'Change the subject', 'Say so and say when you will find out', 'Blame a colleague'], 2, 'Honesty and a date keep trust.']
+    ['What comes first in a decision memo?', ['The background, so the reader has the context for the decision.', 'A diagram of the proposed design, to make the choice concrete.', 'The risks, since the board must understand them before it decides.', 'The ask, the recommendation and the deadline.'], 3, 'Lead with what you need so a busy reader can act. Background, diagrams and risks follow as support.'],
+    ['Why present more than one option to the board?', ['It shows the board that you have been thorough in your search.', 'A single option is an announcement, not a decision.', 'It makes the memo longer, which signals the importance of the issue.', 'The board expects at least three options in every paper.'], 1, 'Real choices let the board decide. Thoroughness may be a result but not the reason, and length and quotas are not the point.'],
+    ['A director asks something you cannot answer. What should you do?', ['Give your best estimate and say you will confirm it afterwards.', 'Answer the nearest question you can address and offer a briefing.', 'Ask a colleague in the room to answer for you.', 'Say you do not know and say when you will find out.'], 3, 'Honesty and a date keep trust. An estimate, a deflection or passing it on can each damage it.']
   ],
   sources: [
     'Hohpe, The Architect Elevator (2020), on communication between levels. Not re-read in this edition.',
@@ -466,9 +466,9 @@ export default [
     ['Escalation', 'Not defined', 'Escalate without telling the person', 'A rule that tells the person first, plus a repair step']
   ],
   quiz: [
-    ['What is the difference between a position and an interest?', ['None', 'A position is what someone demands; an interest is what they want to protect', 'A position is legal; an interest is personal', 'A position is longer'], 1, 'Interests are the needs behind the demand.'],
-    ['What makes a no easier to accept?', ['Being brief and cold', 'Saying it by email only', 'Delaying it', 'A reason, an alternative and what would change the answer'], 3, 'A no with a path keeps the relationship.'],
-    ['When should you escalate?', ['To win', 'When a decision is beyond your authority or a deadline is close, after telling the other party', 'Always', 'Never'], 1, 'Escalation is for decisions, and it is done openly.']
+    ['What is the difference between a position and an interest?', ['A position is a formal stance; an interest is a personal preference.', 'A position is held by a team; an interest is held by a person.', 'A position is what someone demands; an interest is what they want to protect.', 'A position can be negotiated; an interest cannot be.'], 2, 'Interests are the needs behind a demand, and several positions can serve one interest. The other definitions mix up formality, ownership and negotiability.'],
+    ['What helps a no to be accepted?', ['Keeping it short and firm so it is clear and not reopened.', 'A reason, an alternative and what would change the answer.', 'Giving it in writing so there is a record of the answer.', 'Delaying it until the other party has had time to think.'], 1, 'A no with a path keeps the relationship. A cold one, a written one or a late one can still leave the other party with nothing to do.'],
+    ['When is it right to escalate a disagreement?', ['When the decision is beyond your authority or a deadline is close, after telling the other party.', 'When you are sure that you are right and the other party will not agree.', 'When a peer has ignored your advice on a risk for the second time.', 'Whenever the disagreement lasts longer than a week.'], 0, 'Escalation is for decisions that are not yours to make or that cannot wait, and it is done openly. Winning, repetition and elapsed time are not reasons.']
   ],
   sources: [
     'iSAQB, CPSA-A module list, including soft skills. isaqb.org. Read 2026-11-28.',

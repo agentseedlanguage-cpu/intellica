@@ -49,8 +49,8 @@ Each zip is sized to one working window. "Needs" means a dependency outside the 
 | D0 | Integration of the V6/V7 simulators and Level 3 lab pages (the report author's package) into the repo, with the shared module path and a Node, browser and Worker parity test | none: built here, not integrated from a package | G3 start | Built (cp68): engine 0.2 and the Level 3 lab |
 | C1 | Lesson and lab standard in code: work-order schema, evidence types, hint ladder data, rubric schema, validator (`tools/check-lab-pack.mjs`); one reviewed example per level | B1 | G2 | Queued |
 | C2 | Level 3 "lunchtime spike" scenario pack: brief, model, visible and hidden scenarios, hints, positive and negative tests, rubric, weak/partial/strong samples, debrief | C1, D0 | G2, G3 | First lab built (cp68); C1 standard still to do |
-| D1 | Browser Web Worker runner and local-first save (IndexedDB) with export and import | D0 | G3 | Queued |
-| D2 | Server challenge and verify route (`functions/api/range/`), signed challenge token, bounded receipts, hidden scenarios server-only, tamper tests | D0, owner approves new route | G3 | Queued |
+| D1 | Browser Web Worker runner and local-first save (IndexedDB) with export and import | none | G3 | Worker runner built (cp71); local-first save in IndexedDB still to do |
+| D2 | Server challenge and verify route (`functions/api/range/`), signed challenge token, bounded receipts, hidden scenarios server-only, tamper tests | owner approved the route (2026-12-04) | G3 | Built (cp71): stateless re-run, off until RANGE_VERIFY=1 (D17); signed token and hidden scenarios wait for accounts |
 | D3 | Certificate trust correction: separate completion from executed, verified and defended evidence | D2 | G3 | Queued |
 | E1 | Level 3 assignment mode, task-led and not arc42-shaped, AI off in rehearsal, two-marker sheet | C1 | G4 | Queued |
 | E2 | Level 6 Open CA dossier mode and board rehearsal; TOGAF bridge objective registry (document first) | C1 | G5 | Queued |

@@ -13,6 +13,24 @@ function h(tag, attrs = {}, ...kids) {
 }
 const store = { get(k, d) { try { const v = localStorage.getItem('range.' + LAB.id + '.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('range.' + LAB.id + '.' + k, JSON.stringify(v)); } catch { /* storage may be blocked */ } } };
 
+// Simulations run in a Web Worker so the controls stay responsive; if a Worker cannot start (old browser, blocked), the same engine runs on the page.
+let worker = null, workerOk = typeof Worker !== 'undefined', seq = 0; const waiting = new Map();
+function runSim(args) {
+  if (workerOk) {
+    try {
+      if (!worker) {
+        worker = new Worker(new URL('./runner.worker.js', import.meta.url), { type: 'module' });
+        worker.onmessage = (e) => { const w = waiting.get(e.data.id); if (!w) return; waiting.delete(e.data.id); e.data.error ? w.reject(new Error(e.data.error)) : w.resolve(e.data.result); };
+        worker.onerror = () => { workerOk = false; worker = null; for (const w of waiting.values()) w.reject(new Error('worker')); waiting.clear(); };
+      }
+      return new Promise((resolve, reject) => { const id = ++seq; waiting.set(id, { resolve, reject }); worker.postMessage({ id, args }); }).catch((e) => (e.message === 'worker' ? simulate(args) : Promise.reject(e)));
+    } catch { workerOk = false; }
+  }
+  return Promise.resolve().then(() => simulate(args));
+}
+const server = { enabled: false };
+fetch('/api/range/status').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.enabled && j.engine === ENGINE_VERSION) { server.enabled = true; if ($('#rg-results .rg-proof')) paint(); } }).catch(() => {});
+
 const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), hints: 0, runs: {} };
 if (!Number.isInteger(state.seed)) { state.seed = (Date.now() % 90000) + 10000; store.set('seed', state.seed); }
 
@@ -73,7 +91,7 @@ async function run(kind) {
   const controls = clampControls(state.controls), model = buildModel(controls), workload = variant(LAB.workload, state.seed);
   const injects = kind === 'changed' ? LAB.changed.injects : [], scenarios = kind === 'changed' ? LAB.changedScenarios : LAB.scenarios;
   try {
-    const result = simulate({ model, workload, injects, seed: state.seed });
+    const result = await runSim({ model, workload, injects, seed: state.seed });
     const rec = await receipt({ model, workload, injects, seed: state.seed, scenarios }, result, browserSha256);
     state.runs[kind] = { result, rec, scenarios, controls };
     paint();
@@ -102,8 +120,10 @@ function paint() {
   if (b && c) {
     const done = b.rec.verdicts.every((v) => v.pass) && c.rec.verdicts.every((v) => v.pass) && JSON.stringify(b.controls) === JSON.stringify(c.controls);
     out.append(h('section', { class: 'rg-proof' }, h('h3', {}, 'What you have shown'), h('p', {}, done ? 'Executed: one design passed the spike and the changed condition, on the same seed. That shows the design works in this model. Write the decision record below to show why, and a reviewer can ask you to defend it.' : 'Not yet: one design must pass both runs. Compare the two results and see what the second condition exposes.'),
-      h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-export' }, 'Download my receipts'))));
+      h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-export' }, 'Download my receipts'), server.enabled ? h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-verify' }, 'Check my results on the server') : null),
+      h('p', { id: 'rg-verify-out', class: 'rg-help', 'aria-live': 'polite' })));
     $('#rg-export').addEventListener('click', () => exportReceipts());
+    if (server.enabled) $('#rg-verify').addEventListener('click', verifyOnServer);
   }
 }
 const show = (id, v) => (id === 'S2' || id === 'S4' ? (Math.round(v * 1000) / 10) + '%' : id === 'S3' ? v.toFixed(2) + ' per hour' : v + ' ms');
@@ -116,6 +136,16 @@ function chart(label, series, key, cls) {
   const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts); pl.setAttribute('class', 'rg-line ' + cls); pl.setAttribute('fill', 'none');
   svg.append(base, pl);
   return h('figure', { class: 'rg-fig' }, h('figcaption', {}, label), svg);
+}
+async function verifyOnServer() {
+  const out = $('#rg-verify-out'); out.textContent = 'Checking…'; const lines = [];
+  for (const [kind, r] of Object.entries(state.runs)) {
+    try {
+      const res = await fetch('/api/range/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lab: LAB.id, kind, engine: ENGINE_VERSION, seed: state.seed, controls: r.controls, claimed: { inputHash: r.rec.inputHash, resultHash: r.rec.resultHash } }) });
+      const j = await res.json(); lines.push(`${kind === 'base' ? 'Lunchtime spike' : 'Changed condition'}: ${res.ok ? (j.verified ? 'the server re-ran it and the result matches' : 'the server re-ran it and the result does not match') : (j.error || 'could not be checked')}.`);
+    } catch { lines.push(`${kind}: the server could not be reached.`); }
+  }
+  out.textContent = lines.join(' ');
 }
 function exportReceipts() {
   const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: state.hints, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };

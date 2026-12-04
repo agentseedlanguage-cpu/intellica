@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "note": "Paths that CLAUDE.md or the protocol may name although they do not exist in the repository (generated, ignored by git, planned, or not files). Add a line with a reason; do not use this to hide real rot.",
+ "paths": [
+  "site-manifest.json",
+  "admin/unlist",
+  "admin/redact",
+  "origin/main",
+  "cybersecurity-source.json",
+  "arc42-quiz.json",
+  "docs/archive/",
+  "agentseedlanguage-cpu/intellica"
+ ]
+}

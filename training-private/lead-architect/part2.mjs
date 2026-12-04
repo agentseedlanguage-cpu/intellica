@@ -52,9 +52,9 @@ export default [
     ['Defence', 'None', 'Objections only', 'Objections answered and a review date']
   ],
   quiz: [
-    ['What should a system with high business fit and low technical health usually get?', ['Change or modernise', 'Retire', 'Ignore', 'Merge always'], 0, 'It matters to the business but is risky, so it needs work rather than removal.'],
-    ['When does rationalisation actually save money?', ['When the plan is approved', 'When a report is written', 'When retired systems are switched off and the saving is tracked', 'When a score is given'], 2, 'Savings land only after shutdown.'],
-    ['Why ask owners to correct the inventory?', ['Owners know facts the architect does not, and the inventory is often wrong', 'To delay the work', 'It is required by law', 'To share blame'], 0, 'Corrections improve the data and build ownership of the result.']
+    ['A system has high business fit and low technical health. What is the usual action?', ['Change or modernise it.', 'Retire it, since poor health outweighs fit.', 'Keep it as it is, since the business values it.', 'Merge it with another system that has a similar fit.'], 0, 'The business needs it, so the health problem is fixed rather than the system removed. Retiring, ignoring and merging each fit a different quadrant.'],
+    ['When does rationalisation actually save money?', ['When the plan is approved and the budget is lowered.', 'When retired systems are switched off and the saving is tracked.', 'When the review report is published and accepted by the board.', 'When each system has been scored and given a future state.'], 1, 'A saving exists only once the cost stops and someone can see it. Plans, reports and scores do not stop any spend.'],
+    ['Why ask system owners to correct the inventory?', ['Owners are responsible for the cost of each system and need to approve.', 'It spreads responsibility for any mistakes in the review.', 'Owners know facts the architect does not, and an inventory is often wrong.', 'A review cannot begin until each owner has signed the inventory.'], 2, 'The inventory is a working draft, and corrections improve the decisions. Approval, blame sharing and sign-off are not the reason.']
   ],
   sources: [
     'iSAQB, CPSA-A module list, including enterprise architecture management. isaqb.org. Read 2026-11-28.',
@@ -111,9 +111,9 @@ export default [
     ['Record', 'Not written', 'No exit plan', 'Criteria, exit plan and review date']
   ],
   quiz: [
-    ['Which capabilities lean towards being built?', ['Common and utility ones', 'All of them', 'None', 'Differentiating and emerging ones'], 3, 'Your edge justifies the cost of building; commodities are better bought.'],
-    ['What belongs in a five-year cost besides the price?', ['Nothing', 'Integration, running, training, support and the cost to leave', 'Marketing', 'Office space'], 1, 'The price is often a small part of the cost.'],
-    ['Why write an exit plan before signing?', ['It is a legal formality', 'It lowers the price', 'It is optional', 'Leaving is hard to plan once you are locked in'], 3, 'A plan made before signing keeps the option real.']
+    ['Which capabilities lean towards being built?', ['Common and utility ones that every business needs.', 'Those the business already understands best.', 'Those with the largest budget attached.', 'Differentiating and emerging ones.'], 3, 'Building pays where the capability sets you apart or is too new to buy. Common capabilities are bought, and familiarity or budget say nothing about advantage.'],
+    ['What belongs in a five-year cost beyond the price?', ['Marketing and communications for the rollout.', 'Integration, running, training, support and the cost to leave.', 'The cost of the old system until it is switched off.', 'Any discount offered by the supplier for a long contract.'], 1, 'The price is a small share of what an option costs over its life, and exit is often forgotten. Marketing, old-system costs and discounts are not the missing items.'],
+    ['Why write an exit plan before signing a contract?', ['It lowers the price that the supplier will quote.', 'Most procurement rules require it before approval.', 'It lets the supplier know that you are considering leaving.', 'Leaving is hard to plan once you are locked in.'], 3, 'Once you depend on a supplier your options narrow, so plan the exit while you have leverage. It is not a price lever or a formality.']
   ],
   sources: [
     'Intellica Level 5, lessons 7 and 8, on dependencies and exits, and lesson 14 on reporting duties.',
@@ -170,9 +170,9 @@ export default [
     ['Product', 'No owner', 'Owner only', 'Owner, service level and an out-of-scope rule']
   ],
   quiz: [
-    ['What makes a platform worth it?', ['A mandate', 'A big budget', 'Teams choose it because it helps', 'A long roadmap'], 2, 'Choice is evidence of value.'],
-    ['What is a paved road?', ['A ready default that is the easiest and safest way to build and ship', 'A physical road', 'A ban on other tools', 'A contract'], 0, 'It lowers effort and builds in checks.'],
-    ['What does the 2025 DORA page say about AI and existing weaknesses?', ['AI removes them', 'AI is unrelated', 'AI amplifies existing strengths and weaknesses', 'AI only helps weak teams'], 2, 'Weak foundations are magnified, so strong platforms matter more.']
+    ['What makes an internal platform worth the investment?', ['Teams choose it because it helps them.', 'Leadership mandates it, which guarantees that it is used.', 'It has a large budget and a dedicated team behind it.', 'It is supported by a long roadmap of planned features.'], 0, 'A platform that must be mandated is not helping. Budget and roadmap do not show that teams find it valuable.'],
+    ['What is a paved road?', ['A required toolset that every team must use for all work.', 'A catalogue of approved technologies with a review process.', 'A ready default that is the easiest and safest way to build and ship.', 'A migration path from old systems to a new platform.'], 2, 'The road is a default that teams choose because it is easy, and they can leave it. A requirement, a catalogue or a migration path is something different.'],
+    ['A platform team wants to prove that its paved road works. Which evidence is strongest?', ['The platform team\'s own survey says that users are satisfied.', 'The number of services built on the road has grown each quarter.', 'The road has passed a security review without any findings.', 'Teams use it by choice, and their lead time and failure rate improve.'], 3, 'Voluntary use plus better delivery results shows value. Self-surveys, growth under mandate and review results do not.']
   ],
   sources: [
     'DORA, 2025 report page: AI as an amplifier. dora.dev/dora-report-2025. Read 2026-11-29; figures from the full report were not read.',
@@ -229,9 +229,9 @@ export default [
     ['Divestment', 'Not considered', 'A list without methods', 'Four shared items with separation methods']
   ],
   quiz: [
-    ['What does the coexist approach mean?', ['Shut down the target', 'Both sets of systems run side by side with a thin link', 'Replace everything', 'Ignore integration'], 1, 'Coexist avoids forcing a merge before you understand the target.'],
-    ['What should you not do before access and data rules are set?', ['Hold a meeting', 'Write a plan', 'Meet the staff', 'Connect systems together'], 3, 'Connecting first spreads risk.'],
-    ['What is a transition service in a divestment?', ['A free gift', 'A time-limited, priced service the seller provides after the sale', 'A legal ruling', 'A new product'], 1, 'It bridges the time needed to separate shared systems.']
+    ['What does the coexist approach to an acquisition mean?', ['The acquired systems are shut down after the deal closes.', 'The acquired systems are moved onto the buyer\'s platform at once.', 'Both sets of systems run side by side, joined by a thin link.', 'Integration is postponed until the buyer has a full plan.'], 2, 'Coexist limits the change while the businesses learn about each other. Shutting down, replacing and postponing are other strategies.'],
+    ['What should not happen before access and data rules are set after an acquisition?', ['Holding the first joint planning meeting.', 'Connecting the two sets of systems together.', 'Writing the integration plan.', 'Meeting the staff of the acquired business.'], 1, 'Connections spread data and access faster than rules can control them. Meetings, plans and staff introductions are safe first steps.'],
+    ['What is a transition service in a divestment?', ['A time-limited, priced service the seller provides after the sale.', 'A service the buyer provides to the seller after the sale.', 'A one-off migration of the sold systems that the seller performs.', 'An agreement to share the sold systems for as long as needed.'], 0, 'It gives the buyer time to stand up its own systems, with a fixed term and a price. The other options reverse the roles or remove the limit.']
   ],
   sources: [
     'The Open Group, recommended learning paths for enterprise architects, specialist topics. help.opengroup.org. Read 2026-11-29.',
@@ -288,9 +288,9 @@ export default [
     ['Decision', 'None', 'A decision without conditions', 'A decision and what evidence would change it']
   ],
   quiz: [
-    ['What did the METR trial of 16 experienced developers find?', ['Tasks took 19 percent longer with early-2025 AI tools; they had expected 24 percent faster', 'Tasks took half the time', 'No effect', 'Only juniors were slower'], 0, 'It is a small trial, so treat it as a caution rather than a rule.'],
-    ['What did the 806-repository study find after the first weeks?', ['Nothing', 'Fewer bugs', 'Higher warnings and complexity after a short rise in code added', 'Lower cost'], 2, 'Early speed was followed by more complexity in this sample.'],
-    ['Why design your own pilot?', ['Your own data reflects your setting and tools', 'Studies are always wrong', 'It is cheaper', 'It is required'], 0, 'Results depend on context, so local evidence matters.']
+    ['What did the METR trial of 16 experienced developers report?', ['Tasks took 19 percent longer with early-2025 AI tools, though they had expected to be 24 percent faster.', 'Tasks took 24 percent less time with the tools, as the developers expected.', 'Only the less experienced developers were slowed by the tools.', 'There was no measurable effect, and the trial was inconclusive.'], 0, 'The result ran against expectation in a small trial. The other options reverse it or erase it.'],
+    ['What did the 806-repository study find in the months after adoption of an AI coding tool?', ['A lasting rise in code added, with warnings and complexity unchanged.', 'A short rise in code added, then higher warnings and complexity that persisted.', 'Fewer warnings and a drop in complexity from the first month.', 'No change in any of the measures it examined.'], 1, 'The speed gain was brief and the quality measures worsened. The other options describe results the study did not report.'],
+    ['Why design your own pilot instead of relying on published studies?', ['Published studies are mostly wrong, so they cannot be used.', 'A pilot is cheaper than reading and checking the studies.', 'Your own data reflects your setting, your tools and your tasks.', 'Most governance frameworks require a local pilot.'], 2, 'Studies show how to measure and what can go wrong, but they do not predict your result. They are not wrong, a pilot is not cheaper and it is not a rule.']
   ],
   sources: [
     'METR, arXiv 2507.09089, early-2025 AI and experienced open-source developers. Read 2026-11-29.',
@@ -347,9 +347,9 @@ export default [
     ['Skill', 'Not considered', 'One practice', 'Two practices and an error measure']
   ],
   quiz: [
-    ['Where is AI help safest?', ['Where nobody can check', 'Only for secrets', 'For final decisions', 'Where checking is cheap and quick'], 3, 'If a human can verify quickly, mistakes are caught.'],
-    ['Who answers for an assisted decision?', ['The tool vendor', 'The architect or named person', 'Nobody', 'The assistant'], 1, 'Accountability stays with people.'],
-    ['What should an assisted decision record state?', ['Nothing', 'Only the tool', 'Only the date', 'The tool, version, who checked it and when'], 3, 'The record should let an auditor see what was assisted and checked.']
+    ['Where is AI help in architecture work the safest?', ['Where nobody could check the answer anyway.', 'In drafting the final decision for approval.', 'In handling material marked confidential.', 'Where checking the answer is cheap and quick.'], 3, 'If a check is cheap, a wrong answer is caught. Unchecked output, final decisions and confidential material are where it is riskiest.'],
+    ['An assistant drafted part of a decision. Who answers for it?', ['The vendor of the assistant, which produced the draft.', 'The architect or named person who accepted it.', 'The assistant\'s operator, who configured its settings.', 'The team as a whole, since all of them used the output.'], 1, 'Accountability stays with the person who accepts the decision. A vendor, an operator or a group cannot answer for a particular choice.'],
+    ['What should an assisted decision record state?', ['The tool\'s name and the time spent using it.', 'Only that an assistant was used, so reviewers know to look closer.', 'The prompts used, so the decision can be reproduced exactly.', 'The tool and its version, who checked the output and when.'], 3, 'Version, checker and date make the record auditable. A name alone, a warning flag or prompts do not show a human check took place.']
   ],
   sources: [
     'Schmid and colleagues, large language models in software architecture, systematic literature review of 18 papers, arXiv 2505.16697. Read 2026-11-29.',
@@ -406,9 +406,9 @@ export default [
     ['Audit', 'None', 'Measures only', 'Five measures and a quarterly rehearsal']
   ],
   quiz: [
-    ['Why give each agent its own identity?', ['To raise the cost', 'To make them faster', 'So actions can be attributed and access limited', 'It is decoration'], 2, 'Shared keys hide who did what.'],
-    ['Which actions should need human approval?', ['Irreversible or external actions above a limit', 'All reads', 'Labels', 'Nothing'], 0, 'Autonomy should shrink as harm grows.'],
-    ['What does the CSA research note of April 2026 say about agent-specific controls?', ['They are widespread and enforceable', 'They are banned', 'Enforceable controls are still thin and much evidence comes from surveys', 'They are unnecessary'], 2, 'So measure your own controls instead of assuming safety.']
+    ['Why give each agent its own identity?', ['So actions can be attributed and access limited to what each agent needs.', 'So that the agents can be billed separately by the provider.', 'So that each agent can work faster with its own session.', 'So that the agents can sign in to each other\'s systems.'], 0, 'Separate identities let you see who did what and limit damage. Billing, speed and cross-access are not reasons.'],
+    ['Which agent actions should need human approval?', ['All reads of data, since reading can expose information.', 'Only actions that cost money, whatever their reach.', 'Irreversible or external actions above a set limit.', 'Any action on a system that has a named owner.'], 2, 'Approval belongs where harm is hard to undo or leaves the organisation. Approving every read or every owned system drowns the reviewers.'],
+    ['What did the CSA research note of April 2026 say about agent-specific controls?', ['Enforceable controls are widespread across large organisations.', 'Agent-specific controls have been banned by several regulators.', 'Enforceable controls are still thin, and much of the evidence comes from surveys.', 'Agent-specific controls are unnecessary where access is limited.'], 2, 'The note found controls were thin and the evidence soft. The other options state the opposite or invent a ban.']
   ],
   sources: [
     'OWASP, Top 10 for Agentic Applications (ASI01 to ASI10), 2025-12-09. Read 2026-11-29.',
@@ -465,9 +465,9 @@ export default [
     ['Tools', 'Open', 'List without checks', 'Approved list with checks and an approver']
   ],
   quiz: [
-    ['Why put protocol handling in an adapter?', ['To make it slower', 'So a change in the protocol touches one place', 'It is required', 'To hide it from users'], 1, 'An adapter limits the cost of change.'],
-    ['What did Axios report about A2A on 2026-08-17?', ['It was retired', 'It merged with a database', 'It became a law', 'It moved to the Agentic AI Foundation, which also holds MCP'], 3, 'Governance moved to a shared foundation, but check current status before committing.'],
-    ['What is a risk in agent connections that OWASP lists?', ['Too much documentation', 'Agentic supply chain and insecure inter-agent communication', 'Slow screens', 'Long meetings'], 1, 'Connections between agents and tools are an attack surface.']
+    ['Why put protocol handling behind an adapter?', ['So a change in the protocol touches one place.', 'So the protocol is hidden from the people who use the system.', 'So that the protocol runs more slowly and can be inspected.', 'Because the protocol\'s specification requires it.'], 0, 'Protocols change, and an adapter limits the change. Hiding it from users, slowing it down and a specification rule are not the purpose.'],
+    ['What did Axios report about A2A on 17 August 2026?', ['It was retired in favour of MCP as the single standard.', 'It was folded into a database standard maintained by a vendor.', 'It became a legal requirement for agents sold in the EU.', 'It moved to the Agentic AI Foundation, which also holds MCP.'], 3, 'The report said A2A moved to the foundation that also holds MCP. The other options describe events that did not occur.'],
+    ['Which agent-connection risk does OWASP list?', ['Excess documentation about how agents connect.', 'Agentic supply chain issues and insecure communication between agents.', 'Slow response from agents under heavy load.', 'Too many protocols supported at the same time.'], 1, 'OWASP names supply chain and inter-agent communication as security risks. Documentation, speed and protocol count are not on the list as security risks.']
   ],
   sources: [
     'Axios, 2026-08-17, A2A moves to the Agentic AI Foundation, which also holds MCP; more than 250 members. Read 2026-11-29 via search result and page.',

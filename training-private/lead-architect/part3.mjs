@@ -52,9 +52,9 @@ export default [
     ['Report', 'Long list', 'Top five without appetite', 'Top five against appetite with the decision needed']
   ],
   quiz: [
-    ['What is a risk appetite statement?', ['A numeric statement of how much loss the organisation will accept', 'A mood', 'A list of tools', 'A law'], 0, 'Numbers let owners decide without arguing from scratch.'],
-    ['Why group risks by cause?', ['It is neater', 'It lowers cost', 'One cause such as a single provider can sit under many systems and is one large risk', 'It is required'], 2, 'Shared causes hide inside separate registers.'],
-    ['If you transfer a risk by contract, what stays with you?', ['Accountability', 'Nothing', 'The cost only', 'The data only'], 0, 'You can transfer cost, not accountability.']
+    ['What is a risk appetite statement?', ['A statement of how much loss the organisation will accept, preferably in numbers.', 'A list of the risks the organisation has decided to avoid.', 'A description of the controls the organisation will fund.', 'A rating of the most serious risks on the risk register.'], 0, 'Appetite sets the line that risks are judged against. A list of risks, controls and ratings do not give that line.'],
+    ['Why group risks by cause across the portfolio?', ['Grouping makes the register shorter and easier to read.', 'One cause, such as a single provider, can sit under many systems and is one large risk.', 'Grouping lowers the cost of assessing each risk separately.', 'Grouping is what the risk standard asks for.'], 1, 'Seeing the shared cause shows the true size of the exposure. Tidiness, cost and standards are side effects.'],
+    ['You transfer a risk to a supplier by contract. What stays with you?', ['Nothing, since the contract moves all responsibility.', 'The cost of the risk, but not the responsibility for it.', 'Accountability for the outcome.', 'Only the data held by the supplier.'], 2, 'A contract moves some of the loss, not the accountability to customers and regulators. The other options claim too much or too little.']
   ],
   sources: [
     'OWASP, Top 10 for Agentic Applications, 2025-12-09. Read 2026-11-29.',
@@ -111,9 +111,9 @@ export default [
     ['Watch', 'None', 'An owner only', 'Owner, sources, rhythm and response to change']
   ],
   quiz: [
-    ['What does the Cyber Resilience Act reporting duty start date in this lesson say?', ['2030-01-01', 'It has not started', '2024-01-01', '2026-09-11'], 3, 'Reporting duties began on 2026-09-11, with full duties from 2027-12-11.'],
-    ['Why build shared capabilities for several duties?', ['To avoid thinking', 'Logging, records and reporting serve many rules at once', 'It is cheaper to ignore', 'The law says so'], 1, 'Building once avoids reinventing the same capability in every system.'],
-    ['What should an architect do about legal interpretation?', ['Give it', 'Ignore it', 'Claim compliance', 'Design so a legal adviser’s answer can be met, and mark what needs confirming'], 3, 'The architect designs and records; legal advisers interpret.']
+    ['When did Cyber Resilience Act reporting duties start, according to the lesson?', ['11 December 2027.', '1 January 2024.', 'They have not started yet.', '11 September 2026.'], 3, 'Reporting began on 11 September 2026, and full duties follow on 11 December 2027.'],
+    ['Why build shared capabilities for several regulatory duties?', ['Doing so lets you avoid reading each regulation separately.', 'Logging, records and reporting serve many rules at once.', 'The regulators ask for a shared capability in each case.', 'It is cheaper to build one than to buy tools for each.'], 1, 'A shared capability meets several obligations from one design. It does not replace reading each regulation, and it is not required or always cheaper.'],
+    ['What should an architect do about legal interpretation?', ['Give an interpretation, flagged as the architect\'s opinion.', 'Wait for the legal adviser before starting any design work.', 'State that the design is compliant once the controls exist.', 'Design so a legal adviser\'s answer can be met, and mark what needs confirming.'], 3, 'The architect does not decide what the law means, but can leave room for the answer. Offering an opinion, waiting and claiming compliance each go wrong.']
   ],
   sources: [
     'EU AI Act Omnibus: in force 2026-07-27; Annex III high-risk obligations 2027-12-02, Annex I 2028-08-02. As read for Level 5, 2026-11-28; check the Official Journal text.',
@@ -170,9 +170,9 @@ export default [
     ['Rehearsal', 'None', 'A date only', 'Scenario, success measure and date, including AI']
   ],
   quiz: [
-    ['Where should recovery targets come from?', ['The servers', 'A vendor brochure', 'The business cost of downtime and data loss', 'Other companies'], 2, 'Targets express what the business can tolerate.'],
-    ['What is a single point of failure?', ['One thing many capabilities depend on', 'A slow screen', 'A backup', 'A test'], 0, 'Its failure stops many things at once.'],
-    ['Why rehearse?', ['To pass time', 'It is fun', 'Rehearsals find gaps that reviews miss, such as who has authority', 'It lowers cost'], 2, 'Plans untested are hopes.']
+    ['Where should recovery targets come from?', ['The business cost of downtime and data loss.', 'The capabilities of the servers and backup tools.', 'The figures that the cloud vendor publishes.', 'The targets used by comparable companies.'], 0, 'The business decides how much loss it can bear. Tool limits, vendor figures and peers do not.'],
+    ['What is a single point of failure?', ['A slow component in an otherwise healthy system.', 'A backup that has not yet been tested.', 'One thing that many capabilities depend on.', 'A system that only one team understands.'], 2, 'If it fails, everything that depends on it fails. A slow part, an untested backup and key-person risk are separate problems.'],
+    ['Why rehearse a continuity plan?', ['Rehearsals prove to auditors that the plan works.', 'Rehearsals reduce the cost of keeping the plan up to date.', 'Rehearsals find gaps that reviews miss, such as who has authority to decide.', 'Rehearsals let teams memorise the steps of the plan.'], 2, 'Reading a plan does not show who will act or what is missing. Proof for auditors and memorising are minor benefits.']
   ],
   sources: [
     'Intellica Level 5, lessons 8 and 14 on dependencies, exits and reporting clocks.',
@@ -229,9 +229,9 @@ export default [
     ['Target', 'None', 'A target without owner', 'Target, owner and rhythm, with estimates marked']
   ],
   quiz: [
-    ['What does SCI stand for?', ['System Cost Index', 'Software Carbon Intensity', 'Secure Code Inspection', 'Service Capacity Indicator'], 1, 'It is a score of carbon per functional unit, defined in ISO/IEC 21031:2024.'],
-    ['Which question belongs in an AI use review?', ['What colour is the logo?', 'Who invented AI?', 'How many slides are there?', 'Can a smaller model or plain code do it?'], 3, 'Simpler options are often enough.'],
-    ['How should you present a footprint number you estimated?', ['As exact', 'With the method, the estimates and the date of the factor', 'Without detail', 'Not at all'], 1, 'Honest, dated estimates are more credible than false precision.']
+    ['What does SCI stand for?', ['Software Carbon Intensity.', 'System Cost Index.', 'Secure Code Inspection.', 'Service Capacity Indicator.'], 0, 'SCI is the Software Carbon Intensity specification, published as ISO/IEC 21031:2024.'],
+    ['Which question belongs in an AI use review?', ['How many slides would the supplier need to present it?', 'Which suppliers have the largest models available?', 'Who first proposed using AI for this job?', 'Can a smaller model or plain code do the job?'], 3, 'Using more than is needed adds cost, risk and emissions. The other questions do not bear on whether AI is the right tool.'],
+    ['How should you present a footprint figure you estimated?', ['As a precise figure, rounded to the nearest unit.', 'With the method, the assumptions and the date of the emissions factor.', 'As a range, without describing how it was produced.', 'Not at all, until it can be measured directly.'], 1, 'Context lets others judge and repeat the estimate. False precision, hidden method or silence all weaken it.']
   ],
   sources: [
     'Green Software Foundation, Software Carbon Intensity specification, ISO/IEC 21031:2024. Summary read 2026-11-28.',
@@ -288,9 +288,9 @@ export default [
     ['Careers', 'Not defined', 'Levels without evidence', 'Three levels with evidence and a mentoring rule']
   ],
   quiz: [
-    ['What does a charter state?', ['Roles and decision rights', 'Marketing claims', 'Salaries', 'Office plans'], 0, 'It says who may decide what.'],
-    ['What should happen to a forum that does not earn its time?', ['Keep it', 'Add more members', 'Close or change it', 'Move it to evenings'], 2, 'Every forum costs many people’s time.'],
-    ['What do the Open Group senior levels emphasise?', ['Shaping strategy and influencing executives', 'Only coding', 'Only tools', 'Admin work'], 0, 'At senior level, impact comes through others and through strategy.']
+    ['What does a charter for an architecture practice state?', ['The practice\'s marketing claims and aims.', 'Salaries and grades of its members.', 'The tools its members must use.', 'Roles and decision rights.'], 3, 'A charter says who decides what, so the practice can be held to it. Marketing, pay and tools belong elsewhere.'],
+    ['What should happen to a forum that does not earn its time?', ['It should be kept, since people expect it to continue.', 'It should gain more members to improve its value.', 'It should be closed or changed.', 'It should be moved to a time that suits attendance.'], 2, 'A forum exists to produce decisions or learning. Keeping it, enlarging it or rescheduling it leaves the cause in place.'],
+    ['What do the Open Group senior certification levels emphasise?', ['Producing detailed designs in a modelling tool.', 'Shaping strategy and influencing executives.', 'Administering the repository of architecture assets.', 'Operating the practice\'s review process.'], 1, 'Senior levels look at impact on the organisation. Design detail, administration and process operation belong to earlier levels.']
   ],
   sources: [
     'The Open Group, recommended learning paths for enterprise architects. help.opengroup.org. Read 2026-11-29.',
@@ -347,9 +347,9 @@ export default [
     ['Service', 'No limit', 'A time limit only', 'Time limit and a team feedback measure']
   ],
   quiz: [
-    ['How should the depth of a review be chosen?', ['By seniority', 'Randomly', 'By the length of the document', 'By risk factors such as data, cost, regulation and reversibility'], 3, 'Proportionate reviews save time and catch risk.'],
-    ['What makes a review outcome useful?', ['Opinions', 'Findings with severity, owner and date, tracked to closure', 'A long report', 'A secret list'], 1, 'Tracked findings change things.'],
-    ['Why measure the review process itself?', ['To spend time', 'It is required by law', 'To rank teams', 'Teams avoid reviews they dread, and feedback shows whether it helps'], 3, 'Reviews should be a service teams value.']
+    ['How should the depth of a review be chosen?', ['By risk factors such as data, cost, regulation and reversibility.', 'By the seniority of the person proposing the change.', 'By the length of the proposal document.', 'By a fixed rule that every change gets the same depth.'], 0, 'Risk decides how much attention a change needs. Seniority, length and uniformity do not.'],
+    ['What makes a review outcome useful?', ['A complete report that records every observation made.', 'Findings with a severity, an owner and a date, tracked to closure.', 'A summary of the opinions raised in the meeting.', 'A private list held by the reviewer.'], 1, 'Findings only change the work if someone owns and closes them. Long reports, opinions and private lists do not.'],
+    ['Why measure the review process itself?', ['To rank teams by how often they are reviewed.', 'To justify the cost of the architecture practice.', 'To meet the requirements of the quality standard.', 'Teams avoid reviews they dread, and feedback shows whether it helps.'], 3, 'A review that teams avoid is worse than none, so measure whether it works. Ranking, justification and standards are not the purpose.']
   ],
   sources: [
     'iSAQB, CPSA-A module list, including architecture evaluation. isaqb.org. Read 2026-11-28.',
@@ -406,9 +406,9 @@ export default [
     ['Report', 'None', 'A dashboard only', 'A report format with stop and start decisions']
   ],
   quiz: [
-    ['Why record a baseline?', ['For decoration', 'It is a legal rule', 'Without a starting value a number is just a story', 'To make targets easier'], 2, 'Baselines show change.'],
-    ['What should you do when several things changed at once?', ['Say what the data cannot prove and look for other evidence', 'Claim the result', 'Hide the data', 'Add more charts'], 0, 'Honesty about causes builds trust.'],
-    ['How many measures is a good starting set?', ['One', 'Fifty', 'Four to six', 'None'], 2, 'A small set reviewed regularly beats a big unread dashboard.']
+    ['Why record a baseline before a change?', ['Without a starting value, a number is just a story.', 'It makes the target easier to reach.', 'It is a requirement of most funding bodies.', 'It shows how much the team has already done.'], 0, 'A baseline allows you to say what changed. It does not ease a target, meet a rule or show past effort.'],
+    ['Several things changed at once and results improved. What should you do?', ['Claim the improvement for the change you made.', 'Share only the data that supports the improvement.', 'Say what the data cannot prove and look for other evidence.', 'Add more charts to make the picture clear.'], 2, 'Honesty about what cannot be separated builds trust. Claiming, selecting and decorating weaken it.'],
+    ['How many measures is a good starting set?', ['One, so everyone knows what matters.', 'Around twenty, so no area is left out.', 'Four to six.', 'Fifty or more, collected automatically.'], 2, 'A small set can be read and acted on. One misses too much, and many measures bury the signal.']
   ],
   sources: [
     'DORA, 2025 report page, delivery performance research and AI as an amplifier. dora.dev/dora-report-2025. Read 2026-11-29; the seven capabilities were not read.',
@@ -465,9 +465,9 @@ export default [
     ['Learning', 'None', 'Changes without dates', 'Changes and a dated ninety-day plan']
   ],
   quiz: [
-    ['What should a one-page strategy end with?', ['A thank you', 'A specific ask and a deadline', 'A diagram', 'A glossary'], 1, 'A strategy is for deciding, so it ends with what you need.'],
-    ['Why mark estimates and unverified items?', ['It is decoration', 'It makes it longer', 'It is required by a standard', 'It shows where the pack is weak and builds trust'], 3, 'Honest marking is part of being credible.'],
-    ['Why rehearse the defence with a sceptical audience?', ['To waste time', 'It reveals weak points before the real conversation', 'It is required by law', 'To avoid decisions'], 1, 'The best test is a sceptical audience.']
+    ['How should a one-page strategy end?', ['With a specific ask and a deadline.', 'With a summary of the evidence and the risks.', 'With a list of the people who contributed.', 'With a request for feedback at the next forum.'], 0, 'A strategy exists to drive a decision. A summary, credits and a vague request leave nothing to decide.'],
+    ['Why mark estimates and unverified items in the pack?', ['It makes the pack longer and so more serious.', 'It is a standard requirement for board papers.', 'It lets the reader skip over them.', 'It shows where the pack is weak and builds trust.'], 3, 'Readers trust a pack that is honest about weak points. Length, rules and skipping are not the reason.'],
+    ['Why rehearse the defence of your strategy with a sceptical audience?', ['It makes the audience more likely to agree with you.', 'It reveals weak points before the real conversation.', 'It lets you delay the decision until the pack is ready.', 'It is required by most governance frameworks.'], 1, 'A sceptic finds the gaps while you can still fix them. Persuasion, delay and rules are not the purpose.']
   ],
   sources: [
     'Rumelt, Good Strategy Bad Strategy (2011), the kernel of strategy. Not re-read in this edition; a NASA APPEL summary was read 2026-11-29.',

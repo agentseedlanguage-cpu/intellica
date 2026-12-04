@@ -52,9 +52,9 @@ export default [
     ['Escalation', 'Not defined', 'Mentioned in general', 'A written rule and a review rhythm']
   ],
   quiz: [
-    ['What three parts does a usable risk statement have?', ['Cause, event and effect', 'Name, colour and date', 'Owner, budget and tool', 'Likelihood, severity and priority'], 0, 'Those three parts make a risk specific enough to rate, own and test.'],
-    ['How should you close a risk?', ['Delete it', 'Move it to another list silently', 'Record the decision that closed or accepted it', 'Wait a year'], 2, 'Closing by decision keeps the history and shows why it stopped mattering.'],
-    ['Three teams list the same cloud provider risk. What should you do?', ['Write one portfolio risk with one owner', 'Keep three copies', 'Delete two', 'Ignore it'], 0, 'A shared cause should be owned once, with the affected systems listed.']
+    ['What three parts does a usable risk statement have?', ['Cause, event and effect.', 'Likelihood, severity and priority.', 'Owner, budget and review date.', 'Threat, control and residual score.'], 0, 'Cause, event and effect make a risk specific enough to rate, own and test. The other sets are ratings and management details that come after the risk is stated.'],
+    ['How should you close a risk?', ['Delete the entry once its score has fallen below the reporting line.', 'Record the decision that closed or accepted it, with the date.', 'Move it to an archive list when the owner leaves the company.', 'Wait until its review date and drop it if nothing has happened.'], 1, 'Closing by decision keeps the history and shows why the risk stopped mattering. Deleting, archiving by accident and dropping by inaction lose that reasoning.'],
+    ['Three teams each list the same cloud provider risk. What should you do?', ['Keep all three entries so each team keeps its own view of impact.', 'Keep the highest-rated entry and delete the other two as duplicates.', 'Write one portfolio risk with one owner, and list the affected systems.', 'Ask each team to lower its rating, since the others also cover it.'], 2, 'A shared cause should be owned once, with the affected systems listed. Three copies, deleting two and lowering ratings all hide the size of the single risk.']
   ],
   sources: [
     'arc42 documentation, section 11, Risks and technical debt. docs.arc42.org/section-11/ (not re-read in this edition)',
@@ -111,9 +111,9 @@ export default [
     ['Maintenance', 'No review', 'Reviewed on a calendar only', 'A review trigger per row and open questions listed']
   ],
   quiz: [
-    ['What are the three columns of a basic compliance map?', ['Name, date, cost', 'Risk, owner, status', 'Law, tool, vendor', 'Obligation, control, evidence'], 3, 'Each obligation needs a control and evidence that the control works.'],
-    ['Who decides what an obligation means?', ['The architect alone', 'A qualified person such as counsel or compliance, with the architect deciding the control', 'The vendor', 'The newest team member'], 1, 'Architects should not guess at legal meaning; they design the control once it is clear.'],
-    ['What triggers a review of the compliance map?', ['Only the calendar', 'A new logo', 'A new office', 'A change in the source, a contract, a data class or a system'], 3, 'The map goes out of date when the obligations or the systems change.']
+    ['What are the three columns of a basic compliance map?', ['Risk, owner and status.', 'Law, tool and vendor.', 'Control, cost and date.', 'Obligation, control and evidence.'], 3, 'Each obligation needs a control and evidence that the control works. The other sets track risks or purchases, not whether you can show compliance.'],
+    ['Who decides what an obligation means?', ['The architect, because the control depends on how the rule is read.', 'A qualified person such as counsel or compliance; the architect designs the control once it is clear.', 'The vendor, whose product claims to meet the rule.', 'The regulator\'s published summary, read by the team lead.'], 1, 'Architects should not guess at legal meaning. A vendor claim is not an interpretation of your obligation, and a summary read without advice can mislead.'],
+    ['What should trigger a review of the compliance map?', ['The yearly audit date and nothing else.', 'A change of auditor or of the compliance owner.', 'A new member joining the architecture team.', 'A change in the source text, a contract, a data class or a system.'], 3, 'The map goes out of date when obligations or systems change, not on a calendar. A new auditor or team member changes nothing about what the map says.']
   ],
   sources: [
     'DLA Piper, Cloud exit under the EU Data Act (2026). dlapiper.com/en/insights/publications/law-in-tech/2026/cloud-exit-under-the-eu-data-act (read 2026-11-28; orientation, not legal advice)',
@@ -170,9 +170,9 @@ export default [
     ['Follow-up', 'No fixes', 'Fixes without dates', 'Fixes, time taken and a repeat date']
   ],
   quiz: [
-    ['What should happen when an accepted decision record needs to change?', ['Edit it quietly', 'Delete it', 'Write a new record that supersedes it', 'Move it to a wiki'], 2, 'Superseding keeps the history that an audit needs.'],
-    ['Why set a retention period on evidence?', ['To keep it as long as an obligation requires and no longer than needed, especially with personal data', 'To save disk space only', 'Because tools require it', 'To make audits longer'], 0, 'Keeping evidence too long can add privacy risk, and too short breaks obligations.'],
-    ['What does an audit trace test?', ['How many records you have', 'The size of your repository', 'Whether you can follow an item from obligation to decision to code to evidence quickly', 'The speed of the build'], 2, 'The trace shows whether the links and evidence exist when someone asks.']
+    ['An auditor asks why a design choice was made two years ago. What makes a good answer possible?', ['A dated record of the decision with its context, options and who decided.', 'The commit history of the code that implemented the choice.', 'The memory of the architect who was on the team at that time.', 'The current architecture diagram with its annotations.'], 0, 'A decision record preserves the reasoning at the time. Commits show what changed, memory is not evidence and a current diagram shows today\'s state, not past reasons.'],
+    ['Why set a retention period on evidence?', ['To save storage costs, since evidence has no value after a year.', 'To ensure old evidence is deleted before any audit can ask for it.', 'To keep it as long as an obligation requires and no longer, especially with personal data.', 'To let every tool use its own default period and avoid configuration.'], 2, 'Keeping evidence too long adds privacy risk and too short breaks obligations. A fixed year, deleting ahead of audits and tool defaults all ignore what the obligation requires.'],
+    ['What does an audit trace test?', ['How many records exist for each obligation in the register.', 'Whether the evidence files are stored in the approved location.', 'How fast the build pipeline produces the evidence reports.', 'Whether you can follow an item from obligation to decision to code to evidence quickly.'], 3, 'The trace shows whether the links and evidence exist when someone asks. Counting records, storage location and pipeline speed do not show the chain is complete.']
   ],
   sources: [
     'AWS Prescriptive Guidance, Architectural decision records, ADR process. docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html (read 2026-11-28)',
@@ -229,9 +229,9 @@ export default [
     ['Feedback', 'No governance change', 'Changes listed without records', 'Changes recorded as decisions and linked']
   ],
   quiz: [
-    ['What does a blameless review assume?', ['That nobody did anything wrong ever', 'That people acted with good intentions and the best information they had', 'That the tool is to blame', 'That managers decide fault'], 1, 'It focuses on fixing systems and processes, which people will report honestly about.'],
-    ['Why read an incident as an architecture question?', ['To find who to blame', 'To shorten the report', 'To avoid actions', 'To find which decision, assumption, check or boundary failed'], 3, 'Fixing the decision or the check prevents the whole class of incident.'],
-    ['What makes a review action likely to be done?', ['A long description', 'An owner, a date and a place where progress is tracked', 'A big meeting', 'A strong tone'], 1, 'Actions without owners and dates drift and are never finished.']
+    ['What does a blameless review assume?', ['Nobody made any mistake, so no corrective action is needed.', 'The tool or process alone is at fault, so people are not discussed.', 'People acted with good intent and the best information they had at the time.', 'Managers decide fault privately after the review has finished.'], 2, 'It focuses on fixing systems and processes, which people will report honestly about. It does not claim there were no mistakes or move blame elsewhere.'],
+    ['Why read an incident as an architecture question?', ['To locate the engineer whose change triggered the failure.', 'To find which decision, assumption, check or boundary failed.', 'To shorten the report by leaving out people and tickets.', 'To avoid actions that would change how teams are organised.'], 1, 'Fixing the decision or the check prevents the whole class of incident. Finding who caused it, shortening the report or avoiding change prevents nothing.'],
+    ['What makes a review action likely to be completed?', ['An owner, a date and a place where progress is tracked.', 'A detailed description of exactly how the fix should be built.', 'A sponsor from senior management who attended the review.', 'A recorded commitment from the whole team in the meeting.'], 0, 'Actions without owners and dates drift and are never finished. Detail, a sponsor\'s presence and a group promise do not make one person answerable.']
   ],
   sources: [
     'Google, Site Reliability Engineering, Postmortem Culture: Learning from Failure. sre.google/sre-book/postmortem-culture/ (read 2026-11-28)',

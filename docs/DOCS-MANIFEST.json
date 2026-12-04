@@ -1,0 +1,876 @@
+{
+ "version": 1,
+ "note": "Every non-code document: kind, owner, status, and (for canonical ones) the topic it is the single home of. Rules in docs/platform/KNOWLEDGE-PROTOCOL.md. Edit by patch in a platform checkpoint, or ask platform through docs/board/. pending=true means an overlay not yet installed brings the file.",
+ "kinds": {
+  "rules": "what must always be done",
+  "state": "what exists now (one register)",
+  "decision": "why it is this way (append only)",
+  "spec": "what it should be",
+  "plan": "order of work for one lane",
+  "register": "curated table kept current",
+  "research": "dated evidence",
+  "log": "history, append only",
+  "guide": "how to do a task",
+  "brief": "short product summary",
+  "generated": "made by a tool, never edited",
+  "archive": "kept for history, not read",
+  "handoff": "one per checkpoint",
+  "request": "one cross-lane ask",
+  "template": "a form to copy"
+ },
+ "patterns": [
+  {
+   "glob": "docs/handoffs/cp*-*.md",
+   "kind": "handoff",
+   "owner": "any"
+  },
+  {
+   "glob": "docs/board/REQ-*.md",
+   "kind": "request",
+   "owner": "any"
+  },
+  {
+   "glob": "docs/research/*-????-??-??.md",
+   "kind": "research",
+   "owner": "any"
+  },
+  {
+   "glob": "docs/platform/templates/*.md",
+   "kind": "template",
+   "owner": "platform"
+  },
+  {
+   "glob": "docs/archive/**",
+   "kind": "archive",
+   "owner": "platform"
+  }
+ ],
+ "readPaths": {
+  "all": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/platform/ROADMAP.md"
+  ],
+  "platform": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/platform/ROADMAP.md",
+   "docs/arc42/09-architecture-decisions.md",
+   "docs/arc42/11-risks-and-technical-debt.md",
+   "docs/platform/RANGE-KERNEL-BRIEF.md"
+  ],
+  "arch": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/architecture-academy/IMPLEMENTATION-PLAN.md",
+   "docs/architecture-academy/RANGE-LAB-GUIDE.md",
+   "docs/platform/ARCHITECTURE-RANGE-PLAN.md",
+   "docs/platform/RANGE-KERNEL-BRIEF.md"
+  ],
+  "cyber": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/cyber-academy/BUILD-PLAN-V7.md",
+   "docs/platform/CYBER-RANGE-PLAN.md",
+   "docs/architecture-academy/RANGE-LAB-GUIDE.md",
+   "docs/platform/RANGE-KERNEL-BRIEF.md"
+  ],
+  "aigov": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/ai-governance-academy/README.md",
+   "docs/ai-governance-academy/ROUND-PLAN.md",
+   "docs/architecture-academy/RANGE-LAB-GUIDE.md",
+   "docs/platform/RANGE-KERNEL-BRIEF.md"
+  ],
+  "aibiz": [
+   "CLAUDE.md",
+   "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "docs/arc42/A3-design-state-register.md",
+   "docs/platform/POSITIONING.md",
+   "docs/architecture-academy/RANGE-LAB-GUIDE.md",
+   "docs/platform/RANGE-KERNEL-BRIEF.md"
+  ]
+ },
+ "docs": [
+  {
+   "path": "CLAUDE.md",
+   "kind": "rules",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "rules",
+   "note": "Constitution and index; keep small"
+  },
+  {
+   "path": "README.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Repository front page"
+  },
+  {
+   "path": "INSTALL.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Owner machine setup"
+  },
+  {
+   "path": "CHECKPOINTS.md",
+   "kind": "log",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "history-legacy",
+   "note": "Frozen at cp69; from cp70 each checkpoint is docs/handoffs/cpNN-<lane>.md"
+  },
+  {
+   "path": "CHECKPOINTS-CYBER.md",
+   "kind": "log",
+   "owner": "cyber",
+   "status": "supporting",
+   "note": "Legacy cyber log; new entries go to docs/handoffs/"
+  },
+  {
+   "path": "CHECKPOINTS-AIGOV.md",
+   "kind": "log",
+   "owner": "aigov",
+   "status": "supporting",
+   "note": "Legacy aigov log; new entries go to docs/handoffs/"
+  },
+  {
+   "path": "CONTENT-TODO.md",
+   "kind": "archive",
+   "owner": "platform",
+   "status": "archive",
+   "note": "Root clutter; move to docs/archive/"
+  },
+  {
+   "path": "CP-INSTALL.txt",
+   "kind": "archive",
+   "owner": "platform",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "CP-MANIFEST.txt",
+   "kind": "archive",
+   "owner": "platform",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "CYB-2-MANIFEST.txt",
+   "kind": "archive",
+   "owner": "cyber",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "CYB-3-MANIFEST.txt",
+   "kind": "archive",
+   "owner": "cyber",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "CYB-3-REPAIR-MANIFEST.txt",
+   "kind": "archive",
+   "owner": "cyber",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "CYB-3-REPAIR.md",
+   "kind": "archive",
+   "owner": "cyber",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "TRAINING-REFRESH-README.txt",
+   "kind": "archive",
+   "owner": "platform",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "UPLOAD-INSTRUCTIONS.txt",
+   "kind": "archive",
+   "owner": "platform",
+   "status": "archive",
+   "note": "Root clutter"
+  },
+  {
+   "path": "docs/INDEX.md",
+   "kind": "generated",
+   "owner": "platform",
+   "status": "generated",
+   "note": "Generated by tools/docs-index.mjs"
+  },
+  {
+   "path": "docs/handoffs/INDEX.md",
+   "kind": "generated",
+   "owner": "platform",
+   "status": "generated",
+   "note": "Generated by tools/docs-index.mjs"
+  },
+  {
+   "path": "docs/handoffs/README.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "How handoff files work"
+  },
+  {
+   "path": "docs/board/README.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "How cross-lane requests work"
+  },
+  {
+   "path": "docs/platform/KNOWLEDGE-PROTOCOL.md",
+   "kind": "rules",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "document-protocol",
+   "note": "Kinds, homes, writes, reading paths"
+  },
+  {
+   "path": "docs/arc42/01-introduction-and-goals.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/02-constraints.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/03-context-and-scope.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/04-solution-strategy.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/05-building-block-view.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/06-runtime-view.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/07-deployment-view.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/08-crosscutting-concepts.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/10-quality-requirements.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/12-glossary.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "note": "arc42 chapter; lanes edit only by patch"
+  },
+  {
+   "path": "docs/arc42/09-architecture-decisions.md",
+   "kind": "decision",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "decisions",
+   "note": "ADR table; numbers come from owners.json blocks"
+  },
+  {
+   "path": "docs/arc42/11-risks-and-technical-debt.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "risks",
+   "note": "Risk table; numbers never reused"
+  },
+  {
+   "path": "docs/arc42/13-amendment-log.md",
+   "kind": "log",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "arc42-amendments",
+   "note": "Append only"
+  },
+  {
+   "path": "docs/arc42/A1-product-briefs.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Product briefs summary"
+  },
+  {
+   "path": "docs/arc42/A2-open-items.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "open-items",
+   "note": "Owner decisions needed"
+  },
+  {
+   "path": "docs/arc42/A3-design-state-register.md",
+   "kind": "state",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "state-register",
+   "note": "State of every element"
+  },
+  {
+   "path": "docs/arc42/A4-how-we-work.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "session-process",
+   "note": "Walk-through; rules are in CLAUDE.md and the protocol"
+  },
+  {
+   "path": "docs/platform/ROADMAP.md",
+   "kind": "plan",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "sequencing",
+   "note": "Cross-lane order by dependency"
+  },
+  {
+   "path": "docs/platform/DEVLOG.md",
+   "kind": "log",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "devlog-legacy",
+   "note": "One line per work unit; generated view planned"
+  },
+  {
+   "path": "docs/platform/WORKING-AGREEMENT.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting",
+   "topic": "quiz-item-writing",
+   "note": "Naming sections superseded by CLAUDE.md 2e; item-writing rules (section 7) remain the home for quiz rules"
+  },
+  {
+   "path": "docs/platform/POSITIONING.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "positioning",
+   "note": "Owner positioning decisions"
+  },
+  {
+   "path": "docs/platform/COMPETITIVE-ANALYSIS.md",
+   "kind": "research",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "competitor-facts",
+   "note": "Competitor facts with dates"
+  },
+  {
+   "path": "docs/platform/DIFFERENTIATION.md",
+   "kind": "plan",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "differentiation",
+   "note": "Differentiation plan"
+  },
+  {
+   "path": "docs/platform/CONTENT-AUDIT.md",
+   "kind": "research",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Audit of our own pages"
+  },
+  {
+   "path": "docs/platform/LAUNCH-BLOCKERS.md",
+   "kind": "generated",
+   "owner": "platform",
+   "status": "generated",
+   "topic": "launch-blockers",
+   "note": "Regenerate with node tools/check-finished.mjs --write"
+  },
+  {
+   "path": "docs/platform/ACCOUNTS-AND-ADMIN-PLAN.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "accounts"
+  },
+  {
+   "path": "docs/platform/CYBER-RANGE-PLAN.md",
+   "kind": "plan",
+   "owner": "cyber",
+   "status": "canonical",
+   "topic": "htb-parity-cyber",
+   "note": "HTB parity matrix and browser machine gate (cyber)"
+  },
+  {
+   "path": "docs/platform/ARCHITECTURE-RANGE-PLAN.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "canonical",
+   "topic": "architecture-range",
+   "note": "Architecture Range, labs and tiers"
+  },
+  {
+   "path": "docs/platform/RANGE-KERNEL-BRIEF.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "range-kernel",
+   "note": "Kernel 0.1 data shapes; see REQ-0001 on engine convergence"
+  },
+  {
+   "path": "docs/platform/research/RESEARCH-LEDGER.md",
+   "kind": "log",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "research-log-legacy",
+   "note": "Frozen at cp69; new research goes to docs/research/<lane>-<slug>-<date>.md"
+  },
+  {
+   "path": "docs/CONTENT-SCHEMAS.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "content-schemas"
+  },
+  {
+   "path": "docs/training/LEARNING-DESIGN-RESEARCH.md",
+   "kind": "research",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Learning design research"
+  },
+  {
+   "path": "docs/briefs/agentseed.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Generated-style product brief"
+  },
+  {
+   "path": "docs/briefs/omc.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Generated-style product brief"
+  },
+  {
+   "path": "docs/briefs/sovereign-erp.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Generated-style product brief"
+  },
+  {
+   "path": "docs/briefs/verichain.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Generated-style product brief"
+  },
+  {
+   "path": "docs/briefs/vericrypt.md",
+   "kind": "brief",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Generated-style product brief"
+  },
+  {
+   "path": "docs/briefs/README.md",
+   "kind": "guide",
+   "owner": "platform",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/architecture-academy/IMPLEMENTATION-PLAN.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "canonical",
+   "topic": "plan-arch",
+   "note": "Zip roadmap A1 to H2"
+  },
+  {
+   "path": "docs/architecture-academy/RANGE-LAB-GUIDE.md",
+   "kind": "guide",
+   "owner": "arch",
+   "status": "canonical",
+   "topic": "range-lab-authoring",
+   "note": "How to build a lab on engine 0.2; read by every lane"
+  },
+  {
+   "path": "docs/architecture-academy/RESEARCH-AND-COMPETITOR-REVIEW.md",
+   "kind": "research",
+   "owner": "arch",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/CP39-LAB-AND-COURSE-IMPROVEMENT-PLAN.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "superseded",
+   "note": "Early plan; superseded by IMPLEMENTATION-PLAN",
+   "supersededBy": "docs/architecture-academy/IMPLEMENTATION-PLAN.md"
+  },
+  {
+   "path": "docs/CP41-RESEARCH-AND-BUILD-PLAN.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "superseded",
+   "note": "Early plan; superseded by IMPLEMENTATION-PLAN",
+   "supersededBy": "docs/architecture-academy/IMPLEMENTATION-PLAN.md"
+  },
+  {
+   "path": "docs/CP42-LEVEL-4-AND-NEXT-PLAN.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "superseded",
+   "note": "Early plan; superseded by IMPLEMENTATION-PLAN",
+   "supersededBy": "docs/architecture-academy/IMPLEMENTATION-PLAN.md"
+  },
+  {
+   "path": "docs/CP47-LEVEL-5-PLAN-AND-PRICE.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "superseded",
+   "note": "Early plan; superseded by IMPLEMENTATION-PLAN",
+   "supersededBy": "docs/architecture-academy/IMPLEMENTATION-PLAN.md"
+  },
+  {
+   "path": "docs/CP52-LEVEL-6-RESEARCH-AND-SYLLABUS.md",
+   "kind": "plan",
+   "owner": "arch",
+   "status": "superseded",
+   "note": "Early plan; superseded by IMPLEMENTATION-PLAN",
+   "supersededBy": "docs/architecture-academy/IMPLEMENTATION-PLAN.md"
+  },
+  {
+   "path": "docs/CP47-UNIQUENESS-AUDIT.md",
+   "kind": "research",
+   "owner": "arch",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md",
+   "kind": "register",
+   "owner": "arch",
+   "status": "supporting",
+   "note": "Exam format facts"
+  },
+  {
+   "path": "docs/CP55-PEDAGOGY-AUDIT.md",
+   "kind": "research",
+   "owner": "arch",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/cyber-academy/BUILD-PLAN-V7.md",
+   "kind": "plan",
+   "owner": "cyber",
+   "status": "canonical",
+   "topic": "plan-cyber",
+   "note": "Cyber levels and zips"
+  },
+  {
+   "path": "docs/cyber-academy/ACADEMY-PARITY.md",
+   "kind": "research",
+   "owner": "cyber",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/cyber-academy/BLUEPRINT-v3.md",
+   "kind": "plan",
+   "owner": "cyber",
+   "status": "superseded",
+   "note": "Early blueprint",
+   "supersededBy": "docs/cyber-academy/BUILD-PLAN-V7.md"
+  },
+  {
+   "path": "docs/cyber-academy/CYB-4-RESEARCH.md",
+   "kind": "research",
+   "owner": "cyber",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/cyber-academy/LESSON-SPECS.md",
+   "kind": "spec",
+   "owner": "cyber",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/cyber-academy/RESEARCH-AND-POSITIONING-REVIEW.md",
+   "kind": "research",
+   "owner": "cyber",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/ai-governance-academy/README.md",
+   "kind": "guide",
+   "owner": "aigov",
+   "status": "canonical",
+   "topic": "index-aigov",
+   "note": "Index and ownership of the academy documents"
+  },
+  {
+   "path": "docs/ai-governance-academy/MASTER-SPEC.md",
+   "kind": "spec",
+   "owner": "aigov",
+   "status": "canonical",
+   "topic": "spec-aigov"
+  },
+  {
+   "path": "docs/ai-governance-academy/ROUND-PLAN.md",
+   "kind": "plan",
+   "owner": "aigov",
+   "status": "canonical",
+   "topic": "plan-aigov",
+   "note": "Round plan in range-lab format"
+  },
+  {
+   "path": "docs/ai-governance-academy/BUILD-PLAN.md",
+   "kind": "plan",
+   "owner": "aigov",
+   "status": "supporting",
+   "note": "Build order for Levels 2 to 6; overlaps ROUND-PLAN, owner lane to merge"
+  },
+  {
+   "path": "docs/ai-governance-academy/AIG-1-RESEARCH.md",
+   "kind": "research",
+   "owner": "aigov",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/ai-governance-academy/AIG-2-RESEARCH.md",
+   "kind": "research",
+   "owner": "aigov",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/ai-governance-academy/COMPETITOR-REGISTER.md",
+   "kind": "register",
+   "owner": "aigov",
+   "status": "supporting"
+  },
+  {
+   "path": "docs/architecture/TARGET-ARCHITECTURE.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "target-architecture",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/TARGET-REQUIREMENTS-CATALOGUE.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "target-requirements",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/COMPLETE-SYSTEM-CAPABILITY-CATALOGUE.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "capability-catalogue",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/IMPLEMENTATION-MAPPING.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/REQUIREMENTS-AND-TRACEABILITY.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/ACADEMY-AND-CURRICULUM-STANDARD.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "curriculum-standard",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/ASSESSMENT-CREDENTIAL-AND-RESEARCH-STANDARD.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "assessment-standard",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/RANGE-AND-LAB-PLATFORM-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "range-platform-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/COMPETITIVE-EXCELLENCE-AND-BENCHMARK-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/SECURITY-PRIVACY-AND-TRUST-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "security-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/SECURITY-VERIFICATION-MATRIX.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "supporting",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/DATA-AND-EVENT-ARCHITECTURE.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "data-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/API-AND-INTEGRATION-CONTRACTS.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "api-contracts",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/IDENTITY-TENANCY-AND-ACCESS-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "identity-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/COMMERCE-ENTITLEMENT-AND-PAYMENT-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "commerce-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/AI-PLATFORM-AND-AGENT-ARCHITECTURE.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "ai-platform-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/COMMUNITY-AND-ENTERPRISE-PLATFORM-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "community-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/CONTENT-ASSET-AND-RELEASE-ARCHITECTURE.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "content-release-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/OPERATIONS-AND-RESILIENCE-SPEC.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "operations-target",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/architecture/RESEARCH-AND-ACADEMIC-GOVERNANCE.md",
+   "kind": "spec",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "research-governance",
+   "note": "Target specification (cp66); current state is in A3"
+  },
+  {
+   "path": "docs/research/RESEARCH-EVIDENCE-REGISTER.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "evidence-register",
+   "note": "Curated register (cp66)"
+  },
+  {
+   "path": "docs/research/STANDARDS-AND-FRAMEWORKS-REGISTER.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "standards-register",
+   "note": "Curated register (cp66)"
+  },
+  {
+   "path": "docs/research/RESEARCH-SOURCES-2026-12-03.md",
+   "kind": "register",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "sources-2026-12-03",
+   "note": "Curated register (cp66)"
+  }
+ ]
+}

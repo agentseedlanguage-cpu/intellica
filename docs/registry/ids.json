@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "note": "Identifiers that exist and must never be removed, reused or renumbered. ADR 31 to 51 arrive with the cp66 overlay and are added here once it is installed. Edit by patch (platform).",
+ "known": {
+  "ADR": [
+   [
+    1,
+    30
+   ]
+  ],
+  "R": [
+   [
+    1,
+    28
+   ],
+   [
+    20,
+    28
+   ]
+  ]
+ }
+}

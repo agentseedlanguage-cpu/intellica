@@ -114,6 +114,6 @@ export async function receipt({ model, workload, injects, seed, durationS, scena
   const res = run({ model, workload, injects, seed, durationS });
   if (!res.ok) return res;
   const verdicts = judge(res, scenarios);
-  const modelHash = await sha256(canonical({ model, workload, injects, durationS, scenarios }));
+  const modelHash = await sha256(canonical({ model, workload, injects, seed, durationS, scenarios }));
   return { kernel: KERNEL_VERSION, seed, modelHash, metrics: res.metrics, verdicts, passed: verdicts.every((v) => v.pass) };
 }

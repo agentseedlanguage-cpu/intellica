@@ -33,11 +33,11 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 
 | Element | State | Where | Next or gate |
 |---|---|---|---|
-| Range kernel v0 (seed, judge, receipt, variants) | Built, live as a tool, not in `npm test` | `tools/range/` | Add to tests; browser build check; text model form |
+| Range kernel v0 (seed, judge, receipt, variants) | Built, live as a tool, in `npm test` (cp68; receipt hash now includes the seed) | `tools/range/` | Add to tests; browser build check; text model form |
 | Engine Range panel in the player | Specified | RANGE-KERNEL-BRIEF | Engine change request |
 | Server re-run of receipts | Specified | ADR-024, `worker/cert-api.js` | Kernel in tests; accounts for sync |
 | Calibration samples and viva generator | Specified | ROADMAP | Academy chats |
-| Architecture Level 3 vertical slice | Specified | ARCHITECTURE-RANGE-PLAN section 8 | Slice build |
+| Architecture Level 3 vertical slice (cp68): engine 0.2 and the lunchtime-spike lab | Built, live once deployed | `site/training/architecture-academy/range/`, `tools/build-arch-range.mjs`, RANGE-LAB-GUIDE | Server re-run; Worker runner; pilot |
 | Pilot of about ten learners | Specified | ROADMAP | Slice; owner decision D4 |
 | Browser machine lab prototype (gate) | Specified | CYBER-RANGE-PLAN section 6 | none (engineering gate, ADR-030(e)) |
 | Cyber katas, workbenches, machine templates, enterprise mocks | Specified | CYBER-RANGE-PLAN | Gate; kernel extensions |

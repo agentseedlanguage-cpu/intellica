@@ -10,6 +10,7 @@ import { LEVELS, REVIEWED } from './arch-academy/levels.mjs';
 import { PATHS, CHAPTERS, RATING, RC, GAPS, ROADMAP, STATUS_LABEL, ENDORSEMENTS, POLICY, ASSESSMENT, CREDENTIALS } from './arch-academy/meta.mjs';
 import { SOURCES } from './arch-academy/sources.mjs';
 import { allLessons, bankStats } from './arch-academy/data.mjs';
+import './build-arch-range.mjs'; // Range lab page (cp68)
 import { AREAS, SUBTASKS, TASKS, RUBRIC, DEFENCE, SCENARIOS, SCENARIO_RULES } from './arch-academy/exam-practice.mjs';
 
 const CHECK = process.argv.includes('--check');
@@ -31,7 +32,7 @@ const table = (heads, rows) => `<div class="ac-scroll"><table class="ac-table"><
 const pill = (cls, text) => `<span class="ac-pill ac-${cls}">${esc(text)}</span>`;
 const lessonRow = (l) => `<li><span class="ac-ln">${l.n}</span>${l.url ? `<a href="${l.url}">${esc(l.title)}</a>` : `<span>${esc(l.title)}</span>`}${l.free ? pill('free', 'Free') : ''}${l.planned ? '' : ''}</li>`;
 
-const NAV = [['', 'Overview'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['cpsa/', 'Curriculum mapping'], ['exam-practice/', 'Exam practice'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
+const NAV = [['', 'Overview'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['cpsa/', 'Curriculum mapping'], ['exam-practice/', 'Exam practice'], ['range/lunchtime-spike/', 'Range lab'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
 const nav = (cur) => `<nav aria-label="Academy sections"><ul class="ac-nav">${NAV.map(([p, t]) => `<li><a href="${BASE}${p}"${p === cur ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}<li><a href="${BASE}level-1/"${/^level-/.test(cur) ? ' aria-current="page"' : ''}>The six levels</a></li></ul></nav>`;
 const crumb = (label) => `<nav class="subnav" aria-label="Academy"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>${label === 'Academy' ? 'Software Architecture Academy' : `<a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>${esc(label)}`}</p><a class="sn-code" href="/training/my-pathway/">My pathway</a><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
 const hero = (h, lead, actions = '', tag = 'Academy', boxes = '') => `<section class="t-hero ${boxes ? 't-hero-split' : 't-hero-single'}" aria-labelledby="ac-title"><div class="t-hero-copy"><p class="cat-tag"><span>${esc(tag)}</span></p><h1 id="ac-title" class="t-title-sm">${esc(h)}</h1><p class="lead">${esc(lead)}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${boxes ? `<aside class="t-hero-side">${boxes}</aside>` : ''}</section>`;

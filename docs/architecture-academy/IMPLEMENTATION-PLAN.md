@@ -46,9 +46,9 @@ Each zip is sized to one working window. "Needs" means a dependency outside the 
 | A4 | Level 1 lesson-check repair (70 items) and the Level 1 bank audit | A1's lint | G1 for Level 1 | Queued |
 | B1 | Stable lesson, lab and question registry for all 109 lessons, with a build-time completeness check (generated JSON plus `tools/check-registry.mjs`) | A1 | G0 | Queued |
 | B2 | Level 2 source comparison tool and report: deck and `lab.json` against the encrypted lesson list | owner confirms authoring source | G0 for Level 2 | Queued |
-| D0 | Integration of the V6/V7 simulators and Level 3 lab pages (the report author's package) into the repo, with the shared module path and a Node, browser and Worker parity test | the package from the owner | G3 start | Waiting for the package |
+| D0 | Integration of the V6/V7 simulators and Level 3 lab pages (the report author's package) into the repo, with the shared module path and a Node, browser and Worker parity test | none: built here, not integrated from a package | G3 start | Built (cp68): engine 0.2 and the Level 3 lab |
 | C1 | Lesson and lab standard in code: work-order schema, evidence types, hint ladder data, rubric schema, validator (`tools/check-lab-pack.mjs`); one reviewed example per level | B1 | G2 | Queued |
-| C2 | Level 3 "lunchtime spike" scenario pack: brief, model, visible and hidden scenarios, hints, positive and negative tests, rubric, weak/partial/strong samples, debrief | C1, D0 | G2, G3 | Queued |
+| C2 | Level 3 "lunchtime spike" scenario pack: brief, model, visible and hidden scenarios, hints, positive and negative tests, rubric, weak/partial/strong samples, debrief | C1, D0 | G2, G3 | First lab built (cp68); C1 standard still to do |
 | D1 | Browser Web Worker runner and local-first save (IndexedDB) with export and import | D0 | G3 | Queued |
 | D2 | Server challenge and verify route (`functions/api/range/`), signed challenge token, bounded receipts, hidden scenarios server-only, tamper tests | D0, owner approves new route | G3 | Queued |
 | D3 | Certificate trust correction: separate completion from executed, verified and defended evidence | D2 | G3 | Queued |

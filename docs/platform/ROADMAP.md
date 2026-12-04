@@ -65,3 +65,4 @@ cp66 establishes target architecture, academy standard, assessment/credential st
 10. Validate global scale, accessibility, reliability, privacy, security, learner outcomes and comparative superiority.
 
 A capability is complete only when requirement-specific acceptance and evidence exist. Implemented ≠ Verified ≠ Operationally-validated ≠ Independently-assured. Public copy uses actual state.
+| Architecture Range lunchtime-spike lab built (cp68); next a second lab, server re-run and Worker runner | engine 0.2 | Built |

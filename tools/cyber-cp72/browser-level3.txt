@@ -1,0 +1,91 @@
+/* ---------- Cyber Level 3: Agentic Security Architect ---------- */
+const CR = HOME + '/training/cyber-architect/course/';
+const crCode = (name) => mkCode(name, deriveKey(courseKey, 'cyber-architect'));
+await step('cyber level 3: the page lists 16 lessons, offers the free lessons, and keeps its own wording', async () => {
+  const cat = await open(`${HOME}/training/cyber-architect/`);
+  assert.match(await cat.locator('main').innerText(), /Lessons 1 and 3 are available as free previews/);
+  assert.match(await cat.locator('main').innerText(), /US\$299/);
+  await cat.context().close();
+  const p = await open(CR);
+  assert.equal(await p.locator('a[href*="/training/cyber-architect/course/"][href$="/"]').count() >= 16, true);
+  assert.deepEqual(p.problems, []);
+  assert.ok(!/arc42|Doubles/i.test(await p.locator('main').innerText()), 'arc42 wording leaked into Level 3');
+  await p.context().close();
+});
+await step('cyber level 3: both free lessons play five slides, each with its reading', async () => {
+  for (const id of ['architecture-decomposition-planes-and-trust-boundaries', 'least-agency-and-capability-security']) {
+    const p = await open(CR + id + '/');
+    await p.waitForSelector('[data-stage] .s');
+    assert.match(await p.locator('[data-pos]').innerText(), /^1 \/ 5$/);
+    await p.click('[data-next]');
+    await p.waitForSelector('[data-reading]:not([hidden]) h2');
+    const t = await p.locator('[data-reading]').innerText();
+    assert.match(t, /Field guide/); assert.match(t, /Worked case/); assert.match(t, /Competent/);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+await step('cyber level 3: a paid lesson is locked and encrypted; only the Level 3 code opens it', async () => {
+  const id = 'secure-agentic-architecture-and-zero-trust';
+  const p = await open(CR + id + '/');
+  await p.waitForSelector('[data-locked]:not([hidden])');
+  const enc = await (await fetch(CR + 'data/' + id + '.json')).json();
+  assert.deepEqual(Object.keys(enc).sort(), ['ct', 'id', 'iv', 'v']);
+  await p.context().close();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwz-course-code', c), crCode('L3 Buyer'));
+  const q = await ctx.newPage(); const errs = []; q.on('pageerror', (e) => errs.push(e.message));
+  await q.goto(CR + id + '/'); await q.waitForSelector('[data-stage] .s', { timeout: 8000 });
+  assert.match(await q.locator('[data-pos]').innerText(), /^1 \/ 12$/);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+  for (const bad of [mkCode('Wrong'), mkCode('L2 Buyer', deriveKey(courseKey, 'cyber-application')), mkCode('L1 Buyer', deriveKey(courseKey, 'cyber-foundations')), mkCode('Old Buyer', deriveKey(courseKey, 'cybersecurity'))]) {
+    const c2 = await browser.newContext(); await c2.addInitScript((c) => localStorage.setItem('iwz-course-code', c), bad);
+    const w = await c2.newPage(); await w.goto(CR + id + '/'); await w.waitForSelector('[data-locked]:not([hidden])');
+    await c2.close();
+  }
+});
+await step('cyber level 3: the lab is one architecture dossier with 16 sections, and the pack download holds every section', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwz-course-code', c), crCode('L3 Buyer'));
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(CR + 'lab/');
+  await page.waitForSelector('[data-lab-page]:not([hidden]) [data-step-panel] h2');
+  await page.fill('[data-sys]', 'Claims Agent');
+  await page.locator('[data-sec="s1"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 1\. Architecture decomposition: planes and trust boundaries/);
+  await page.locator('[data-sec="s9"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 9\. Resilience: quotas, breakers, idempotency and budgets/);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-download]')]);
+  assert.equal(dl.suggestedFilename(), 'claims-agent-architecture-dossier.md');
+  const md = (await import('node:fs')).readFileSync(await dl.path(), 'utf8');
+  for (let n = 1; n <= 16; n++) assert.ok(new RegExp(`^## ${n}\\. `, 'm').test(md), `section ${n} is in the export`);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+await step('cyber level 3 Range lab: the default design fails; the reasoned design passes the spike and the changed condition and gives a receipt', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const g = await c.newPage(); const problems = [];
+  g.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); }); g.on('pageerror', (e) => problems.push(e.message));
+  await g.goto(CR + 'lab/cascade/');
+  await g.waitForSelector('#rg-run-base');
+  await g.click('#rg-run-base');
+  await g.waitForSelector('#rg-results .rg-run');
+  assert.match(await g.locator('#rg-results').innerText(), /scenarios fail/);
+  const set = (id, v) => g.$eval('#c-' + id, (el, x) => { el.value = x; el.dispatchEvent(new Event('input')); }, v);
+  await set('agentReplicas', 8); await set('toolReplicas', 2); await set('queueMax', 40); await set('toolTimeoutMs', 400); await set('retries', 0);
+  for (const id of ['dropStale', 'breaker', 'fallback']) await g.check('#c-' + id);
+  await g.click('#rg-run-base'); await g.click('#rg-run-changed');
+  await g.waitForSelector('.rg-proof');
+  assert.match(await g.locator('.rg-proof').innerText(), /Executed: one design passed/);
+  const [dl] = await Promise.all([g.waitForEvent('download'), g.click('#rg-export')]);
+  assert.equal(dl.suggestedFilename(), 'range-agent-cascade-receipts.json');
+  assert.deepEqual(problems, []);
+  await c.close();
+});
+await step('cyber level 3: a Level 3 code in my-courses opens Level 3', async () => {
+  const p = await open(`${HOME}/training/my-courses/`);
+  await p.fill('#mc-code', crCode('L3 Buyer')); await p.click('button[type=submit]');
+  await p.waitForURL('**/training/cyber-architect/course/learn/', { timeout: 8000 });
+  await p.context().close();
+});
+

@@ -1,0 +1,135 @@
+// Agent-cascade Range lab page (Cyber Level 3): renders the design controls, runs the seeded simulation in the browser and shows verdicts, charts, a tier table and a receipt.
+// No network calls: everything runs here. Inline styles are avoided (the site's content security policy forbids them); charts are SVG with classes.
+import { simulate, judge, variant, receipt, browserSha256, ENGINE_VERSION } from './engine.mjs';
+import { LAB, defaults, clampControls, buildModel } from './cascade.mjs';
+
+const $ = (s, r = document) => r.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const store = { get(k, d) { try { const v = localStorage.getItem('range.' + LAB.id + '.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('range.' + LAB.id + '.' + k, JSON.stringify(v)); } catch { /* storage may be blocked */ } } };
+
+const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), hints: 0, runs: {} };
+if (!Number.isInteger(state.seed)) { state.seed = (Date.now() % 90000) + 10000; store.set('seed', state.seed); }
+
+const root = $('#lab-root');
+if (root) build();
+
+function build() {
+  root.textContent = '';
+  const form = h('form', { class: 'rg-controls', id: 'rg-form' }, h('h3', {}, 'Your design'));
+  const groups = { agent: 'Agent tier', tool: 'Tool tier', all: 'All tiers' };
+  for (const t of ['agent', 'tool', 'all']) {
+    const cs = LAB.controls.filter((c) => c.tier === t); if (!cs.length) continue;
+    const fs = h('fieldset', { class: 'rg-fs' }, h('legend', {}, groups[t]));
+    for (const c of cs) {
+      const id = 'c-' + c.id, hid = id + '-help';
+      if (c.bool) {
+        const cb = h('input', { type: 'checkbox', id, 'aria-describedby': hid, checked: state.controls[c.id] });
+        cb.addEventListener('change', () => { state.controls[c.id] = cb.checked; changed(); });
+        fs.append(h('div', { class: 'rg-row' }, h('label', { for: id, class: 'rg-check' }, cb, ' ', c.label), h('p', { class: 'rg-help', id: hid }, c.help)));
+      } else {
+        const out = h('output', { for: id, class: 'rg-out', id: id + '-out' }, fmt(c, state.controls[c.id]));
+        const inp = h('input', { type: 'range', id, min: c.min, max: c.max, step: c.step, value: state.controls[c.id], 'aria-describedby': hid });
+        inp.addEventListener('input', () => { state.controls[c.id] = Number(inp.value); out.textContent = fmt(c, state.controls[c.id]); changed(); });
+        fs.append(h('div', { class: 'rg-row' }, h('label', { for: id }, c.label), h('div', { class: 'rg-slide' }, inp, out), h('p', { class: 'rg-help', id: hid }, c.help)));
+      }
+    }
+    form.append(fs);
+  }
+  const live = h('p', { class: 'rg-live', id: 'rg-live', 'aria-live': 'polite' });
+  const seedIn = h('input', { type: 'number', id: 'rg-seed', value: state.seed, min: 1, max: 999999 });
+  seedIn.addEventListener('change', () => { state.seed = Math.max(1, Math.min(999999, Math.floor(Number(seedIn.value)) || state.seed)); seedIn.value = state.seed; store.set('seed', state.seed); state.runs = {}; showVariant(); clearResults(); });
+  const actions = h('div', { class: 'rg-actions' },
+    h('button', { type: 'button', class: 'btn btn-primary', id: 'rg-run-base' }, 'Run the traffic spike'),
+    h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-run-changed' }, 'Run the changed condition'),
+    h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-reset' }, 'Reset my design'));
+  const seedRow = h('div', { class: 'rg-seed' }, h('label', { for: 'rg-seed' }, 'Your seed'), seedIn, h('p', { class: 'rg-help', id: 'rg-variant' }));
+  form.append(seedRow, actions, live);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  root.append(form, h('div', { id: 'rg-results', class: 'rg-results', 'aria-live': 'polite' }));
+  $('#rg-run-base').addEventListener('click', () => run('base'));
+  $('#rg-run-changed').addEventListener('click', () => run('changed'));
+  $('#rg-reset').addEventListener('click', () => { state.controls = defaults(); store.set('controls', state.controls); state.runs = {}; build(); });
+  showVariant(); changed(true);
+  hintsInit();
+}
+function fmt(c, v) { return v + ' ' + c.unit; }
+function changed(first) {
+  const c = clampControls(state.controls), m = buildModel(c), cost = Object.values(m.nodes).reduce((s, n) => s + n.replicas * n.costPerReplicaHr, 0);
+  if (!first) { store.set('controls', c); state.runs = {}; }
+  $('#rg-live').textContent = `Running cost of this design: ${cost.toFixed(2)} per hour (limit ${LAB.scenarios.find((s) => s.id === 'S3').value.toFixed(2)}).`;
+}
+function showVariant() { const w = variant(LAB.workload, state.seed), s = w.spikes[0]; $('#rg-variant').textContent = `Your variant: ${w.baseRps} tasks per second, rising ${s.mult} times from second ${s.t0} to ${s.t1}. Another seed gives another variant; the same seed always gives the same result.`; }
+function clearResults() { const r = $('#rg-results'); if (r) r.textContent = ''; }
+
+async function run(kind) {
+  const btn = $(kind === 'base' ? '#rg-run-base' : '#rg-run-changed'); btn.disabled = true; btn.textContent = 'Running…';
+  await new Promise((r) => setTimeout(r, 20));
+  const controls = clampControls(state.controls), model = buildModel(controls), workload = variant(LAB.workload, state.seed);
+  const injects = kind === 'changed' ? LAB.changed.injects : [], scenarios = kind === 'changed' ? LAB.changedScenarios : LAB.scenarios;
+  try {
+    const result = simulate({ model, workload, injects, seed: state.seed });
+    const rec = await receipt({ model, workload, injects, seed: state.seed, scenarios }, result, browserSha256);
+    state.runs[kind] = { result, rec, scenarios, controls };
+    paint();
+  } catch (e) { $('#rg-results').replaceChildren(h('p', { class: 'rg-bad', role: 'alert' }, 'This design could not be run: ' + e.message)); }
+  btn.disabled = false; btn.textContent = kind === 'base' ? 'Run the traffic spike' : 'Run the changed condition';
+}
+
+function paint() {
+  const out = $('#rg-results'); out.textContent = '';
+  for (const kind of ['base', 'changed']) {
+    const r = state.runs[kind]; if (!r) continue;
+    const title = kind === 'base' ? 'Result: the traffic spike' : LAB.changed.label;
+    const verdicts = r.rec.verdicts, all = verdicts.every((v) => v.pass), m = r.result.metrics;
+    const sec = h('section', { class: 'rg-run', 'aria-labelledby': 'rg-h-' + kind }, h('h3', { id: 'rg-h-' + kind }, title),
+      h('p', { class: all ? 'rg-good' : 'rg-bad' }, all ? 'All scenarios pass.' : verdicts.filter((v) => !v.pass).length + ' of ' + verdicts.length + ' scenarios fail.'),
+      table(['Scenario', 'Your result', 'Target', 'Verdict'], verdicts.map((v) => [`${v.id}: ${v.label}`, show(v.id, v.value), `${v.op} ${show(v.id, v.target)}`, h('strong', { class: v.pass ? 'rg-good' : 'rg-bad' }, v.pass ? 'Pass' : 'Fail')])),
+      h('div', { class: 'rg-charts' }, chart('Load (requests per second)', r.result.series, 'rps', 'rg-line-a'), chart('p95 response time (ms)', r.result.series, 'p95Ms', 'rg-line-b'), chart('Failed requests (share)', r.result.series, 'errorRate', 'rg-line-c')),
+      h('details', { class: 'rg-det' }, h('summary', {}, 'Numbers behind the charts and where the work went'),
+        table(['Tier', 'Task slots', 'Busy share', 'Longest wait line', 'Turned away'], Object.entries(r.result.nodes).map(([k, n]) => [k, n.workers, Math.round(n.utilisation * 100) + '%', n.peakQueue, n.shed])),
+        table(['Measure', 'Value'], [['Requests simulated', m.requests], ['Median response', m.p50Ms + ' ms'], ['p99 response', m.p99Ms + ' ms'], ['Work spent on tasks nobody was waiting for', m.wastedWorkPct + '%'], ['Tasks handed to a person', m.degradedPct + '%'], ['Turned away at the front door', m.failures.shed], ['Failed because a tier behind them failed', m.failures.downstream], ['Refused by the circuit breaker', m.failures.breaker], ['Timed out', m.failures.timeout]]),
+        table(['Second', 'Requests per second', 'Failed share', 'p95 ms'], r.result.series.map((p) => [p.t, p.rps, Math.round(p.errorRate * 1000) / 10 + '%', p.p95Ms]))),
+      h('p', { class: 'rg-receipt' }, `Receipt: engine ${r.rec.engine}, seed ${r.rec.seed}, input ${r.rec.inputHash.slice(0, 16)}…, result ${r.rec.resultHash.slice(0, 16)}…`));
+    out.append(sec);
+  }
+  const b = state.runs.base, c = state.runs.changed;
+  if (b && c) {
+    const done = b.rec.verdicts.every((v) => v.pass) && c.rec.verdicts.every((v) => v.pass) && JSON.stringify(b.controls) === JSON.stringify(c.controls);
+    out.append(h('section', { class: 'rg-proof' }, h('h3', {}, 'What you have shown'), h('p', {}, done ? 'Executed: one design passed the spike and the changed condition, on the same seed. That shows the design works in this model. Record your changes and what each one cost in your dossier, so a reviewer can ask you to defend them.' : 'Not yet: one design must pass both runs. Compare the two results and see what the second condition exposes.'),
+      h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-export' }, 'Download my receipts'))));
+    $('#rg-export').addEventListener('click', () => exportReceipts());
+  }
+}
+const show = (id, v) => (id === 'S2' || id === 'S4' ? (Math.round(v * 1000) / 10) + '%' : id === 'S5' ? v + '%' : id === 'S3' ? v.toFixed(2) + ' per hour' : v + ' ms');
+function table(head, rows) { return h('div', { class: 'ac-scroll' }, h('table', { class: 'ac-table' }, h('thead', {}, h('tr', {}, head.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))); }
+function chart(label, series, key, cls) {
+  const W = 320, Hh = 110, P = 8, max = Math.max(1e-9, ...series.map((p) => p[key])), n = series.length;
+  const pts = series.map((p, i) => `${(P + (i / (n - 1)) * (W - 2 * P)).toFixed(1)},${(Hh - P - (p[key] / max) * (Hh - 2 * P)).toFixed(1)}`).join(' ');
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'rg-svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `${label}: highest value ${key === 'errorRate' ? Math.round(max * 100) + '%' : Math.round(max)}`);
+  const base = document.createElementNS(NS, 'line'); for (const [k, v] of [['x1', P], ['x2', W - P], ['y1', Hh - P], ['y2', Hh - P], ['class', 'rg-axis']]) base.setAttribute(k, v);
+  const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts); pl.setAttribute('class', 'rg-line ' + cls); pl.setAttribute('fill', 'none');
+  svg.append(base, pl);
+  return h('figure', { class: 'rg-fig' }, h('figcaption', {}, label), svg);
+}
+function exportReceipts() {
+  const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: state.hints, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `range-${LAB.id}-receipts.json` });
+  document.body.append(a); a.click(); a.remove();
+}
+const HINTS = [
+  'Run the spike once and open the tier table. Which tier turns tasks away first, and what is it waiting for?',
+  'An agent worker keeps its slot while it waits for the tool. If the tool is slow, the agents fill up and everything in front of them is turned away. Fix how long an agent waits before you buy more of anything.',
+  'Money alone will not pass both runs: the slow tool punishes long waits and repeated calls. Think about how long to wait, when to stop calling, and what the agent does instead of failing.',
+];
+function hintsInit() {
+  const box = $('#rg-hints'); if (!box) return; box.textContent = '';
+  const list = h('ol', { class: 'rg-hintlist' }); const b = h('button', { type: 'button', class: 'btn btn-ghost' }, 'Show a hint');
+  b.addEventListener('click', () => { if (state.hints < HINTS.length) { list.append(h('li', {}, HINTS[state.hints++])); } if (state.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; } });
+  box.append(h('p', { class: 'rg-help' }, 'Hints are optional and one at a time. The number you used is recorded in your downloaded receipts.'), b, list);
+}

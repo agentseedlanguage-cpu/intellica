@@ -59,8 +59,10 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | Element | State | Where | Next |
 |---|---|---|---|
 | Level 1 course `cyber-foundations` (12 lessons, 52 questions, dossier lab, three practice tools) | Built, live once deployed | `tools/cyber-level-course.mjs`, `training-private/cyber-level-1/` | Seed and receipt the tools |
-| Level 2 course `cybersecurity` (28 lessons today) | Built, live | `training-private/cybersecurity-source.json` | Trim to the 14-lesson Level 2; move lessons to their levels |
-| Levels 3 to 6 courses | Planned (report plan: 16, 18, 20, 22 lessons) | `docs/cyber-academy/BUILD-PLAN-V7.md` | One level per zip, each with a Range slice |
+| Level 2 course `cyber-application` (14 lessons, 54 questions, dossier lab, two practice tools) | Built not live | `tools/cyber-level-course.mjs`, `training-private/cyber-level-2/` | Deploy; seed and receipt the tools |
+| Complete 28-lesson course `cybersecurity` | Built, live | `training-private/cybersecurity-source.json` | Retire when Levels 4 to 6 exist (marked `supersededBy`) |
+| Level 3 course `cyber-architect` (16 lessons, 68 questions, dossier lab, Range lab on engine 0.2) | Built not live | `training-private/cyber-level-3/`, `tools/cyber-l3-tools/` | Deploy; browser run of the Range lab |
+| Levels 4 to 6 courses | Planned (report plan: 18, 20, 22 lessons) | `docs/cyber-academy/BUILD-PLAN-V7.md` | One level per zip, each with a Range slice |
 | Academy pages (levels, pathways, standards, roadmap) | Built, live, with earlier wording | `site/training/cybersecurity/academy/` | Rewrite in finished wording in the last cyber zip |
 | Practice tools (packet, matrix, hash, trace, policy and others) | Built, live | `tools/cyber-tools/`, `tools/cyber-l1-tools/` | Seeded katas |
 | Exam mapping and launch gate for cyber | Planned | | Last cyber zip |

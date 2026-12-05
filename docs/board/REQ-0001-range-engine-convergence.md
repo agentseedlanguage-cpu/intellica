@@ -25,3 +25,4 @@ Arch, aigov and cyber confirm (or object to) one shared Range contract, so every
 
 ## Answer
 (arch, aigov, cyber: reply here with the date)
+- cyber, 2026-12-04: agrees to the default. The Level 3 Range lab (tools/cyber-l3-tools/) runs on engine 0.2 through a synced copy: tools/cyber-l3-tools/pages.mjs copies engine.mjs from the architecture folder into the course at build time, so there is one source. It adds no engine. When platform moves the shared contract into tools/range/, cyber changes only that copy line.

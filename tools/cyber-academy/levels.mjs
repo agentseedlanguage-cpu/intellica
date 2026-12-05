@@ -62,10 +62,10 @@ export const LEVELS = [
   },
   {
     n: 2, id: 'level-2', short: 'Application Cyber Security', title: 'Application Cyber Security for Agentic Environments',
-    tagline: 'Build and verify secure applications in agentic environments, with the complete 28-lesson course as the Level 2 online course.',
+    tagline: 'Build and verify secure applications in agentic environments: the attack surface, tool and identity controls, the data and model lifecycle, and verification.',
     audience: 'Software and platform engineers, application security engineers and AI/ML engineers who ship agents.',
     prereq: 'Level 1 or the entry diagnostic. Working knowledge of one programming language and HTTP APIs.',
-    status: { key: 'available', label: '28-lesson Level 2 course available; academy assessment in development' },
+    status: { key: 'available', label: 'Level 2 course available; academy assessment in development' },
     core: [5, 6, 7, 8, 10, 11, 26, 27], planned: ['P1', 'P2', 'P4'],
     modules: [
       ['Prompt and context security', 'Explain the limits of instruction hierarchy; separate trusted and untrusted context; track provenance and enforce policy.', 'Prompt-injection test corpus, context design and regression results'],
@@ -91,7 +91,7 @@ export const LEVELS = [
     tagline: 'Design platforms that stay safe when models are manipulated, tools fail, credentials leak or suppliers change.',
     audience: 'Security and solution architects, platform leads and senior engineers.',
     prereq: 'Level 2, or equivalent evidence of having built and verified an agent application.',
-    status: { key: 'available', label: 'Six core lessons live; architecture dossier assessment in design' },
+    status: { key: 'available', label: 'Level 3 course available; academy assessment in development' },
     core: [9, 12, 13, 14, 22, 28], planned: ['P3', 'P5', 'P6', 'P7', 'P13'],
     modules: [
       ['Architecture decomposition', 'Separate control, data, model, tool, execution, memory and retrieval, identity and observability planes.', 'System and data-flow diagrams with a trust-boundary map'],

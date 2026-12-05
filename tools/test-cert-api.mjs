@@ -54,6 +54,34 @@ console.log('certificate api: all checks passed');
   const total = JSON.parse((await import('node:fs')).readFileSync('site/training/cybersecurity/course/data/board-index.json', 'utf8')).total;
   assert.equal(total, 84, 'quiz total in the course matches the certificate rule');
 }
+// cyber-architect: its own derived key, its own counts
+{
+  const crypto = await import('node:crypto');
+  const master = crypto.randomBytes(32);
+  const key = (id) => crypto.createHmac('sha256', master).update('course:' + id).digest('base64url');
+  const proof = (k) => crypto.createHash('sha256').update('board-v1:' + k).digest('base64url');
+  const e3 = { DB, BOARD_PROOF: proof(master.toString('base64url')), SECRETS: { courseKey: master.toString('base64url') } };
+  const ca = { course: 'cyber-architect', name: 'Arch Buyer', proof: proof(key('cyber-architect')), record: { lessons: 16, sections: 16, checks: 6, mastered: 50 } };
+  const ok = await call('POST', '/api/cert/issue', ca, e3);
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  for (const other of ['cybersecurity', 'cyber-foundations', 'cyber-application']) assert.equal((await call('POST', '/api/cert/issue', { ...ca, proof: proof(key(other)) }, e3)).status, 403, other + ' key does not claim a Level 3 certificate');
+  assert.equal((await call('POST', '/api/cert/issue', { ...ca, record: { ...ca.record, lessons: 15 } }, e3)).status, 422);
+  // the 68 questions are counted from source in test-cyber-l3.mjs, which runs before any build
+}
+// cyber-application: its own derived key, its own counts
+{
+  const crypto = await import('node:crypto');
+  const master = crypto.randomBytes(32);
+  const key = (id) => crypto.createHmac('sha256', master).update('course:' + id).digest('base64url');
+  const proof = (k) => crypto.createHash('sha256').update('board-v1:' + k).digest('base64url');
+  const e2 = { DB, BOARD_PROOF: proof(master.toString('base64url')), SECRETS: { courseKey: master.toString('base64url') } };
+  const ca = { course: 'cyber-application', name: 'App Buyer', proof: proof(key('cyber-application')), record: { lessons: 14, sections: 14, checks: 6, mastered: 40 } };
+  const ok = await call('POST', '/api/cert/issue', ca, e2);
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  for (const other of ['cybersecurity', 'cyber-foundations']) assert.equal((await call('POST', '/api/cert/issue', { ...ca, proof: proof(key(other)) }, e2)).status, 403, other + ' key does not claim a Level 2 certificate');
+  assert.equal((await call('POST', '/api/cert/issue', { ...ca, record: { ...ca.record, lessons: 13 } }, e2)).status, 422);
+  // the 54 questions are counted from source in test-cyber-l2.mjs, which runs before any build
+}
 {
   const crypto = await import('node:crypto');
   const master = crypto.randomBytes(32);

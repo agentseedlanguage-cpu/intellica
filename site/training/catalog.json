@@ -1033,6 +1033,7 @@
       "courses": [
         "cyber-foundations",
         "cyber-application",
+        "cyber-architect",
         "cybersecurity"
       ],
       "levels": 6,
@@ -1503,6 +1504,191 @@
             "label": "US$249",
             "ttd": 1749,
             "note": "One payment. Visitors in Trinidad and Tobago pay TT$1,749 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
+      },
+      {
+        "id": "cyber-architect",
+        "title": "Agentic Security Architect",
+        "short": "Security Architecture",
+        "academy": "cybersecurity",
+        "level": 3,
+        "lead": "Design agent platforms that stay safe when models are manipulated, tools fail, credentials leak or suppliers change. Sixteen lessons, a Range lab you run against a seeded traffic spike, and one architecture dossier you defend at the end.",
+        "why": "Controls added one at a time leave gaps between them. An architect decomposes the platform into planes, limits what each agent may do, controls how agents talk to each other, designs for failure and cost, and can argue the whole design to a sceptical reviewer. This level teaches that work and makes you do it.",
+        "needs": "Levels 1 and 2 (or equivalent): the security basics, and the application-security controls for APIs, tools, identity, memory and the model lifecycle.",
+        "outcomes": [
+          {
+            "title": "Decompose a platform into planes",
+            "text": "Draw trust boundaries, label every flow and turn each crossing into a requirement with a test."
+          },
+          {
+            "title": "Limit agency, not just access",
+            "text": "Write capability grants with limits and expiry, enforce them outside the model and test the ceiling."
+          },
+          {
+            "title": "Secure agents working together",
+            "text": "Authenticate, authorise and replay-protect agent-to-agent links, and test for cascades before production does."
+          },
+          {
+            "title": "Design for failure and for oversight",
+            "text": "Set quotas, breakers, budgets, approvals that people really read and an emergency stop that works, and prove them in the Range lab."
+          },
+          {
+            "title": "Argue the design",
+            "text": "Build a safety case, map it honestly to NIST outcomes and defend it against changed assumptions."
+          }
+        ],
+        "modules": [
+          {
+            "title": "Decomposition and least agency",
+            "note": "Planes, boundaries, zero trust and narrow capabilities.",
+            "lessons": [
+              "Architecture decomposition: planes and trust boundaries",
+              "Secure Agentic Architecture and Zero Trust",
+              "Least agency and capability security"
+            ]
+          },
+          {
+            "title": "Agents working together",
+            "note": "Trust between agents, identity, protocols and failure.",
+            "lessons": [
+              "Multi-Agent Security and Trust Propagation",
+              "Agent Identity and Authority: Zero Standing Privilege and Delegation",
+              "Agent-to-agent protocols: discovery, authentication and replay",
+              "Multi-agent failure and cascade testing"
+            ]
+          },
+          {
+            "title": "Human oversight and resilience",
+            "note": "Approvals, stops, quotas, breakers and budgets.",
+            "lessons": [
+              "Agent action safety: approvals, previews and emergency stop",
+              "Resilience: quotas, breakers, idempotency and budgets"
+            ]
+          },
+          {
+            "title": "Platform and infrastructure",
+            "note": "Cloud guardrails and hardening the serving path.",
+            "lessons": [
+              "Cloud, Network and Infrastructure Security",
+              "Inference, serving and AI infrastructure hardening"
+            ]
+          },
+          {
+            "title": "Assurance and defence",
+            "note": "Runtime enforcement, safety cases, NIST mapping and the defence.",
+            "lessons": [
+              "Runtime Enforcement and Formal Assurance",
+              "Out-of-Band Enforcement, and Where It Breaks",
+              "Safety cases and acceptance criteria",
+              "Mapping agent controls to NIST: CSF, the Cyber AI Profile and overlays",
+              "The architecture defence: dossier review and changed assumptions"
+            ]
+          }
+        ],
+        "lab": {
+          "title": "Write the architecture dossier for one platform, and defend it",
+          "text": "Across the course you build one architecture dossier for an agent platform you know: one lab section per lesson, sixteen in all. One lab is a Range lab that runs a simulated platform against a seeded traffic spike. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
+          "steps": [
+            "Lesson 1: Decompose the platform and write the traceability table",
+            "Lesson 2: Create a secure reference architecture and ADR",
+            "Lesson 3: Design least-agency grants and the permission graph",
+            "Lesson 4: Specify secure inter-agent contracts and delegation",
+            "Lesson 5: Design agent identity, delegation and revocation",
+            "Lesson 6: Write the authorization and replay test plan for an agent-to-agent link",
+            "Lesson 7: Write the cascade test plan for a multi-agent platform",
+            "Lesson 8: Design the approval flow, the preview and the emergency stop",
+            "Lesson 9: Design a resilient agent platform and prove it with the Range lab",
+            "Lesson 10: Design cloud guardrails for an agent runtime",
+            "Lesson 11: Write the inference hardening baseline and its checks",
+            "Lesson 12: Specify and test a runtime authorization policy",
+            "Lesson 13: Map sources to sinks and write sink policies",
+            "Lesson 14: Build a safety case with an attack tree and acceptance criteria",
+            "Lesson 15: Build a dated NIST crosswalk with honest ratings",
+            "Lesson 16: Build the defence pack and rehearse it"
+          ],
+          "checks": [
+            "All 16 section headings are present",
+            "Every section has been started",
+            "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
+            "The cascade, resilience, inference-hardening and safety-case sections contain numbers",
+            "Section 3 has a permission graph with at least five rows",
+            "Nothing in the dossier looks confidential"
+          ],
+          "intro": "One dossier, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the dossier is complete, has real answers, numbers where numbers matter and a permission graph. It does not judge whether your architecture is right; that needs a human reviewer."
+        },
+        "path": "/training/cyber-architect/",
+        "track": "cyber",
+        "academyPosition": "This is the online course for Level 3 of the Cyber Security Academy. It builds on Levels 1 and 2 and shares six lessons with the complete 28-lesson course.",
+        "course": {
+          "enabled": true,
+          "headline": "Design the platform, limit its agents and defend the design.",
+          "lead": "Sixteen concise lessons across five modules, each with a worked case, a field guide, check questions and a guided lab. The sixteen lab steps build one architecture dossier. A Range lab lets you design an agent platform and run it against a seeded traffic spike and a slow tool in your browser.",
+          "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. The Range lab uses invented numbers, models a system in simplified form and tests nothing real.",
+          "free": [
+            1,
+            3
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing dossier",
+              "text": "After every lesson a lab asks you to do real architecture work on a synthetic case, then apply it to a platform you know. The sixteen sections join into one dossier you download at the end."
+            },
+            {
+              "title": "A Range lab",
+              "text": "Design an agent platform and run it against a seeded traffic spike, then a changed condition. The seed gives you your own variant, and a receipt records what you ran."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check only confirms the dossier is complete."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Security engineers, architects and technical leads who design or review platforms that run AI agents, and who have the Level 1 and Level 2 basics."
+            },
+            {
+              "q": "Do I need the earlier levels first?",
+              "a": "You need their ideas, not the courses themselves: identity, tools, memory, the model lifecycle and application controls. If those are new to you, start with Level 1."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "Will it be updated?",
+              "a": "Yes. Each lesson shows the date it was last reviewed. Updates are free to buyers and are delivered on the page you already use; keep your access code."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 3
+          },
+          "price": {
+            "label": "US$299",
+            "ttd": 2099,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,099 by bank deposit."
           },
           "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
         }
@@ -2351,7 +2537,8 @@
     "project-operations": 199,
     "entrepreneurship": 149,
     "cyber-foundations": 199,
-    "cyber-application": 249
+    "cyber-application": 249,
+    "cyber-architect": 299
   },
   "tracks": [
     {

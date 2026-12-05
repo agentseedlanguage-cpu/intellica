@@ -40,11 +40,11 @@ export const SECTORS = [
   { id: 'finance', title: 'Financial services and insurance', regulators: 'Prudential and conduct supervisors, central banks and insurance supervisors', lessons: [[6, 5], [2, 11], [3, 10]],
     focus: 'Model risk, credit and pricing decisions, fraud, customer communication and outsourcing to AI suppliers.',
     scenarios: ['A lending model drifts after a data change and approval rates fall for one group', 'A claims assistant writes a denial that nobody can explain', 'A critical supplier changes its model without notice'],
-    note: 'In April 2026 the US bank regulators replaced their long-standing model risk guidance and left generative and agentic AI outside its scope, so firms govern those uses with their own governance. The page for this sector teaches how to do that.', tool: 'Model and use inventory with materiality tiers; supplier concentration map' },
+    note: 'Supervisors revised model risk expectations in 2026 and left generative and agentic AI to firms’ own governance. This overlay teaches how to govern those uses when the rule is silent. See the source register for the document and its status.', tool: 'Model and use inventory with materiality tiers; supplier concentration map' },
   { id: 'energy', title: 'Energy, utilities and critical infrastructure', regulators: 'Energy and utility regulators, network and market operators, infrastructure security agencies', lessons: [[6, 6], [5, 8], [5, 9]],
     focus: 'Forecasting, network operation, asset maintenance, customer service and the safety of systems that cannot fail.',
     scenarios: ['A load forecast fails in a cold snap and reserves are short', 'An asset-health model misses a failure mode in older equipment', 'An operator trusts an automated switching suggestion without a check'],
-    note: 'Ofgem opened an AI assurance consultation on 18 November 2026, closing 15 January 2027, built on outcomes and on joined-up evidence. NIST’s 2026 work on a critical-infrastructure profile names energy and water.', tool: 'Assurance case builder joining tests, approvals, monitoring and bias checks' },
+    note: 'Energy regulators are moving to outcomes-based AI assurance, with a premium on evidence that joins up (an Ofgem consultation ran from November 2026), and NIST’s 2026 critical-infrastructure work names energy and water. See the source register for dates and status.', tool: 'Assurance case builder joining tests, approvals, monitoring and bias checks' },
   { id: 'health', title: 'Health and life sciences', regulators: 'Medicines and device regulators, health data authorities, accreditation bodies', lessons: [[6, 7], [3, 3], [3, 7]],
     focus: 'Clinical decision support, triage, documentation, imaging and patient communication.',
     scenarios: ['A documentation assistant inserts a finding that was never examined', 'A triage tool under-prioritises a patient group', 'A device vendor updates its model and changes the intended use'],
@@ -52,7 +52,7 @@ export const SECTORS = [
   { id: 'public', title: 'Public sector', regulators: 'Public administration ministries, data protection authorities, audit offices and ombuds', lessons: [[6, 8], [2, 11], [1, 7]],
     focus: 'Eligibility, benefits, licensing, case handling and citizen contact, where decisions must be explained and challenged.',
     scenarios: ['An eligibility tool rejects applicants with a data error and no route to appeal', 'A chatbot gives a wrong answer about a deadline', 'A procurement of a foundation-model service lacks an exit clause'],
-    note: 'Singapore’s model framework for agentic AI (version 1.5, May 2026) and the 2026 Caribbean AI task force report give public bodies two different starting points for accountability.', tool: 'Public algorithm register with notice, explanation and appeal fields' },
+    note: 'Public bodies have two useful starting points for accountability: Singapore’s model framework for agentic AI and the 2026 Caribbean AI task force report. See the source register for versions and status.', tool: 'Public algorithm register with notice, explanation and appeal fields' },
 ];
 
 /* Crosswalk: where each published topic is taught. The first column names the external structure and its area; the second lists lessons as [level, number]. */
@@ -84,4 +84,31 @@ export const CROSSWALK = [
     ['Map', [[1, 3], [3, 1], [3, 2]]],
     ['Measure', [[3, 14], [5, 7], [5, 8]]],
     ['Manage', [[1, 11], [5, 10], [5, 11], [5, 13]]]] },
+];
+
+/* How a lab works here: five steps, the same in every level. */
+export const LAB_STEPS = [
+  ['Work order', 'A ticket you could receive at work: the ask, the scope, what is already known, and what a good answer must show.'],
+  ['Range', 'A seeded case in your browser that checks your method: invented organisations, hidden faults, decoys, clocks and inspectors. You can reset it and run a different case.'],
+  ['Work product', 'The artefact a practitioner would put to use: a register, policy, rule set, supplier file, playbook or pack. It is the same document you take back to your own organisation.'],
+  ['Ship it', 'A short deployment step for your own organisation: the message to send, the form to circulate, the meeting to hold. You note what happened.'],
+  ['Receipt', 'A recorded line that shows what you ran, which seed, which checks passed and how many hints you used. It goes into your pack and your dossier.'],
+];
+export const LAB_FEATURES = [
+  ['Your own organisation', 'Every range lab has two runs: an invented company with a known answer, then your own records, checked on your device with nothing uploaded.'],
+  ['Evidence that explains failure', 'A failed check names the record that caused it, so you learn why, not only that.'],
+  ['Hints that cost something', 'Six hint steps from orientation to a model solution. Each one you use is recorded on your receipt.'],
+  ['Multi-stage practice', 'Selected labs run over several simulated quarters: rules change, incidents arrive and an inspector calls.'],
+  ['Roles and challenge', 'Inspector and board challenge questions are drawn from your own pack, so the pressure is specific to you.'],
+  ['A record you can show', 'Receipts, versions and reflections build a dossier you can export and verify.'],
+];
+export const FAMILIES = [
+  ['Hunt', 'Find what is hidden in ordinary evidence: AI nobody approved, data leaving the building, a weak supplier answer.'],
+  ['Build', 'Make the artefact: a register, a policy, a control library, a card.'],
+  ['Test', 'Run your artefact against seeded cases and fix what fails.'],
+  ['Drill', 'Respond in sequence against a clock: rule changes, incidents, switch-off.'],
+  ['Operate', 'Run the process over time: approvals, metrics, reports.'],
+  ['Inspect', 'An inspector examines your work and asks for evidence.'],
+  ['Case', 'Analyse a situation and decide, with reasons.'],
+  ['Defend', 'Explain your pack and answer challenge on it.'],
 ];

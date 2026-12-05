@@ -3,58 +3,214 @@
   "note": "Who owns which paths. Used by tools/check-overlay.mjs and tools/check-docs.mjs. First slice of ADR-019 (path moved here from OWNERS.json at the repo root to keep the root clean). A lane may only write inside its own globs; anything in 'shared' only through an exact-match patch script and must be listed under touches-shared in the handoff file; anything owned by another lane needs a request (docs/board/) first. Edit this file only by patch, in a platform checkpoint.",
   "lanes": {
     "platform": [
-      "docs/platform/**", "docs/briefs/**", "docs/training/**", "docs/architecture/**", "docs/research/platform-*",
-      "docs/CONTENT-SCHEMAS.md", "docs/INDEX.md", "docs/board/README.md", "docs/handoffs/README.md", "docs/handoffs/INDEX.md", "docs/registry/**", "docs/DOCS-MANIFEST.json",
-      "tools/range/**", "tools/docs-*.mjs", "tools/check-docs.mjs", "tools/check-overlay.mjs", "tools/test-docs.mjs",
-      "tools/deploy*.mjs", "tools/assemble.mjs", "tools/manifest.mjs", "tools/sync-kit.mjs", "tools/prerender.mjs",
-      "tools/check.mjs", "tools/check-links.mjs", "tools/check-finished.mjs", "tools/test-finished.mjs",
-      "tools/patch-platform-*.mjs", "worker/**", "functions/**", "site/kit/**", "products/**", "templates/**",
-      "site/training/my-pathway/**", "site/training/start/**", "site/training/certificate/**", "site/training/my-courses/**"
+      "docs/platform/**",
+      "docs/briefs/**",
+      "docs/training/**",
+      "docs/architecture/**",
+      "docs/research/platform-*",
+      "docs/CONTENT-SCHEMAS.md",
+      "docs/INDEX.md",
+      "docs/board/README.md",
+      "docs/handoffs/README.md",
+      "docs/handoffs/INDEX.md",
+      "docs/registry/**",
+      "docs/DOCS-MANIFEST.json",
+      "tools/range/**",
+      "tools/docs-*.mjs",
+      "tools/check-docs.mjs",
+      "tools/check-overlay.mjs",
+      "tools/test-docs.mjs",
+      "tools/deploy*.mjs",
+      "tools/assemble.mjs",
+      "tools/manifest.mjs",
+      "tools/sync-kit.mjs",
+      "tools/prerender.mjs",
+      "tools/check.mjs",
+      "tools/check-links.mjs",
+      "tools/check-finished.mjs",
+      "tools/test-finished.mjs",
+      "tools/patch-platform-*.mjs",
+      "worker/**",
+      "functions/**",
+      "site/kit/**",
+      "products/**",
+      "templates/**",
+      "site/training/my-pathway/**",
+      "site/training/start/**",
+      "site/training/certificate/**",
+      "site/training/my-courses/**"
     ],
     "arch": [
-      "docs/architecture-academy/**", "docs/CP4*.md", "docs/CP5*.md", "docs/research/arch-*",
-      "tools/arch-academy/**", "tools/build-arch-*.mjs", "tools/check-arch-academy.mjs", "tools/test-arch-*.mjs",
-      "tools/level-course.mjs", "tools/level-health.js", "tools/level-tools/**", "tools/test-level.mjs",
-      "tools/agent-*", "tools/test-agent.mjs", "tools/lead-*", "tools/test-lead.mjs",
-      "tools/foundations-*", "tools/validate-foundations.mjs", "tools/test-foundations.mjs",
-      "tools/governance-*", "tools/test-governance.mjs",
-      "tools/patch-arch-*.mjs", "training-private/agentic-architecture/**", "training-private/foundations/**",
-      "training-private/lead-architect/**", "training-private/quality-decisions/**", "training-private/architecture-governance/**",
-      "training-private/arc42-quiz.json", "site/training/architecture-academy/**", "site/training/arc42/**"
+      "docs/architecture-academy/**",
+      "docs/CP4*.md",
+      "docs/CP5*.md",
+      "docs/research/arch-*",
+      "tools/arch-academy/**",
+      "tools/build-arch-*.mjs",
+      "tools/check-arch-academy.mjs",
+      "tools/test-arch-*.mjs",
+      "tools/level-course.mjs",
+      "tools/level-health.js",
+      "tools/level-tools/**",
+      "tools/test-level.mjs",
+      "tools/agent-*",
+      "tools/test-agent.mjs",
+      "tools/lead-*",
+      "tools/test-lead.mjs",
+      "tools/foundations-*",
+      "tools/validate-foundations.mjs",
+      "tools/test-foundations.mjs",
+      "tools/governance-*",
+      "tools/test-governance.mjs",
+      "tools/patch-arch-*.mjs",
+      "training-private/agentic-architecture/**",
+      "training-private/foundations/**",
+      "training-private/lead-architect/**",
+      "training-private/quality-decisions/**",
+      "training-private/architecture-governance/**",
+      "training-private/arc42-quiz.json",
+      "site/training/architecture-academy/**",
+      "site/training/arc42/**",
+      "tools/arch-academy/**",
+      "tools/level-tools/**"
     ],
     "cyber": [
-      "docs/cyber-academy/**", "docs/research/cyber-*", "CHECKPOINTS-CYBER.md",
-      "tools/cyber-*", "tools/build-cyber-academy.mjs", "tools/check-cyber-*.mjs", "tools/test-cyber*.mjs", "tools/import-cyber.mjs",
-      "tools/patch-cyber-*.mjs", "training-private/cyber-*/**", "training-private/cybersecurity-*.json", "training-private/cyber-quiz-v2.mjs",
-      "site/training/cybersecurity/**"
+      "docs/cyber-academy/**",
+      "docs/research/cyber-*",
+      "CHECKPOINTS-CYBER.md",
+      "tools/cyber-*",
+      "tools/build-cyber-academy.mjs",
+      "tools/check-cyber-*.mjs",
+      "tools/test-cyber*.mjs",
+      "tools/import-cyber.mjs",
+      "tools/patch-cyber-*.mjs",
+      "training-private/cyber-*/**",
+      "training-private/cybersecurity-*.json",
+      "training-private/cyber-quiz-v2.mjs",
+      "site/training/cybersecurity/**",
+      "tools/cyber-*/**",
+      "tools/cyber-l*-tools/**",
+      "tools/cyber-cp*/**",
+      "tools/test-cyber-*.mjs",
+      "tools/cyber-l*-health.js"
     ],
     "aibiz": [
-      "docs/ai-business-academy/**", "docs/research/aibiz-*", "tools/build-ai-business-academy.mjs", "tools/patch-aibiz-*.mjs"
+      "docs/ai-business-academy/**",
+      "docs/research/aibiz-*",
+      "tools/build-ai-business-academy.mjs",
+      "tools/patch-aibiz-*.mjs"
     ],
     "aigov": [
-      "docs/ai-governance-academy/**", "docs/research/aigov-*", "CHECKPOINTS-AIGOV.md",
-      "tools/aigov-*", "tools/build-aigov-academy.mjs", "tools/check-aigov-academy.mjs", "tools/test-aigov*.mjs",
-      "tools/patch-aigov-*.mjs", "training-private/ai-governance-*/**", "site/training/ai-governance-academy/**"
+      "docs/ai-governance-academy/**",
+      "docs/research/aigov-*",
+      "CHECKPOINTS-AIGOV.md",
+      "tools/aigov-*",
+      "tools/build-aigov-academy.mjs",
+      "tools/check-aigov-academy.mjs",
+      "tools/test-aigov*.mjs",
+      "tools/patch-aigov-*.mjs",
+      "training-private/ai-governance-*/**",
+      "site/training/ai-governance-academy/**",
+      "tools/aigov-*/**",
+      "tools/aigov-range/**"
     ]
   },
   "shared": [
-    "CLAUDE.md", "CHECKPOINTS.md", "package.json", "package-lock.json", ".gitignore", ".github/**",
-    "docs/arc42/**", "docs/platform/ROADMAP.md", "docs/platform/DEVLOG.md",
-    "site/training/catalog.json", "site/kit/shell.js", "worker/pay-api.js", "worker/cert-api.js",
-    "tools/build-course.mjs", "tools/code.mjs", "tools/test-code.mjs", "tools/browser-test.mjs",
-    "tools/cyber-course.mjs", "tools/lint-quiz.mjs", "tools/build-catalog.mjs", "tools/catalog-html.mjs", "tools/build-training.mjs"
+    "CLAUDE.md",
+    "CHECKPOINTS.md",
+    "package.json",
+    "package-lock.json",
+    ".gitignore",
+    ".github/**",
+    "docs/arc42/**",
+    "docs/platform/ROADMAP.md",
+    "docs/platform/DEVLOG.md",
+    "site/training/catalog.json",
+    "site/kit/shell.js",
+    "worker/pay-api.js",
+    "worker/cert-api.js",
+    "tools/build-course.mjs",
+    "tools/code.mjs",
+    "tools/test-code.mjs",
+    "tools/browser-test.mjs",
+    "tools/cyber-course.mjs",
+    "tools/lint-quiz.mjs",
+    "tools/build-catalog.mjs",
+    "tools/catalog-html.mjs",
+    "tools/build-training.mjs"
   ],
   "everyLaneMayAdd": [
-    "docs/handoffs/cp*-*.md", "docs/board/REQ-*.md", "docs/research/<lane>-*.md"
+    "docs/handoffs/cp*-*.md",
+    "docs/board/REQ-*.md",
+    "docs/research/<lane>-*.md"
   ],
-  "rootAllowed": ["README.md", "CLAUDE.md", "CHECKPOINTS.md", "CHECKPOINTS-CYBER.md", "CHECKPOINTS-AIGOV.md", "INSTALL.md", "package.json", "package-lock.json", ".gitignore"],
+  "rootAllowed": [
+    "README.md",
+    "CLAUDE.md",
+    "CHECKPOINTS.md",
+    "CHECKPOINTS-CYBER.md",
+    "CHECKPOINTS-AIGOV.md",
+    "INSTALL.md",
+    "package.json",
+    "package-lock.json",
+    ".gitignore"
+  ],
   "rootLegacy": [
-    "CONTENT-TODO.md", "CP-INSTALL.txt", "CP-MANIFEST.txt", "CYB-2-MANIFEST.txt", "CYB-3-MANIFEST.txt",
-    "CYB-3-REPAIR-MANIFEST.txt", "CYB-3-REPAIR.md", "TRAINING-REFRESH-README.txt", "UPLOAD-INSTRUCTIONS.txt"
+    "CONTENT-TODO.md",
+    "CP-INSTALL.txt",
+    "CP-MANIFEST.txt",
+    "CYB-2-MANIFEST.txt",
+    "CYB-3-MANIFEST.txt",
+    "CYB-3-REPAIR-MANIFEST.txt",
+    "CYB-3-REPAIR.md",
+    "TRAINING-REFRESH-README.txt",
+    "UPLOAD-INSTRUCTIONS.txt"
   ],
   "idBlocks": {
     "note": "Each lane draws new ADR and risk numbers only from its own block, so two chats can never pick the same number. platform also owns everything below the first block. Numbers are never reused or removed.",
-    "ADR": { "platform": [52, 69], "arch": [70, 89], "cyber": [90, 109], "aigov": [110, 129], "aibiz": [130, 149] },
-    "R": { "platform": [30, 49], "arch": [50, 69], "cyber": [70, 89], "aigov": [90, 109], "aibiz": [110, 129] }
+    "ADR": {
+      "platform": [
+        52,
+        69
+      ],
+      "arch": [
+        70,
+        89
+      ],
+      "cyber": [
+        90,
+        109
+      ],
+      "aigov": [
+        110,
+        129
+      ],
+      "aibiz": [
+        130,
+        149
+      ]
+    },
+    "R": {
+      "platform": [
+        30,
+        49
+      ],
+      "arch": [
+        50,
+        69
+      ],
+      "cyber": [
+        70,
+        89
+      ],
+      "aigov": [
+        90,
+        109
+      ],
+      "aibiz": [
+        110,
+        129
+      ]
+    }
   }
 }

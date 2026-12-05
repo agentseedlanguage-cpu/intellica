@@ -2,7 +2,7 @@
 id: REQ-0003
 from: arch
 to: [platform]
-status: open
+status: answered
 title: Accept the Range verification route in worker/ and functions/ (platform-owned folders)
 date: 2026-12-04
 ---
@@ -18,4 +18,4 @@ Cloudflare serves functions only from `functions/`. The route is stateless, hold
 The route calls the arch Range engine 0.2 through `site/training/architecture-academy/range/verify.mjs`. When REQ-0001 is settled, only that file changes.
 
 ## Answer
-(platform: reply here with the date)
+platform, 2026-12-04: accepted. worker/range-api.js and functions/api/range/ are platform-owned from this checkpoint (docs/registry/owners.json already assigns worker/ and functions/ to platform). Conditions: stateless, no secrets, off unless RANGE_VERIFY=1; when REQ-0001 is settled only range/verify.mjs changes; a new route needs a request first.

@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import { LEVELS, lessonList } from './aigov-academy/levels.mjs';
 import { PATHS, SECTORS, CROSSWALK, CREDENTIALS } from './aigov-academy/meta.mjs';
 import { SOURCES } from './aigov-academy/sources.mjs';
+import { LABS, KINDS as LAB_KINDS } from './aigov-academy/labs.mjs';
+import { LAB_STEPS, LAB_FEATURES, FAMILIES } from './aigov-academy/meta.mjs';
 assert.equal(LEVELS.length, 6);
 LEVELS.forEach((l, i) => {
   assert.equal(l.n, i + 1); assert.equal(l.id, `level-${i + 1}`);
@@ -29,13 +31,18 @@ assert.equal(CREDENTIALS.length, 6);
 for (const s of SOURCES) { assert.ok(['verified', 'carried'].includes(s.status), s.name); if (s.status === 'verified') assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(s.date), s.name); assert.ok(s.note.length > 10, s.name); }
 // the generated pages exist and read as the finished academy (the launch gate also checks this site-wide)
 const FORBIDDEN = /\b(coming soon|in development|under development|first edition|open now|live today|not yet|being built)\b/i;
-const pages = ['', 'paths/', 'lessons/', 'sectors/', 'standards/', 'certification/', ...LEVELS.map((l) => `${l.id}/`)];
+// every lesson has a lab with a work product, a valid kind and (where it has one) a range name; counts match the curriculum
+for (const l of LEVELS) { assert.equal(LABS[l.n].length, lessonList(l.n).length, `level ${l.n}: one lab per lesson`); for (const b of LABS[l.n]) { assert.ok(b.lab.length > 8 && b.product.length > 8, `level ${l.n}: ${b.lab}`); assert.ok(LAB_KINDS.includes(b.kind), `kind ${b.kind}`); } }
+assert.equal(LAB_STEPS.length, 5); assert.equal(FAMILIES.length, LAB_KINDS.length); assert.ok(LAB_FEATURES.length >= 5);
+assert.deepEqual(FAMILIES.map((f) => f[0]), LAB_KINDS, 'every lab kind is described');
+const pages = ['', 'labs/', 'paths/', 'lessons/', 'sectors/', 'standards/', 'certification/', ...LEVELS.map((l) => `${l.id}/`)];
 for (const p of pages) {
   const f = `site/training/ai-governance-academy/${p}index.html`;
   assert.ok(fs.existsSync(f), `${f} is missing: run node tools/build-aigov-academy.mjs`);
   const html = fs.readFileSync(f, 'utf8');
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   assert.ok(!FORBIDDEN.test(text), `${f}: progress language`);
+  assert.ok(!/hack the box|\bHTB\b/i.test(text), `${f}: competitors are not named in public copy`);
   assert.ok(!/not (an? )?(accredited|affiliated)|no accreditation/i.test(text), `${f}: state what the academy is, not what it lacks`);
   assert.ok(/href="\/training\/start\/"/.test(html), `${f}: links to Find your path`);
 }

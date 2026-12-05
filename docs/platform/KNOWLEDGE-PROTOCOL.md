@@ -6,8 +6,8 @@ Owner: platform lane. Written cp70, 2026-12-03. Binding from the next checkpoint
 
 - 130 non-code documents, 781 KB, in 17 folders, plus 15 files at the repository root. Nobody can read them all, so every new chat reads a guess.
 - One topic lives in several places: Hack The Box parity in five documents, roadmap and sequencing in five (platform roadmap, three lane plans, the cp66 catalogue), research in six places (ledger, cp66 registers, four lane research folders), history in five logs (`CHECKPOINTS.md`, two lane copies, `DEVLOG.md`, the arc42 amendment log).
-- Chats overwrite each other. The cp66 overlay replaced 17 shared documents whole, including `CHECKPOINTS.md`. Installed after cp67 to cp69 it would erase their entries. It also removed risks R-21 to R-28, gave the number R-20 a new meaning, added a state word ("Target") that is not in the vocabulary, and created a second research folder and a second architecture folder beside the existing ones.
-- Overlays carry their own install notes (`README-CP66.md`, `UPLOAD-INSTRUCTIONS.md`, `OVERLAY-MANIFEST.json`), which pile up at the root.
+- Chats overwrite each other. The cp66 overlay replaced 17 shared documents whole, including `CHECKPOINTS.md` (installed after cp67 to cp69 it would erase their entries). Its risk table gave the numbers R-01 to R-16 and R-20 to different risks than before (every older reference to them became wrong) and dropped R-21 to R-28. It also added a state vocabulary that is not the owner's five states, and created a second research folder and a second architecture folder beside the existing ones.
+- Overlays carry their own install notes (a README, an upload-instructions file and an overlay manifest at the repository root), which pile up at the root.
 - Two Range engines now exist (`tools/range/kernel.mjs` 0.1 and the architecture engine 0.2) although ADR-024 says one kernel. Nobody was asked; see REQ-0001.
 
 ## 2. What the research says (and how each finding is used)

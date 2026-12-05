@@ -36,7 +36,7 @@ export function checkDocs(root, { strict = false } = {}) {
     if (!KINDS.includes(d.kind)) err('manifest', `${d.path}: unknown kind "${d.kind}"`);
     if (!STATUSES.includes(d.status)) err('manifest', `${d.path}: unknown status "${d.status}"`);
     if (!['platform', 'arch', 'cyber', 'aibiz', 'aigov', 'owner'].includes(d.owner)) err('manifest', `${d.path}: unknown owner "${d.owner}"`);
-    if (!exists(root, d.path)) (d.pending ? () => {} : () => err('manifest', `${d.path} is listed but does not exist (mark "pending": true if an overlay not yet installed brings it)`))();
+    if (!exists(root, d.path) && !d.pending && d.status !== 'archive') err('manifest', `${d.path} is listed but does not exist (mark "pending": true if an overlay not yet installed brings it; archive entries may be deleted)`);
     if (d.status === 'superseded' && !(d.supersededBy && (exists(root, d.supersededBy) || listed.get(d.supersededBy)?.pending))) err('manifest', `${d.path}: superseded needs an existing supersededBy`);
   }
   // 2. One canonical document per topic.

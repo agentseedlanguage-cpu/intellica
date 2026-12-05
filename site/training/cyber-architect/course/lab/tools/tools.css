@@ -1,0 +1,49 @@
+/* Range lab pages. Own file; classes start with rg-. Uses the site tokens; no inline styles anywhere. */
+.rg-wrap { max-width: 1100px; margin: 0 auto; }
+.rg-controls { display: grid; gap: var(--s4, 16px); background: var(--card, transparent); border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); padding: var(--s5, 24px); }
+.rg-fs { border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); padding: var(--s4, 16px); margin: 0; display: grid; gap: var(--s4, 16px); }
+.rg-fs legend { padding: 0 8px; font-weight: 600; }
+.rg-row { display: grid; gap: 4px; }
+.rg-row label { font-weight: 600; }
+.rg-check { display: flex; gap: 8px; align-items: center; }
+.rg-slide { display: flex; gap: 12px; align-items: center; }
+.rg-slide input[type=range] { flex: 1 1 auto; min-width: 0; accent-color: var(--accent, #f2b631); }
+.rg-out { min-width: 9ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-hi, inherit); }
+.rg-help { margin: 0; font-size: var(--text-sm, 0.92rem); color: var(--muted, inherit); max-width: 70ch; }
+.rg-live { margin: 0; font-weight: 600; }
+.rg-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.rg-seed { display: grid; gap: 4px; max-width: 420px; }
+.rg-seed input { max-width: 12ch; padding: 6px 8px; border: 1px solid var(--line, #2a2f3a); border-radius: 6px; background: var(--bg, transparent); color: inherit; }
+.rg-results { display: grid; gap: var(--s6, 32px); margin-top: var(--s6, 32px); }
+.rg-run, .rg-proof { border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); padding: var(--s5, 24px); display: grid; gap: var(--s4, 16px); background: var(--card, transparent); }
+.rg-run h3, .rg-proof h3 { margin: 0; }
+.rg-good { color: var(--good, #3fb97f); }
+.rg-bad { color: var(--bad, #e5645a); }
+.rg-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s4, 16px); }
+.rg-fig { margin: 0; }
+.rg-fig figcaption { font-size: var(--text-sm, 0.92rem); color: var(--muted, inherit); margin-bottom: 4px; }
+.rg-svg { width: 100%; height: auto; border: 1px solid var(--line, #2a2f3a); border-radius: 6px; }
+.rg-axis { stroke: var(--line, #2a2f3a); stroke-width: 1; }
+.rg-line { stroke-width: 2; }
+.rg-line-a { stroke: var(--accent, #f2b631); }
+.rg-line-b { stroke: var(--info, #5aa9e6); }
+.rg-line-c { stroke: var(--bad, #e5645a); }
+.rg-det summary { cursor: pointer; font-weight: 600; }
+.rg-det .ac-scroll { margin-top: 12px; }
+.rg-receipt { margin: 0; font-size: var(--text-sm, 0.92rem); color: var(--muted, inherit); word-break: break-all; }
+.rg-hintlist { margin: 12px 0 0; padding-left: 20px; max-width: 70ch; }
+.rg-hintlist li { margin-bottom: 8px; }
+.rg-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s4, 16px); margin-top: 12px; }
+.rg-samples article { border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); padding: var(--s4, 16px); }
+.rg-samples h4 { margin: 0 0 6px; }
+.rg-note { border-left: 3px solid var(--accent, #f2b631); padding: 8px 16px; max-width: 75ch; }
+.rg-record textarea { width: 100%; min-height: 180px; padding: 10px; border: 1px solid var(--line, #2a2f3a); border-radius: 8px; background: var(--bg, transparent); color: inherit; font: inherit; }
+@media (max-width: 680px) { .rg-slide { flex-wrap: wrap; } .rg-out { text-align: left; } }
+
+.ac-scroll { overflow-x: auto; border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); }
+.ac-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm, 0.92rem); }
+.ac-table th, .ac-table td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line, #2a2f3a); }
+.ac-table th { font-size: var(--text-xs, 0.8rem); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, inherit); background: var(--card, transparent); position: sticky; top: 0; }
+.ac-table tr:last-child td { border-bottom: 0; }
+.ac-table td.ac-n { width: 2.5rem; color: var(--muted, inherit); font-variant-numeric: tabular-nums; }
+.rg-wrap pre { white-space: pre-wrap; }

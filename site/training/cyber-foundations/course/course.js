@@ -6,11 +6,11 @@ import { $, $$, el, storage } from '/kit/dom.js';
 import { b64u, parseCode, decryptLesson } from '/training/cyber-foundations/course/access.js';
 export { parseCode, decryptLesson };
 
-export const CODE_KEY = 'iwf-course-code';
-export const LAB_KEY = 'iwf-lab-doc'; // the student's own arc42 (see lab.js)
-const PROGRESS_KEY = 'iwf-course-progress';
-const REVIEW_KEY = 'iwf-course-review';
-const POS_KEY = 'iwf-course-pos';
+export const CODE_KEY = 'iwx-course-code';
+export const LAB_KEY = 'iwx-lab-doc'; // the student's own arc42 (see lab.js)
+const PROGRESS_KEY = 'iwx-course-progress';
+const REVIEW_KEY = 'iwx-course-review';
+const POS_KEY = 'iwx-course-pos';
 const GAPS = [1, 3, 7, 21]; // days until a card returns, by how many times it was remembered in a row
 
 const readJSON = (k, d) => { try { return JSON.parse(storage.get(k) || '') ?? d; } catch { return d; } };
@@ -49,7 +49,7 @@ async function setupUnlock(onUnlocked) {
       msg.textContent = 'Checking…';
       if (!(await codeWorks(form, code))) { msg.textContent = 'That code does not unlock this course. Check you pasted all of it, or ask us for a new one.'; return; }
       storage.set(CODE_KEY, $('input', form).value.trim());
-      storage.set('iwf-course-just', '1');
+      storage.set('iwx-course-just', '1');
       msg.textContent = 'Code accepted. Opening your course…';
       // from the course sales page, go straight to the learner's own page; on a lesson, stay and open the lesson
       if (document.body.dataset.course === 'index' && form.dataset.learn) location.href = form.dataset.learn; else location.reload();
@@ -429,7 +429,7 @@ async function learnPage() {
 }
 
 const kind = document.body.dataset.course;
-if (['index', 'learn', 'lesson', 'lab'].includes(kind) && storage.get('iwf-order')) import('/training/cyber-foundations/course/pay.js').then((m) => m.recheck());
+if (['index', 'learn', 'lesson', 'lab'].includes(kind) && storage.get('iwx-order')) import('/training/cyber-foundations/course/pay.js').then((m) => m.recheck());
 if (kind === 'lesson') lessonPage(); else if (kind === 'index') { indexPage(); labDemo(); if (document.querySelector('[data-price]')) import('/training/cyber-foundations/course/pay.js').then((m) => m.buy()); } else if (kind === 'learn') learnPage();
 else if (kind === 'welcome') import('/training/cyber-foundations/course/pay.js').then((m) => m.welcome());
 else if (kind === 'admin') import('/training/cyber-foundations/course/pay.js').then((m) => m.admin());

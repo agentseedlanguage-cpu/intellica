@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+// cp74 (aigov): master curriculum plan, value-lab academy pages, three range modules with tests. Exact-match, idempotent. Code edits stop the script; document edits only warn.
+// Touches: package.json (one line), the aigov entry in site/training/catalog.json, docs/DOCS-MANIFEST.json (this lane's rows), docs/arc42/A3-design-state-register.md (own rows,
+// including a fix to a state word cp69 introduced), CLAUDE.md (own row: removes a path that is not in the repository). Usage: node tools/patch-aigov-cp74.mjs (repo root).
+import fs from 'node:fs';
+let failed = 0;
+const read = (f) => fs.readFileSync(f, 'utf8');
+function code(file, mark, find, replace) {
+  const src = read(file);
+  if (src.includes(mark)) return console.log(`already patched ${file}`);
+  if (src.split(find).length !== 2) { console.error(`PATCH FAILED in ${file}: anchor not found or not unique:\n  ${find.slice(0, 160)}`); failed++; return; }
+  fs.writeFileSync(file, src.replace(find, () => replace)); console.log(`patched ${file}`);
+}
+function doc(file, mark, find, replace) {
+  if (!fs.existsSync(file)) return console.warn(`note: ${file} is not in this repo; skipped`);
+  const src = read(file);
+  if (src.includes(mark)) return console.log(`already patched ${file}`);
+  if (src.split(find).length !== 2) return console.warn(`note: ${file}: anchor not found or not unique, skipped (apply by hand): ${replace.slice(0, 110)}`);
+  fs.writeFileSync(file, src.replace(find, () => replace)); console.log(`patched ${file}`);
+}
+code('package.json', 'node tools/test-aigov-ranges.mjs', 'node tools/test-aigov-sweep.mjs && ', 'node tools/test-aigov-sweep.mjs && node tools/test-aigov-ranges.mjs && ');
+{ // this lane's catalogue entries: course entry text and the academy card
+  const f = 'site/training/catalog.json', raw = read(f), c = JSON.parse(raw), entry = (await import('./aigov-academy/catalog-entry.mjs')).default;
+  const lead = 'Six levels for governing AI across a whole organisation, from inventory and risk to assurance and board practice. A work order, a range and a work product you can put to use follow every lesson.';
+  let changed = false;
+  const at = c.series.courses.findIndex((x) => x.id === entry.id);
+  if (at < 0) { console.error('PATCH FAILED: catalogue has no ai-governance-foundations entry; install the AI governance wiring (cp63) first.'); failed++; }
+  else { if (JSON.stringify(c.series.courses[at]) !== JSON.stringify(entry)) { c.series.courses[at] = entry; changed = true; } }
+  const ac = c.academies.find((a) => a.id === 'aigovernance');
+  if (ac && ac.lead !== lead) { ac.lead = lead; changed = true; }
+  if (changed) { fs.writeFileSync(f, JSON.stringify(c, null, 2) + (raw.endsWith('\n') ? '\n' : '')); console.log(`patched ${f}`); } else if (at >= 0) console.log(`already patched ${f}`);
+}
+{ // manifest: register the master plan, mark BUILD-PLAN superseded by ROUND-PLAN
+  const f = 'docs/DOCS-MANIFEST.json';
+  if (!fs.existsSync(f)) console.warn(`note: ${f} is not in this repo; skipped`);
+  else {
+    const raw = read(f), m = JSON.parse(raw); let changed = false;
+    if (!m.docs.some((d) => d.path === 'docs/ai-governance-academy/MASTER-CURRICULUM-PLAN.md')) { m.docs.push({ path: 'docs/ai-governance-academy/MASTER-CURRICULUM-PLAN.md', kind: 'spec', owner: 'aigov', status: 'canonical', topic: 'curriculum-aigov', note: 'Curriculum, value-lab doctrine, range roster, build standard' }); changed = true; }
+    const bp = m.docs.find((d) => d.path === 'docs/ai-governance-academy/BUILD-PLAN.md');
+    if (bp && bp.status !== 'superseded') { bp.status = 'superseded'; bp.supersededBy = 'docs/ai-governance-academy/ROUND-PLAN.md'; bp.note = 'Merged into ROUND-PLAN.md (cp74)'; changed = true; }
+    if (changed) { fs.writeFileSync(f, JSON.stringify(m, null, 2) + (raw.endsWith('\n') ? '\n' : '')); console.log(`patched ${f}`); } else console.log(`already patched ${f}`);
+  }
+}
+const A3 = 'docs/arc42/A3-design-state-register.md';
+doc(A3, 'AI sweep range and page', '| Level 1 course `ai-governance-foundations` (12 lessons; lesson 1 is a range-lab work order, cp69) | Built, live | Lessons 2 to 12 as work orders (aigov ROUND-PLAN R2 to R4) |', '| Level 1 course `ai-governance-foundations` (12 lessons; lesson 1 is a range-lab work order) | Built, live | Lessons 2 to 12 as value labs (aigov ROUND-PLAN R2 to R4) |\n| AI sweep range and page (`tools/aigov-range/sweep.mjs`) | Built, live | Hints and decision record in R2 |\n| Governance ranges: inspect, inventory, tier, rules (pure modules, tested, no pages) | Built, not live | Pages and live runs in R2 to R4 |');
+doc(A3, 'labs.mjs', '| Levels 2 to 6 (90 lessons in the plan) | Specified | Per the aigov plan |', '| Levels 2 to 6 (78 lessons; curriculum, a lab and a work product per lesson in `tools/aigov-academy/labs.mjs`) | Specified | ROUND-PLAN R6 to R24 |\n| Academy hub (13 pages including How labs work and the lab columns) | Built, live | Regenerated by the academy build |');
+doc(A3, 'Operating Organisation simulation', '| Governance Range (`tools/aigov-range/`: the inspector and the AI sweep, both on kernel 0.1 `rng` and `canonical`; Level 1 lesson 1 runs the sweep) | Built (two pieces) | A range lab per Level 1 lesson, R2 onward (aigov ROUND-PLAN) |', '| Operating Organisation simulation, sector overlay tools, value ledger and dossier | Specified | MASTER-CURRICULUM-PLAN sections 7 and 9 |');
+doc('CLAUDE.md', 'pack file ai-governance-pack.md', 'pack `ai-governance-pack.md`', 'pack file ai-governance-pack.md (the learner downloads it; it is not in the repository)');
+if (failed) { console.error('\nA code file was not patched; nothing in it changed. Send the message above to the AI governance chat.'); process.exit(1); }
+console.log('cp74 aigov patch complete');

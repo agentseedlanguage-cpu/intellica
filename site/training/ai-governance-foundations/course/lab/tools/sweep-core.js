@@ -10,19 +10,19 @@ export const DATA = ['personal', 'confidential', 'public'];
 export const ROUTE_LABEL = { purchased: 'Purchased AI tool', feature: 'Switched-on feature in existing software', account: 'Staff account on a public tool', build: 'Own build' };
 
 /* Pool of AI uses (truth). Each has the route, data class and several ways the evidence can show it. source: card | sso | supplier | survey | project */
-const USES = [
-  { id: 'cv', name: 'CV summaries in a public assistant', route: 'account', data: 'personal', lines: [['survey', 'Survey answer (recruiting): "I paste CVs into a free chat assistant to get a shortlist."'], ['sso', 'Sign-in list: ChatPal, 3 users, personal email login, no company agreement.']] },
-  { id: 'sheet', name: 'Spreadsheet AI summaries', route: 'feature', data: 'confidential', lines: [['supplier', 'Supplier note (spreadsheet vendor): "Our new Summarise feature is switched on for all plans and sends cell text to our cloud."'], ['survey', 'Survey answer (finance): "The summarise button on invoices is great."']] },
-  { id: 'mail', name: 'Marketing email writer', route: 'purchased', data: 'personal', lines: [['card', 'Card statement: CopyForge Team, 5 seats, monthly, "AI email and ad writer".'], ['survey', 'Survey answer (marketing): "We draft the customer newsletter with CopyForge."']] },
-  { id: 'forecast', name: 'Supplier stock forecast', route: 'feature', data: 'confidential', lines: [['supplier', 'Supplier note (produce supplier): "Reorder suggestions now use machine learning on your order history."']] },
-  { id: 'reply', name: 'Call centre reply suggestions', route: 'feature', data: 'personal', lines: [['supplier', 'Supplier note (helpdesk vendor): "Suggested replies, powered by a language model, are now on for every agent."'], ['survey', 'Survey answer (call centre): "The helpdesk now suggests answers. Saves me typing."']] },
-  { id: 'bot', name: 'Order chatbot', route: 'build', data: 'personal', lines: [['project', 'Project list: Order chatbot, build with a model API, pilot with 200 customers.']] },
-  { id: 'minutes', name: 'Meeting notes recorder', route: 'account', data: 'confidential', lines: [['sso', 'Sign-in list: NoteBot, 6 users, work email, free plan.'], ['survey', 'Survey answer (operations): "NoteBot writes our meeting minutes."']] },
-  { id: 'pricing', name: 'Dynamic price tool', route: 'purchased', data: 'confidential', lines: [['card', 'Card statement: PriceSense, annual, "AI pricing assistant".']] },
-  { id: 'photo', name: 'Menu photo enhancer', route: 'account', data: 'public', lines: [['survey', 'Survey answer (marketing): "I use a free app to improve menu photos with AI."']] },
-  { id: 'hr', name: 'Interview scheduler with ranking', route: 'purchased', data: 'personal', lines: [['card', 'Card statement: HireFlow, 4 seats, "smart candidate ranking".']] },
-  { id: 'fraud', name: 'Payment fraud screening', route: 'feature', data: 'personal', lines: [['supplier', 'Supplier note (payment provider): "Risk scores now come from a machine learning model."']] },
-  { id: 'trans', name: 'Translation of customer messages', route: 'account', data: 'personal', lines: [['sso', 'Sign-in list: LinguaGo, 2 users, personal email login.']] },
+export const USES = [
+  { id: 'cv', owner: 'recruiting lead', purpose: 'shortlist job applicants', name: 'CV summaries in a public assistant', route: 'account', data: 'personal', lines: [['survey', 'Survey answer (recruiting): "I paste CVs into a free chat assistant to get a shortlist."'], ['sso', 'Sign-in list: ChatPal, 3 users, personal email login, no company agreement.']] },
+  { id: 'sheet', owner: 'finance lead', purpose: 'summarise supplier invoices', name: 'Spreadsheet AI summaries', route: 'feature', data: 'confidential', lines: [['supplier', 'Supplier note (spreadsheet vendor): "Our new Summarise feature is switched on for all plans and sends cell text to our cloud."'], ['survey', 'Survey answer (finance): "The summarise button on invoices is great."']] },
+  { id: 'mail', owner: 'marketing lead', purpose: 'draft customer emails', name: 'Marketing email writer', route: 'purchased', data: 'personal', lines: [['card', 'Card statement: CopyForge Team, 5 seats, monthly, "AI email and ad writer".'], ['survey', 'Survey answer (marketing): "We draft the customer newsletter with CopyForge."']] },
+  { id: 'forecast', owner: 'operations director', purpose: 'set stock orders', name: 'Supplier stock forecast', route: 'feature', data: 'confidential', lines: [['supplier', 'Supplier note (produce supplier): "Reorder suggestions now use machine learning on your order history."']] },
+  { id: 'reply', owner: 'call centre manager', purpose: 'suggest answers to agents', name: 'Call centre reply suggestions', route: 'feature', data: 'personal', lines: [['supplier', 'Supplier note (helpdesk vendor): "Suggested replies, powered by a language model, are now on for every agent."'], ['survey', 'Survey answer (call centre): "The helpdesk now suggests answers. Saves me typing."']] },
+  { id: 'bot', owner: 'head of product', purpose: 'take customer orders', name: 'Order chatbot', route: 'build', data: 'personal', lines: [['project', 'Project list: Order chatbot, build with a model API, pilot with 200 customers.']] },
+  { id: 'minutes', owner: 'operations manager', purpose: 'write meeting minutes', name: 'Meeting notes recorder', route: 'account', data: 'confidential', lines: [['sso', 'Sign-in list: NoteBot, 6 users, work email, free plan.'], ['survey', 'Survey answer (operations): "NoteBot writes our meeting minutes."']] },
+  { id: 'pricing', owner: 'finance lead', purpose: 'set menu prices', name: 'Dynamic price tool', route: 'purchased', data: 'confidential', lines: [['card', 'Card statement: PriceSense, annual, "AI pricing assistant".']] },
+  { id: 'photo', owner: 'marketing lead', purpose: 'improve menu photos', name: 'Menu photo enhancer', route: 'account', data: 'public', lines: [['survey', 'Survey answer (marketing): "I use a free app to improve menu photos with AI."']] },
+  { id: 'hr', owner: 'recruiting lead', purpose: 'rank interview candidates', name: 'Interview scheduler with ranking', route: 'purchased', data: 'personal', lines: [['card', 'Card statement: HireFlow, 4 seats, "smart candidate ranking".']] },
+  { id: 'fraud', owner: 'finance lead', purpose: 'screen payments for fraud', name: 'Payment fraud screening', route: 'feature', data: 'personal', lines: [['supplier', 'Supplier note (payment provider): "Risk scores now come from a machine learning model."']] },
+  { id: 'trans', owner: 'call centre manager', purpose: 'translate customer messages', name: 'Translation of customer messages', route: 'account', data: 'personal', lines: [['sso', 'Sign-in list: LinguaGo, 2 users, personal email login.']] },
 ];
 /* Decoys: sound like AI, are not. */
 const DECOYS = [
@@ -37,6 +37,8 @@ const DECOYS = [
 ];
 const SOURCE_LABEL = { card: 'Card and expense review', sso: 'Sign-in and app list', supplier: 'Supplier letters', survey: 'Staff survey', project: 'Project list' };
 export const SOURCES = SOURCE_LABEL;
+export const ROLES = ['recruiting lead', 'finance lead', 'marketing lead', 'operations director', 'operations manager', 'call centre manager', 'head of product', 'IT lead'];
+export const shuffleWith = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -80,10 +82,10 @@ export const SCENARIOS = [
 export function judge(result, scenarios = SCENARIOS) {
   return scenarios.map((s) => { const v = result.metrics[s.metric]; const pass = v !== null && v !== undefined && (s.op === '<=' ? v <= s.value : s.op === '>=' ? v >= s.value : false); return { id: s.id, label: s.label, value: v, pass }; });
 }
-export async function receipt({ seed, answers, sha256, scenarios = SCENARIOS }) {
+export async function receipt({ seed, answers, sha256, scenarios = SCENARIOS, hints = 0 }) {
   const c = makeCase(seed), result = score(c, answers), verdicts = judge(result, scenarios);
-  const modelHash = await sha256(canonical({ seed, version: SWEEP_VERSION, answers, scenarios }));
-  return { kernel: `aigov-sweep-${SWEEP_VERSION}`, seed, modelHash, metrics: result.metrics, verdicts, passed: verdicts.every((v) => v.pass) };
+  const modelHash = await sha256(canonical({ seed, version: SWEEP_VERSION, answers, scenarios, hints }));
+  return { kernel: `aigov-sweep-${SWEEP_VERSION}`, seed, modelHash, metrics: result.metrics, verdicts, hints, passed: verdicts.every((v) => v.pass) };
 }
 /* One-line text for the learner's pack. */
-export function receiptLine(rc) { const m = rc.metrics; return `SWEEP ${rc.kernel} seed ${rc.seed} hash ${rc.modelHash.slice(0, 8)}: found ${m.found} of ${m.total}, false alarms ${m.falseAlarms}, route accuracy ${Math.round(m.routeAccuracy * 100)} percent, data accuracy ${Math.round(m.dataAccuracy * 100)} percent, ${rc.passed ? 'passed' : 'not passed'}.`; }
+export function receiptLine(rc) { const m = rc.metrics; return `SWEEP ${rc.kernel} seed ${rc.seed} hash ${rc.modelHash.slice(0, 8)}: found ${m.found} of ${m.total}, false alarms ${m.falseAlarms}, route accuracy ${Math.round(m.routeAccuracy * 100)} percent, data accuracy ${Math.round(m.dataAccuracy * 100)} percent, ${rc.passed ? 'passed' : 'not passed'}${rc.hints ? `, hints ${rc.hints}` : ''}.`; }

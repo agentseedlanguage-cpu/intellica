@@ -14,7 +14,7 @@ Every high-value requirement traces stakeholder concern → objective → requir
 id: SEC-RNG-001
 statement: "A learner execution environment MUST NOT reach another learner environment or the platform control plane."
 rationale: "Prevent cross-tenant compromise and control-plane exposure."
-source: { type: risk-derived, references: [ADR-033, ADR-034, R-06] }
+source: { type: risk-derived, references: [ADR-033, ADR-034, R-35] }
 owner: range-security
 priority: critical
 verification: [network-policy-test, adversarial-isolation-test, independent-penetration-test]

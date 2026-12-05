@@ -4,7 +4,7 @@
 import { $, el, storage } from '/kit/dom.js';
 import { mastered, answer, answerPoints, score, nextStep, day, isDue, weekKey, streakOf, POINTS, DAY } from '/training/cyber-foundations/course/board-core.js';
 
-const LOCAL_KEY = 'iwf-board-local', TOKEN_KEY = 'iwf-board-token', INDEX_URL = '/training/cyber-foundations/course/data/board-index.json';
+const LOCAL_KEY = 'iwx-board-local', TOKEN_KEY = 'iwx-board-token', INDEX_URL = '/training/cyber-foundations/course/data/board-index.json';
 const API = '/api/board';
 const read = () => { try { return JSON.parse(storage.get(LOCAL_KEY) || '') || {}; } catch { return {}; } };
 const write = (o) => { try { storage.set(LOCAL_KEY, JSON.stringify(o)); } catch { /* storage blocked: scores simply do not persist */ } };

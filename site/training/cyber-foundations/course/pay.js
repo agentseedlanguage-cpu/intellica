@@ -1,7 +1,7 @@
 // Buying by bank deposit, sending the receipt, receiving the code, and the owner's review page.
 import { $, $$, storage, copyText } from '/kit/dom.js';
 
-const CODE_KEY = 'iwf-course-code', ORDER_KEY = 'iwf-order', ORDER_CODE_KEY = 'iwf-order-code';
+const CODE_KEY = 'iwx-course-code', ORDER_KEY = 'iwx-order', ORDER_CODE_KEY = 'iwx-order-code';
 const api = async (path, init) => {
   const res = await fetch('/api/pay/' + path, init);
   let body = {}; try { body = await res.json(); } catch { /* ignore */ }
@@ -134,7 +134,7 @@ export async function welcome() {
 
 export function admin() {
   const root = $('[data-admin]'), list = $('[data-admin-list]', root), msg = $('[data-admin-msg]', root), form = $('[data-admin-key]', root);
-  const hdr = () => ({ 'x-admin-key': sessionStorage.getItem('iwf-admin') || '' });
+  const hdr = () => ({ 'x-admin-key': sessionStorage.getItem('iwx-admin') || '' });
   const load = async () => {
     const { res, body } = await api('admin/list', { headers: hdr() });
     if (!res.ok) { say(msg, 'Wrong key.', true); return; }
@@ -160,8 +160,8 @@ export function admin() {
     }
     return d;
   };
-  form.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem('iwf-admin', $('input', form).value); load(); });
-  if (sessionStorage.getItem('iwf-admin')) load();
+  form.addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem('iwx-admin', $('input', form).value); load(); });
+  if (sessionStorage.getItem('iwx-admin')) load();
   const af = $('[data-assess]'), am = $('[data-assess-msg]');
   if (af) {
     const send = async (route, body) => {

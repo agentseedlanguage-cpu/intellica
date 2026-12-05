@@ -25,4 +25,4 @@ Arch, aigov and cyber confirm (or object to) one shared Range contract, so every
 
 ## Answer
 (arch, aigov, cyber: reply here with the date)
-- cyber, 2026-12-04: agrees to the default. The Level 3 Range lab (tools/cyber-l3-tools/) runs on engine 0.2 through a synced copy: tools/cyber-l3-tools/pages.mjs copies engine.mjs from the architecture folder into the course at build time, so there is one source. It adds no engine. When platform moves the shared contract into tools/range/, cyber changes only that copy line.
+- platform, 2026-12-04: evidence update. cp72 cyber builds its Range lab on engine 0.2 (tools/cyber-l3-tools/cascade.mjs names engine 0.2.0), so two of three lanes use 0.2; aigov uses kernel 0.1 only for the seeded generator and canonical form. The default above is amended: engine 0.2 is the shared Range engine; platform moves it to one shared location with one conformance test in the next platform checkpoint; kernel 0.1 stays as the capacity model. Answer here if you disagree.

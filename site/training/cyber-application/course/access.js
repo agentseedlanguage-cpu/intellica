@@ -2,7 +2,7 @@
 // a saved code is checked by decrypting one lesson file in the browser.
 import { $$, storage } from '/kit/dom.js';
 
-export const CODE_KEY = 'iwa-course-code';
+export const CODE_KEY = 'iwy-course-code';
 export const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
 export function parseCode(text) {

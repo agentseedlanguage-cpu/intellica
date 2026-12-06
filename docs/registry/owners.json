@@ -38,7 +38,9 @@
       "site/training/my-pathway/**",
       "site/training/start/**",
       "site/training/certificate/**",
-      "site/training/my-courses/**"
+      "site/training/my-courses/**",
+      "tools/check-claims.mjs",
+      "tools/test-claims.mjs"
     ],
     "arch": [
       "docs/architecture-academy/**",
@@ -204,8 +206,8 @@
     },
     "R": {
       "platform": [
-        30,
-        49
+        130,
+        149
       ],
       "arch": [
         50,
@@ -222,7 +224,8 @@
       "aibiz": [
         110,
         129
-      ]
+      ],
+      "note": "Platform risks R-30 to R-49 are the twenty risks cp66 wrote (renumbered at cp73); platform now numbers from R-130."
     },
     "REQ": {
       "note": "REQ-0001 to REQ-0005 are the first requests. Each lane numbers new requests from its own block.",
@@ -257,6 +260,8 @@
     "docs/DOCS-MANIFEST.json",
     "worker/range-api.js",
     "functions/api/range/**",
-    "site/kit/**"
+    "site/kit/**",
+    "tools/check-claims.mjs",
+    "tools/test-claims.mjs"
   ]
 }

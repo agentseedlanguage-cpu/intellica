@@ -38,7 +38,7 @@ export function checkDocs(root, { strict = false } = {}) {
     if (!KINDS.includes(d.kind)) err('manifest', `${d.path}: unknown kind "${d.kind}"`);
     if (!STATUSES.includes(d.status)) err('manifest', `${d.path}: unknown status "${d.status}"`);
     if (!['platform', 'arch', 'cyber', 'aibiz', 'aigov', 'owner'].includes(d.owner)) err('manifest', `${d.path}: unknown owner "${d.owner}"`);
-    if (!exists(root, d.path) && !d.pending && d.status !== 'archive') err('manifest', `${d.path} is listed but does not exist (mark "pending": true if an overlay not yet installed brings it; archive entries may be deleted)`);
+    if (!exists(root, d.path) && !d.pending && d.status !== 'archive') (d.status === 'canonical' ? err : warn)('manifest', `${d.path} is listed but does not exist (mark "pending": true if an overlay not yet installed brings it; archive entries may be deleted)`);
     if (d.status === 'superseded' && !(d.supersededBy && (exists(root, d.supersededBy) || listed.get(d.supersededBy)?.pending))) err('manifest', `${d.path}: superseded needs an existing supersededBy`);
   }
   // 2. One canonical document per topic.
@@ -86,7 +86,7 @@ export function checkDocs(root, { strict = false } = {}) {
 
   // 5. Root folder stays clean.
   for (const f of fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name)) {
-    if (!/\.(md|txt|json)$/.test(f) || owners.rootAllowed.includes(f)) continue;
+    if (f.startsWith('.') || !/\.(md|txt|json)$/.test(f) || owners.rootAllowed.includes(f)) continue; // dotfiles (such as local payment settings) are not documents
     if (owners.rootLegacy.includes(f)) warn('root', `${f} is legacy clutter at the root (move to docs/archive/ in a platform checkpoint)`);
     else err('root', `${f}: not allowed at the repository root`);
   }

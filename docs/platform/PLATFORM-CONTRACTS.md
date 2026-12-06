@@ -1,6 +1,6 @@
 # Platform contracts: what every lane can rely on, and how not to break it
 
-Owner: platform lane. Written cp77, 2026-12-06. The single home of the topic "platform-contracts". Read this before you touch anything under `tools/range/`, `functions/`, `worker/`, `site/kit/`, `docs/registry/`, or write a Range lab.
+Owner: platform lane. Written cp77, 2026-12-06; amended cp80. The single home of the topic "platform-contracts". Read this before you touch anything under `tools/range/`, `functions/`, `worker/`, `site/kit/`, `docs/registry/`, or write a Range lab.
 
 ## 1. The one rule
 
@@ -15,10 +15,11 @@ If a platform check fails for you, you have changed a contract. Do one of two th
 | Engine 0.2 (capacity labs) | Behaviour for a given model, workload, injects and seed is frozen. The file lives in the architecture folder but its behaviour is a contract | golden test (frozen model in `tools/range/golden-fixtures.json`) | platform for behaviour, arch for the file | Change lab content, controls, models, text | Change what `simulate`, `variant`, `judge`, `receipt`, `rng` or `canonical` return |
 | Capacity lab module | Exports `LAB`, `defaults`, `clampControls`, `buildModel`; `LAB.engine` equals the engine version; defaults build a valid model | conformance test | the lab's lane | Add labs, tune them | Change the export names or the engine's expectations |
 | Investigation engine and scenario format | A declarative scenario, seeded evidence, findings that cite records, a v1 receipt | `tools/range/test-investigation.mjs`, golden test | platform | Write scenarios in your own file | Change evidence generation, judging or the scenario fields |
-| Engine registry | The list of engines and the frozen list of legacy labs | conformance test, lab lint | platform | Nothing (platform edits) | Add an engine |
+| Engine registry | The list of engines, their stability and receipt kind, and the frozen list of legacy labs | conformance test, lab lint | platform | Nothing (platform edits) | Add an engine |
 | Lab registry, one file per lane | `tools/range/labs/<lane>.json`: your labs, their engine, module, `serverVerified`, quality | conformance test, `tools/range/lint-labs.mjs` | each lane edits only its own file | Add and promote your own labs | Nothing |
 | Lab card | `tools/range/cards/<lane>-<lab>.json`: outcomes, hints, facilitator guide, time boxes; gold means it meets `docs/platform/LAB-ACCEPTANCE-CHECKLIST.md` | lab lint, `tools/range/test-lab-cards.mjs` | the lab's lane | Write and improve cards | Change the card standard |
 | Server re-run route | A submission with a registered lab, seed and answers is re-run and its receipt compared; off unless the Worker variable is set | arch's route tests, conformance (flags must match the route) | platform for the route files, arch for the lab list in `verify.mjs` | Register your lab in the verify list (ask arch) | Change the route, its limits or its response |
+| Public claims register | No public claim of a count, comparison, ranking, outcome or credential without evidence at the level its type needs | `tools/check-claims.mjs`, `tools/test-claims.mjs` | platform | Rephrase a phrase the check flags | Register a claim (`docs/platform/EVIDENCE-AND-CLAIMS.md`) |
 | Knowledge protocol tools | Owners map, manifest, number blocks, overlay check | `tools/test-docs.mjs`, `tools/check-docs.mjs` | platform | Follow them | Change any of them |
 | Shared files | Patched by exact-match scripts, never replaced | overlay check | see `CLAUDE.md` section 6 | Patch your rows | Whole-file replacement |
 
@@ -31,6 +32,15 @@ Changes of three kinds:
 ## 3. Versions
 
 Each engine has a version string in its file and in `tools/range/engines.json`. A receipt carries the version it was made on. A server verifies only versions it knows. Old versions are marked retired in the registry, never deleted while receipts exist.
+
+## 3a. Engine lifecycle (cp80)
+
+| Stage | What it means | Labs on it |
+|---|---|---|
+| experimental | Registered in `tools/range/engines.json`, tested by its own lane, may change without a request. Not covered by the golden test | May be draft; never gold |
+| stable | Uses the shared seeded generator and canonical form, issues a v1 receipt, covered by the golden test; changes need a request | May be gold |
+
+A lane registers an engine by a request (REQ-0202 and REQ-0300 were the first). Platform adds the registry row and the conformance checks: required exports, version string equal to the registry id, the lane's own tests exist and are in the `npm test` script. An engine moves to stable by a request once it uses the shared primitives and issues a v1 receipt; platform then adds golden values. Registered engines today: 0.2.0 (stable), kernel 0.1.0 (stable, legacy receipt), inv-0.1.0 (stable), drift-0.1.0 (experimental, arrives when arch installs it), incident-0.1.0 (experimental, own generator and receipt).
 
 ## 4. If a check fails: what to do
 
@@ -59,6 +69,7 @@ Registering a lab for server re-run needs a line in the verify list, which is an
 | 2026-12-04 | Registry and conformance test added (cp74) | platform | Built |
 | 2026-12-05 | Investigation engine inv-0.1.0 and v1 receipt for it (cp76) | platform | Built, not live |
 | 2026-12-06 | Golden test, per-lane lab registries, lab cards and lint, protected-file rule in the overlay check (cp77) | platform | Built, not live |
+| 2026-12-06 | Engine lifecycle, drift and incident engines registered, build copies of labs allowed, card test reads the gold count from the registry, tier on cards, claims register and checker (cp80) | platform | Built, not live |
 
 ## 7. Open items
 

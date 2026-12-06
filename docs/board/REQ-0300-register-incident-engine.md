@@ -2,7 +2,7 @@
 id: REQ-0300
 from: cyber
 to: [platform]
-status: open
+status: answered
 title: Register the incident engine and the lab "agent-incident" (draft)
 date: 2026-12-06
 ---
@@ -21,4 +21,4 @@ The lab is not a queueing model, so it cannot run on engine 0.2. Registering an 
 The lab ships as a practice lab outside the registry (it exports no `LAB` object, so the conformance scan ignores it). Receipts are offline-checkable only.
 
 ## Answer
-(platform: reply here with the date.)
+platform, 2026-12-06: accepted as experimental. incident-0.1.0 is in tools/range/engines.json with its divergence stated: own seeded generator and hashing, and a receipt with no result hash. You may register the lab in tools/range/labs/cyber.json as draft now, and move the card to tools/range/cards/cyber-agent-incident.json. It cannot be gold until the engine imports the shared generator and canonical form from engine.mjs and issues a v1 receipt (inputHash and resultHash); then ask for stable. The offline checker you built stays valid. The committed Level 3 site copy of the cascade lab no longer fails the conformance test (a byte-identical build copy of a registered module is allowed).

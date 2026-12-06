@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "The register of public claims. Nothing public may state a claim of these kinds unless it is here with evidence at the level its type needs (docs/platform/EVIDENCE-AND-CLAIMS.md). Platform edits this file; lanes ask through docs/board/. Owner decision (2026-12-06): no claims are made before launch; this register exists so that claims can be made honestly later.",
+  "levels": {
+    "E0": "Claimed: stated, no evidence yet",
+    "E1": "Demonstrated: a worked example or demo on illustrated cases, with the cases and the limits shown",
+    "E2": "Tested: automated, repeatable checks pass in a clean copy, on frozen inputs, with limits stated",
+    "E3": "Reviewed with people: the owner or an independent expert reviewed it against the acceptance checklist, or a pilot with real learners was observed",
+    "E4": "Operationally validated: live for real learners, outcomes measured over time with a stated method and denominator",
+    "E5": "Independently assured: a third-party audit, accreditation or independent study"
+  },
+  "minimumByType": { "count": "E2 and computed from the repository", "capability": "E2", "comparison": "E3 with named comparators, like for like, a metric, a method and a date", "superlative": "E4 with the same basis as a comparison (an unqualified superlative is read as a comparison with every competitor)", "outcome": "E4 with a study design and denominator", "credential": "E5 (a named body and a document)" },
+  "claims": [
+    { "id": "c-gold-lab-count", "type": "count", "owner": "platform", "status": "draft", "text": "The number of gold-standard labs in the academies.", "computed": "gold-labs", "evidence": [{ "level": "E2", "ref": "tools/range/lint-labs.mjs", "note": "the count is computed from the registry; only gold labs count" }], "note": "Owner target: 1,500 plus labs. Never state a target as a count." },
+    { "id": "c-receipts-rerun", "type": "capability", "owner": "platform", "status": "blocked", "text": "A learner's lab result comes with a receipt that a server can re-run and verify.", "evidence": [{ "level": "E2", "ref": "tools/range/test-golden.mjs", "note": "receipt v1 frozen" }, { "level": "E2", "ref": "tools/range/test-conformance.mjs" }], "blockers": ["the server re-run route is not live for the public", "only the labs listed serverVerified in the registry can be re-run"] },
+    { "id": "c-per-learner-variation", "type": "capability", "owner": "platform", "status": "draft", "text": "Every gold lab gives each learner different data, so answers cannot be copied.", "evidence": [{ "level": "E2", "ref": "tools/range/test-investigation.mjs" }], "note": "Enforced for gold labs by the card standard; true today for one gold lab." },
+    { "id": "c-no-hosted-machines", "type": "capability", "owner": "platform", "status": "draft", "text": "Labs run in the learner's browser; no hosted lab machines are needed.", "evidence": [{ "level": "E1", "ref": "docs/platform/PLATFORM-CONTRACTS.md" }], "note": "Limit to state with it: these are simulations of decisions, not real machines." },
+    { "id": "c-better-than-htb", "type": "comparison", "owner": "owner", "status": "blocked", "text": "A comparison with Hack The Box or TryHackMe on any measure.", "evidence": [], "basis": { "comparators": ["Hack The Box", "TryHackMe"] }, "blockers": ["no metric chosen", "no like-for-like method", "no dated evidence"], "note": "Needs a lab-by-lab or feature-by-feature comparison done and dated, and the basis stated beside the claim." },
+    { "id": "c-number-one", "type": "superlative", "owner": "owner", "status": "blocked", "text": "Any 'number one', 'best' or 'leading' statement.", "evidence": [], "blockers": ["no metric defined", "no independent source or measured basis"], "note": "Regulators read an unqualified superlative as a comparison with every competitor, and 'number one' usually as best-selling." },
+    { "id": "c-learner-outcomes", "type": "outcome", "owner": "owner", "status": "blocked", "text": "Any statement about what learners achieve (jobs, pass rates, skill gain).", "evidence": [], "blockers": ["no outcome study designed", "no consent basis for collecting outcome data"] },
+    { "id": "c-credential", "type": "credential", "owner": "owner", "status": "blocked", "text": "Any statement that a credential is accredited, recognised or endorsed by a named body.", "evidence": [], "blockers": ["no Intellica academy credential has been issued", "no accreditation or recognition obtained"], "note": "Statuses stay honest: none is claimed." }
+  ],
+  "reviewed": []
+}

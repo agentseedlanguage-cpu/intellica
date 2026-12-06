@@ -7,25 +7,72 @@
       "id": "0.2.0",
       "module": "site/training/architecture-academy/range/engine.mjs",
       "role": "shared engine (REQ-0001 default, amended 2026-12-04)",
-      "receipt": "v1"
+      "receipt": "v1",
+      "stability": "stable",
+      "sharedPrimitives": true
     },
     {
       "id": "kernel-0.1.0",
       "module": "tools/range/kernel.mjs",
       "role": "capacity model used by the aigov sweep lab; receipt is the legacy model-hash form",
       "receipt": "legacy",
-      "knownDivergence": "receipt has modelHash only (no resultHash) and a different field set; converges under REQ-0001"
+      "knownDivergence": "receipt has modelHash only (no resultHash) and a different field set; converges under REQ-0001",
+      "stability": "stable",
+      "sharedPrimitives": true
     },
     {
       "id": "inv-0.1.0",
       "module": "tools/range/investigation.mjs",
       "role": "investigation engine, reference implementation (REQ-0101); same v1 receipt",
-      "receipt": "v1"
+      "receipt": "v1",
+      "stability": "stable",
+      "sharedPrimitives": true
+    },
+    {
+      "id": "drift-0.1.0",
+      "module": "site/training/architecture-academy/range/drift.mjs",
+      "proposal": "docs/architecture-academy/proposals/the-drift/drift.mjs.txt",
+      "role": "rule engine: the learner writes rules, the engine judges them against seeded changes (REQ-0202)",
+      "receipt": "v1",
+      "stability": "experimental",
+      "sharedPrimitives": true,
+      "pending": true,
+      "requiredExports": [
+        "ENGINE",
+        "LAB",
+        "evaluate",
+        "judge",
+        "makeReceipt",
+        "verifyRun"
+      ],
+      "laneTests": [
+        "tools/test-arch-range-drift.mjs"
+      ]
+    },
+    {
+      "id": "incident-0.1.0",
+      "module": "tools/cyber-l4-tools/incident.mjs",
+      "role": "decision simulator for incident response labs (REQ-0300)",
+      "receipt": "incident-v0",
+      "stability": "experimental",
+      "sharedPrimitives": false,
+      "knownDivergence": "own seeded generator and own hashing; receipt is { lab, engine, seed, changed, actions, metrics, verdicts, passed, inputHash } with no resultHash. Labs on it may be draft but not gold until it uses the shared generator and canonical form and issues a v1 receipt.",
+      "requiredExports": [
+        "ENGINE",
+        "evaluate",
+        "judge",
+        "receipt",
+        "verifyReceipt"
+      ],
+      "laneTests": [
+        "tools/test-cyber-l4.mjs"
+      ]
     }
   ],
   "legacyLabs": [
     "lunchtime-spike",
     "agent-desk",
     "agent-cascade"
-  ]
+  ],
+  "lifecycle": "experimental: registered, tested by the lane, may change without a request, labs on it may be draft but not gold. stable: shared generator and canonical form, v1 receipt, covered by tools/range/test-golden.mjs; changes need a request. An engine moves to stable by a request to platform."
 }

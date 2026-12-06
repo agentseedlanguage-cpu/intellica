@@ -41,6 +41,8 @@ Mandatory safety, security, privacy, accessibility, integrity and legal constrai
 
 Implementation state in A3 remains authoritative for what exists. Target capability has a separate state: `Target-defined`, `Specified`, `Implemented`, `Verified`, `Operationally-validated`, `Independently-assured`. A page is not proof of a working capability; a signed credential is not proof of accreditation; a standard mapping is not conformity.
 
+Evidence level (cp80) is a separate scale from the design states: E0 Claimed, E1 Demonstrated, E2 Tested, E3 Reviewed with people, E4 Operationally validated, E5 Independently assured. Design state says where a thing is; evidence level says how well it is proven. cp66's Target-defined, Specified and Implemented duplicate the design states and are not used; its Verified, Operationally-validated and Independently-assured are E2, E4 and E5. Public claims are gated by evidence level (`docs/platform/EVIDENCE-AND-CLAIMS.md`).
+
 ## 1.7 Truth hierarchy
 
 Implementation facts: source and tests, then deployment evidence, A3 and plans. Intended design: accepted ADRs and this architecture. External claims: primary standards bodies, peer-reviewed research and vendor primary sources with dates and limitations. If implementation and target differ, record the gap rather than implying delivery.

@@ -2,7 +2,7 @@
 id: REQ-0002
 from: platform
 to: owner
-status: open
+status: answered
 title: Install order for cp66 to cp70, and a second state vocabulary introduced by cp66
 date: 2026-12-03
 ---
@@ -20,4 +20,4 @@ date: 2026-12-03
 ADR-031 and ADR-033 stay Proposed and are not built on. The five states stay the only accepted states.
 
 ## Answer
-(owner: reply here with the date)
+owner, 2026-12-06: asked platform to explain and to answer by research. Platform, 2026-12-06: the five design states stay; cp66's list is split into two scales. Evidence levels E0 to E5 are a separate axis (Verified is E2, Operationally-validated is E4, Independently-assured is E5; its other words duplicate the design states and are dropped). See docs/platform/EVIDENCE-AND-CLAIMS.md. ADR-031 and ADR-033 stay Proposed; the owner has not yet decided them.

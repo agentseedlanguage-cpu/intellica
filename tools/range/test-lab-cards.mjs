@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { validateCard, lint } from './lint-labs.mjs';
+import { validateCard, lint, loadRegistry, tierOf } from './lint-labs.mjs';
 
 let n = 0; const t = (name, fn) => { try { fn(); n++; } catch (e) { console.error('FAIL ' + name + ': ' + (e.stack || e.message)); process.exit(1); } };
 const good = JSON.parse(fs.readFileSync('tools/range/cards/platform-phish-to-payroll.json', 'utf8'));
@@ -32,13 +32,21 @@ t('facilitator guide: debrief, misconceptions and time boxes', () => {
 });
 t('minutes and difficulty ranges', () => { const a = clone(); a.minutes = 5; assert.ok(has(a, 'minutes')); const b = clone(); b.difficulty = 9; assert.ok(has(b, 'difficulty')); });
 
+t('tier follows the minutes, and a card that names the wrong tier fails', () => {
+  assert.equal(tierOf(15), 'micro'); assert.equal(tierOf(45), 'standard'); assert.equal(tierOf(90), 'flagship');
+  const a = clone(); a.tier = 'flagship'; assert.ok(has(a, 'tier')); const b = clone(); b.tier = 'standard'; assert.deepEqual(validateCard(b), []);
+});
+t('gold needs a stable engine with a v1 receipt', () => {
+  const d = tree((dir) => { const e = JSON.parse(fs.readFileSync(path.join(dir, 'tools/range/engines.json'), 'utf8')); e.engines.find((x) => x.id === 'inv-0.1.0').stability = 'experimental'; fs.writeFileSync(path.join(dir, 'tools/range/engines.json'), JSON.stringify(e)); });
+  assert.ok(lint(d).errors.some((x) => x.includes('stable engine')));
+});
 function tree(mutate) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-'));
   fs.cpSync('tools/range', path.join(dir, 'tools/range'), { recursive: true });
   mutate(dir); return dir;
 }
 const reg = (dir, lane, labs) => fs.writeFileSync(path.join(dir, `tools/range/labs/${lane}.json`), JSON.stringify({ lane, labs }));
-t('the real registry lints clean and reports the count', () => { const r = lint(process.cwd()); assert.deepEqual(r.errors, []); assert.match(r.notes[0], /1 gold/); });
+t('the real registry lints clean and reports the count', () => { const r = lint(process.cwd()); assert.deepEqual(r.errors, []); const gold = loadRegistry(process.cwd()).filter((l) => l.quality === 'gold').length; assert.match(r.notes[0], new RegExp(`\\b${gold} gold`)); });
 t('a new lab may not claim legacy; a gold lab needs its card; an orphan card is an error', () => {
   const d1 = tree((d) => reg(d, 'cyber', [{ id: 'new-lab', engine: '0.2.0', module: 'x.mjs', serverVerified: false, quality: 'legacy' }]));
   assert.ok(lint(d1).errors.some((e) => e.includes('frozen')));

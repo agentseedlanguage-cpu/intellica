@@ -123,6 +123,7 @@ Every non-code document, its kind, owner and status. Source: `docs/DOCS-MANIFEST
 |---|---|---|---|
 | `CLAUDE.md` | platform | canonical | topic: rules. Constitution and index; keep small |
 | `docs/architecture-academy/LAB-STANDARD.md` | arch | canonical | topic: range-lab-standard. What every Range lab must meet before it ships (cp75) |
+| `docs/platform/EVIDENCE-AND-CLAIMS.md` | platform | canonical | topic: evidence-and-claims. Evidence levels E0 to E5 and the claims register |
 | `docs/platform/KNOWLEDGE-PROTOCOL.md` | platform | canonical | topic: document-protocol. Kinds, homes, writes, reading paths |
 | `docs/platform/PLATFORM-CONTRACTS.md` | platform | canonical | topic: platform-contracts. What lanes can rely on, who may change it, what guards it |
 

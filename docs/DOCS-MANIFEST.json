@@ -913,6 +913,14 @@
    "status": "canonical",
    "topic": "lab-quality",
    "note": "Workshop-grade lab standard; the owner tests against it"
+  },
+  {
+   "path": "docs/platform/EVIDENCE-AND-CLAIMS.md",
+   "kind": "rules",
+   "owner": "platform",
+   "status": "canonical",
+   "topic": "evidence-and-claims",
+   "note": "Evidence levels E0 to E5 and the claims register"
   }
  ]
 }

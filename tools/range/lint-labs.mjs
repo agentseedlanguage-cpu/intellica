@@ -8,6 +8,8 @@ import path from 'node:path';
 
 export const BLOOM = ['recall', 'identify', 'describe', 'explain', 'apply', 'demonstrate', 'analyse', 'analyze', 'investigate', 'diagnose', 'compare', 'evaluate', 'justify', 'design', 'decide', 'create', 'construct', 'prioritise', 'prioritize', 'triage', 'contain', 'configure', 'predict', 'distinguish'];
 export const QUALITY = ['legacy', 'draft', 'gold'];
+export const TIERS = { micro: [10, 20], standard: [21, 60], flagship: [61, 120] };
+export const tierOf = (minutes) => Object.keys(TIERS).find((t) => minutes >= TIERS[t][0] && minutes <= TIERS[t][1]);
 const str = (v, min = 1) => typeof v === 'string' && v.trim().length >= min && !/\bTODO\b/.test(v);
 
 // Returns a list of problems; an empty list means the card meets the standard for "gold".
@@ -18,6 +20,7 @@ export function validateCard(c) {
   if (!c || typeof c !== 'object') return p;
   for (const k of ['id', 'title', 'lane', 'academy', 'level', 'type', 'engine']) need(str(c[k]), `"${k}" missing or still TODO`);
   need(Number.isInteger(c.minutes) && c.minutes >= 10 && c.minutes <= 120, '"minutes" must be a whole number from 10 to 120');
+  need(c.tier === undefined || c.tier === tierOf(c.minutes), `"tier" must match the minutes: micro 10-20, standard 21-60, flagship 61-120 (this card is ${tierOf(c.minutes)})`);
   need(Number.isInteger(c.difficulty) && c.difficulty >= 1 && c.difficulty <= 5, '"difficulty" must be 1 to 5');
   need(Array.isArray(c.prerequisites) && c.prerequisites.every((x) => str(x)), '"prerequisites" must be a list (may be empty) of plain statements');
   need(Array.isArray(c.outcomes) && c.outcomes.length >= 2 && c.outcomes.every((o) => BLOOM.includes(String(o?.verb).toLowerCase()) && str(o?.statement, 20)), '"outcomes" needs at least two, each with a verb from the allowed list and a statement of 20+ characters');
@@ -71,6 +74,7 @@ export function lint(root) {
     if (!fs.existsSync(cardAbs)) { errors.push(`${l.id}: no card at ${cardRel}`); continue; }
     let card; try { card = JSON.parse(fs.readFileSync(cardAbs, 'utf8')); } catch (e) { errors.push(`${cardRel}: not valid JSON`); continue; }
     if (card.id !== l.id || card.lane !== l.lane || card.engine !== l.engine) errors.push(`${cardRel}: id, lane and engine must match the registry entry`);
+    if (l.quality === 'gold') { const eng = engines.engines.find((e) => e.id === l.engine); if (!eng || eng.stability !== 'stable' || eng.receipt !== 'v1') errors.push(`${l.id} (gold): engine ${l.engine} is ${eng?.stability || 'unknown'} with receipt ${eng?.receipt}; gold needs a stable engine with a v1 receipt (docs/platform/PLATFORM-CONTRACTS.md section 3)`); }
     if (l.quality === 'gold') for (const m of validateCard(card)) errors.push(`${l.id} (gold): ${m}`);
   }
   for (const f of fs.existsSync(path.join(root, 'tools/range/cards')) ? fs.readdirSync(path.join(root, 'tools/range/cards')) : []) {
@@ -78,7 +82,8 @@ export function lint(root) {
     if (!m || !labs.some((l) => l.lane === m[1] && l.id === m[2])) errors.push(`tools/range/cards/${f} has no registry entry`);
   }
   const count = (q) => labs.filter((l) => l.quality === q).length;
-  notes.push(`labs: ${labs.length} registered (${count('gold')} gold, ${count('draft')} draft, ${count('legacy')} legacy). Only gold labs count toward the public total.`);
+  const tiers = {}; for (const l of labs.filter((x) => x.quality === 'gold')) { try { const c = JSON.parse(fs.readFileSync(path.join(root, `tools/range/cards/${l.lane}-${l.id}.json`), 'utf8')); const t = c.tier || tierOf(c.minutes); tiers[t] = (tiers[t] || 0) + 1; } catch {} }
+  notes.push(`labs: ${labs.length} registered (${count('gold')} gold, ${count('draft')} draft, ${count('legacy')} legacy). Only gold labs count toward the public total. Gold by tier: ${JSON.stringify(tiers)}.`);
   return { errors, notes, labs };
 }
 

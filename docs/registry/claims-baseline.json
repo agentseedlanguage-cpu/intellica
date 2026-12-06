@@ -1,0 +1,139 @@
+{
+ "note": "Risky phrases that already existed on public pages when claims checking began (cp80). Each must be reviewed before launch (node tools/check-claims.mjs --strict). Platform only.",
+ "hits": {
+  "site/consulting/open-payments-reform-lab/index.html": [
+   "outcome: guarantee"
+  ],
+  "site/training/agentic-architecture/course/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/agentic-architecture/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/ai-governance-academy/certification/index.html": [
+   "credential: accreditation"
+  ],
+  "site/training/ai-governance-academy/labs/index.html": [
+   "count: 90 labs"
+  ],
+  "site/training/ai-governance-academy/sectors/index.html": [
+   "credential: accreditation"
+  ],
+  "site/training/ai-governance-foundations/index.html": [
+   "credential: approved by",
+   "credential: accredited"
+  ],
+  "site/training/arc42/course/index.html": [
+   "outcome: 4% of learners",
+   "count: 194 students"
+  ],
+  "site/training/arc42/example/arc42.md": [
+   "count: 20,000 customers"
+  ],
+  "site/training/arc42/example/index.html": [
+   "count: 1,000 customers"
+  ],
+  "site/training/arc42/index.html": [
+   "credential: accredited",
+   "credential: endorsed by",
+   "outcome: 4% of learners",
+   "count: 194 students"
+  ],
+  "site/training/arc42/register/index.html": [
+   "credential: endorsed by"
+  ],
+  "site/training/architecture-academy/certification/index.html": [
+   "credential: accreditation",
+   "credential: accredited"
+  ],
+  "site/training/architecture-academy/cpsa/index.html": [
+   "outcome: guarantee"
+  ],
+  "site/training/architecture-academy/exam-practice/assignments/index.html": [
+   "count: 600 customers"
+  ],
+  "site/training/architecture-academy/exam-practice/index.html": [
+   "credential: endorsed by",
+   "credential: accredited"
+  ],
+  "site/training/architecture-academy/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/architecture-academy/level-4/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/architecture-academy/level-5/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/architecture-academy/level-6/index.html": [
+   "credential: accredited",
+   "count: 6 labs"
+  ],
+  "site/training/architecture-academy/standards/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/architecture-governance/course/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/architecture-governance/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cyber-application/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cyber-architect/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cyber-foundations/course/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cyber-foundations/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cyber-operations/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cybersecurity/academy/certification/index.html": [
+   "credential: accredited",
+   "credential: accreditation"
+  ],
+  "site/training/cybersecurity/academy/index.html": [
+   "credential: accreditation",
+   "outcome: guaranteed"
+  ],
+  "site/training/cybersecurity/academy/placement/index.html": [
+   "outcome: guarantee"
+  ],
+  "site/training/cybersecurity/academy/standards/index.html": [
+   "credential: accreditation",
+   "credential: accredited"
+  ],
+  "site/training/cybersecurity/course/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/cybersecurity/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/hall/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/lead-architect/course/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/lead-architect/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/quality-decisions/index.html": [
+   "credential: accredited"
+  ],
+  "site/training/software-architecture-foundations/course/lab/mock/index.html": [
+   "outcome: guarantee"
+  ],
+  "site/training/software-architecture-foundations/index.html": [
+   "credential: accredited"
+  ]
+ }
+}

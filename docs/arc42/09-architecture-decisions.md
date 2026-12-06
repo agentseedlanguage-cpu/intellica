@@ -66,6 +66,9 @@ Historical ADR-001 to ADR-030 remain in the record. The following target decisio
 | ADR-049 | Global architecture supports regional residency, multi-region resilience, internationalisation, accessibility and tenant retention policies. | Proposed target |
 | ADR-050 | Research, standards and competitor capability maintained as dated evidence registers with confidence, limitations and review triggers. | Proposed target |
 | ADR-051 | Architecture evolution governed by fitness functions, architecture/contract tests, threat-model updates, SLOs and evidence-backed ADR review. | Proposed target |
+| ADR-052 | Two scales: the owner's five design states say where a thing is; evidence levels E0 to E5 say how well it is proven. cp66's Verified, Operationally-validated and Independently-assured become E2, E4 and E5; its other words duplicate the design states and are dropped. | Accepted (platform, under owner delegation, 2026-12-06) |
+| ADR-053 | Public claims need evidence at the level their type requires, held in a claims register; a scan stops new risky phrases on public pages and a launch gate lists every older one for review. No claims are made before launch (owner, 2026-12-06). | Accepted |
+| ADR-054 | Range engines have a lifecycle: experimental (lane-tested, may change, labs may be draft) and stable (shared generator, v1 receipt, golden-tested, labs may be gold). | Accepted |
 
 ## ADR-031 — Complete-system ambition
 

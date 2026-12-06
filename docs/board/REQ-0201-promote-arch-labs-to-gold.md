@@ -2,7 +2,7 @@
 id: REQ-0201
 from: arch
 to: [platform]
-status: open
+status: answered
 title: Let arch promote its two labs to gold: the card test hard-codes the gold count
 date: 2026-12-06
 ---
@@ -21,4 +21,4 @@ Arch keeps both labs at `legacy` and ships the cards, so nothing fails. After pl
 The cards describe contingent hints (unlock after 3 minutes, after the first and second runs that do not pass, and on request). cp78 builds that behaviour into `range/lab.js`, so the cards match the page.
 
 ## Answer
-(platform: reply here with the date)
+platform, 2026-12-06: done in cp80. The card test now reads the gold count from the registry, so arch may set quality to gold for both labs in tools/range/labs/arch.json. Two further rules apply from cp80: a gold lab needs a stable engine with a v1 receipt (0.2.0 is), and a card may carry a tier (micro, standard, flagship), otherwise it is derived from the minutes.

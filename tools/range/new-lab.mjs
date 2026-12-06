@@ -20,7 +20,7 @@ fs.mkdirSync(path.dirname(cardPath), { recursive: true });
 const T = 'TODO';
 fs.writeFileSync(regPath, JSON.stringify(reg, null, 2) + '\n');
 fs.writeFileSync(cardPath, JSON.stringify({
-  id, title: T, lane, academy: T, level: T, type, engine, minutes: 45, difficulty: 2, prerequisites: [],
+  id, title: T, lane, academy: T, level: T, type, engine, tier: 'standard', minutes: 45, difficulty: 2, prerequisites: [],
   outcomes: [{ verb: 'apply', statement: T }, { verb: 'justify', statement: T }],
   frameworkMap: [{ framework: T, ref: T }],
   hints: [{ level: 1, text: T, unlockWhen: { afterSeconds: 180 } }, { level: 2, text: T, unlockWhen: { afterFailedSubmissions: 1 } }, { level: 4, text: T, unlockWhen: { onRequest: true } }],
@@ -34,6 +34,6 @@ if (type === 'investigation') {
 console.log(`created: tools/range/cards/${lane}-${id}.json, entry in tools/range/labs/${lane}.json${type === 'investigation' ? ', ' + module : ''}
 next:
   1. build the lab module (${type === 'capacity' ? 'copy a capacity lab such as the agent desk and keep its exports: LAB, defaults, clampControls, buildModel' : 'edit the scenario file; keep engine inv-0.1.0 and the structure'})
-  2. fill every TODO in the card (the standard: docs/platform/LAB-ACCEPTANCE-CHECKLIST.md)
+  2. choose the tier (micro 10-20 minutes, standard 21-60, flagship 61-120), set minutes to match, and fill every TODO in the card (the standard: docs/platform/LAB-ACCEPTANCE-CHECKLIST.md)
   3. set "quality": "gold" in tools/range/labs/${lane}.json when  node tools/range/lint-labs.mjs  passes
   4. npm test must pass. Declare nothing in touches-shared: these are all your lane's own files.`);

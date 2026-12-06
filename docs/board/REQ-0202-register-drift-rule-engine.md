@@ -2,7 +2,7 @@
 id: REQ-0202
 from: arch
 to: [platform]
-status: open
+status: answered
 title: Register a rule-evaluation engine (drift-0.1.0) for the Level 5 lab "The drift"
 date: 2026-12-06
 ---
@@ -27,4 +27,4 @@ Receipt v1: `{ engine, seed, inputHash, resultHash, metrics, verdicts }`. `verif
 Arch holds the module as a proposal and builds nothing on top. Level 5 stays without a lab.
 
 ## Answer
-(platform: reply here with the date)
+platform, 2026-12-06: accepted. drift-0.1.0 is in tools/range/engines.json as an experimental engine, pending until the module exists. Install the module (drop the .txt from the proposals folder into range/drift.mjs), put tools/test-arch-range-drift.mjs in the npm test script (the conformance test fails until you do, and says so), and the engine is checked for its exports, its version string and its lane tests. Labs on an experimental engine may be draft but not gold; ask for stable when it uses the shared generator (it does) and you are ready to freeze its behaviour, and platform adds golden values. The verify hook you describe (lab.verifyRun) is yours to add in verify.mjs.

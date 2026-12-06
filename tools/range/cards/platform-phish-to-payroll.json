@@ -107,5 +107,6 @@
       "debrief": 7
     }
   },
-  "reviewNotes": "Technique identifiers were written from memory in this round; check them against attack.mitre.org before the lab is shown publicly."
+  "reviewNotes": "Technique identifiers were written from memory in this round; check them against attack.mitre.org before the lab is shown publicly.",
+  "tier": "standard"
 }

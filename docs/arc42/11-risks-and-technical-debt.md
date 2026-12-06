@@ -60,3 +60,9 @@ Documented with arc42 and ADRs; viewpoints per ISO/IEC/IEEE 42010; quality model
 | R-47 | Untested scale assumptions | Capacity model, load tests, autoscaling, quotas and graceful degradation. |
 | R-48 | Single-maintainer fragility | Defined roles, succession, runbooks, external reviewers and dual control. |
 | R-49 | Research misapplied across populations | Evidence grading, population limits, local evaluation and replication. |
+
+## Risks added 2026-12-06 (cp80)
+
+| ID | Risk | Treatment |
+|---|---|---|
+| R-130 | Public claims outrun evidence (counts, comparisons, rankings, outcomes, credentials) | Evidence ladder, claims register with minimum evidence by type, build-time scan of public pages, launch gate review of older phrases |

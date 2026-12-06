@@ -1,0 +1,22 @@
+# Research note: evidence levels and claim substantiation, round for cp80 (platform, 2026-12-06)
+
+Standing rule: each round researches the latest academic material and the competitors. The owner asked for REQ-0002 (the second state vocabulary) to be answered by research toward the objective of becoming number one after launch, and said no claims are made before launch; build so that claims can be made honestly later. Searches opened 2026-12-06. Most sources were read as excerpts. Nothing here is legal advice.
+
+| Claim | Source | Label | Limit |
+|---|---|---|---|
+| A claim-and-evidence ladder ties each evidence setting to the strongest defensible claim and names its typical failure; levels are cumulative in realism but not interchangeable, and a mature assurance case combines levels. Levels seen: E1 demonstration (feasibility on illustrated cases; failure: cherry-picking, no denominator), E2 controlled benchmark, E3 repository and executable environment | An evidence-centred survey of language models in software engineering and security, arXiv 2608.21107 (Aug 2026) | read, one table (E1 to E3 of a longer ladder) | Written for model-based software engineering, not education; levels above E3 were not seen, so E4 and E5 are our extension |
+| An assurance case is a structured argument from claims to evidence that a third party, such as a certification body, can judge; the lowest-level claims rest on concrete evidence | Using Assurance Cases to Guide Verification and Validation of Research Software, arXiv 2411.03291 | read, excerpts | Scientific software; older |
+| Producing evidence is not the same as having a good reason to believe a claim; ask what reasons for doubt remain | Towards Assurance Closure in AI-Native Large-Scale Agile Software Development, arXiv 2608.07317 (Aug 2026) | read, excerpt | A position paper |
+| Evidence should not be pooled without considering dependence, common-cause failure and mismatched validity boundaries; a bounded claim should state tasks, conditions and what changes require revalidation | Towards Trustworthy Embodied Intelligence, arXiv 2607.26121 | read, excerpt | Embodied systems; used for the shape of a claim (bounded, dated, revalidated) |
+| Confidence in an assurance case can be assessed claim by claim up the argument | Quantifying Confidence, arXiv 2604.00034 (Mar 2026) | read, excerpt | Probabilistic method; not adopted, we use ordered levels |
+| An unqualified superlative is treated as a comparison against all competing products; claims that readers take as objective must be backed by evidence held before publishing; "No. 1" is likely to be read as best-selling and then needs unit-sales or market-share evidence; comparisons must be like for like and verifiable; a ranking by an independent party needs its source and basis stated | UK Advertising Standards Authority and Committee of Advertising Practice guidance on superlatives, "No. 1", comparisons and universities | read, regulator pages | UK rules; which market rules bind us depends on where we sell |
+| Advertisers need a reasonable basis before making a claim and are liable for all reasonable interpretations, including implied claims; the level of evidence depends on the type of claim and what experts in the field accept | US Federal Trade Commission substantiation policy (1984) and training slides; a law handbook excerpt | read, official slides and excerpt | US rules; not legal advice |
+
+## What this changes
+
+1. **Two scales** (answer to REQ-0002): design state (where) and evidence level (how well proven), with cp66's useful words mapped onto the ladder and its duplicates dropped. See `docs/platform/EVIDENCE-AND-CLAIMS.md`.
+2. **A claims register with minimum evidence by claim type**, a computed gold-lab count, and a scan that stops new risky phrases on public pages. At the launch gate it turns the older phrases into a review worklist (34 on marketing pages and 47 including lessons in the copy tested).
+3. **Evidence to collect now**: the comparison method, the outcome design (which cannot be added after launch), and the credential position.
+4. **Where "number one" can be earned.** The regulators' reading means it needs a defined, measured basis. The honest route is to choose measurable bases we can win and publish them with method and date (for example, gold lab count by category, verifiable receipts, per-learner variation), not to claim a general ranking.
+
+Not done: the outcome measurement design; a lab-by-lab comparison with competitors; legal advice for the markets we sell into.

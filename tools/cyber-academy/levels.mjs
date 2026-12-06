@@ -117,7 +117,7 @@ export const LEVELS = [
     tagline: 'Detect, investigate, contain and recover from incidents where the actor is an agent.',
     audience: 'SOC analysts, detection engineers, incident responders and cloud security engineers.',
     prereq: 'Level 1 plus SOC or engineering experience, or Level 2.',
-    status: { key: 'partial', label: 'Three core lessons live; telemetry and simulation labs in design' },
+    status: { key: 'available', label: 'Level 4 course available; academy assessment in development' },
     core: [15, 17, 25], planned: ['P8', 'P4', 'P14'],
     modules: [
       ['Telemetry engineering', 'Define privacy-conscious event schemas for runs, tool calls, identity, policy decisions, retrieval provenance, model versions and approvals.', 'Event schema and sample trace'],

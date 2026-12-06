@@ -1034,6 +1034,7 @@
         "cyber-foundations",
         "cyber-application",
         "cyber-architect",
+        "cyber-operations",
         "cybersecurity"
       ],
       "levels": 6,
@@ -1689,6 +1690,195 @@
             "label": "US$299",
             "ttd": 2099,
             "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,099 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
+      },
+      {
+        "id": "cyber-operations",
+        "title": "Agentic Security Operations Professional",
+        "short": "Security Operations",
+        "academy": "cybersecurity",
+        "level": 4,
+        "lead": "Detect, investigate, contain and recover from incidents where the actor is an agent. Eighteen lessons, a Range lab that runs a seeded incident against the clock, and one operations dossier you defend at the end.",
+        "why": "An agent incident leaves different evidence, moves faster than a person and may not happen the same way twice. A security operations professional needs telemetry that answers the three questions of any agent alert, detections that survive rewording, evidence that stands up, containment that fits the cause and reviews that change the system. This level teaches that work and makes you do it.",
+        "needs": "Level 1 plus security operations or engineering experience, or Level 2.",
+        "outcomes": [
+          {
+            "title": "See what the agents did",
+            "text": "Design telemetry and traces that answer who acted, what steered it and what it did, without turning the logs into a privacy problem."
+          },
+          {
+            "title": "Detect behaviour, honestly",
+            "text": "Write detections for agent behaviour, map them to ATLAS without overstating coverage, and measure them on a replay corpus."
+          },
+          {
+            "title": "Triage, hunt and investigate",
+            "text": "Decide in minutes, read a trace as a story, hunt from hypotheses and defend your own SOC copilots against injection."
+          },
+          {
+            "title": "Preserve, contain and recover",
+            "text": "Keep evidence that stands up, choose the narrowest containment that works, remove the cause and restore service without bringing it back."
+          },
+          {
+            "title": "Report, exercise and defend",
+            "text": "Prepare notifications with labelled facts, run exercises, review without blame and defend the dossier against changed assumptions."
+          }
+        ],
+        "modules": [
+          {
+            "title": "The agent SOC and its telemetry",
+            "note": "The new actor, events, traces and forensics foundations.",
+            "lessons": [
+              "The agent SOC: what changes when the actor is an agent",
+              "Telemetry engineering: events, traces and privacy",
+              "Monitoring, Detection and Digital Forensics"
+            ]
+          },
+          {
+            "title": "Detection engineering",
+            "note": "Rules for agent behaviour, runtime monitors and measured quality.",
+            "lessons": [
+              "Detection engineering for agent behaviour",
+              "Runtime Monitors and Honest Detection",
+              "Detection quality: replay, tuning and honest coverage"
+            ]
+          },
+          {
+            "title": "Triage and hunting",
+            "note": "Alerts, your own copilots and hypothesis-led hunts.",
+            "lessons": [
+              "Triage and alert investigation for agent incidents",
+              "Securing the SOC’s own agents",
+              "Threat hunting with agent traces"
+            ]
+          },
+          {
+            "title": "Forensics, containment and recovery",
+            "note": "Evidence, reconstruction, the response plan, the action ladder and eradication.",
+            "lessons": [
+              "Agent forensics: preserving evidence and chain of custody",
+              "Reconstructing an agent incident: timeline, output, action and effect",
+              "Incident Response, Containment and Recovery",
+              "Graduated containment: the action ladder and the Range lab",
+              "Eradication and recovery: poisoned memory, tools and credentials"
+            ]
+          },
+          {
+            "title": "Reporting, exercises and the defence",
+            "note": "Duties, rehearsal, review and the final defence.",
+            "lessons": [
+              "Severity, communication and reporting duties",
+              "Exercises: tabletop, seeded simulation and executive decisions",
+              "The post-incident review and the learning loop",
+              "The operations defence: dossier review and changed assumptions"
+            ]
+          }
+        ],
+        "lab": {
+          "title": "Write the operations dossier for one platform, and defend it",
+          "text": "Across the course you build one operations dossier for an agent platform you know: one lab section per lesson, eighteen in all. One lab is a Range lab that runs a seeded incident against the clock. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
+          "steps": [
+            "Lesson 1: Start the operations dossier and write the three-question case skeleton",
+            "Lesson 2: Write the telemetry schema for one agent platform",
+            "Lesson 3: Build an agentic audit event and detection plan",
+            "Lesson 4: Write a six-rule detection set with technique mapping",
+            "Lesson 5: Write three runtime rules and a fair detection test",
+            "Lesson 6: Measure a detection set against a replay corpus",
+            "Lesson 7: Triage three agent alerts and write one case note",
+            "Lesson 8: Threat model and harden a SOC copilot",
+            "Lesson 9: Plan and report one threat hunt",
+            "Lesson 10: Write the evidence handling plan and custody table",
+            "Lesson 11: Build a four-layer timeline and a findings list",
+            "Lesson 12: Run an agentic incident-response tabletop",
+            "Lesson 13: Run the incident simulation and write the containment plan",
+            "Lesson 14: Write the eradication, restoration and validation plan",
+            "Lesson 15: Write the severity table, the duty register and a notification draft",
+            "Lesson 16: Design a 90-minute exercise and a scoring rubric",
+            "Lesson 17: Write the post-incident review for the Range incident",
+            "Lesson 18: Prepare and rehearse the operations defence"
+          ],
+          "checks": [
+            "All 18 section headings are present",
+            "Every section has been started",
+            "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
+            "The detection-quality, containment, reporting and exercise sections contain numbers",
+            "Section 4 has a detection set with at least five rules",
+            "Nothing in the dossier looks confidential"
+          ],
+          "intro": "One dossier, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the dossier is complete, has real answers, numbers where numbers matter and a detection set. It does not judge whether your response is right; that needs a human reviewer."
+        },
+        "path": "/training/cyber-operations/",
+        "track": "cyber",
+        "academyPosition": "This is the online course for Level 4 of the Cyber Security Academy. It builds on Levels 1 to 3 and shares three lessons with the complete 28-lesson course.",
+        "course": {
+          "enabled": true,
+          "headline": "Detect it, contain it, prove it, and learn from it.",
+          "lead": "Eighteen concise lessons across five modules, each with a worked case, a field guide, check questions and a guided lab. The eighteen lab steps build one operations dossier. A Range lab puts you in a seeded incident, with telemetry arriving over an hour, in your browser.",
+          "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. The Range lab uses invented numbers, models an incident in simplified form and tests nothing real. Notification duties vary by country, sector and date; the course teaches how to prepare the facts and is not legal advice.",
+          "free": [
+            1,
+            4
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing dossier",
+              "text": "After every lesson a lab asks you to do real operations work on a synthetic case, then apply it to a platform you know. The eighteen sections join into one dossier you download at the end."
+            },
+            {
+              "title": "A Range lab",
+              "text": "Respond to a seeded agent incident against a 60-minute clock, then to a changed condition. The seed gives you your own cause, and a receipt records what you did."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check only confirms the dossier is complete."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "SOC analysts, detection engineers, incident responders and cloud security engineers who have to defend platforms that run AI agents, and who have the Level 1 basics or equivalent experience."
+            },
+            {
+              "q": "Do I need the earlier levels first?",
+              "a": "You need their ideas, not the courses themselves: identity, tools, memory, the agent threat landscape. If those are new to you, start with Level 1."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "Will it be updated?",
+              "a": "Yes. Each lesson shows the date it was last reviewed. Updates are free to buyers and are delivered on the page you already use; keep your access code."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 3
+          },
+          "price": {
+            "label": "US$349",
+            "ttd": 2449,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,449 by bank deposit."
           },
           "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
         }
@@ -2538,7 +2728,8 @@
     "entrepreneurship": 149,
     "cyber-foundations": 199,
     "cyber-application": 249,
-    "cyber-architect": 299
+    "cyber-architect": 299,
+    "cyber-operations": 349
   },
   "tracks": [
     {

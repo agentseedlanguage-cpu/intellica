@@ -1,0 +1,110 @@
+{
+  "id": "agent-incident",
+  "title": "The agent incident",
+  "lane": "cyber",
+  "academy": "cybersecurity",
+  "level": "Level 4: Agentic security operations",
+  "type": "capacity",
+  "engine": "incident-0.1.0",
+  "minutes": 40,
+  "difficulty": 4,
+  "prerequisites": [
+    "Can explain what an AI agent's tools, memory and credentials are, and why text an agent reads can change what it does",
+    "Has read the Level 4 lessons on triage, forensics and graduated containment (or has equivalent incident response experience)"
+  ],
+  "outcomes": [
+    {
+      "verb": "diagnose",
+      "statement": "Identify from minute-by-minute telemetry whether an agent platform leak comes from a changed tool description, a poisoned memory entry or a stolen credential"
+    },
+    {
+      "verb": "decide",
+      "statement": "Choose and order the narrowest containment that fits the cause, a snapshot before any destructive step, the removal of the cause and the restoration of service, so that six scenarios are met in two runs"
+    },
+    {
+      "verb": "justify",
+      "statement": "Explain what each containment cost in business disruption, why restoring service early revived the leak in the changed condition and what the response gave up"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "MITRE ATLAS",
+      "ref": "AML.T0080 AI Agent Context Poisoning (Memory), AML.T0081 Modify AI Agent Configuration and AML.T0086 Exfiltration via AI Agent Tool Invocation, as listed in the CSA research note of 2026-03-27 (check against the current ATLAS release)"
+    },
+    {
+      "framework": "NIST CSF 2.0",
+      "ref": "Respond (analysis, mitigation, communication) and Recover functions"
+    },
+    {
+      "framework": "Vendor guidance",
+      "ref": "Microsoft Learn, incident response for AI systems (updated 2026-04-13): at least one containment action executable within 60 minutes without waiting for the root cause"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Before you act: what do you know so far, and what would you need to know to choose a containment that fits? How many minutes of leaking is acceptable while you read the next line of telemetry?",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    },
+    {
+      "level": 2,
+      "text": "The first alert says something is wrong, not what. The second line of telemetry usually shows which channel or identity is involved. Which of your actions would stop that channel and nothing else?",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    },
+    {
+      "level": 3,
+      "text": "Containment only works if it fits the cause. Quarantining an agent does nothing against a stolen token, and revoking a token does nothing against a poisoned tool. Take the snapshot before any restart, purge or registry restore, and do not restore service until the cause is removed.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    },
+    {
+      "level": 4,
+      "text": "For a changed tool description, disable that one tool, restore the approved registry entry and rotate the publishing key. For a poisoned memory entry, take a snapshot, then purge the entry. For a stolen credential, revoke the token, then reissue it. In the changed condition, wait for the minute 22 clue, purge the dormant entry and only then restore service.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "Hints appear only when the learner asks, one at a time, and the receipt records how many were used. A rule that withdraws hints after repeated success is not built yet; the learner is expected to stop asking as they gain confidence, and a facilitator can run the lab with the hint panel closed.",
+  "walkthrough": "Seed 12 is a changed-tool-description incident: the leak begins at minute 3 at nine records a minute. Minute 4 brings the alert and minute 5 a supplier lookup response of 4.1 KB against a usual 0.3 KB. At minute 7 the registry shows a description change with no approval record. A good run takes a snapshot at minute 7, disables only the supplier lookup tool (one unit of disruption a minute), records the cause, tells the owner by minute 10, restores the approved registry entry and rotates the publishing key at minute 20, tells the privacy officer by minute 30 and restores the tool at minute 31: 36 records exposed, 24 units of disruption, all six scenarios met. In the changed condition the same plan fails because a dormant memory entry, visible from minute 22, revives the leak when the tool is restored; purging it at minute 23, after the snapshot, passes. Freezing refunds and restarting the agent at minute 5 stops the leak at once but loses the volatile evidence and, restored at minute 30 without removing the cause, ends at 288 records and 150 units of disruption.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The seed decides which of three causes applies, the minute the leak begins (2 to 6) and the records a minute (8 to 14), so a colleague on another seed sees different telemetry and needs a different containment; the receipt carries the seed."
+  },
+  "evidenceLabel": "Illustrative",
+  "assessment": {
+    "process": "The receipt records the seed, the run kind, every action with its minute and target, the metrics and scenario verdicts, a hash of the inputs, and the hints used; it can be re-run offline with tools/cyber-l4-tools/verify-receipt.mjs. It cannot tell whether the learner reasoned or guessed, so the decision record in the lab's dossier section carries the reasoning."
+  },
+  "facilitator": {
+    "frame": "Ask the room: an agent has started sending customer records out and you have one hour. What do you do in the first ten minutes, and what would you refuse to do? Then say the lab turns both answers into numbers, and that its costs are invented units that stand for real business cost.",
+    "show": "Run seed 12 live to minute 7. Read the telemetry aloud and ask which line told you the cause. Show the action list and the disruption cost beside each action, and point out that restart and purge destroy evidence.",
+    "do": "Learners work alone on their own seeds, then repeat the changed condition. Ask each learner to write down, before acting, the cause they believe applies and the one action they will take first.",
+    "debrief": [
+      "Which line of telemetry made you sure of the cause, and how many minutes of leaking did that cost you?",
+      "What did your containment cost the business, and who would have to accept that cost in a real incident?",
+      "Why did restoring service early bring the leak back in the changed condition, and what would you have to watch to see it coming?",
+      "Which of your actions destroyed evidence, and what did you do before it?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "Freeze everything first and investigate afterwards, because speed is all that matters.",
+        "correction": "A broad freeze stops the leak and the business with it, and a restart before a snapshot destroys evidence. Contain with the narrowest action that fits the cause, and preserve evidence first."
+      },
+      {
+        "belief": "Once the leak stops the incident is over, so restore service straight away.",
+        "correction": "Containment holds the harm back and does not remove the cause. Restoring before the cause is gone, or before a persistent foothold is found, lets the harm resume."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 8,
+      "do": 22,
+      "debrief": 5
+    }
+  }
+}

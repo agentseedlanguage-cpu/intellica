@@ -8,6 +8,7 @@ import { page, esc as xesc } from './training-shell.mjs';
 import { fromCompact, slug, engineFiles, applyQuizV2 } from './cyber-course.mjs';
 import { writeTools2 } from './cyber-l2-tools/pages.mjs';
 import { writeTools3 } from './cyber-l3-tools/pages.mjs';
+import { writeTools4 } from './cyber-l4-tools/pages.mjs';
 
 const FRONTIER_FILE = path.resolve('training-private/frontier.mjs');
 const FRONTIER = fs.existsSync(FRONTIER_FILE) ? await import(FRONTIER_FILE) : null;
@@ -31,6 +32,11 @@ export const LEVELS = {
       labFor: 'Build your own architecture dossier', store: 'iwz-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Dossier header', example: 'Quayside Repairs agent platform',
       tools: [['course/lab/cascade/', 'The agent platform under load (Range lab)']] },
     sectionsWord: 'sections', headingExample: '## 1. Architecture decomposition: planes and trust boundaries', toolDir: 'tools/cyber-l3-tools', writeTools: writeTools3 },
+  4: { id: 'cyber-operations', dir: 'training-private/cyber-level-4', prefix: 'iwv-', health: 'tools/cyber-l4-health.js', sections: 18, reuse: { 15: 3, 25: 5, 17: 12 },
+    copy: { noun: 'operations dossier', own: 'your own operations dossier', doc: 'Your operations dossier', file: 'operations-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
+      labFor: 'Build your own operations dossier', store: 'iwv-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Dossier header', example: 'Quayside Repairs agent platform',
+      tools: [['course/lab/incident/', 'The agent incident (Range lab)']] },
+    sectionsWord: 'sections', headingExample: '## 1. The agent SOC: what changes when the actor is an agent', toolDir: 'tools/cyber-l4-tools', writeTools: writeTools4 },
 };
 export const ID = LEVELS[1].id;
 export const COPY = LEVELS[1].copy;

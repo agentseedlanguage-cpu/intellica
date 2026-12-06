@@ -1276,6 +1276,105 @@ await step('cyber level 3: a Level 3 code in my-courses opens Level 3', async ()
   await p.context().close();
 });
 
+/* ---------- Cyber Level 4: Agentic Security Operations ---------- */
+const OP = HOME + '/training/cyber-operations/course/';
+const opCode = (name) => mkCode(name, deriveKey(courseKey, 'cyber-operations'));
+await step('cyber level 4: the page lists 18 lessons, offers the free lessons, and keeps its own wording', async () => {
+  const cat = await open(`${HOME}/training/cyber-operations/`);
+  assert.match(await cat.locator('main').innerText(), /Lessons 1 and 4 are available as free previews/);
+  assert.match(await cat.locator('main').innerText(), /US\$349/);
+  await cat.context().close();
+  const p = await open(OP);
+  assert.equal(await p.locator('a[href*="/training/cyber-operations/course/"][href$="/"]').count() >= 18, true);
+  assert.deepEqual(p.problems, []);
+  assert.ok(!/arc42|Doubles/i.test(await p.locator('main').innerText()), 'arc42 wording leaked into Level 4');
+  await p.context().close();
+});
+await step('cyber level 4: both free lessons play five slides, each with its reading', async () => {
+  for (const id of ['the-agent-soc-what-changes-when-the-actor-is-an-agent', 'detection-engineering-for-agent-behaviour']) {
+    const p = await open(OP + id + '/');
+    await p.waitForSelector('[data-stage] .s');
+    assert.match(await p.locator('[data-pos]').innerText(), /^1 \/ 5$/);
+    await p.click('[data-next]');
+    await p.waitForSelector('[data-reading]:not([hidden]) h2');
+    const t = await p.locator('[data-reading]').innerText();
+    assert.match(t, /Field guide/); assert.match(t, /Worked case/); assert.match(t, /Competent/);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+await step('cyber level 4: a paid lesson is locked and encrypted; only the Level 4 code opens it', async () => {
+  const id = 'telemetry-engineering-events-traces-and-privacy';
+  const p = await open(OP + id + '/');
+  await p.waitForSelector('[data-locked]:not([hidden])');
+  const enc = await (await fetch(OP + 'data/' + id + '.json')).json();
+  assert.deepEqual(Object.keys(enc).sort(), ['ct', 'id', 'iv', 'v']);
+  await p.context().close();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwv-course-code', c), opCode('L4 Buyer'));
+  const q = await ctx.newPage(); const errs = []; q.on('pageerror', (e) => errs.push(e.message));
+  await q.goto(OP + id + '/'); await q.waitForSelector('[data-stage] .s', { timeout: 8000 });
+  assert.match(await q.locator('[data-pos]').innerText(), /^1 \/ 5$/);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+  for (const bad of [mkCode('Wrong'), mkCode('L3 Buyer', deriveKey(courseKey, 'cyber-architect')), mkCode('L2 Buyer', deriveKey(courseKey, 'cyber-application')), mkCode('Old Buyer', deriveKey(courseKey, 'cybersecurity'))]) {
+    const c2 = await browser.newContext(); await c2.addInitScript((c) => localStorage.setItem('iwv-course-code', c), bad);
+    const w = await c2.newPage(); await w.goto(OP + id + '/'); await w.waitForSelector('[data-locked]:not([hidden])');
+    await c2.close();
+  }
+});
+await step('cyber level 4: the lab is one operations dossier with 18 sections, and the pack download holds every section', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwv-course-code', c), opCode('L4 Buyer'));
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(OP + 'lab/');
+  await page.waitForSelector('[data-lab-page]:not([hidden]) [data-step-panel] h2');
+  await page.fill('[data-sys]', 'Claims Agent');
+  await page.locator('[data-sec="s1"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 1\. The agent SOC: what changes when the actor is an agent/);
+  await page.locator('[data-sec="s13"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 13\. Graduated containment: the action ladder and the Range lab/);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-download]')]);
+  assert.equal(dl.suggestedFilename(), 'claims-agent-operations-dossier.md');
+  const md = (await import('node:fs')).readFileSync(await dl.path(), 'utf8');
+  for (let n = 1; n <= 18; n++) assert.ok(new RegExp(`^## ${n}\\. `, 'm').test(md), `section ${n} is in the export`);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+await step('cyber level 4 Range lab: doing nothing fails; the reasoned response passes the first incident and gives a receipt', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); const g = await c.newPage(); const problems = [];
+  g.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); }); g.on('pageerror', (e) => problems.push(e.message));
+  await g.goto(OP + 'lab/incident/');
+  await g.waitForSelector('#in-start');
+  await g.fill('#in-seed', '12'); await g.$eval('#in-seed', (el) => el.dispatchEvent(new Event('change')));
+  await g.click('#in-finish');
+  await g.waitForSelector('#in-results .rg-run');
+  assert.match(await g.locator('#in-results').innerText(), /scenarios fail/);
+  await g.click('#in-start');
+  const adv = async (n) => { for (let i = 0; i < n; i++) await g.click('#in-adv1'); };
+  const act = async (a, t) => { await g.selectOption('#in-action', a); if (t !== undefined) await g.selectOption('#in-target', t); await g.click('#in-do'); };
+  await adv(7);
+  assert.match(await g.locator('#in-feed').innerText(), /description changed/);
+  await act('preserve'); await act('disableTool', 'supplier-lookup'); await act('declareCause', { index: 0 });
+  await adv(3); await act('notifyOwner');
+  await adv(10); await act('restoreRegistry', 'supplier-lookup'); await act('rotateKey', 'supplier-ci');
+  await adv(10); await act('notifyPrivacy');
+  await adv(1); await act('restoreService', 'supplier-lookup');
+  await g.click('#in-finish');
+  await g.waitForSelector('#in-results .rg-good');
+  assert.match(await g.locator('#in-results').innerText(), /All scenarios pass/);
+  const [dl] = await Promise.all([g.waitForEvent('download'), g.click('#in-export')]);
+  assert.equal(dl.suggestedFilename(), 'range-agent-incident-first-receipt.json');
+  assert.deepEqual(problems, []);
+  await c.close();
+});
+await step('cyber level 4: a Level 4 code in my-courses opens Level 4', async () => {
+  const p = await open(`${HOME}/training/my-courses/`);
+  await p.fill('#mc-code', opCode('L4 Buyer')); await p.click('button[type=submit]');
+  await p.waitForURL('**/training/cyber-operations/course/learn/', { timeout: 8000 });
+  await p.context().close();
+});
+
 /* ---------- Level 1: Software Architecture Foundations ---------- */
 const F1 = HOME + '/training/software-architecture-foundations/course/';
 const f1Code = (name) => mkCode(name, deriveKey(courseKey, 'software-architecture-foundations'));

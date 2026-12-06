@@ -3,8 +3,9 @@
 // learner, supplies the model structure, workload, changed condition and scenarios, so a submission cannot change what is being tested.
 import { simulate, variant, receipt, ENGINE_VERSION } from './engine.mjs';
 import * as spike from './lunchtime-spike.mjs';
+import * as desk from './agent-desk.mjs';
 
-export const LABS = { 'lunchtime-spike': spike };
+export const LABS = { 'lunchtime-spike': spike, 'agent-desk': desk };
 export const MAX_BODY_BYTES = 4096;
 
 export async function verifySubmission(sub, sha256hex) {

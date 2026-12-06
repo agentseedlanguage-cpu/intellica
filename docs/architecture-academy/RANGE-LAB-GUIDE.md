@@ -14,15 +14,15 @@ For every chat that writes a Range lab (arch, cyber browser tier, aibiz, aigov).
 | Verifier | `range/verify.mjs` | Pure: re-runs a submission from its control settings and seed (the lab file, not the learner, supplies model structure, workload, changed condition and scenarios) and compares the hashes. Used by the server route, the offline checker and the tests. |
 | Server route | `worker/range-api.js`, `functions/api/range/[[route]].js` | `GET /api/range/status`, `POST /api/range/verify`. Stateless; no database, no secrets. Off unless `RANGE_VERIFY=1` (see Server re-run). |
 | Offline reviewer check | `tools/arch-academy/verify-range-receipts.mjs` | `node tools/arch-academy/verify-range-receipts.mjs <downloaded receipts file>`: exit 0 only if every run re-runs to the same hashes. Works today on any machine. |
-| Tests | `tools/test-arch-range.mjs`, `tools/test-arch-range-api.mjs` | In `npm test`. |
+| Tests | `tools/test-arch-range.mjs`, `tools/test-arch-range-api.mjs`, `tools/test-arch-range-l4.mjs` | In `npm test`. |
 
 ## Adding a lab on this engine (about a day of work)
 
 1. Write `<lab-id>.mjs` beside `lunchtime-spike.mjs`: `workload`, one or more changed conditions (`injects`: `nodeDown` or `slow`), `scenarios` (metrics today: `p95Ms`, `errorRate`, `costPerHour`, `wastedWorkPct`, `degradedPct`, `peakQueue`), `controls` with ranges, and `buildModel`. Every slider state must give a valid model (the tests clamp and validate).
 2. Calibrate by running it: the default design must fail, the obvious fix must fail a second way (a cost limit or a changed condition), and a design with the right reasoning must pass on at least ten seeds with margin. Record these as tests: one positive control and at least three negative cases.
-3. Generalise `build-arch-range.mjs` to your lab (the page text is data in the script today; a second lab should move it into the lab file) and add the page to the academy nav.
+3. Add a `SPECS` entry in `build-arch-range.mjs` (level, lead, brief, record prompt, rubric, samples, limits text; the page, the hub and the verify registry in `range/verify.mjs` pick it up) and add the page to the academy nav.
 4. Write the brief as Illustrative, the decision-record prompts, the four-criterion rubric and weak, partial and strong samples. Say what the lab cannot prove.
-5. Update the A3 register row, the roadmap row and the DEVLOG line, and ship one zip.
+5. Export `RUN`, `BASE_TITLE`, `HINTS`, `fmt` and `show` from the lab file (`lab.js` reads them), register it in `range/verify.mjs`, write a test file like `tools/test-arch-range-l4.mjs`, fill the handoff front matter, and ship one zip. Standard: `LAB-STANDARD.md`.
 
 ## Extending the engine (platform lane)
 
@@ -39,3 +39,12 @@ Not built: a signed verification token, hidden scenarios held only on the server
 ## Rules that do not change
 
 Public wording follows the finished-product rule: no "planned" or "coming" text. Invented systems are Illustrative. A pass is evidence of reasoning in a model, never proof about a production system. Hidden scenarios must stay server-side once there is a server; today every scenario is visible and the per-learner seed variant is what stops copying.
+
+## Labs built (cp75)
+
+| Lab | Level | Data | Core decisions | Calibration facts |
+|---|---|---|---|---|
+| The lunchtime spike | 3 | `range/lunchtime-spike.mjs` | Capacity, cache, time-outs, retries, breaker, stale-data fallback | Default fails; more servers alone fail; reasoned design passes both runs |
+| The agent desk | 4 | `range/agent-desk.mjs` | Human-review share (policy floor 5%), reviewers, model capacity, answer cache, agent wait, retries, breaker, template fallback | Default fails (reviewers saturated); 30% to humans fails; money alone fails (cost 6.00 limit); no fallback fails the slow provider; retries without a breaker make it worse; reference design passes 100 of 100 random seeds in both runs at cost 5.35 |
+
+The agent desk's wait control (`modelTimeoutMs`) applies to every call the agent makes, so a short wait also times out slow reviewers. That is deliberate: it is the interaction between a model time-out and a human queue that the lab teaches.

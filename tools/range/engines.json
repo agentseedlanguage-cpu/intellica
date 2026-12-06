@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "note": "Registry of Range engines (REQ-0001, ADR-024, ADR-035). Platform owns this file; labs are registered per lane in tools/range/labs/<lane>.json (each lane edits only its own file). A lab that is not registered fails tools/range/test-conformance.mjs, and the serverVerified flag must match what the verify route really accepts.",
+  "receiptContract": "v1: { engine, seed, inputHash, resultHash, metrics, verdicts }. inputHash covers the canonical submission, resultHash covers the result, so a server can re-run and compare both.",
+  "engines": [
+    {
+      "id": "0.2.0",
+      "module": "site/training/architecture-academy/range/engine.mjs",
+      "role": "shared engine (REQ-0001 default, amended 2026-12-04)",
+      "receipt": "v1"
+    },
+    {
+      "id": "kernel-0.1.0",
+      "module": "tools/range/kernel.mjs",
+      "role": "capacity model used by the aigov sweep lab; receipt is the legacy model-hash form",
+      "receipt": "legacy",
+      "knownDivergence": "receipt has modelHash only (no resultHash) and a different field set; converges under REQ-0001"
+    },
+    {
+      "id": "inv-0.1.0",
+      "module": "tools/range/investigation.mjs",
+      "role": "investigation engine, reference implementation (REQ-0101); same v1 receipt",
+      "receipt": "v1"
+    }
+  ],
+  "legacyLabs": [
+    "lunchtime-spike",
+    "agent-desk",
+    "agent-cascade"
+  ]
+}

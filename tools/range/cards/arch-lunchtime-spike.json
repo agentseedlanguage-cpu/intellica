@@ -1,0 +1,105 @@
+{
+  "id": "lunchtime-spike",
+  "title": "The lunchtime spike",
+  "lane": "arch",
+  "academy": "software-architecture",
+  "level": "Level 3: Quality and decisions",
+  "type": "capacity",
+  "engine": "0.2.0",
+  "minutes": 40,
+  "difficulty": 3,
+  "prerequisites": [
+    "Can explain what a cache, a time-out and a retry do in a web system"
+  ],
+  "outcomes": [
+    {
+      "verb": "diagnose",
+      "statement": "Find which tier of a three-tier system fails first under a traffic spike, using queue and error numbers rather than guesses"
+    },
+    {
+      "verb": "design",
+      "statement": "Choose capacity, cache, time-out, retry, circuit breaker and stale-data settings that meet three stated targets in two different runs"
+    },
+    {
+      "verb": "justify",
+      "statement": "Write a decision record that gives the cause, the order of changes, the cost of each and the condition that would reopen the design"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "ISO/IEC 25010",
+      "ref": "Performance efficiency (time behaviour, capacity) and Reliability (fault tolerance, recoverability)"
+    },
+    {
+      "framework": "iSAQB CPSA-F curriculum",
+      "ref": "Quality requirements and quality scenarios; architecture decisions and their documentation"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Run the spike once and open the tier table. Which tier turns requests away first, and what is it waiting for?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "A web server keeps its request slot while the request waits for the tiers behind it, so the busiest tier at the back limits everything in front. Fix the back before you buy at the front.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Money alone will not pass both runs: the second condition punishes a database that is called on every request and a caller that keeps calling it when it is slow. Think about how many requests need the database at all, how long to wait, and what to do when it fails.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the database fails first, so put a cache in front of it and make the API give up on the database sooner than the web tier gives up on the API. Then decide what the API should do for the customer when the database is slow.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "The first time the learner sees the lab, all four hints are available as they unlock. A learner who passes both runs without a hint is offered the lab again with a harder target (tighter cost, longer outage) and no hints, and the receipt records which version was passed.",
+  "walkthrough": "Run the default design. The database tier shows the longest queue and most of the turned-away requests, and the web servers hold their slots while they wait for it, so adding web servers does nothing. A cache that answers about 60% of reads removes most of the database load; a short database wait (about 400 ms) frees API slots when it slows; a circuit breaker stops the API calling a database that is failing; serving stale data answers the customer when the database does not. The reference design (4 web servers, 5 API servers, 60% cache, 400 ms wait, breaker and stale-data fallback) passes both runs at a cost of 1.47 per hour. Retries without the breaker make the slow-database run worse, because every failed call becomes another call to the tier that is struggling. The decision record states the cause, the order of the changes, what each cost, the cost of serving stale data, and what would reopen the design, such as the cache hit ratio falling below the level the capacity needs.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The spike length, size and start time differ for each learner seed, so a copied answer may fail on another learner's run, and the receipt carries the seed."
+  },
+  "evidenceLabel": "Illustrative",
+  "assessment": {
+    "process": "The receipt records the settings, the seed, the result fingerprint, the hints used, the number of runs that did not pass, and the decision record text stays in the learner's browser unless they choose to share it."
+  },
+  "facilitator": {
+    "frame": "Ask the room: when a lunchtime queue forms at a canteen, is the problem the till, the kitchen or the door? Then say the app has the same three tiers and the same question, and the rule of the lab is that numbers, not opinions, decide.",
+    "show": "Run the default design live and open the tier table. Point at the database queue, then at the web servers that look idle but are holding their slots. Say what a slot is before anyone touches a control.",
+    "do": "Learners work alone or in pairs and may use hints as they unlock. Walk the room and ask each pair which tier they changed first and what number made them choose it.",
+    "debrief": [
+      "Which tier failed first and what number showed it?",
+      "Which change helped least per unit of cost, and why?",
+      "What did the slow database expose that the surge did not?",
+      "What is the one number you would watch in production to know the design is going wrong?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "If the system is slow, add servers to the tier the customer talks to.",
+        "correction": "The tier that is waiting on a slower tier behind it holds its slots, so more front servers add cost and no capacity. Fix the slowest tier or reduce what reaches it."
+      },
+      {
+        "belief": "Retrying a failed call makes the system more reliable.",
+        "correction": "Retries multiply load on a tier that is already failing. Without a breaker and a short wait they turn a slowdown into an outage."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 7,
+      "do": 22,
+      "debrief": 6
+    }
+  }
+}

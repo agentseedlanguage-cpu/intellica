@@ -1,0 +1,111 @@
+{
+  "id": "phish-to-payroll",
+  "title": "Phish to payroll",
+  "lane": "platform",
+  "academy": "cybersecurity",
+  "level": "Reference lab",
+  "type": "investigation",
+  "engine": "inv-0.1.0",
+  "minutes": 45,
+  "difficulty": 2,
+  "prerequisites": [
+    "Can read a log line: time, source, who, what happened"
+  ],
+  "outcomes": [
+    {
+      "verb": "investigate",
+      "statement": "Trace an account compromise across mail, proxy, sign-in, mailbox and file server records"
+    },
+    {
+      "verb": "justify",
+      "statement": "Support every finding with the specific records that prove it, not with a guess"
+    },
+    {
+      "verb": "distinguish",
+      "statement": "Separate the attacker's actions from the same user's normal activity in the same records"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "MITRE ATT&CK",
+      "ref": "T1566 Phishing"
+    },
+    {
+      "framework": "MITRE ATT&CK",
+      "ref": "T1114.003 Email Forwarding Rule"
+    },
+    {
+      "framework": "MITRE ATT&CK",
+      "ref": "T1567 Exfiltration Over Web Service"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Before you search: which source would show a sign-in from somewhere unusual, and what would unusual look like in this data?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "Filter the sign-in records for one account at a time and compare the addresses. Which address does not belong to the office range?",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Look at what that account did in the minutes after the unusual sign-in: a mailbox change, then a file download, then an upload.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the sign-in with no multi-factor prompt is your starting record. Cite it for the account and for the address.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 3,
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "After a learner passes three objectives without using a hint, hints stop appearing on their own and are given only on request.",
+  "walkthrough": "Start from the sign-in source and look for one sign-in with no multi-factor prompt from an address outside the office range; that gives the account and the attacker address, and its record is the citation for both. Work backwards: the proxy record for the same account shortly before shows the link to the look-alike domain, and the mail record just before it is the phishing message. Work forwards: the mailbox source shows the forwarding rule, the file server source shows the file download, and the final proxy record shows the upload and its destination. Every finding is supported by the record named. The same account's other proxy and file records are normal activity and prove nothing.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The compromised account, attacker address, phishing domain, file and destination change with the seed, as do the order and content of the surrounding records."
+  },
+  "evidenceLabel": "Illustrative (invented company, people and addresses; domains use the reserved .example name)",
+  "assessment": {
+    "process": "Each finding must cite a record that supports it; a correct answer with no valid citation is reported separately from a proved finding."
+  },
+  "facilitator": {
+    "frame": "Set the scene: finance data may have left the company this morning. Agree what proof means here: a record you can point to. Ask the room what they would look for first and why.",
+    "show": "On a different seed, filter by source and by account out loud, saying why each filter. Then cite a weak record on purpose and ask the room whether it really proves the claim.",
+    "do": "Learners work alone or in pairs through five objectives. Circulate; use the hint ladder before giving any answer.",
+    "debrief": [
+      "Which record convinced you first, and what made it convincing?",
+      "Where did you cite a record that, looking back, only suggested the answer?",
+      "What would the attacker have needed to do differently to stay hidden from these records?",
+      "Which record source would you ask the company to keep for longer, and why?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "A sign-in from a new place proves the account was compromised.",
+        "correction": "It is a lead. The mailbox rule, the download and the upload show intent and impact."
+      },
+      {
+        "belief": "The first suspicious record is the first step of the attack.",
+        "correction": "The phishing message and the click come before the sign-in; the sign-in is the first use of stolen credentials."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 8,
+      "do": 25,
+      "debrief": 7
+    }
+  },
+  "reviewNotes": "Technique identifiers were written from memory in this round; check them against attack.mitre.org before the lab is shown publicly."
+}

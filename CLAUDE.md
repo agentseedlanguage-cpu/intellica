@@ -61,6 +61,7 @@ Why: documents had spread to 130 files with several homes per topic and chats ov
 - **Never:** replace a shared file; add files at the repository root (no README, UPLOAD-INSTRUCTIONS or manifest files in a zip); create a folder under `docs/`; reuse or remove an ADR or risk number; use a design state other than the five.
 - **Numbers:** ADR and risk numbers come from your lane block in `docs/registry/owners.json`.
 - **Before sending:** `node tools/check-overlay.mjs <zip> --base .` must print "ok to install". `npm test` runs `node tools/check-docs.mjs`.
+- **Platform contracts:** before touching `tools/range/`, `functions/`, `worker/`, `site/kit/` or writing a Range lab, read `docs/platform/PLATFORM-CONTRACTS.md`. If a platform check fails for you, undo or open a request; never edit a check or run `--update` on the golden test. Start a lab with `node tools/range/new-lab.mjs`; register it in your own lane file `tools/range/labs/<lane>.json`.
 - Where sections 0d, 2e and 5 below mention `CHECKPOINTS.md` or the DEVLOG, this section wins.
 
 ## 2. Academy state (summary; the register is authoritative)

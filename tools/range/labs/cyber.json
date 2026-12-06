@@ -1,0 +1,14 @@
+{
+  "lane": "cyber",
+  "note": "Register your labs here (this file is yours). quality: draft while building, gold when the card passes tools/range/lint-labs.mjs. See docs/platform/PLATFORM-CONTRACTS.md section 5.",
+  "labs": [
+    {
+      "id": "agent-cascade",
+      "engine": "0.2.0",
+      "module": "tools/cyber-l3-tools/cascade.mjs",
+      "serverVerified": false,
+      "note": "offline-checkable only until cyber registers it in the verify route",
+      "quality": "legacy"
+    }
+  ]
+}

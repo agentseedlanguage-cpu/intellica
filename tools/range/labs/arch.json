@@ -1,0 +1,20 @@
+{
+  "lane": "arch",
+  "note": "Register your labs here (this file is yours). quality: draft while building, gold when the card passes tools/range/lint-labs.mjs. See docs/platform/PLATFORM-CONTRACTS.md section 5.",
+  "labs": [
+    {
+      "id": "lunchtime-spike",
+      "engine": "0.2.0",
+      "module": "site/training/architecture-academy/range/lunchtime-spike.mjs",
+      "serverVerified": true,
+      "quality": "legacy"
+    },
+    {
+      "id": "agent-desk",
+      "engine": "0.2.0",
+      "module": "site/training/architecture-academy/range/agent-desk.mjs",
+      "serverVerified": true,
+      "quality": "legacy"
+    }
+  ]
+}

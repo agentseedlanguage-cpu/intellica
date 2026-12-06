@@ -43,9 +43,11 @@ export function globToRegExp(g) {
 }
 export const matchAny = (p, globs) => (globs || []).some((g) => globToRegExp(g).test(p));
 
+// The lane whose matching glob is most specific (longest) owns the path, so a lane's own file inside a platform folder stays that lane's.
 export function laneOf(p, owners) {
-  for (const [lane, globs] of Object.entries(owners.lanes)) if (matchAny(p, globs)) return lane;
-  return null;
+  let best = null, len = -1;
+  for (const [lane, globs] of Object.entries(owners.lanes)) for (const g of globs) if (g.length > len && globToRegExp(g).test(p)) { best = lane; len = g.length; }
+  return best;
 }
 export const isShared = (p, owners) => matchAny(p, owners.shared);
 

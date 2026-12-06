@@ -36,7 +36,8 @@ export function checkOverlay({ name, files, read, owners, baseRead = () => null,
   } else if (handoffPath) {
     (legacy ? warn : err)('handoff', `no ${handoffPath} (one handoff file per checkpoint is required)`);
   }
-  const declared = new Set([].concat(handoff?.['touches-shared'] || []).map((s) => String(s).split(/\s+/)[0]));
+  const declaredLine = new Map([].concat(handoff?.['touches-shared'] || []).map((s) => [String(s).split(/\s+/)[0], String(s)]));
+  const declared = new Set(declaredLine.keys());
   const hasPatch = files.some((f) => f === `tools/patch-${lane}-cp${cp}.mjs` || /^tools\/patch-[a-z-]+\.mjs$/.test(f));
 
   for (const f of files) {
@@ -51,8 +52,9 @@ export function checkOverlay({ name, files, read, owners, baseRead = () => null,
     const owner = laneOf(f, owners);
     if (!owner) { warn('owner', `${f} matches no lane in docs/registry/owners.json (platform should add it)`); continue; }
     if (owner !== lane) {
-      if (declared.has(f)) warn('cross-lane', `${f} is owned by ${owner}; declared in touches-shared (check ${owner} was told)`);
-      else err('cross-lane', `${f} is owned by the ${owner} lane; send a request (docs/board/) or declare it under touches-shared`);
+      if (!declared.has(f)) err('cross-lane', `${f} is owned by the ${owner} lane; send a request (docs/board/) or declare it under touches-shared`);
+      else if (matchAny(f, owners.protected || []) && !/REQ-\d+/.test(declaredLine.get(f))) err('protected', `${f} is a protected platform file (docs/platform/PLATFORM-CONTRACTS.md); name the answered request that allows this change, for example "${f} (patch, REQ-0xxx)"`);
+      else warn('cross-lane', `${f} is owned by ${owner}; declared in touches-shared (check ${owner} was told)`);
     }
   }
   if (declared.size && !hasPatch) warn('patch', 'touches-shared is not empty but there is no tools/patch-<lane>-cpNN.mjs');

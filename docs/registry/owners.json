@@ -72,7 +72,10 @@
       "site/training/architecture-academy/**",
       "site/training/arc42/**",
       "tools/arch-academy/**",
-      "tools/level-tools/**"
+      "tools/level-tools/**",
+      "tools/range/labs/arch.json",
+      "tools/range/cards/arch-*.json",
+      "tools/range/investigation-scenarios/arch-*.mjs"
     ],
     "cyber": [
       "docs/cyber-academy/**",
@@ -92,13 +95,19 @@
       "tools/cyber-l*-tools/**",
       "tools/cyber-cp*/**",
       "tools/test-cyber-*.mjs",
-      "tools/cyber-l*-health.js"
+      "tools/cyber-l*-health.js",
+      "tools/range/labs/cyber.json",
+      "tools/range/cards/cyber-*.json",
+      "tools/range/investigation-scenarios/cyber-*.mjs"
     ],
     "aibiz": [
       "docs/ai-business-academy/**",
       "docs/research/aibiz-*",
       "tools/build-ai-business-academy.mjs",
-      "tools/patch-aibiz-*.mjs"
+      "tools/patch-aibiz-*.mjs",
+      "tools/range/labs/aibiz.json",
+      "tools/range/cards/aibiz-*.json",
+      "tools/range/investigation-scenarios/aibiz-*.mjs"
     ],
     "aigov": [
       "docs/ai-governance-academy/**",
@@ -112,7 +121,10 @@
       "training-private/ai-governance-*/**",
       "site/training/ai-governance-academy/**",
       "tools/aigov-*/**",
-      "tools/aigov-range/**"
+      "tools/aigov-range/**",
+      "tools/range/labs/aigov.json",
+      "tools/range/cards/aigov-*.json",
+      "tools/range/investigation-scenarios/aigov-*.mjs"
     ]
   },
   "shared": [
@@ -211,6 +223,40 @@
         110,
         129
       ]
+    },
+    "REQ": {
+      "note": "REQ-0001 to REQ-0005 are the first requests. Each lane numbers new requests from its own block.",
+      "platform": [
+        100,
+        199
+      ],
+      "arch": [
+        200,
+        299
+      ],
+      "cyber": [
+        300,
+        399
+      ],
+      "aigov": [
+        400,
+        499
+      ],
+      "aibiz": [
+        500,
+        599
+      ]
     }
-  }
+  },
+  "protected": [
+    "tools/range/**",
+    "tools/docs-*.mjs",
+    "tools/check-docs.mjs",
+    "tools/check-overlay.mjs",
+    "docs/registry/**",
+    "docs/DOCS-MANIFEST.json",
+    "worker/range-api.js",
+    "functions/api/range/**",
+    "site/kit/**"
+  ]
 }

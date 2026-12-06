@@ -51,6 +51,7 @@ Every non-code document, its kind, owner and status. Source: `docs/DOCS-MANIFEST
 | `docs/board/README.md` | platform | supporting | How cross-lane requests work |
 | `docs/briefs/README.md` | platform | supporting |  |
 | `docs/handoffs/README.md` | platform | supporting | How handoff files work |
+| `docs/platform/LAB-ACCEPTANCE-CHECKLIST.md` | platform | canonical | topic: lab-quality. Workshop-grade lab standard; the owner tests against it |
 | `docs/platform/WORKING-AGREEMENT.md` | platform | supporting | topic: quiz-item-writing. Naming sections superseded by CLAUDE.md 2e; item-writing rules (section 7) remain the home for quiz rules |
 | `INSTALL.md` (missing) | platform | supporting | Owner machine setup |
 | `README.md` | platform | supporting | Repository front page |
@@ -70,7 +71,7 @@ Every non-code document, its kind, owner and status. Source: `docs/DOCS-MANIFEST
 
 | Document | Owner | Status | Topic or note |
 |---|---|---|---|
-| `docs/ai-governance-academy/BUILD-PLAN.md` | aigov | supporting | Build order for Levels 2 to 6; overlaps ROUND-PLAN, owner lane to merge |
+| `docs/ai-governance-academy/BUILD-PLAN.md` | aigov | superseded by `docs/ai-governance-academy/ROUND-PLAN.md` | Merged into ROUND-PLAN.md (cp74) |
 | `docs/ai-governance-academy/ROUND-PLAN.md` | aigov | canonical | topic: plan-aigov. Round plan in range-lab format |
 | `docs/architecture-academy/IMPLEMENTATION-PLAN.md` | arch | canonical | topic: plan-arch. Zip roadmap A1 to H2 |
 | `docs/CP39-LAB-AND-COURSE-IMPROVEMENT-PLAN.md` | arch | superseded by `docs/architecture-academy/IMPLEMENTATION-PLAN.md` | Early plan; superseded by IMPLEMENTATION-PLAN |
@@ -121,12 +122,15 @@ Every non-code document, its kind, owner and status. Source: `docs/DOCS-MANIFEST
 | Document | Owner | Status | Topic or note |
 |---|---|---|---|
 | `CLAUDE.md` | platform | canonical | topic: rules. Constitution and index; keep small |
+| `docs/architecture-academy/LAB-STANDARD.md` | arch | canonical | topic: range-lab-standard. What every Range lab must meet before it ships (cp75) |
 | `docs/platform/KNOWLEDGE-PROTOCOL.md` | platform | canonical | topic: document-protocol. Kinds, homes, writes, reading paths |
+| `docs/platform/PLATFORM-CONTRACTS.md` | platform | canonical | topic: platform-contracts. What lanes can rely on, who may change it, what guards it |
 
 ## spec
 
 | Document | Owner | Status | Topic or note |
 |---|---|---|---|
+| `docs/ai-governance-academy/MASTER-CURRICULUM-PLAN.md` | aigov | canonical | topic: curriculum-aigov. Curriculum, value-lab doctrine, range roster, build standard |
 | `docs/ai-governance-academy/MASTER-SPEC.md` | aigov | canonical | topic: spec-aigov.  |
 | `docs/arc42/01-introduction-and-goals.md` | platform | canonical | arc42 chapter; lanes edit only by patch |
 | `docs/arc42/02-constraints.md` | platform | canonical | arc42 chapter; lanes edit only by patch |
@@ -138,6 +142,7 @@ Every non-code document, its kind, owner and status. Source: `docs/DOCS-MANIFEST
 | `docs/arc42/08-crosscutting-concepts.md` | platform | canonical | arc42 chapter; lanes edit only by patch |
 | `docs/arc42/10-quality-requirements.md` | platform | canonical | arc42 chapter; lanes edit only by patch |
 | `docs/arc42/12-glossary.md` | platform | canonical | arc42 chapter; lanes edit only by patch |
+| `docs/architecture-academy/HOME-REDESIGN-SPEC.md` | arch | canonical | topic: training-home-redesign. Audit of the training pages and build-ready redesign with copy; asked of platform in REQ-0005 (cp75) |
 | `docs/architecture/ACADEMY-AND-CURRICULUM-STANDARD.md` | platform | canonical | topic: curriculum-standard. Target specification (cp66); current state is in A3 |
 | `docs/architecture/AI-PLATFORM-AND-AGENT-ARCHITECTURE.md` | platform | canonical | topic: ai-platform-target. Target specification (cp66); current state is in A3 |
 | `docs/architecture/API-AND-INTEGRATION-CONTRACTS.md` | platform | canonical | topic: api-contracts. Target specification (cp66); current state is in A3 |

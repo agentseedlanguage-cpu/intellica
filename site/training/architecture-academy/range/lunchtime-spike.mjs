@@ -14,6 +14,7 @@ export const LAB = {
     { id: 'S4', label: 'Failed or timed-out requests at most 2% while the database is slow', metric: 'errorRate', op: '<=', value: 0.02 },
     { id: 'S3', label: 'Running cost at most 1.50 per hour', metric: 'costPerHour', op: '<=', value: 1.5 },
   ],
+  groups: { web: 'Web tier', api: 'API tier', db: 'Database tier', cache: 'Cache', all: 'All tiers' },
   // What the learner may change. Every control has a range so the model is always valid.
   controls: [
     { id: 'webReplicas', label: 'Web servers', min: 1, max: 12, step: 1, def: 2, unit: 'servers', tier: 'web', help: 'Each web server handles 8 requests at once and holds a slot while the request waits for the tiers behind it. Costs 0.08 per hour.' },
@@ -41,3 +42,15 @@ export function buildModel(raw) {
     },
   };
 }
+
+// Presentation helpers read by range/lab.js (one lab page script serves every lab).
+export const RUN = { base: 'Run the lunchtime spike', changed: 'Run the changed condition' };
+export const BASE_TITLE = 'Result: the lunchtime spike';
+export const HINTS = [
+  'Run the spike once and open the tier table. Which tier turns requests away first, and what is it waiting for?',
+  'A web server keeps its request slot while the request waits for the tiers behind it, so the busiest tier at the back limits everything in front. Fix the back before you buy at the front.',
+  'Money alone will not pass both runs: the second condition punishes a database that is called on every request and a caller that keeps calling it when it is slow. Think about how many requests need the database at all, how long to wait, and what to do when it fails.',
+  'Partial answer: the database fails first, so put a cache in front of it and make the API give up on the database sooner than the web tier gives up on the API. Then decide what the API should do for the customer when the database is slow.',
+];
+export const fmt = (c, v) => (c.id === 'cacheHit' ? (v === 0 ? 'no cache' : Math.round(v * 100) + '% of reads') : v + ' ' + c.unit);
+export const show = (id, v) => (id === 'S2' || id === 'S4' ? (Math.round(v * 1000) / 10) + '%' : id === 'S3' ? v.toFixed(2) + ' per hour' : v + ' ms');

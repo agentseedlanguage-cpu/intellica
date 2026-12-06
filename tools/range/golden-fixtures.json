@@ -1,0 +1,104 @@
+{
+ "note": "Frozen copy of an engine 0.2 model and workload so that tuning a lab can never move the engine golden values. Platform owns this file.",
+ "engine": "0.2.0",
+ "model": {
+  "entry": "web",
+  "clientTimeoutMs": 3000,
+  "nodes": {
+   "web": {
+    "replicas": 2,
+    "workersPerReplica": 8,
+    "svcMs": 15,
+    "queueMax": 50,
+    "timeoutMs": 2500,
+    "retries": 0,
+    "backoffMs": 100,
+    "dropStale": false,
+    "breaker": null,
+    "costPerReplicaHr": 0.08,
+    "calls": [
+     {
+      "to": "api",
+      "p": 1
+     }
+    ]
+   },
+   "api": {
+    "replicas": 2,
+    "workersPerReplica": 8,
+    "svcMs": 40,
+    "queueMax": 50,
+    "timeoutMs": 2000,
+    "retries": 0,
+    "backoffMs": 100,
+    "dropStale": false,
+    "breaker": null,
+    "costPerReplicaHr": 0.12,
+    "calls": [
+     {
+      "to": "db",
+      "p": 1,
+      "fallback": false
+     }
+    ]
+   },
+   "db": {
+    "replicas": 1,
+    "workersPerReplica": 10,
+    "svcMs": 25,
+    "queueMax": 50,
+    "timeoutMs": 1000,
+    "retries": 0,
+    "backoffMs": 100,
+    "dropStale": false,
+    "breaker": null,
+    "costPerReplicaHr": 0.4,
+    "calls": []
+   }
+  }
+ },
+ "workload": {
+  "baseRps": 120,
+  "durationS": 300,
+  "spikes": [
+   {
+    "t0": 60,
+    "t1": 180,
+    "mult": 3
+   }
+  ]
+ },
+ "injects": [
+  {
+   "kind": "slow",
+   "node": "db",
+   "factor": 8,
+   "t0": 100,
+   "t1": 160
+  }
+ ],
+ "seed": 7,
+ "scenarios": [
+  {
+   "id": "S1",
+   "label": "p95 response time at most 800 ms",
+   "metric": "p95Ms",
+   "op": "<=",
+   "value": 800
+  },
+  {
+   "id": "S2",
+   "label": "Failed or timed-out requests at most 1%",
+   "metric": "errorRate",
+   "op": "<=",
+   "value": 0.01
+  },
+  {
+   "id": "S3",
+   "label": "Running cost at most 1.50 per hour",
+   "metric": "costPerHour",
+   "op": "<=",
+   "value": 1.5
+  }
+ ]
+}

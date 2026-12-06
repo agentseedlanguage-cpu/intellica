@@ -5,7 +5,7 @@
 // one fact needs one home, structured shared state beats free-form overwrites).
 import fs from 'node:fs';
 import path from 'node:path';
-import { walk, readJson, exists, idsIn, num, parseFrontMatter, matchAny, globToRegExp } from './docs-lib.mjs';
+import { walk, readJson, exists, idsIn, num, parseFrontMatter, matchAny, globToRegExp, laneOf } from './docs-lib.mjs';
 import { stateViolations } from './check-overlay.mjs';
 
 const KINDS = ['rules', 'state', 'decision', 'spec', 'plan', 'register', 'research', 'log', 'guide', 'brief', 'generated', 'archive', 'handoff', 'request', 'template'];
@@ -30,6 +30,8 @@ export function checkDocs(root, { strict = false } = {}) {
   for (const f of all.filter(isDoc)) {
     if (listed.has(f) || patterns.some((p) => p.re.test(f))) continue;
     if (!f.includes('/')) continue; // root files are judged in step 5
+    const own = laneOf(f, owners);
+    if (own && own !== 'platform') continue; // documents inside a lane's own folder need no manifest row (no shared-file edit needed)
     err('manifest', `${f} is not listed in docs/DOCS-MANIFEST.json (give it a kind, an owner and a status, or put it where a pattern already covers it)`);
   }
   for (const d of manifest.docs) {
@@ -52,6 +54,12 @@ export function checkDocs(root, { strict = false } = {}) {
     const fm = parseFrontMatter(read(f));
     if (!fm) err('request', `${f} has no front matter`);
     else for (const k of ['id', 'from', 'to', 'status', 'title', 'date']) if (!(k in fm)) err('request', `${f} is missing "${k}"`);
+  }
+  // New request numbers come from the sender's block (owners.json idBlocks.REQ); REQ-0001 to REQ-0005 are grandfathered.
+  const reqBlocks = owners.idBlocks?.REQ || {};
+  for (const [id, fs2] of Object.entries(reqIds)) for (const f of fs2) {
+    const fm = parseFrontMatter(read(f)), n = Number(id), blk = reqBlocks[fm?.from];
+    if (n > 5 && blk && (n < blk[0] || n > blk[1])) err('request', `${f}: the ${fm.from} lane numbers requests ${blk[0]} to ${blk[1]}`);
   }
   for (const [id, fs2] of Object.entries(reqIds)) if (fs2.length > 1) err('request', `REQ-${id} is used by ${fs2.join(' and ')}`);
   for (const f of all.filter((x) => /^docs\/handoffs\/cp\d+-[a-z]+\.md$/.test(x))) {

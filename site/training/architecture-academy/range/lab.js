@@ -1,8 +1,10 @@
 // Range lab page: renders the design controls, runs the seeded simulation in the browser and shows verdicts, charts, a tier table and a receipt.
 // No network calls: everything runs here. Inline styles are avoided (the site's content security policy forbids them); charts are SVG with classes.
 import { simulate, judge, variant, receipt, browserSha256, ENGINE_VERSION } from './engine.mjs';
-import { LAB, defaults, clampControls, buildModel } from './lunchtime-spike.mjs';
+import { LABS } from './verify.mjs';
 
+const lab = LABS[document.getElementById('lab-root')?.dataset.lab || 'lunchtime-spike'];
+const { LAB, defaults, clampControls, buildModel, RUN, BASE_TITLE, HINTS, fmt, show } = lab;
 const $ = (s, r = document) => r.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 function h(tag, attrs = {}, ...kids) {
@@ -31,7 +33,7 @@ function runSim(args) {
 const server = { enabled: false };
 fetch('/api/range/status').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.enabled && j.engine === ENGINE_VERSION) { server.enabled = true; if ($('#rg-results .rg-proof')) paint(); } }).catch(() => {});
 
-const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), hints: 0, runs: {} };
+const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), hints: 0, fails: 0, runs: {} };
 if (!Number.isInteger(state.seed)) { state.seed = (Date.now() % 90000) + 10000; store.set('seed', state.seed); }
 
 const root = $('#lab-root');
@@ -40,8 +42,8 @@ if (root) build();
 function build() {
   root.textContent = '';
   const form = h('form', { class: 'rg-controls', id: 'rg-form' }, h('h3', {}, 'Your design'));
-  const groups = { web: 'Web tier', api: 'API tier', db: 'Database tier', cache: 'Cache', all: 'All tiers' };
-  for (const t of ['web', 'api', 'db', 'cache', 'all']) {
+  const groups = LAB.groups;
+  for (const t of Object.keys(groups)) {
     const cs = LAB.controls.filter((c) => c.tier === t); if (!cs.length) continue;
     const fs = h('fieldset', { class: 'rg-fs' }, h('legend', {}, groups[t]));
     for (const c of cs) {
@@ -63,8 +65,8 @@ function build() {
   const seedIn = h('input', { type: 'number', id: 'rg-seed', value: state.seed, min: 1, max: 999999 });
   seedIn.addEventListener('change', () => { state.seed = Math.max(1, Math.min(999999, Math.floor(Number(seedIn.value)) || state.seed)); seedIn.value = state.seed; store.set('seed', state.seed); state.runs = {}; showVariant(); clearResults(); });
   const actions = h('div', { class: 'rg-actions' },
-    h('button', { type: 'button', class: 'btn btn-primary', id: 'rg-run-base' }, 'Run the lunchtime spike'),
-    h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-run-changed' }, 'Run the changed condition'),
+    h('button', { type: 'button', class: 'btn btn-primary', id: 'rg-run-base' }, RUN.base),
+    h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-run-changed' }, RUN.changed),
     h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-reset' }, 'Reset my design'));
   const seedRow = h('div', { class: 'rg-seed' }, h('label', { for: 'rg-seed' }, 'Your seed'), seedIn, h('p', { class: 'rg-help', id: 'rg-variant' }));
   form.append(seedRow, actions, live);
@@ -76,7 +78,6 @@ function build() {
   showVariant(); changed(true);
   hintsInit();
 }
-function fmt(c, v) { return c.id === 'cacheHit' ? (v === 0 ? 'no cache' : Math.round(v * 100) + '% of reads') : v + ' ' + c.unit; }
 function changed(first) {
   const c = clampControls(state.controls), m = buildModel(c), cost = Object.values(m.nodes).reduce((s, n) => s + n.replicas * n.costPerReplicaHr, 0);
   if (!first) { store.set('controls', c); state.runs = {}; }
@@ -94,16 +95,17 @@ async function run(kind) {
     const result = await runSim({ model, workload, injects, seed: state.seed });
     const rec = await receipt({ model, workload, injects, seed: state.seed, scenarios }, result, browserSha256);
     state.runs[kind] = { result, rec, scenarios, controls };
+    if (!rec.verdicts.every((v) => v.pass)) state.fails++;
     paint();
   } catch (e) { $('#rg-results').replaceChildren(h('p', { class: 'rg-bad', role: 'alert' }, 'This design could not be run: ' + e.message)); }
-  btn.disabled = false; btn.textContent = kind === 'base' ? 'Run the lunchtime spike' : 'Run the changed condition';
+  btn.disabled = false; btn.textContent = RUN[kind];
 }
 
 function paint() {
   const out = $('#rg-results'); out.textContent = '';
   for (const kind of ['base', 'changed']) {
     const r = state.runs[kind]; if (!r) continue;
-    const title = kind === 'base' ? 'Result: the lunchtime spike' : LAB.changed.label;
+    const title = kind === 'base' ? BASE_TITLE : LAB.changed.label;
     const verdicts = r.rec.verdicts, all = verdicts.every((v) => v.pass), m = r.result.metrics;
     const sec = h('section', { class: 'rg-run', 'aria-labelledby': 'rg-h-' + kind }, h('h3', { id: 'rg-h-' + kind }, title),
       h('p', { class: all ? 'rg-good' : 'rg-bad' }, all ? 'All scenarios pass.' : verdicts.filter((v) => !v.pass).length + ' of ' + verdicts.length + ' scenarios fail.'),
@@ -126,7 +128,6 @@ function paint() {
     if (server.enabled) $('#rg-verify').addEventListener('click', verifyOnServer);
   }
 }
-const show = (id, v) => (id === 'S2' || id === 'S4' ? (Math.round(v * 1000) / 10) + '%' : id === 'S3' ? v.toFixed(2) + ' per hour' : v + ' ms');
 function table(head, rows) { return h('div', { class: 'ac-scroll' }, h('table', { class: 'ac-table' }, h('thead', {}, h('tr', {}, head.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))); }
 function chart(label, series, key, cls) {
   const W = 320, Hh = 110, P = 8, max = Math.max(1e-9, ...series.map((p) => p[key])), n = series.length;
@@ -142,24 +143,33 @@ async function verifyOnServer() {
   for (const [kind, r] of Object.entries(state.runs)) {
     try {
       const res = await fetch('/api/range/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lab: LAB.id, kind, engine: ENGINE_VERSION, seed: state.seed, controls: r.controls, claimed: { inputHash: r.rec.inputHash, resultHash: r.rec.resultHash } }) });
-      const j = await res.json(); lines.push(`${kind === 'base' ? 'Lunchtime spike' : 'Changed condition'}: ${res.ok ? (j.verified ? 'the server re-ran it and the result matches' : 'the server re-ran it and the result does not match') : (j.error || 'could not be checked')}.`);
+      const j = await res.json(); lines.push(`${kind === 'base' ? RUN.base.replace('Run ', '') : 'Changed condition'}: ${res.ok ? (j.verified ? 'the server re-ran it and the result matches' : 'the server re-ran it and the result does not match') : (j.error || 'could not be checked')}.`);
     } catch { lines.push(`${kind}: the server could not be reached.`); }
   }
   out.textContent = lines.join(' ');
 }
 function exportReceipts() {
-  const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: state.hints, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };
+  const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: state.hints, failedRuns: state.fails, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `range-${LAB.id}-receipts.json` });
   document.body.append(a); a.click(); a.remove();
 }
-const HINTS = [
-  'Run the spike once and open the tier table. Which tier turns requests away first, and what is it waiting for?',
-  'A web server keeps its request slot while the request waits for the tiers behind it, so the busiest tier at the back limits everything in front. Fix the back before you buy at the front.',
-  'Money alone will not pass both runs: the second condition punishes a database that is called on every request and a caller that keeps calling it when it is slow. Think about how many requests need the database at all, how long to wait, and what to do when it fails.',
-];
+const HINT_RULES = ['after 3 minutes on this page', 'after your first run that does not pass', 'after your second run that does not pass', 'when you ask for it, after you have seen the third hint'];
+const PAGE_OPENED = Date.now();
+function hintAvailable(i) { // contingent hints: a question first, then a targeted question, a clue, and last a partial answer
+  if (i === 0) return Date.now() - PAGE_OPENED >= 180000;
+  if (i === 1) return state.fails >= 1;
+  if (i === 2) return state.fails >= 2;
+  return state.hints >= 3;
+}
 function hintsInit() {
   const box = $('#rg-hints'); if (!box) return; box.textContent = '';
-  const list = h('ol', { class: 'rg-hintlist' }); const b = h('button', { type: 'button', class: 'btn btn-ghost' }, 'Show a hint');
-  b.addEventListener('click', () => { if (state.hints < HINTS.length) { list.append(h('li', {}, HINTS[state.hints++])); } if (state.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; } });
-  box.append(h('p', { class: 'rg-help' }, 'Hints are optional and one at a time. The number you used is recorded in your downloaded receipts.'), b, list);
+  const list = h('ol', { class: 'rg-hintlist' }), msg = h('p', { class: 'rg-help', id: 'rg-hint-msg', role: 'status' });
+  const b = h('button', { type: 'button', class: 'btn btn-ghost' }, 'Show the next hint');
+  b.addEventListener('click', () => {
+    if (state.hints >= HINTS.length) return;
+    if (!hintAvailable(state.hints)) { msg.textContent = `The next hint unlocks ${HINT_RULES[state.hints]}. Try something first: the hints are built to follow your attempts.`; return; }
+    msg.textContent = ''; list.append(h('li', {}, HINTS[state.hints++]));
+    if (state.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; }
+  });
+  box.append(h('p', { class: 'rg-help' }, 'Hints start as questions and end with a partial answer. They unlock as you work, and the number you used is recorded in your downloaded receipts.'), b, msg, list);
 }

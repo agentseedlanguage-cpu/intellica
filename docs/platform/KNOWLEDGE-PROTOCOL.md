@@ -77,7 +77,7 @@ Cold-read test: before the owner is told "ready", the lane asks itself whether a
 
 ## 6. The request board
 
-`docs/board/REQ-NNNN-<slug>.md`, template `docs/platform/templates/REQUEST.md`. Front matter: `id`, `from`, `to` (lane or owner), `status` (open, answered, closed), `title`, `date`. One question or ask per file, with the evidence and the default that will be taken if nobody answers. Engine change requests, owner decisions and cross-lane needs all use this; they no longer hide inside checkpoint entries. Request numbers: list the folder and take the next free four-digit number; if two lanes pick the same, `check-docs` reports it and the later one renumbers.
+`docs/board/REQ-NNNN-<slug>.md`, template `docs/platform/templates/REQUEST.md`. Front matter: `id`, `from`, `to` (lane or owner), `status` (open, answered, closed), `title`, `date`. One question or ask per file, with the evidence and the default that will be taken if nobody answers. Engine change requests, owner decisions and cross-lane needs all use this; they no longer hide inside checkpoint entries. Request numbers: REQ-0001 to REQ-0005 are the first requests. From cp76 each lane numbers its requests from its own block (platform 0100 to 0199, arch 0200 to 0299, cyber 0300 to 0399, aigov 0400 to 0499, aibiz 0500 to 0599; recorded in `docs/registry/owners.json`), so two chats can never collide. `check-docs` fails a request numbered outside its sender's block.
 
 ## 7. Reading protocol (what a new chat does)
 

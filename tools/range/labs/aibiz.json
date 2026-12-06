@@ -1,0 +1,5 @@
+{
+  "lane": "aibiz",
+  "note": "Register your labs here (this file is yours). quality: draft while building, gold when the card passes tools/range/lint-labs.mjs. See docs/platform/PLATFORM-CONTRACTS.md section 5.",
+  "labs": []
+}

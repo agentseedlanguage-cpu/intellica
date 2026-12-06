@@ -1,0 +1,105 @@
+{
+  "id": "agent-desk",
+  "title": "The agent desk",
+  "lane": "arch",
+  "academy": "software-architecture",
+  "level": "Level 4: Agentic AI architecture",
+  "type": "capacity",
+  "engine": "0.2.0",
+  "minutes": 45,
+  "difficulty": 3,
+  "prerequisites": [
+    "Can explain what a language model call costs in time and money, and what human oversight means for an automated action"
+  ],
+  "outcomes": [
+    {
+      "verb": "diagnose",
+      "statement": "Find which tier of an agent system (gateway, agent, model provider, human reviewers) limits it under a surge, using wait lines and utilisation"
+    },
+    {
+      "verb": "decide",
+      "statement": "Set the human-review share, reviewer staffing, answer cache, time-out, circuit breaker and template fallback so that a policy floor is kept and three targets are met in two runs"
+    },
+    {
+      "verb": "justify",
+      "statement": "Explain how many reviewers a chosen human-review share needs, what the provider slowdown exposed and what the design gives up"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "EU AI Act",
+      "ref": "Article 14, human oversight of high-risk AI systems (the policy floor in the lab is an invented rule that stands for it)"
+    },
+    {
+      "framework": "ISO/IEC 25010",
+      "ref": "Reliability (availability, fault tolerance) and Performance efficiency (capacity)"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Run the surge once and open the tier table. Which tier has the longest wait line, and which tier is the customer really waiting for?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "The human reviewers are the slowest tier. Sending 30% of requests to them needs far more people than the policy floor requires, and an agent worker holds its place while it waits for a reviewer.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Money alone will not pass both runs: the second condition punishes an agent that keeps calling a slow provider and keeps retrying. Think about how many questions need the model at all, how long to wait, and what a customer gets when the model fails.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the reviewers fail first because 30% of requests go to them. The policy floor is 5%: set it there and size the reviewers from arrivals times handling time (about 36 requests a second, 5% of them, 2 s each, so about 4). Then decide what the agent should do when the model is slow.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "All four hints unlock as the learner works. A learner who passes both runs with no hint is offered a harder run (a lower cost limit and a longer provider outage) with the hint ladder off, and the receipt records which version was passed.",
+  "walkthrough": "Run the default design: the reviewers are the longest wait line, because 30% of requests go to a person who handles one case at a time in about two seconds, and the agent workers hold their places while they wait. The policy floor is 5%, and the lab does not allow less. At 36 requests a second the floor needs about four reviewers, and five leaves margin. A 60% answer cache lowers model calls so six model units are enough. The agent wait must be long enough (about four seconds) that slow reviewers are not timed out, which is why the one wait control applies to both the model and the reviewers. In the changed run the provider slows sixfold: a circuit breaker stops the agent calling it, and the safe template reply answers the customer instead of an error. Retries without a breaker make that run worse. The reference design costs 5.35 per hour against a limit of 6.00 and passed 100 of 100 random seeds in both runs. The decision record names the reviewer arithmetic, what the template reply costs in answer quality, and what would reopen the design, such as the share of irreversible actions rising above 5%.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The surge size, length and start time differ for each learner seed, so reviewer and model capacity that fits one learner's surge may not fit another's, and the receipt carries the seed."
+  },
+  "evidenceLabel": "Illustrative",
+  "assessment": {
+    "process": "The receipt records the settings, the seed, the result fingerprint, the hints used and the number of runs that did not pass; the decision record stays in the learner's browser unless they choose to share it."
+  },
+  "facilitator": {
+    "frame": "Ask the room: if an assistant can refund money, who must approve it, and how many approvers does that need on a busy Monday? Then say the lab makes both questions numbers, and that the 5% rule is a stand-in for a real oversight requirement.",
+    "show": "Run the default design live. Open the tier table and point at the reviewers saturated while the model is nearly idle. Explain that an agent worker keeps its place while it waits for a person.",
+    "do": "Learners work alone or in pairs. Ask each pair to say, before running, how many reviewers they expect to need for their chosen share and to check that against the table.",
+    "debrief": [
+      "How many reviewers did your chosen share need, and how did you work it out?",
+      "What does the template reply cost the customer, and who accepted that cost?",
+      "Why did the retry setting make the slow-provider run worse?",
+      "Which single measure would tell you in production that the human-review share needs to change?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "More human review is always safer, so send as much as possible to people.",
+        "correction": "People are a tier with limited capacity. Too much review makes customers wait and fail, which creates its own harm. Review what the rule requires, and staff it."
+      },
+      {
+        "belief": "If the model provider is slow, wait longer and retry.",
+        "correction": "Waiting longer holds agent capacity and retries add load to a struggling provider. Fail fast, stop calling it for a while, and answer safely."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 8,
+      "do": 25,
+      "debrief": 7
+    }
+  }
+}

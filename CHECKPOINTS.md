@@ -1,3 +1,13 @@
+# Checkpoint 70: Level 2 hardening, storage keys and tests (cyber, 2026-12-04)
+
+**Install:** `unzip -o Intellica_cp70_cyber_level2_hardening_overlay.zip && node tools/patch-cyber-cp70.mjs && rm Intellica_cp70_cyber_level2_hardening_overlay.zip && git add -A && git commit -m "cp70 cyber: Level 2 hardening" && git push && npm run deploy -- home`. Needs cp67 installed first (it is). Generated files change (Level 1 and Level 2 storage prefixes), so then `git add -A && git commit -m "cp70 cyber: Level 2 hardening generated" && git push`.
+
+**Next step:** Level 3 with its Range slice (cp71). **Open questions:** none new.
+
+- **Defect fixed:** Level 1 (`iwf-`) stored its access code under the same browser key as Software Architecture Foundations, and Level 2 (`iwa-`) under the same key as Agentic Architecture, so a learner holding both would lose the first code. Level 1 now uses `iwx-`, Level 2 `iwy-`. No buyer is affected because no code has been issued for either.
+- **Tests added:** Level 2 browser steps (page and price, free lessons of 12 and 5 slides, locked lesson opens only with the Level 2 code and not with a Level 1, old-course or wrong code, 14-section dossier download, both practice tools, my-courses), a payment test (TT$1,749, derived key, price matches the catalogue) and a certificate test (own key only, 14/14/6 counts).
+- **Known:** `tools/browser-test.mjs` already has 13 failing steps on the repository before cp67 (stale assertions: Level 1 and 2 Architecture wording, header tiles, home, my-courses cybersecurity wording, certificate card selector, and a flaky view-transition console message). They are not caused by Level 2 and are left for the platform lane.
+
 > Frozen after cp69. From cp70 each checkpoint is one file in `docs/handoffs/` (see `docs/platform/KNOWLEDGE-PROTOCOL.md`).
 
 # Checkpoint 69: Level 1 lesson 1 as a range-lab work order, AI sweep range (aigov, 2026-12-04)

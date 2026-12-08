@@ -71,7 +71,7 @@ function paintResults(rec) {
     table(['Scenario', 'Verdict'], rec.verdicts.map((x) => [`${x.id}: ${x.label}`, h('strong', { class: x.pass ? 'rg-good' : 'rg-bad' }, x.pass ? 'Pass' : 'Fail')])),
     h('details', { class: 'rg-det', open: true }, h('summary', {}, 'The numbers and the truth of this incident'),
       table(['Measure', 'Value'], [['Real cause', VECTOR_LABEL[v.vector]], ['Leak began at minute', v.start], ['Records a minute while leaking', v.rate], ['Records exposed', m.recordsExposed], ['Minutes from start to quiet', m.minutesToContain == null ? 'never' : m.minutesToContain], ['Business disruption (units)', m.disruption], ['Evidence snapshot first', m.evidencePreserved ? 'yes' : 'no'], ['Cause removed', m.eradicated ? 'yes' : 'no'], ['Service restored with no leak', m.recovered ? 'yes' : 'no'], ['Diagnosis correct', m.diagnosisCorrect ? 'yes' : 'no'], ['Told in time', m.notifiedInTime ? 'yes' : 'no']])),
-    h('p', { class: 'rg-receipt' }, `Receipt: engine ${rec.engine}, seed ${rec.seed}, input ${rec.inputHash.slice(0, 16)}…`),
+    h('p', { class: 'rg-receipt' }, `Receipt: engine ${rec.engine}, seed ${rec.seed}, input ${rec.inputHash.slice(0, 16)}…, result ${rec.resultHash.slice(0, 16)}…`),
     h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'in-export' }, 'Download my receipt'))));
   $('#in-export').addEventListener('click', () => exportReceipt(rec));
 }

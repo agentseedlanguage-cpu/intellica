@@ -9,6 +9,22 @@
       "serverVerified": false,
       "note": "offline-checkable only until cyber registers it in the verify route",
       "quality": "legacy"
+    },
+    {
+      "id": "agent-incident",
+      "engine": "incident-0.1.0",
+      "module": "tools/cyber-l4-tools/incident.mjs",
+      "serverVerified": false,
+      "note": "offline-checkable with tools/cyber-l4-tools/verify-receipt.mjs",
+      "quality": "draft"
+    },
+    {
+      "id": "agent-trail",
+      "engine": "inv-0.1.0",
+      "module": "tools/range/investigation-scenarios/cyber-agent-trail.mjs",
+      "serverVerified": false,
+      "note": "learner page comes from the platform investigation page",
+      "quality": "draft"
     }
   ]
 }

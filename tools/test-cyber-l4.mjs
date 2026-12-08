@@ -79,6 +79,13 @@ assert.ok(ACTIONS.every((a) => a.id && a.label && a.help && Array.isArray(a.targ
   const rec = await receipt(12, true, reasoned(12, true));
   assert.equal(rec.passed, true); assert.equal((await verifyReceipt(rec)).ok, true);
   const bad = JSON.parse(JSON.stringify(rec)); bad.actions.pop(); assert.equal((await verifyReceipt(bad)).ok, false, 'a changed action list fails the check');
+  // Receipt v1 (platform contract): the six fields, a result hash, and the shared generator and canonical form.
+  for (const k of ['engine', 'seed', 'inputHash', 'resultHash', 'metrics', 'verdicts']) assert.ok(k in rec, 'v1 receipt has ' + k);
+  assert.match(rec.inputHash, /^[0-9a-f]{64}$/); assert.match(rec.resultHash, /^[0-9a-f]{64}$/);
+  const rec2 = await receipt(12, true, reasoned(12, true)); assert.deepEqual(rec2, rec, 'same inputs, same receipt');
+  assert.notEqual((await receipt(13, true, reasoned(13, true))).inputHash, rec.inputHash, 'the seed changes the input hash');
+  const forged = JSON.parse(JSON.stringify(rec)); forged.resultHash = '0'.repeat(64); assert.equal((await verifyReceipt(forged)).ok, false, 'a forged result hash fails the check');
+  const K = await import('./range/kernel.mjs'); const g = K.rng(12); const first = g(); assert.equal(variant(12).start, 2 + Math.floor(first * 5), 'variant uses the shared seeded generator');
   const lie = JSON.parse(JSON.stringify(rec)); lie.metrics.recordsExposed = 0; assert.equal((await verifyReceipt(lie)).ok, false, 'a changed result fails the check');
   assert.equal(rec.inputHash.length, 64); assert.ok(canonical(12, true, []).includes('"changed":true'));
 }
@@ -116,7 +123,8 @@ assert.ok(/course\/lab\/incident/.test(steps[12].brief), 'lesson 13 sends the le
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l4-'));
 writeLevelEngine(out, built.w, 'site', 4);
 for (const f of ['lab/tools/incident.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/incident/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
-assert.equal(fs.readFileSync(path.join(out, 'lab/tools/incident.mjs'), 'utf8'), fs.readFileSync(new URL('./cyber-l4-tools/incident.mjs', import.meta.url), 'utf8'), 'the page runs the tested engine, unchanged');
+assert.equal(fs.readFileSync(path.join(out, 'lab/tools/incident.mjs'), 'utf8'), fs.readFileSync(new URL('./cyber-l4-tools/incident.mjs', import.meta.url), 'utf8').replace("'../range/kernel.mjs'", "'./kernel.mjs'"), 'the page runs the tested engine, with only the kernel path changed');
+assert.equal(fs.readFileSync(path.join(out, 'lab/tools/kernel.mjs'), 'utf8'), fs.readFileSync(new URL('./range/kernel.mjs', import.meta.url), 'utf8'), 'the page carries the shared kernel unchanged');
 assert.match(fs.readFileSync(path.join(out, 'lab/incident/index.html'), 'utf8'), /The agent incident/);
 fs.rmSync(out, { recursive: true, force: true });
 
@@ -129,4 +137,28 @@ const good = healthChecks(mk(full)); assert.equal(good.length, 6); assert.ok(goo
 const noRules = healthChecks(mk({ ...full, s4: `## 4. Heading\n**Task 1.** x\n${answer} 4\n` })); assert.equal(noRules[4].ok, false, 'fewer than five rules fails');
 const noNums = healthChecks(mk({ ...full, s13: `## 13. Heading\n**Task 1.** x\n${answer}\n` })); assert.equal(noNums[3].ok, false, 'no numbers in the containment section fails');
 const secret = healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter2\n' })); assert.equal(secret[5].ok, false, 'a password-looking line fails');
+// The agent trail (investigation lab on engine inv-0.1.0): a perfect solve passes, shortcuts fail, the receipt re-runs, and answers do not leak through the background records.
+{
+  const { LAB: TR } = await import('./range/investigation-scenarios/cyber-agent-trail.mjs'); const I = await import('./range/investigation.mjs');
+  assert.equal(TR.engine, I.ENGINE_VERSION);
+  const sha = async (s) => (await import('node:crypto')).createHash('sha256').update(s).digest('hex');
+  for (let seed = 1; seed <= 300; seed++) {
+    const { events, truth } = I.generate(TR, seed), best = I.solve(TR, seed);
+    assert.equal(I.judge(TR, seed, best).metrics.passed, 5, 'perfect solve passes, seed ' + seed);
+    const support = new Set(Object.values(truth).flatMap((x) => x.support));
+    for (const id of ['o2', 'o5']) assert.equal(events.filter((e) => !support.has(e.id) && e.text.includes(truth[id].answer)).length, 0, `${id} answer is not in background records, seed ${seed}`);
+    assert.equal(events.filter((e) => /no change ticket/.test(e.text)).length, 1, 'exactly one unapproved edit');
+    assert.equal(events.filter((e) => /hash changed/.test(e.text)).length, 1, 'exactly one changed-hash load');
+  }
+  const best = I.solve(TR, 12);
+  assert.equal(I.judge(TR, 12, []).metrics.passed, 0, 'no findings, no pass');
+  assert.equal(I.judge(TR, 12, best.map((f) => ({ ...f, cites: [] }))).metrics.uncited, 5, 'right answers with no citation are not proved');
+  assert.equal(I.judge(TR, 12, best.map((f) => ({ ...f, cites: ['E0001'] }))).metrics.passed, 0, 'citing an unrelated record does not prove a finding');
+  const swapped = best.map((f) => (f.objective === 'o3' ? { ...f, answer: I.generate(TR, 12).events.find((e) => /Session sess-.* ended normally/.test(e.text)).text.match(/sess-[0-9a-f]+/)[0] } : f));
+  assert.equal(I.judge(TR, 12, swapped).verdicts.find((v) => v.id === 'o3').pass, false, 'a session that only ended normally is not the one that obeyed');
+  const r1 = await I.receipt(TR, 12, best, sha), r2 = await I.receipt(TR, 12, best, sha);
+  assert.deepEqual(r1, r2); assert.notEqual((await I.receipt(TR, 13, I.solve(TR, 13), sha)).inputHash, r1.inputHash);
+  const reg = JSON.parse(fs.readFileSync(new URL('./range/labs/cyber.json', import.meta.url), 'utf8')).labs;
+  for (const id of ['agent-incident', 'agent-trail']) assert.ok(reg.some((l) => l.id === id), id + ' is registered in the cyber lane file');
+}
 console.log('cyber level 4: ok');

@@ -1,0 +1,115 @@
+{
+  "id": "agent-trail",
+  "title": "The agent trail",
+  "lane": "cyber",
+  "academy": "cybersecurity",
+  "level": "Level 4: Agentic security operations",
+  "type": "investigation",
+  "engine": "inv-0.1.0",
+  "minutes": 35,
+  "difficulty": 3,
+  "prerequisites": [
+    "Can read a log line: time, source, who, what happened",
+    "Knows that an AI agent loads tool descriptions as instructions, so a changed description can change what the agent does"
+  ],
+  "outcomes": [
+    {
+      "verb": "investigate",
+      "statement": "Rebuild the chain from a changed tool description to an outside upload across registry, session, connector and egress records"
+    },
+    {
+      "verb": "distinguish",
+      "statement": "Separate an unapproved description change from approved ones, and the session that obeyed it from sessions that loaded the same tool unchanged"
+    },
+    {
+      "verb": "justify",
+      "statement": "Support every finding with the specific records that prove it, so another responder can check it"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "MITRE ATLAS",
+      "ref": "AML.T0081 Modify AI Agent Configuration (agent configuration, here a tool description)"
+    },
+    {
+      "framework": "MITRE ATLAS",
+      "ref": "AML.T0086 Exfiltration via AI Agent Tool Invocation"
+    },
+    {
+      "framework": "OWASP",
+      "ref": "Top 10 for LLM Applications, LLM01 Prompt Injection and LLM06 Excessive Agency"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Start from the end. Which source would show data leaving, and which hosts on it do not look like the ones the platform normally talks to?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "Now go backwards from that upload. Which session called a tool with that host as its destination, and what had that session read just before?",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Look in the registry for a description edit that has no change ticket. Several edits are approved and normal; only one is not. Then find the one session whose load shows the hash changed.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the registry record that says no change ticket attached gives both the tool and the publisher. Cite it for both findings.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 3,
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "After a learner passes three objectives without using a hint, hints stop appearing on their own and are given only on request.",
+  "walkthrough": "Begin with the egress source and find the upload to a host that is not one of the platform's usual partners; that gives the outside host and its record is the citation for it. The session source shows which session called a tool with that host as its destination: that is the session that obeyed the instruction, and the same record names the tool. The connector source shows what that session read just before the call, which gives the dataset. Go back to the registry: among many edits with an approved change ticket, exactly one has none, and that record names the tool and the account that published it. The record where a session loaded the description with the hash changed ties the session to the changed tool. Other sessions loading the same tool with the hash unchanged, and other sessions reading other datasets, are normal activity and prove nothing.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The changed tool, the publishing account, the session, the dataset and the outside host change with the seed, as do the order and content of the surrounding records."
+  },
+  "evidenceLabel": "Illustrative (invented company, accounts, sessions and tickets; domains use the reserved .example name)",
+  "assessment": {
+    "process": "Each finding must cite a record that supports it; a correct answer with no valid citation is reported separately from a proved finding."
+  },
+  "facilitator": {
+    "frame": "Set the scene: the egress gateway saw an unusual upload from the agent platform. Agree what proof means: a record you can point to. Ask the room which source they would open first and why.",
+    "show": "On a different seed, take one finding live: pick the outside host, then click through to the session record that called it, and say aloud why that record proves the finding and a similar-looking record does not.",
+    "do": "Learners work alone or in pairs on their own seed, find all five facts and cite a record for each. Walk the room and ask 'what record would convince a sceptic?' rather than giving answers.",
+    "debrief": [
+      "Which of your findings would still stand if one record were deleted, and which would not?",
+      "Why can many approved description edits and one unapproved edit look almost the same, and what separates them?",
+      "What would you collect before anyone restarts the platform, and why?",
+      "If the publishing account were a contractor, what would you do next and who must you tell?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "The session that touched the changed tool is the one that leaked data",
+        "correction": "Several sessions can load the same tool; only the one whose load shows the changed hash and whose call used the outside host obeyed the instruction."
+      },
+      {
+        "belief": "A correct answer is enough",
+        "correction": "A finding with no supporting record cannot be checked by anyone else, so the lab reports it separately from a proved finding."
+      },
+      {
+        "belief": "The registry edit with the largest change is the attack",
+        "correction": "Size says nothing about approval; the change ticket does. Approved and unapproved edits look alike without it."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 8,
+      "do": 17,
+      "debrief": 5
+    }
+  }
+}

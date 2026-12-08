@@ -8,7 +8,9 @@ import { ENGINE, CHANGED } from './incident.mjs';
 export function writeTools4(L, out, w) {
   const base = `${w.path}course/lab/`, put = (rel, txt) => { const f = path.join(out, 'lab', rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
   const src = path.resolve(L.toolDir), eng = path.resolve('site/training/architecture-academy/range');
-  put('tools/incident.mjs', fs.readFileSync(path.join(src, 'incident.mjs'), 'utf8'));
+  // The engine imports the shared Range kernel (seeded generator, canonical form). The page copy points at a sibling copy of the kernel.
+  put('tools/incident.mjs', fs.readFileSync(path.join(src, 'incident.mjs'), 'utf8').replace("'../range/kernel.mjs'", "'./kernel.mjs'"));
+  put('tools/kernel.mjs', fs.readFileSync(path.resolve('tools/range/kernel.mjs'), 'utf8'));
   put('tools/lab.js', fs.readFileSync(path.join(src, 'lab.js'), 'utf8'));
   const acRules = fs.readFileSync(path.resolve('site/training/architecture-academy/academy.css'), 'utf8').split('\n').filter((l) => /^\.ac-(scroll|table)/.test(l)).join('\n');
   put('tools/tools.css', fs.readFileSync(path.join(eng, 'range.css'), 'utf8') + '\n' + acRules + '\n.rg-wrap pre { white-space: pre-wrap; }\n.rg-controls h4 { margin: 1rem 0 .4rem; }\n');

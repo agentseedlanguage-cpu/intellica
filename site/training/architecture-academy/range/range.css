@@ -39,3 +39,6 @@
 .rg-note { border-left: 3px solid var(--accent, #f2b631); padding: 8px 16px; max-width: 75ch; }
 .rg-record textarea { width: 100%; min-height: 180px; padding: 10px; border: 1px solid var(--line, #2a2f3a); border-radius: 8px; background: var(--bg, transparent); color: inherit; font: inherit; }
 @media (max-width: 680px) { .rg-slide { flex-wrap: wrap; } .rg-out { text-align: left; } }
+.rg-matrix td.rg-cell { text-align: center; }
+.rg-matrix input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent, #f2b631); }
+.rg-controls select { padding: 6px 8px; max-width: 100%; border: 1px solid var(--line, #2a2f3a); border-radius: 6px; background: var(--card, transparent); color: inherit; }

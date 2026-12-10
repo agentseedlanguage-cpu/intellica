@@ -5,12 +5,14 @@ import { simulate, variant, receipt, ENGINE_VERSION } from './engine.mjs';
 import * as spike from './lunchtime-spike.mjs';
 import * as desk from './agent-desk.mjs';
 import * as merger from './the-merger.mjs';
+import * as drift from './drift.mjs';
 
-export const LABS = { 'lunchtime-spike': spike, 'agent-desk': desk, 'the-merger': merger };
+export const LABS = { 'lunchtime-spike': spike, 'agent-desk': desk, 'the-merger': merger, 'the-drift': drift };
 export const MAX_BODY_BYTES = 4096;
 
 export async function verifySubmission(sub, sha256hex) {
   const lab = LABS[sub?.lab]; if (!lab) return { ok: false, reason: 'unknown-lab' };
+  if (typeof lab.verifyRun === 'function') return lab.verifyRun(sub, sha256hex); // rule-engine labs (The drift) re-run with their own engine
   if (!['base', 'changed'].includes(sub.kind)) return { ok: false, reason: 'unknown-run' };
   if (!Number.isInteger(sub.seed) || sub.seed < 1 || sub.seed > 999999) return { ok: false, reason: 'bad-seed' };
   if (!sub.controls || typeof sub.controls !== 'object' || Array.isArray(sub.controls)) return { ok: false, reason: 'bad-controls' };

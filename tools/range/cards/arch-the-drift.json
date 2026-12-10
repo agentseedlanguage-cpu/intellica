@@ -1,0 +1,115 @@
+{
+  "id": "the-drift",
+  "title": "The drift",
+  "lane": "arch",
+  "academy": "software-architecture",
+  "level": "Level 5: Governance and evolution",
+  "type": "governance",
+  "engine": "drift-0.1.0",
+  "minutes": 45,
+  "difficulty": 3,
+  "prerequisites": [
+    "Can read a layered dependency rule and has met architecture decision records (Levels 2 and 3)"
+  ],
+  "outcomes": [
+    {
+      "verb": "write",
+      "statement": "Turn four written architecture decisions into rules a build can check: a layer table, a cycle rule, a fan-out limit and a gateway rule"
+    },
+    {
+      "verb": "decide",
+      "statement": "Choose a ratchet that keeps the build usable on code that already breaks the rules without letting it get worse"
+    },
+    {
+      "verb": "justify",
+      "statement": "Explain what each rule protects, what it cost in blocked good changes, and which change next quarter would test it"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "Evolutionary architecture",
+      "ref": "Architectural fitness functions: automated checks that guard an architectural property as the code changes"
+    },
+    {
+      "framework": "ISO/IEC 25010",
+      "ref": "Maintainability (modularity, modifiability) as the quality the rules protect"
+    },
+    {
+      "framework": "ISO/IEC/IEEE 42010",
+      "ref": "Architecture decisions and rationale recorded so that conformance can be checked against them"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Run once with the defaults and read the change table. Which bad changes got through, and why would no rule have noticed them?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "The build is red on today's code until you use a ratchet. A ratchet that only blocks new violations misses a hub that grows; think about which setting blocks things getting worse.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Read ADR-1 slowly and fill in the table for all five layers, including the integration row and column, so that next quarter's changes are judged by the rule and not by luck.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: allow only the calls ADR-1 lists plus calls inside a layer; turn on the cycle rule and the payments gateway rule; set the fan-out limit to the number in ADR-3; set the ratchet to block anything that makes today's code worse.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "All four hints unlock as the learner works. A learner who passes both runs without a hint is offered a third week with changes the rules were not written for, and the receipt records which version was passed.",
+  "walkthrough": "With the default rules nothing is blocked, so every bad change in the week gets through. Strict rules with no ratchet block everything, because today's code already breaks the decisions, and the build is red before any change is made. A ratchet that only blocks new violations lets the reporting hub keep growing. The reference rules allow exactly the calls ADR-1 lists and calls inside a layer, block cycles and direct calls to the internal payments modules, cap fan-out at the number in ADR-3, and use a ratchet that blocks anything that makes today's code worse. They catch every bad change and block no good change in 40 of 40 seeds, in both runs. The changed run is next quarter, when most changes touch the new integration layer: leaving out its row and column in the table passes some weeks and fails next quarter, which is why the rule has to follow the decision and not the week's changes. A fan-out limit one too low blocks a good change and one too high lets a hub through.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The surge size, length and start time differ for each learner seed, so reviewer and model capacity that fits one learner's surge may not fit another's, and the receipt carries the seed."
+  },
+  "evidenceLabel": "Illustrative",
+  "assessment": {
+    "process": "The receipt records the settings, the seed, the result fingerprint, the hints used and the number of runs that did not pass; the decision record stays in the learner's browser unless they choose to share it."
+  },
+  "facilitator": {
+    "frame": "Ask the room: how does a team find out that someone has broken a layering decision, and how long after the change? Then say the lab turns four written decisions into checks that run on every change.",
+    "show": "Run the defaults live and read down the change table: every bad change passes. Switch on the ratchet and show the build go red on day one with strict rules and no ratchet.",
+    "do": "Learners work alone or in pairs. Ask each pair to predict, before running, which bad change their rules will miss, then check the table.",
+    "debrief": [
+      "Which decision was hardest to turn into a rule, and what did you leave to people instead?",
+      "What did the ratchet cost you in good changes blocked?",
+      "Why did leaving out the integration layer pass this week and fail next quarter?",
+      "Who owns these rules and who may change them?",
+      "What would you do when a good change is blocked by a correct rule?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "Stricter rules are always safer.",
+        "correction": "Strict rules on code that already breaks them turn the build red on day one and are switched off. A ratchet makes the rules usable."
+      },
+      {
+        "belief": "Rules only need to cover this week's changes.",
+        "correction": "A rule has to follow the written decision. Next quarter's changes will touch parts nobody tested."
+      },
+      {
+        "belief": "A fan-out limit is an arbitrary number.",
+        "correction": "It is a decision. Too low blocks sound changes, too high lets a hub grow. The number belongs in an ADR with its reason."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 7,
+      "do": 28,
+      "debrief": 5
+    }
+  },
+  "tier": "standard"
+}

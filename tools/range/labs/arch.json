@@ -7,14 +7,14 @@
       "engine": "0.2.0",
       "module": "site/training/architecture-academy/range/lunchtime-spike.mjs",
       "serverVerified": true,
-      "quality": "legacy"
+      "quality": "gold"
     },
     {
       "id": "agent-desk",
       "engine": "0.2.0",
       "module": "site/training/architecture-academy/range/agent-desk.mjs",
       "serverVerified": true,
-      "quality": "legacy"
+      "quality": "gold"
     },
     {
       "id": "the-merger",
@@ -22,6 +22,13 @@
       "module": "site/training/architecture-academy/range/the-merger.mjs",
       "serverVerified": true,
       "quality": "gold"
+    },
+    {
+      "id": "the-drift",
+      "engine": "drift-0.1.0",
+      "module": "site/training/architecture-academy/range/drift.mjs",
+      "serverVerified": true,
+      "quality": "draft"
     }
   ]
 }

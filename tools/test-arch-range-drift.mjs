@@ -1,4 +1,4 @@
-// Tests for the Level 5 lab "The drift" (range/drift.mjs, engine drift-0.1.0). Proposal file (cp78): becomes tools/test-arch-range-drift.mjs once platform registers the engine (REQ-0202).
+// Tests for the Level 5 lab "The drift" (range/drift.mjs, engine drift-0.1.0, registered by platform in cp80 under REQ-0202).
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import * as D from '../site/training/architecture-academy/range/drift.mjs';

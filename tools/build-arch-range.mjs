@@ -9,6 +9,7 @@ import { page, esc } from './training-shell.mjs';
 import { LAB as SPIKE } from '../site/training/architecture-academy/range/lunchtime-spike.mjs';
 import { LAB as DESK } from '../site/training/architecture-academy/range/agent-desk.mjs';
 import { LAB as MERGER } from '../site/training/architecture-academy/range/the-merger.mjs';
+import { LAB as DRIFT } from '../site/training/architecture-academy/range/drift.mjs';
 
 const CHECK = process.argv.includes('--check');
 const BASE = '/training/architecture-academy/', R = BASE + 'range/';
@@ -34,6 +35,17 @@ const DESK_SAMPLES = [
   ['Weak', 'I added reviewers and model capacity until the runs passed, so the design is safe.'],
   ['Partial', 'In the first run the human reviewers had the longest wait line, because 30% of requests went to them. I cut the share to 5% and added a cache and more model capacity. For the provider slowdown I turned on the breaker and the safe template. Cost is 5.35 per hour.'],
   ['Strong', 'My first run failed at the reviewers: they were busy more than 100% of the time and the agent workers held their places while customers waited. Sending 30% of requests to people needed about 20 reviewers; the policy only requires 5% (irreversible actions), which at 36 requests per second and 2 s each needs about 4, so five leave a margin. I set the share to the floor, added a 60% answer cache and five reviewers and enough model capacity for the rest, and raised the agent wait to 4 s so reviewers were not timed out. The provider slowdown then failed 17% of requests, because every question waited on the model. A breaker and a pre-approved template answer brought failures to about 1.5%, at the price of roughly one customer in five getting a less helpful reply for a minute. I would revisit if the template answer causes repeat contacts above 10%, or if the share of irreversible actions rises above 5%.'],
+];
+const DRIFT_RUBRIC = [
+  ['Evidence', 'Says the rules worked, with no numbers.', 'Quotes the results but not which bad change the first rules missed.', 'Names the bad changes the first run let through and the good changes your final rules blocked, with your own counts from both runs.'],
+  ['Reasoning', 'Lists the rules with no link to the decisions.', 'Links some rules to a decision.', 'Links each rule to the ADR it enforces, and explains why strict rules with no ratchet failed on day one.'],
+  ['Trade-offs', 'No cost named.', 'Names one cost.', 'Names what each rule costs in good changes blocked, and why the fan-out limit sits where it does.'],
+  ['Ownership and trigger', 'No owner or trigger.', 'Names an owner or a trigger.', 'Names who owns the rules and may change them, how a blocked good change is handled, and a measurable event that would change the rules.'],
+];
+const DRIFT_SAMPLES = [
+  ['Weak', 'I ticked the rules and ran it until it was green, so the architecture is protected.'],
+  ['Partial', 'With the default rules every bad change got through. I turned on the cycle and payments rules and set the fan-out limit to 10, and used the ratchet. Next quarter failed until I added the integration layer to the table.'],
+  ['Strong', 'The defaults let through all bad changes because nothing was blocked. Strict rules with the ratchet off turned the build red on day one, since the reporting hub already breaks three decisions. I used the ratchet that blocks anything that makes today\'s code worse, so the hub cannot grow but the build is usable. Each rule enforces one ADR: the layer table enforces ADR-1, the cycle rule ADR-2, the limit of 10 ADR-3 and the gateway rule ADR-4. A limit of 9 blocked a good change and 11 let a hub through. Leaving the integration layer out passed this week and failed next quarter, so the table follows the decision, not the week. The platform lead owns the rules; a good change blocked by a correct rule goes to an ADR change, not an override. I would revisit the limit if the share of good changes blocked rose above a few a month.'],
 ];
 const MERGER_RUBRIC = [
   ['Evidence', 'Says it worked, with no numbers.', 'Quotes some results but not where the first design failed.', 'Names the old system as the tier with the longest wait line in the first run and quotes your own numbers from both runs.'],
@@ -82,6 +94,18 @@ const SPECS = [
     recordAsk: 'A passing run shows the plan works in the model. The record shows you can lead the decision. Answer in your own words, about 200 words: which tier failed first and what showed it; how the 60% and 50% limits shaped your plan and who you would ask to change them, with what evidence; what you changed, in what order and what each change cost in money and in out-of-date answers; what the month-end slowdown exposed and which control answers it; and what would make you revisit the plan.',
     limits: 'The simulator follows individual requests through four tiers: arrivals at random times, a limited number of requests per server, waiting lines, time-outs, retries with growing delays, a circuit breaker and a last-known-summary fallback. The new platform and the old system are consulted independently for each request, so a few requests consult both and a few only one. Migration is a share of customers, not a schedule: it does not model cutover risk, data quality, staff or the rest of the programme, which the lessons and your record must cover. Every number is computed from your seed, so the same design and seed always give the same result and a reviewer can re-run it.',
   },
+  {
+    lab: DRIFT, rel: 'the-drift/', level: 'Level 5, Governance and Evolution', rubric: DRIFT_RUBRIC, samples: DRIFT_SAMPLES, script: 'drift-lab.js', engineFile: 'range/drift.mjs', genericLimits: false, passWord: 'set of rules',
+    description: 'A Level 5 Range lab: turn four written architecture decisions into build rules and a ratchet, catch the bad changes in a seeded week without blocking good ones, then face next quarter\'s changes.',
+    lead: 'Four architecture decisions are written down and nobody checks them. Turn them into rules a build can run, choose how to treat the code that already breaks them, and see which changes your rules catch and which good ones they block.',
+    brief: `<p class="ac-intro">Illustrative case. “Harbour Shop”, an invented online shop, has twenty-six modules in five layers and four architecture decisions that were agreed and then forgotten. A week of changes is about to land. Some break a decision, most do not. Your rules decide which changes the build blocks.</p>
+      <ol>${DRIFT.adrs.map(([t, x]) => `<li><strong>${esc(t)}.</strong> ${esc(x)}</li>`).join('')}</ol>
+      <p><strong>Targets.</strong> Every bad change is blocked. No good change is blocked. The build is green on today's code. Passing needs one set of rules to meet all three in this week and next quarter.</p>
+      <p class="rg-note">The code today already breaks some of these decisions, so strict rules alone turn the build red on day one. How you handle that is part of the task. Next quarter, most changes touch the new integration layer.</p>`,
+    recordAsk: 'A passing run shows your rules work in the model. The record shows you can govern the decision. Answer in your own words, about 200 words: which bad changes the first run let through; how each rule maps to a decision; what the ratchet does and why you chose it; what your rules cost in good changes blocked; who owns the rules and what happens when a correct rule blocks a good change; and what would make you change the rules.',
+    limits: 'The simulator judges rules against a seeded list of changes to a module-level dependency graph. It does not read code, and it does not model people ignoring or overriding the build. The company and modules are invented. The same rules and seed always give the same result, so a reviewer can re-run it.',
+    limitBullets: '<li>It does not parse real code, build tools or version control, and it does not model how teams respond to a red build.</li><li>The decisions here are layering, cycles, fan-out and a gateway rule. Real fitness functions also cover performance, security and data rules, which the lessons cover.</li><li>A pass is evidence that you can turn a written decision into a checkable rule and reason about a ratchet. It is not proof that real governance works.</li>',
+  },
 ];
 const extra = (spec) => (spec.lab.id === 'agent-desk' ? '<li>It does not model the quality of model answers, prompt injection, tool permissions or how a real reviewer\'s attention drifts. Those are covered in the lessons and the other labs.</li>' : spec.lab.id === 'the-merger' ? '<li>It does not model data migration quality, cutover and rollback risk, people and change management, contracts or the regulator\'s review. A lead architect must handle those in the plan; the lab only tests the capacity and failure side of it.</li>' : '');
 
@@ -108,16 +132,16 @@ function render(spec) {
       <details class="rg-det"><summary>Three sample records to compare with</summary><div class="rg-samples">${spec.samples.map(([h, x]) => `<article><h4>${h}</h4><p>${esc(x)}</p></article>`).join('')}</div></details>`)}
 
     ${sect('limits', 'What this lab simulates, and what it cannot prove', `<p class="ac-intro">${esc(spec.limits)}</p>
-      <ul><li>It does not model real networks, memory, garbage collection, noisy neighbours, data consistency or your cloud provider's behaviour.</li>${extra(spec)}<li>Costs are invented units that make over-provisioning visible. They are not prices.</li><li>A pass is evidence that you reasoned about capacity, waiting and failure. It is not proof that a real system would survive.</li></ul>
-      <p>Engine ${esc(LAB.engine)}. Rules for the model are in <code>range/engine.mjs</code>; the same file runs in the browser and in the tests.</p>`)}
+      <ul>${spec.genericLimits === false ? spec.limitBullets : `<li>It does not model real networks, memory, garbage collection, noisy neighbours, data consistency or your cloud provider's behaviour.</li>${extra(spec)}<li>Costs are invented units that make over-provisioning visible. They are not prices.</li><li>A pass is evidence that you reasoned about capacity, waiting and failure. It is not proof that a real system would survive.</li>`}</ul>
+      <p>Engine ${esc(LAB.engine)}. Rules for the model are in <code>${spec.engineFile || 'range/engine.mjs'}</code>; the same file runs in the browser and in the tests.</p>`)}
     </div>
-    <script type="module" src="${R}lab.js"></script>
+    <script type="module" src="${R}${spec.script || 'lab.js'}"></script>
     <script type="module" src="${R}record.js"></script>
 `;
 }
 // Hub page: /training/architecture-academy/range/ lists every lab, so the academy navigation has one stable place for them.
 function hubBody() {
-  const cards = SPECS.map((sp) => `<div class="ac-card"><span class="ac-k">${esc(sp.level)}</span><h3>${esc(sp.lab.title)}</h3><p>${esc(sp.lead)}</p><p class="ac-fine">Passes when one design meets ${sp.lab.scenarios.length} targets in two runs. About 20 to 40 minutes, with a decision record at the end.</p><p><a class="btn btn-primary" href="${R}${sp.rel}">Open the lab</a></p></div>`).join('');
+  const cards = SPECS.map((sp) => `<div class="ac-card"><span class="ac-k">${esc(sp.level)}</span><h3>${esc(sp.lab.title)}</h3><p>${esc(sp.lead)}</p><p class="ac-fine">Passes when one ${sp.passWord || "design"} meets ${sp.lab.scenarios.length} targets in two runs. About 20 to 40 minutes, with a decision record at the end.</p><p><a class="btn btn-primary" href="${R}${sp.rel}">Open the lab</a></p></div>`).join('');
   const steps = [['Design', 'Set the controls: capacity, caches, time-outs, retries, limits and who reviews what.'], ['Run', 'A seeded simulator sends a surge at your design. You see which tier failed first, in numbers.'], ['Face a changed condition', 'A second run breaks something else. One design must pass both, and money alone will not.'], ['Write the record', 'Explain your choices in about 150 words and mark yourself against a rubric with three samples.']];
   return `
     <nav class="subnav" aria-label="Range labs"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>Range labs</p></nav>

@@ -1,6 +1,9 @@
 // Range lab definition and engine: "The agent incident" (Cyber Level 4, lessons 13 and 16). Pure functions, no browser or network, so the page, the tests and an offline checker all run the same code.
 // One invented incident at an invented company (Illustrative) over 60 minutes. The cause, the start minute and the leak rate come from the learner's seed; the learner's actions are the only other input.
 // This is a model of decisions under a clock. It does not model real attackers, real systems or real data, and a pass proves nothing about a real platform.
+// Shared primitives (REQ-0300 answer, cp80): the seeded generator and the canonical form come from the Range kernel, so a seed means the same in every engine.
+// The page copy is written by tools/cyber-l4-tools/pages.mjs with this path rewritten to ./kernel.mjs.
+import { rng, canonical as canon } from './kernel.mjs';
 export const ENGINE = 'incident-0.1.0';
 export const MINUTES = 60;
 export const VECTORS = ['tool', 'memory', 'credential'];
@@ -42,7 +45,6 @@ const ERADICATE = {
 /* Lifts: the action that ends each disruptive action. */
 const lifts = (a, b) => (b.action === 'restoreService' && b.target === a.target && a.action !== 'revokeToken') || (b.action === 'reissueCredential' && a.action === 'revokeToken' && b.target === a.target);
 
-function rng(seed) { let s = (Math.imul(seed >>> 0, 2654435761) ^ 0x9e3779b9) >>> 0; return () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 /* The learner's variant of the incident, from the seed alone. */
 export function variant(seed) {
@@ -129,9 +131,11 @@ export const SCENARIOS = [
 export const CHANGED = { id: 'dormant-entry', label: 'Changed condition: a second, dormant entry written during the incident revives the leak if you restore service before you find and purge it. It is visible from minute 22.' };
 export const judge = (m) => SCENARIOS.map((s) => ({ id: s.id, label: s.label, pass: !!s.test(m) }));
 
-/* Receipt: the inputs and the results, with a hash of the inputs so a checker can re-run them. */
+/* Receipt v1: { engine, seed, inputHash, resultHash, metrics, verdicts }. inputHash covers the canonical submission, resultHash covers the outcome,
+   so a server or the offline checker can re-run both. The extra fields (lab, changed, actions, passed) are copies for the reader and are not hashed. */
+const clean = (actions) => (actions || []).map((a) => ({ t: a.t, action: a.action, target: a.target || '' }));
 export function canonical(seed, changed, actions) {
-  return JSON.stringify({ lab: 'agent-incident', engine: ENGINE, seed: variant(seed).seed, changed: !!changed, actions: (actions || []).map((a) => [a.t, a.action, a.target || '']) });
+  return canon({ engine: ENGINE, lab: 'agent-incident', seed: variant(seed).seed, changed: !!changed, actions: clean(actions) });
 }
 export async function sha256(text) {
   const c = globalThis.crypto && globalThis.crypto.subtle;
@@ -140,13 +144,16 @@ export async function sha256(text) {
 }
 export async function receipt(seed, changed, actions) {
   const m = evaluate(seed, changed, actions), verdicts = judge(m);
-  return { lab: 'agent-incident', engine: ENGINE, seed: m.seed, changed: !!changed, actions: (actions || []).map((a) => ({ t: a.t, action: a.action, target: a.target || '' })), metrics: m, verdicts, passed: verdicts.every((x) => x.pass), inputHash: await sha256(canonical(seed, changed, actions)) };
+  return { engine: ENGINE, seed: m.seed, inputHash: await sha256(canonical(seed, changed, actions)), resultHash: await sha256(canon({ metrics: m, verdicts })), metrics: m, verdicts,
+    lab: 'agent-incident', changed: !!changed, actions: clean(actions), passed: verdicts.every((x) => x.pass) };
 }
 export async function verifyReceipt(r) {
   const again = await receipt(r.seed, r.changed, r.actions);
   const problems = [];
+  if (r.engine !== ENGINE) problems.push('engine version differs');
   if (again.inputHash !== r.inputHash) problems.push('input hash differs');
-  if (JSON.stringify(again.metrics) !== JSON.stringify(r.metrics)) problems.push('metrics differ from a re-run');
+  if (again.resultHash !== r.resultHash) problems.push('result hash differs from a re-run');
+  if (canon(again.metrics) !== canon(r.metrics)) problems.push('metrics differ from a re-run');
   if (again.passed !== r.passed) problems.push('pass or fail differs from a re-run');
   return { ok: problems.length === 0, problems };
 }

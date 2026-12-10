@@ -1,0 +1,114 @@
+{
+  "id": "the-merger",
+  "title": "The merger",
+  "lane": "arch",
+  "academy": "software-architecture",
+  "level": "Level 6: Lead architect",
+  "type": "capacity",
+  "engine": "0.2.0",
+  "minutes": 50,
+  "difficulty": 4,
+  "prerequisites": [
+    "Can read a wait line and a utilisation figure, and has met circuit breakers and fallbacks (Levels 3 and 4 labs)"
+  ],
+  "outcomes": [
+    {
+      "verb": "diagnose",
+      "statement": "Find which system limits a merged platform on launch day, using wait lines and utilisation, and say why the integration layer holds its places while it waits"
+    },
+    {
+      "verb": "decide",
+      "statement": "Set the migration share, snapshot share, new-platform and old-system capacity, time-out, circuit breaker and last-known-summary fallback so that a regulator limit and a compliance limit are kept and four targets are met in two runs"
+    },
+    {
+      "verb": "justify",
+      "statement": "Explain who set each limit, what it protects, what you would ask them to change and on what evidence, and what the plan gives up"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "ISO/IEC/IEEE 42010",
+      "ref": "Stakeholders, concerns and viewpoints: the regulator and compliance limits are stakeholder constraints the architect must work within and may negotiate"
+    },
+    {
+      "framework": "ISO/IEC 25010",
+      "ref": "Reliability (fault tolerance, recoverability) and Performance efficiency (capacity)"
+    },
+    {
+      "framework": "Strangler fig pattern",
+      "ref": "Incremental migration behind a facade while the old system keeps serving what has not moved"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Run launch day once and open the tier table. Which tier has the longest wait line, and which system is every customer on the old side waiting for?",
+      "unlockWhen": {
+        "afterSeconds": 180
+      }
+    },
+    {
+      "level": 2,
+      "text": "The old system is the slowest and the only one you cannot scale past three servers. Every customer you move, and every read you answer from the snapshot, is a request it never has to handle. But the new platform has to take the extra load.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "Money alone will not pass: the old system is expensive, so servers there blow the cost limit, and the changed condition punishes a layer that keeps calling it and keeps retrying. Think about how many customers need the old system at all, how long to wait for it, and what a customer sees when it fails.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the old system can handle about 5 requests per second per server. Launch day peaks near 50 requests per second, so the old system sees 50 times the share not moved times the share not answered from the snapshot. Move the most you are allowed, use the snapshot to the allowed limit, size the old system from that, then decide what the layer shows when the old system is slow.",
+      "unlockWhen": {
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "All four hints unlock as the learner works. A learner who passes both runs with no hint is offered a harder run (a lower cost limit and a longer old-system slowdown) with the hint ladder off, and the receipt records which version was passed.",
+  "walkthrough": "Run the default design: the old system has the longest wait line, because every customer who has not moved needs it, it handles only about five requests a second per server, and the integration layer holds its places while it waits. The regulator allows moving 60% before day one and compliance allows at most 50% of old-system reads from the snapshot; the lab does not allow more. At the peak of about 50 requests a second, moving 60% and using the snapshot for half the rest leaves about 10 requests a second for the old system, so two servers fit. A third server would break the 4.50 cost limit, which is the point: money cannot replace the two levers the architect has to argue for. The new platform needs about three servers because moved customers also need their policies there. In the changed run the old system slows eightfold: a circuit breaker stops the layer calling it, a wait of about three seconds stops it holding places, and the last-known summary answers the customer instead of an error, at the price of out-of-date summaries (limited to 14% in that run). Retries without a breaker make that run worse. The reference plan costs 3.90 per hour and passed 60 of 60 seeds in both runs. The decision record names the arithmetic, who set each limit and what evidence would justify asking for a change, and what would reopen the plan.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The surge size, length and start time differ for each learner seed, so reviewer and model capacity that fits one learner's surge may not fit another's, and the receipt carries the seed."
+  },
+  "evidenceLabel": "Illustrative",
+  "assessment": {
+    "process": "The receipt records the settings, the seed, the result fingerprint, the hints used and the number of runs that did not pass; the decision record stays in the learner's browser unless they choose to share it."
+  },
+  "facilitator": {
+    "frame": "Ask the room: after a merger, who decides how many customers you may move on day one, and what would you need to show them to move more? Then say the lab makes the capacity side a number and that the two limits are stand-ins for real stakeholder constraints.",
+    "show": "Run the default design live. Open the tier table and point at the old system saturated while the new platform is nearly idle. Explain that the integration layer keeps its place while it waits for the old system.",
+    "do": "Learners work alone or in pairs. Ask each pair to say, before running, how many old-system requests per second they expect and how many servers that needs, then check it against the table.",
+    "debrief": [
+      "How many requests per second did the old system see in your plan, and how did you work it out?",
+      "Which limit did you most want to change, who owns it, and what evidence would you bring them?",
+      "What does an out-of-date summary cost a customer, and who accepted that cost?",
+      "Why did retries make the month-end run worse?",
+      "Which single measure would tell you in production that the migration share can safely go up?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "The way out is to buy more old-system capacity.",
+        "correction": "The old system is licensed for a few servers and is the most expensive tier. Reducing the requests that reach it, by migrating and by serving permitted reads from a copy, is cheaper and sturdier than adding servers."
+      },
+      {
+        "belief": "The regulator and compliance limits are obstacles to design around.",
+        "correction": "They are stakeholder constraints that protect customers. A lead architect designs within them, states what they cost, and brings evidence if a change is warranted."
+      },
+      {
+        "belief": "Showing an out-of-date summary is the same as failing.",
+        "correction": "A clearly labelled last-known summary keeps the customer informed while the old system recovers. It is a trade-off to be capped and agreed, not an error."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 8,
+      "do": 30,
+      "debrief": 7
+    }
+  }
+}

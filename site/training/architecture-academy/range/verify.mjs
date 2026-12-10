@@ -4,8 +4,9 @@
 import { simulate, variant, receipt, ENGINE_VERSION } from './engine.mjs';
 import * as spike from './lunchtime-spike.mjs';
 import * as desk from './agent-desk.mjs';
+import * as merger from './the-merger.mjs';
 
-export const LABS = { 'lunchtime-spike': spike, 'agent-desk': desk };
+export const LABS = { 'lunchtime-spike': spike, 'agent-desk': desk, 'the-merger': merger };
 export const MAX_BODY_BYTES = 4096;
 
 export async function verifySubmission(sub, sha256hex) {

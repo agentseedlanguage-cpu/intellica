@@ -15,6 +15,13 @@
       "module": "site/training/architecture-academy/range/agent-desk.mjs",
       "serverVerified": true,
       "quality": "legacy"
+    },
+    {
+      "id": "the-merger",
+      "engine": "0.2.0",
+      "module": "site/training/architecture-academy/range/the-merger.mjs",
+      "serverVerified": true,
+      "quality": "gold"
     }
   ]
 }

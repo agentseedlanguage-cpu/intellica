@@ -37,6 +37,11 @@ export const LEVELS = {
       labFor: 'Build your own operations dossier', store: 'iwv-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Dossier header', example: 'Quayside Repairs agent platform',
       tools: [['course/lab/incident/', 'The agent incident (Range lab)']] },
     sectionsWord: 'sections', headingExample: '## 1. The agent SOC: what changes when the actor is an agent', toolDir: 'tools/cyber-l4-tools', writeTools: writeTools4 },
+  5: { id: 'cyber-assurance', dir: 'training-private/cyber-level-5', prefix: 'iwu-', health: 'tools/cyber-l5-health.js', sections: 20, reuse: { 16: 2, 23: 16, 24: 17, 21: 18 },
+    copy: { noun: 'engagement file', own: 'your own engagement file', doc: 'Your engagement file', file: 'engagement-file.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
+      labFor: 'Build your own engagement file', store: 'iwu-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Engagement file header', example: 'Quayside Repairs agent platform',
+      tools: [] },
+    sectionsWord: 'sections', headingExample: '## 1. Engagement authorization, scope and rules of engagement', toolDir: 'tools/cyber-l5-tools', writeTools: () => {} },
 };
 export const ID = LEVELS[1].id;
 export const COPY = LEVELS[1].copy;
@@ -127,11 +132,11 @@ const levelText = (L) => (src) => src
   .replaceAll('Two questions on this lesson.', 'Questions on this lesson.')
   .replaceAll('Your arc42 so far: ${started} of 12 sections started.', `Your dossier so far: \${started} of ${L.sections} sections started.`)
   .replaceAll('Your arc42 is yours to keep', 'Your dossier is yours to keep').replaceAll("'Open your arc42'", "'Open your dossier'")
-  .replaceAll('architecture documentation (arc42)', 'security dossier').replaceAll('-arc42.md', '-security-dossier.md').replaceAll("|| 'arc42'", "|| 'security-dossier'")
+  .replaceAll('architecture documentation (arc42)', 'security dossier').replaceAll('-arc42.md', '-' + L.copy.file).replaceAll("|| 'arc42'", "|| '" + L.copy.file.replace(/\.md$/, '') + "'")
   .replaceAll('No arc42 sections found. The file needs headings like "## 1. Introduction and Goals".', `No sections found. The file needs headings like "${L.headingExample}".`)
   .replaceAll('See the finished version (Doubles-to-Go worked example)', 'See a model solution').replaceAll('write the next arc42 section in the lab', 'write the next section of your dossier in the lab')
   .replaceAll('sectionsTotal: 12', `sectionsTotal: ${L.sections}`).replaceAll('rec.sections, 12, rec.sections >= 12', `rec.sections, ${L.sections}, rec.sections >= ${L.sections}`)
-  .replaceAll('n <= 12', `n <= ${L.sections}`).replaceAll('arc42.md', 'security-dossier.md')
+  .replaceAll('n <= 12', `n <= ${L.sections}`).replaceAll('arc42.md', L.copy.file)
   .replaceAll("/:?\\s*architecture documentation.*$/i", "/:?\\s*security dossier.*$/i").replaceAll('.*arc42.*$', '.*security dossier.*$');
 
 /* Practice tools, free to open. Level 1 has three: a packet trace detective, a permission matrix tester and an evidence hasher. */

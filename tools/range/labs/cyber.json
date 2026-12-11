@@ -25,6 +25,13 @@
       "serverVerified": false,
       "note": "learner page comes from the platform investigation page",
       "quality": "draft"
+    },
+    {
+      "id": "engagement-audit",
+      "engine": "inv-0.1.0",
+      "module": "tools/range/investigation-scenarios/cyber-engagement-audit.mjs",
+      "serverVerified": false,
+      "quality": "draft"
     }
   ]
 }

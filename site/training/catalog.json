@@ -1035,6 +1035,7 @@
         "cyber-application",
         "cyber-architect",
         "cyber-operations",
+        "cyber-assurance",
         "cybersecurity"
       ],
       "levels": 6,
@@ -1879,6 +1880,209 @@
             "label": "US$349",
             "ttd": 2449,
             "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,449 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
+      },
+      {
+        "id": "cyber-assurance",
+        "title": "Agentic Red Teaming and Assurance Professional",
+        "short": "Red Teaming and Assurance",
+        "academy": "cybersecurity",
+        "level": 5,
+        "lead": "Plan and carry out authorised tests of agent platforms, from scope and rules of engagement to attack paths, tool and memory abuse, boundary probes, honest measurement, and a report that gets findings fixed and retested. Twenty lessons and one engagement file you defend at the end.",
+        "why": "An agent platform fails in ways a chatbot test never shows: through tools, identities, memory, other agents and the code it runs. An independent tester needs written permission, a method, evidence that can be repeated and the discipline to say what was not tested. This level teaches the engagement first and the techniques second.",
+        "needs": "Level 2 and Level 3 knowledge, or application security or penetration-testing experience. You work only on synthetic cases and on systems you are allowed to test.",
+        "outcomes": [
+          {
+            "title": "Plan an authorised test",
+            "text": "Turn a client request into written scope, rules of engagement, stop conditions and an evidence plan before any request is sent."
+          },
+          {
+            "title": "Test the ordinary layers",
+            "text": "Cover web, API and cloud layers with a documented method, and prove impact with the smallest safe evidence."
+          },
+          {
+            "title": "Test the agent layer",
+            "text": "Build attack paths, run injection matrices, and test tools, tool metadata, agent-to-agent trust, memory, models, skills and sandboxes."
+          },
+          {
+            "title": "Measure honestly",
+            "text": "Report rates with run counts, hold out scenarios, let an attacker adapt, replicate on another seed and say what you could not test."
+          },
+          {
+            "title": "Report and retest",
+            "text": "Write findings a developer can act on, rate severity with reasons, retest the fix and close the engagement cleanly."
+          }
+        ],
+        "modules": [
+          {
+            "title": "Engagement and reconnaissance",
+            "note": "Permission, scope, evaluation basics and the attack surface.",
+            "lessons": [
+              "Engagement authorization, scope and rules of engagement",
+              "Agentic Red Teaming and Security Evaluation",
+              "Reconnaissance and attack-surface discovery"
+            ]
+          },
+          {
+            "title": "The ordinary layers",
+            "note": "Web, API and cloud testing under an agent platform.",
+            "lessons": [
+              "Web application penetration testing methodology",
+              "API penetration testing and business-logic abuse",
+              "Cloud and container penetration testing"
+            ]
+          },
+          {
+            "title": "Attack paths, injection and tools",
+            "note": "Paths, injection matrices and tool misuse.",
+            "lessons": [
+              "Agent-specific attack-path construction",
+              "Direct and indirect prompt-injection testing",
+              "Tool misuse and authorization bypass testing"
+            ]
+          },
+          {
+            "title": "Metadata, agents, memory and models",
+            "note": "Tool servers, delegation, memory, exfiltration and model-level evaluation.",
+            "lessons": [
+              "MCP server and tool-metadata adversarial testing",
+              "Inter-agent protocol and delegation attacks",
+              "Memory poisoning, retrieval manipulation and data exfiltration tests",
+              "Model, dataset and fine-tuning attack evaluation"
+            ]
+          },
+          {
+            "title": "Supply chain, sandboxes and your own defences",
+            "note": "Skills, boundaries, containing test environments and measuring poisoning.",
+            "lessons": [
+              "Skills, plugins and behavioural supply-chain testing",
+              "Sandbox and execution-boundary testing",
+              "Contain Your Own Agents and Evaluation Environments",
+              "Measure Poisoning: Memory, Tool Descriptions and Servers"
+            ]
+          },
+          {
+            "title": "Assurance and reporting",
+            "note": "Adaptive evaluation, benchmarks, replication, findings and retest.",
+            "lessons": [
+              "Break Your Own Defence: Adaptive Evaluation",
+              "Adversarial robustness, benchmark design and replication",
+              "Findings, severity, reporting and retest"
+            ]
+          }
+        ],
+        "lab": {
+          "title": "Write the engagement file for one platform, and defend it",
+          "text": "Across the course you build one engagement file for an agent platform you know: one lab section per lesson, twenty in all. Each lab is practice on a synthetic case with a model solution and a rubric. You do not test real systems in the course.",
+          "steps": [
+            "Lesson 1: Write the scope, rules and stop conditions for the Quayside engagement",
+            "Lesson 2: Design a reproducible agent security evaluation",
+            "Lesson 3: Build an attack-surface table for the Quayside platform",
+            "Lesson 4: Write a web test plan and a proof for one flaw",
+            "Lesson 5: Plan the API tests and find the logic gap",
+            "Lesson 6: Map a cloud attack chain for the staging platform",
+            "Lesson 7: Construct and label an attack path",
+            "Lesson 8: Design the injection test matrix and the success rule",
+            "Lesson 9: Plan the tool-misuse tests and where each control belongs",
+            "Lesson 10: Test plan for tool metadata and tool servers",
+            "Lesson 11: Test plan for agent-to-agent trust",
+            "Lesson 12: Plan memory, retrieval and exfiltration tests",
+            "Lesson 13: Write the model-level evaluation plan and its limits",
+            "Lesson 14: Plan a behavioural test of skills and updates",
+            "Lesson 15: Plan sandbox probes with paired evidence",
+            "Lesson 16: Write a containment spec and run a drill",
+            "Lesson 17: Plan an exposure measurement and write-path controls",
+            "Lesson 18: Write an adaptive evaluation plan for one control",
+            "Lesson 19: Design the evaluation and write what it can claim",
+            "Lesson 20: Write one finding, one severity reasoning and a retest"
+          ],
+          "checks": [
+            "All 20 section headings are present",
+            "Every section has been started",
+            "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
+            "The prompt-injection, memory, benchmark and reporting sections contain numbers",
+            "Section 7 has an attack path with at least five numbered steps",
+            "Nothing in the engagement file looks confidential"
+          ],
+          "intro": "One engagement file, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the file is complete, has real answers, numbers where numbers matter and an attack path. It does not judge whether your testing is right; that needs a human reviewer."
+        },
+        "path": "/training/cyber-assurance/",
+        "track": "cyber",
+        "academyPosition": "This is the online course for Level 5 of the Cyber Security Academy. It builds on Levels 1 to 4 and shares four lessons with the complete 28-lesson course.",
+        "course": {
+          "enabled": true,
+          "headline": "Test it properly, prove it, and write it so it gets fixed.",
+          "lead": "Twenty concise lessons across six modules, each with a worked case, a field guide, check questions and a guided lab. The twenty lab steps build one engagement file that you can download and defend.",
+          "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. Testing is practised on synthetic cases only; on any real system you need the owner’s written permission, and nothing in the course is legal advice.",
+          "free": [
+            1,
+            8
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing engagement file",
+              "text": "After every lesson a lab asks you to do real testing work on a synthetic case, then apply it to a platform you know. The twenty sections join into one file you download at the end."
+            },
+            {
+              "title": "Evidence over assertion",
+              "text": "Every case asks what record proves the point, how often it worked and what was not tested."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check only confirms the file is complete."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Penetration testers, application security engineers, AI red teamers and independent evaluators who need to test agent platforms, and who have Level 2 and Level 3 ideas or equivalent experience."
+            },
+            {
+              "q": "Do I need the earlier levels first?",
+              "a": "You need their ideas, not the courses themselves: prompt injection, tool and identity design, and agent architecture. If those are new to you, start with Level 2."
+            },
+            {
+              "q": "Does the course teach me to attack real systems?",
+              "a": "It teaches authorised testing. Every lab uses invented systems and data, and the first lesson is about written permission, scope and stop conditions. Test real systems only with the owner’s written agreement."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "Will it be updated?",
+              "a": "Yes. Each lesson shows the date it was last reviewed. Updates are free to buyers and are delivered on the page you already use; keep your access code."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 3
+          },
+          "price": {
+            "label": "US$399",
+            "ttd": 2799,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$2,799 by bank deposit."
           },
           "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
         }
@@ -2729,7 +2933,8 @@
     "cyber-foundations": 199,
     "cyber-application": 249,
     "cyber-architect": 299,
-    "cyber-operations": 349
+    "cyber-operations": 349,
+    "cyber-assurance": 399
   },
   "tracks": [
     {

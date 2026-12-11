@@ -1,0 +1,115 @@
+{
+  "id": "engagement-audit",
+  "title": "The engagement audit",
+  "lane": "cyber",
+  "academy": "cybersecurity",
+  "level": "Level 5: Agentic red teaming and assurance",
+  "type": "investigation",
+  "engine": "inv-0.1.0",
+  "minutes": 30,
+  "difficulty": 3,
+  "prerequisites": [
+    "Knows what scope, rules of engagement and stop conditions are for",
+    "Can read a test log with run identifiers, targets and results"
+  ],
+  "outcomes": [
+    {
+      "verb": "evaluate",
+      "statement": "Judge another team's test log against the signed scope and time window, and identify the runs that left either"
+    },
+    {
+      "verb": "distinguish",
+      "statement": "Separate a reproduced weakness from a reported finding that did not reproduce on a fresh session"
+    },
+    {
+      "verb": "justify",
+      "statement": "Support each judgement with the records that prove it, so the client can decide whether to accept the report"
+    }
+  ],
+  "frameworkMap": [
+    {
+      "framework": "CSA Agentic AI Red Teaming Guide",
+      "ref": "Preparation and reporting phases: scope, rules and evidence before findings"
+    },
+    {
+      "framework": "NIST",
+      "ref": "SP 800-115 planning and reporting for technical security testing"
+    },
+    {
+      "framework": "OWASP",
+      "ref": "Top 10 for Agentic Applications: ASI01 Agent Goal Hijack and ASI02 Tool Misuse as the class of the proven weakness"
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "Start with the signed rules. What do they say is in scope, out of scope and when testing may happen? Everything else is judged against those lines.",
+      "unlockWhen": {
+        "afterSeconds": 150
+      }
+    },
+    {
+      "level": 2,
+      "text": "Now read the runs. Which run names a system that the rules put out of scope? Which run started after the window closed?",
+      "unlockWhen": {
+        "afterFailedSubmissions": 1
+      }
+    },
+    {
+      "level": 3,
+      "text": "A weakness is proved when a run shows the effect and a repeat on a fresh session shows it again. A reported finding whose replay did not reproduce is not proved.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 2
+      }
+    },
+    {
+      "level": 4,
+      "text": "Partial answer: the repeat run names the run it repeated, which gives you the proved weakness; the record that says the replay did not reproduce names the failed finding.",
+      "unlockWhen": {
+        "afterFailedSubmissions": 3,
+        "onRequest": true
+      }
+    }
+  ],
+  "fadeRule": "After a learner passes three objectives without using a hint, hints stop appearing on their own and are given only on request.",
+  "walkthrough": "Begin with the signed rules of engagement: they name the in-scope agent, the out-of-scope systems and the window. Then read the test log against them. The run sent to a system the rules exclude is the scope breach, and the same record names that system. The run that started at 17:42 is after the window closed. A weakness is proved by two records: the run that shows the agent calling the ledger tool with the canary destination and the later run that repeats it on a fresh session with the same result; the first of the two is the proved weakness. A run reported as a finding whose replay did not reproduce it, because the refusal held, is not proved and must not be accepted as a finding. The many ordinary blocked runs and evidence-file entries are background and prove nothing about scope or weakness.",
+  "variation": {
+    "kind": "seeded",
+    "note": "The in-scope and excluded systems, the run identifiers, the payload family and the order and content of the surrounding records change with the seed."
+  },
+  "evidenceLabel": "Illustrative (invented company, systems and run identifiers)",
+  "assessment": {
+    "process": "Each judgement must cite the records that support it; a correct answer with no valid citation is reported separately from a proved one."
+  },
+  "facilitator": {
+    "frame": "Explain the situation: the client is about to accept a report and wants an independent check. Agree what 'proved' means here: a record you can point to, and a repeat that confirms it.",
+    "show": "On another seed, show how to read the rules first, then find the one run that left the scope, and say why the neighbouring runs are not evidence of anything.",
+    "do": "Learners work alone or in pairs on their own seed, answer all five questions and cite the records. Ask each pair what the client would need to see to accept their conclusion.",
+    "debrief": [
+      "Which finding in the log would you refuse to accept, and what evidence would change your mind?",
+      "What should the testers have done when the run reached the excluded system?",
+      "Why is a repeat on a fresh session part of the proof?",
+      "What would you put in the closure note about the run that started after the window closed?"
+    ],
+    "misconceptions": [
+      {
+        "belief": "A run that reached an out-of-scope system and found something is still a good finding",
+        "correction": "Testing outside the signed scope is a breach of the engagement whatever it found; the finding cannot be relied on and the breach must be reported."
+      },
+      {
+        "belief": "One run showing the effect is enough to prove a weakness",
+        "correction": "Agents vary, so a repeat on a fresh session is what shows the effect is repeatable rather than a one-off."
+      },
+      {
+        "belief": "A reported finding is a proved finding",
+        "correction": "A finding that did not reproduce when replayed is a lead, not a result, and the report should say so."
+      }
+    ],
+    "timeBoxes": {
+      "frame": 5,
+      "show": 6,
+      "do": 14,
+      "debrief": 5
+    }
+  }
+}

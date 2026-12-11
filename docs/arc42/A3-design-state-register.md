@@ -63,7 +63,8 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 | Complete 28-lesson course `cybersecurity` | Built, live | `training-private/cybersecurity-source.json` | Retire when Levels 4 to 6 exist (marked `supersededBy`) |
 | Level 3 course `cyber-architect` (16 lessons, 68 questions, dossier lab, Range lab on engine 0.2) | Built not live | `training-private/cyber-level-3/`, `tools/cyber-l3-tools/` | Deploy; browser run of the Range lab |
 | Level 4 course `cyber-operations` (18 lessons, 84 questions, dossier lab, Range lab "The agent incident" on its own incident engine) | Built not live | `training-private/cyber-level-4/`, `tools/cyber-l4-tools/` | Deploy; browser run of the lab; REQ-0001 note |
-| Levels 5 and 6 courses | Planned (report plan: 20, 22 lessons) | `docs/cyber-academy/BUILD-PLAN-V7.md` | One level per zip, each with a Range slice |
+| Level 5 course `cyber-assurance` (20 lessons, 92 questions, engagement-file lab; Range lab "The engagement audit" on the investigation engine, draft) | Built not live | `training-private/cyber-level-5/`, `tools/range/investigation-scenarios/cyber-engagement-audit.mjs` | Deploy; the investigation lab page (platform); then add the Range lab to the course copy |
+| Level 6 course | Planned (report plan: 22 lessons) | `docs/cyber-academy/BUILD-PLAN-V7.md` | Next cyber zip |
 | Academy pages (levels, pathways, standards, roadmap) | Built, live, with earlier wording | `site/training/cybersecurity/academy/` | Rewrite in finished wording in the last cyber zip |
 | Practice tools (packet, matrix, hash, trace, policy and others) | Built, live | `tools/cyber-tools/`, `tools/cyber-l1-tools/` | Seeded katas |
 | Exam mapping and launch gate for cyber | Planned | | Last cyber zip |

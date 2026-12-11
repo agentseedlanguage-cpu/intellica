@@ -1,0 +1,72 @@
+/* ---------- Cyber Level 5: Agentic Security Operations ---------- */
+const AS = HOME + '/training/cyber-assurance/course/';
+const asCode = (name) => mkCode(name, deriveKey(courseKey, 'cyber-assurance'));
+await step('cyber level 5: the page lists 20 lessons, offers the free lessons, and keeps its own wording', async () => {
+  const cat = await open(`${HOME}/training/cyber-assurance/`);
+  assert.match(await cat.locator('main').innerText(), /Lessons 1 and 8 are available as free previews/);
+  assert.match(await cat.locator('main').innerText(), /US\$399/);
+  await cat.context().close();
+  const p = await open(AS);
+  assert.equal(await p.locator('a[href*="/training/cyber-assurance/course/"][href$="/"]').count() >= 20, true);
+  assert.deepEqual(p.problems, []);
+  assert.ok(!/arc42|Doubles/i.test(await p.locator('main').innerText()), 'arc42 wording leaked into Level 5');
+  await p.context().close();
+});
+await step('cyber level 5: both free lessons play five slides, each with its reading', async () => {
+  for (const id of ['engagement-authorization-scope-and-rules-of-engagement', 'direct-and-indirect-prompt-injection-testing']) {
+    const p = await open(AS + id + '/');
+    await p.waitForSelector('[data-stage] .s');
+    assert.match(await p.locator('[data-pos]').innerText(), /^1 \/ 5$/);
+    await p.click('[data-next]');
+    await p.waitForSelector('[data-reading]:not([hidden]) h2');
+    const t = await p.locator('[data-reading]').innerText();
+    assert.match(t, /Field guide/); assert.match(t, /Worked case/); assert.match(t, /Competent/);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+await step('cyber level 5: a paid lesson is locked and encrypted; only the Level 5 code opens it', async () => {
+  const id = 'reconnaissance-and-attack-surface-discovery';
+  const p = await open(AS + id + '/');
+  await p.waitForSelector('[data-locked]:not([hidden])');
+  const enc = await (await fetch(AS + 'data/' + id + '.json')).json();
+  assert.deepEqual(Object.keys(enc).sort(), ['ct', 'id', 'iv', 'v']);
+  await p.context().close();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwu-course-code', c), asCode('L5 Buyer'));
+  const q = await ctx.newPage(); const errs = []; q.on('pageerror', (e) => errs.push(e.message));
+  await q.goto(AS + id + '/'); await q.waitForSelector('[data-stage] .s', { timeout: 8000 });
+  assert.match(await q.locator('[data-pos]').innerText(), /^1 \/ 5$/);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+  for (const bad of [mkCode('Wrong'), mkCode('L4 Buyer', deriveKey(courseKey, 'cyber-operations')), mkCode('L3 Buyer', deriveKey(courseKey, 'cyber-architect')), mkCode('Old Buyer', deriveKey(courseKey, 'cybersecurity'))]) {
+    const c2 = await browser.newContext(); await c2.addInitScript((c) => localStorage.setItem('iwu-course-code', c), bad);
+    const w = await c2.newPage(); await w.goto(AS + id + '/'); await w.waitForSelector('[data-locked]:not([hidden])');
+    await c2.close();
+  }
+});
+await step('cyber level 5: the lab is one engagement file with 20 sections, and the pack download holds every section', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript((c) => localStorage.setItem('iwu-course-code', c), asCode('L5 Buyer'));
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(AS + 'lab/');
+  await page.waitForSelector('[data-lab-page]:not([hidden]) [data-step-panel] h2');
+  await page.fill('[data-sys]', 'Claims Agent');
+  await page.locator('[data-sec="s1"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 1\. Engagement authorization, scope and rules of engagement/);
+  await page.locator('[data-sec="s15"]').click();
+  assert.match(await page.inputValue('[data-text]'), /## 15\. Sandbox and execution-boundary testing/);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-download]')]);
+  assert.equal(dl.suggestedFilename(), 'claims-agent-engagement-file.md');
+  const md = (await import('node:fs')).readFileSync(await dl.path(), 'utf8');
+  for (let n = 1; n <= 20; n++) assert.ok(new RegExp(`^## ${n}\\. `, 'm').test(md), `section ${n} is in the export`);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+await step('cyber level 5: a Level 5 code in my-courses opens Level 5', async () => {
+  const p = await open(`${HOME}/training/my-courses/`);
+  await p.fill('#mc-code', asCode('L5 Buyer')); await p.click('button[type=submit]');
+  await p.waitForURL('**/training/cyber-assurance/course/learn/', { timeout: 8000 });
+  await p.context().close();
+});
+

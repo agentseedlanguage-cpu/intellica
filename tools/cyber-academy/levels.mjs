@@ -117,7 +117,7 @@ export const LEVELS = [
     tagline: 'Detect, investigate, contain and recover from incidents where the actor is an agent.',
     audience: 'SOC analysts, detection engineers, incident responders and cloud security engineers.',
     prereq: 'Level 1 plus SOC or engineering experience, or Level 2.',
-    status: { key: 'available', label: 'Level 4 course available; academy assessment in development' },
+    status: { key: 'available', label: 'Level 4 course available' },
     core: [15, 17, 25], planned: ['P8', 'P4', 'P14'],
     modules: [
       ['Telemetry engineering', 'Define privacy-conscious event schemas for runs, tool calls, identity, policy decisions, retrieval provenance, model versions and approvals.', 'Event schema and sample trace'],
@@ -141,7 +141,7 @@ export const LEVELS = [
     tagline: 'Plan authorised adversarial tests, validate control failures and report residual risk honestly.',
     audience: 'Penetration testers, red teamers, application security engineers and assurance specialists.',
     prereq: 'Level 2 and Level 3 knowledge, or demonstrated penetration-testing experience.',
-    status: { key: 'partial', label: 'Four core lessons live; engagement assessment in design' },
+    status: { key: 'available', label: 'Level 5 course available' },
     core: [16, 21, 23, 24], planned: ['P6', 'P7'],
     modules: [
       ['Engagement scoping and authorisation', 'Write scope, written authorisation, rules of engagement, test windows, safety constraints and stop conditions.', 'Signed-off engagement plan (lab scenario)'],

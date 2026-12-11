@@ -501,6 +501,7 @@ function openNow() {
   const cyber2 = catalog.series.courses.find((c) => c.id === 'cyber-application');
   const cyber3 = catalog.series.courses.find((c) => c.id === 'cyber-architect');
   const cyber4 = catalog.series.courses.find((c) => c.id === 'cyber-operations');
+  const cyber5 = catalog.series.courses.find((c) => c.id === 'cyber-assurance');
   const arcLessons = arc.course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const items = [
     { tag: 'Software Architecture \u00b7 Level 1', title: lv[0].title, path: lv[0].path, price: lv[0].course.price.label, facts: [`${lessons(lv[0])} lessons`, `${lv[0].lab.steps.length}-step lab`, '5 mock exams'], lead: 'Describe, design and test software architecture, with exam-style practice if you want it.', free: lv[0].course.free.length },
@@ -513,6 +514,7 @@ function openNow() {
     { tag: 'Cyber Security for the AI Age \u00b7 Level 2', title: cyber2.title, path: cyber2.path, price: cyber2.course.price.label, facts: [`${lessons(cyber2)} lessons`, `${cyber2.lab.steps.length}-step lab`, 'API and redaction tools'], lead: 'Secure the application around the agent: APIs, the web layer, tools, identity, memory, the model lifecycle and privacy, with a dossier of tests that fail when a control is missing.', free: cyber2.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 3', title: cyber3.title, path: cyber3.path, price: cyber3.course.price.label, facts: [`${lessons(cyber3)} lessons`, `${cyber3.lab.steps.length}-step lab`, 'Range lab'], lead: 'Design the platform, limit what its agents may do, test for cascades and defend the design with a safety case and a dated NIST crosswalk.', free: cyber3.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 4', title: cyber4.title, path: cyber4.path, price: cyber4.course.price.label, facts: [`${lessons(cyber4)} lessons`, `${cyber4.lab.steps.length}-step lab`, 'Range lab'], lead: 'Detect, investigate, contain and recover from incidents where the actor is an agent, and rehearse it in a seeded incident against the clock.', free: cyber4.course.free.length },
+    { tag: 'Cyber Security for the AI Age \u00b7 Level 5', title: cyber5.title, path: cyber5.path, price: cyber5.course.price.label, facts: [`${lessons(cyber5)} lessons`, `${cyber5.lab.steps.length}-step lab`, 'Engagement file'], lead: 'Plan and carry out authorised tests of agent platforms, measure the results honestly and report findings that get fixed and retested.', free: cyber5.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Complete course', title: cyber.title, path: cyber.path, price: cyber.course.price.label, facts: [`${lessons(cyber)} lessons`, `${cyber.lab.steps.length}-step lab`, 'Local reference lab kit'], lead: 'Secure agents that read untrusted content, use tools, keep memory and run code.', free: cyber.course.free.length },
   ];
   return `<section class="t-block" id="courses" aria-labelledby="open-t">

@@ -121,7 +121,7 @@ export async function labPage() {
     const sys = doc.system.trim() || 'System name';
     return [`# ${sys}: security dossier`, text('head').trim(), ...MAIN.map((k) => text(k).trim())].join('\n\n') + '\n';
   };
-  const slug = () => (doc.system.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'security-dossier');
+  const slug = () => (doc.system.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'operations-dossier');
   function download(name, content) {
     const a = el('a', { href: URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' })), download: name });
     document.body.append(a); a.click(); a.remove();
@@ -132,7 +132,7 @@ export async function labPage() {
   const sys = $('[data-sys]', root);
   sys.value = doc.system;
   sys.addEventListener('input', () => { doc.system = sys.value; touch(); if (view === 'whole') drawView(); runCheck(); });
-  $('[data-download]', root).addEventListener('click', () => { if (dirty) save(); download(`${slug()}-security-dossier.md`, arc42()); });
+  $('[data-download]', root).addEventListener('click', () => { if (dirty) save(); download(`${slug()}-operations-dossier.md`, arc42()); });
   const dlJson = $('[data-download-json]', root);
   if (dlJson) dlJson.addEventListener('click', () => {
     if (dirty) save();

@@ -35,7 +35,8 @@ function build() {
   hintsInit(); restart();
 }
 
-function restart() { state.now = 0; state.actions = []; state.done = false; state.last = null; const r = $('#in-results'); if (r) r.textContent = ''; paintPlay(); }
+/* A fresh, unstarted run shows nothing that depends on the seed, so it is not repainted: repainting replaced the buttons between a click's press and release, and a learner who typed a seed and clicked "Run to minute 60" straight away got no result. */
+function restart() { const fresh = state.now === 0 && !state.actions.length && !state.done && !!$('#in-clock'); state.now = 0; state.actions = []; state.done = false; state.last = null; const r = $('#in-results'); if (r) r.textContent = ''; if (!fresh) paintPlay(); }
 
 function paintPlay() {
   const box = $('#in-play'); box.textContent = '';

@@ -17,11 +17,11 @@ date: 2026-12-11
 ## Rule for everyone from now on
 The deck is the owner's file but several lanes add slides. **Start every deck change from the copy on main, never from an older zip**, and ship it as an exact-match patch (a whole-file replacement erases other lanes' slides). Keep slide numbers and kicker numbers equal to the slide's position (the cyber patch renumbers; reuse its renumber step). Run `node tools/check-claims.mjs` before sending.
 
-## The ask of platform
-Record the phrase on the new Level 5 course page in the claims baseline: `site/training/cyber-assurance/index.html` has one hit, `credential: accredited`, which comes from the shared certificate scope text ("It is not accredited as a professional qualification ..."). Your own test (`tools/test-cert-api.mjs`) requires that wording, so cyber has not changed it. Until the baseline row exists, `node tools/check-claims.mjs` reports one new error and stops `npm test`. If you would rather change the scope wording to say what the certificate is, change the test and the text together.
+## Done by cyber in cp89, for platform to confirm
+The Level 5 course page's one baseline hit (`credential: accredited`, from the shared certificate scope text your test requires) is recorded in `docs/registry/claims-baseline.json` as an additive row, the same as the Level 3 and Level 4 pages. `node tools/check-claims.mjs` then reports 0 new phrases and `npm test` passes in full. Please keep or revise the row; do not run `--update-baseline` without the new row.
 
 ## Default if nobody answers
-The cyber install line runs the individual tests, so the install is not blocked. `npm test` stops at the claims check on the single Level 5 page phrase.
+None: the row is already in.
 
 ## Answer
 (platform to fill in)

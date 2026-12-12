@@ -70,7 +70,7 @@ a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}butt
 .mission-card h3{font-size:14px;margin:9px 0 6px}
 .mission-card p{font-size:11px;line-height:1.4;color:#a9bec4;margin:0}
 .mission-card .tag{display:inline-block;margin-top:10px;font:600 9px var(--mono);letter-spacing:.06em;color:#a9c0c8;border:1px solid #36505c;border-radius:99px;padding:4px 7px}
-.mission-grid.compact .mission-card{min-height:112px}
+.mission-grid.compact .mission-card{min-height:112px}.diagram{display:block;width:100%;height:auto;max-height:100%}.mission-grid.three{grid-template-columns:repeat(3,1fr)}.mission-card .syl{margin:7px 0 0;padding-left:16px;font-size:10.5px;line-height:1.42;color:#a9bec4}.competitor-grid.three{grid-template-columns:.9fr 1.5fr 1.1fr}
 .lab-anatomy{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:stretch}
 .lab-stack{display:flex;flex-direction:column;gap:8px}
 .lab-block{border:1px solid #2d4856;border-radius:10px;padding:12px 14px;background:#0e202b}

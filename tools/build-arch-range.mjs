@@ -123,7 +123,8 @@ function render(spec) {
     ${sect('brief', 'The brief', spec.brief)}
 
     ${sect('design', 'Design and run', `<noscript><p class="rg-bad">This lab runs in your browser and needs JavaScript.</p></noscript><div id="lab-root" data-lab="${LAB.id}"></div>
-      <details class="rg-det"><summary>Hints (optional)</summary><div id="rg-hints"></div></details>`)}
+      <details class="rg-det"><summary>Hints (optional)</summary><div id="rg-hints"></div></details>
+      <section class="rg-support" id="rg-support" aria-label="Your progress and help"></section>`)}
 
     ${sect('record', 'Write your decision record', `<p class="ac-intro">${esc(spec.recordAsk)}</p>
       <div class="rg-record"><label for="rg-record-text">Your record (kept in this browser only)</label><textarea id="rg-record-text" rows="8"></textarea>

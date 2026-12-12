@@ -2,6 +2,7 @@
 // No network calls: everything runs here. Inline styles are avoided (the site's content security policy forbids them); charts are SVG with classes.
 import { simulate, judge, variant, receipt, browserSha256, ENGINE_VERSION } from './engine.mjs';
 import { LABS } from './verify.mjs';
+import { createProgress, mountSupport, hintUnlocked, hintRule, summary } from './stuck.js';
 
 const lab = LABS[document.getElementById('lab-root')?.dataset.lab || 'lunchtime-spike'];
 const { LAB, defaults, clampControls, buildModel, RUN, BASE_TITLE, HINTS, fmt, show } = lab;
@@ -33,7 +34,8 @@ function runSim(args) {
 const server = { enabled: false };
 fetch('/api/range/status').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.enabled && j.engine === ENGINE_VERSION) { server.enabled = true; if ($('#rg-results .rg-proof')) paint(); } }).catch(() => {});
 
-const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), hints: 0, fails: 0, runs: {} };
+const state = { controls: clampControls(store.get('controls', defaults())), seed: store.get('seed', null), runs: {} };
+const P = createProgress(LAB.id); // saved progress: working time, hints, failed runs, whether the worked solution was opened
 if (!Number.isInteger(state.seed)) { state.seed = (Date.now() % 90000) + 10000; store.set('seed', state.seed); }
 
 const root = $('#lab-root');
@@ -95,7 +97,8 @@ async function run(kind) {
     const result = await runSim({ model, workload, injects, seed: state.seed });
     const rec = await receipt({ model, workload, injects, seed: state.seed, scenarios }, result, browserSha256);
     state.runs[kind] = { result, rec, scenarios, controls };
-    if (!rec.verdicts.every((v) => v.pass)) state.fails++;
+    const passed = rec.verdicts.every((v) => v.pass);
+    P.update((x) => { x.runs++; if (!passed) x.fails++; x.lastFailed = rec.verdicts.filter((v) => !v.pass).map((v) => v.id); if (passed) x.passed[kind] = true; });
     paint();
   } catch (e) { $('#rg-results').replaceChildren(h('p', { class: 'rg-bad', role: 'alert' }, 'This design could not be run: ' + e.message)); }
   btn.disabled = false; btn.textContent = RUN[kind];
@@ -121,6 +124,7 @@ function paint() {
   const b = state.runs.base, c = state.runs.changed;
   if (b && c) {
     const done = b.rec.verdicts.every((v) => v.pass) && c.rec.verdicts.every((v) => v.pass) && JSON.stringify(b.controls) === JSON.stringify(c.controls);
+    if (done && !P.p.passed.both) P.update((x) => { x.passed.both = true; });
     out.append(h('section', { class: 'rg-proof' }, h('h3', {}, 'What you have shown'), h('p', {}, done ? 'Executed: one design passed the spike and the changed condition, on the same seed. That shows the design works in this model. Write the decision record below to show why, and a reviewer can ask you to defend it.' : 'Not yet: one design must pass both runs. Compare the two results and see what the second condition exposes.'),
       h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-export' }, 'Download my receipts'), server.enabled ? h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-verify' }, 'Check my results on the server') : null),
       h('p', { id: 'rg-verify-out', class: 'rg-help', 'aria-live': 'polite' })));
@@ -149,27 +153,24 @@ async function verifyOnServer() {
   out.textContent = lines.join(' ');
 }
 function exportReceipts() {
-  const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: state.hints, failedRuns: state.fails, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };
+  const data = { lab: LAB.id, engine: ENGINE_VERSION, seed: state.seed, hintsUsed: P.p.hints, failedRuns: P.p.fails, help: summary(P.p), runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { controls: r.controls, receipt: r.rec }])) };
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `range-${LAB.id}-receipts.json` });
   document.body.append(a); a.click(); a.remove();
-}
-const HINT_RULES = ['after 3 minutes on this page', 'after your first run that does not pass', 'after your second run that does not pass', 'when you ask for it, after you have seen the third hint'];
-const PAGE_OPENED = Date.now();
-function hintAvailable(i) { // contingent hints: a question first, then a targeted question, a clue, and last a partial answer
-  if (i === 0) return Date.now() - PAGE_OPENED >= 180000;
-  if (i === 1) return state.fails >= 1;
-  if (i === 2) return state.fails >= 2;
-  return state.hints >= 3;
+  P.update((x) => { x.exported = true; });
 }
 function hintsInit() {
   const box = $('#rg-hints'); if (!box) return; box.textContent = '';
   const list = h('ol', { class: 'rg-hintlist' }), msg = h('p', { class: 'rg-help', id: 'rg-hint-msg', role: 'status' });
   const b = h('button', { type: 'button', class: 'btn btn-ghost' }, 'Show the next hint');
+  const sync = () => { if (P.p.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; } };
+  for (let i = 0; i < Math.min(P.p.hints, HINTS.length); i++) list.append(h('li', {}, HINTS[i])); // hints already seen stay visible after a reload
   b.addEventListener('click', () => {
-    if (state.hints >= HINTS.length) return;
-    if (!hintAvailable(state.hints)) { msg.textContent = `The next hint unlocks ${HINT_RULES[state.hints]}. Try something first: the hints are built to follow your attempts.`; return; }
-    msg.textContent = ''; list.append(h('li', {}, HINTS[state.hints++]));
-    if (state.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; }
+    if (P.p.hints >= HINTS.length) return;
+    if (!hintUnlocked(P.p.hints, P.p)) { msg.textContent = `The next hint unlocks ${hintRule(P.p.hints)}. Try something first: the hints are built to follow your attempts.`; return; }
+    msg.textContent = ''; list.append(h('li', {}, HINTS[P.p.hints])); P.update((x) => { x.hints++; }); sync();
   });
-  box.append(h('p', { class: 'rg-help' }, 'Hints start as questions and end with a partial answer. They unlock as you work, and the number you used is recorded in your downloaded receipts.'), b, msg, list);
+  box.append(h('p', { class: 'rg-help' }, 'Hints start as questions and end with a partial answer. They unlock as you work, and the number you used is recorded in your downloaded receipts.'), b, msg, list); sync();
 }
+// The worked solution can load its settings into the design; the learner still runs it and writes the record.
+document.addEventListener('range:apply', (e) => { state.controls = clampControls({ ...defaults(), ...e.detail }); store.set('controls', state.controls); state.runs = {}; build(); });
+mountSupport(P, { labId: LAB.id, hintTotal: HINTS.length, labels: Object.fromEntries(LAB.controls.map((c) => [c.id, c.label])) });

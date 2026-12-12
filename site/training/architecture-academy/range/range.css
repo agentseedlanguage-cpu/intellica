@@ -42,3 +42,9 @@
 .rg-matrix td.rg-cell { text-align: center; }
 .rg-matrix input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent, #f2b631); }
 .rg-controls select { padding: 6px 8px; max-width: 100%; border: 1px solid var(--line, #2a2f3a); border-radius: 6px; background: var(--card, transparent); color: inherit; }
+.rg-support { border: 1px solid var(--line, #2a2f3a); border-radius: var(--r, 10px); padding: var(--s4, 16px); margin-top: var(--s4, 16px); display: grid; gap: 12px; }
+.rg-support h3, .rg-support h4 { margin: 0; }
+.rg-steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.rg-steps .rg-done { color: var(--good, #3fb97f); }
+.rg-next { margin: 0; font-weight: 600; }
+.rg-sol { display: grid; gap: 12px; margin-top: 12px; max-width: 75ch; }

@@ -2,6 +2,7 @@
 // No network calls except the optional server re-run. No inline styles (the site's content security policy forbids them).
 import { browserSha256 } from './engine.mjs';
 import * as D from './drift.mjs';
+import { createProgress, mountSupport, hintUnlocked, hintRule, summary } from './stuck.js';
 
 const { LAB, LAYERS, LAYER_LABEL, RATCHET, HINTS } = D;
 const $ = (s, r = document) => r.querySelector(s);
@@ -15,7 +16,8 @@ const store = { get(k, d) { try { const v = localStorage.getItem('range.' + LAB.
 const server = { enabled: false };
 fetch('/api/range/status').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.enabled && (j.labs || []).includes(LAB.id)) { server.enabled = true; if ($('#rg-results .rg-proof')) paint(); } }).catch(() => {});
 
-const state = { rules: D.clampRules(store.get('rules', D.defaultRules())), seed: store.get('seed', null), hints: 0, fails: 0, runs: {} };
+const state = { rules: D.clampRules(store.get('rules', D.defaultRules())), seed: store.get('seed', null), runs: {} };
+const P = createProgress(LAB.id); // saved progress: working time, hints, failed runs, whether the worked solution was opened
 if (!Number.isInteger(state.seed)) { state.seed = (Date.now() % 90000) + 10000; store.set('seed', state.seed); }
 const root = $('#lab-root');
 if (root) build();
@@ -69,7 +71,8 @@ async function run(kind) {
   try {
     const rules = D.clampRules(state.rules), result = D.evaluate(kind, state.seed, rules), rec = await D.makeReceipt(kind, state.seed, rules, result, browserSha256);
     state.runs[kind] = { result, rec, rules };
-    if (!rec.verdicts.every((v) => v.pass)) state.fails++;
+    const passed = rec.verdicts.every((v) => v.pass);
+    P.update((x) => { x.runs++; if (!passed) x.fails++; x.lastFailed = rec.verdicts.filter((v) => !v.pass).map((v) => v.id); if (passed) x.passed[kind] = true; });
     paint();
   } catch (e) { $('#rg-results').replaceChildren(h('p', { class: 'rg-bad', role: 'alert' }, 'These rules could not be run: ' + e.message)); }
   btn.disabled = false; btn.textContent = D.RUN[kind];
@@ -91,6 +94,7 @@ function paint() {
   const b = state.runs.base, c = state.runs.changed;
   if (b && c) {
     const done = b.rec.verdicts.every((v) => v.pass) && c.rec.verdicts.every((v) => v.pass) && JSON.stringify(b.rules) === JSON.stringify(c.rules);
+    if (done && !P.p.passed.both) P.update((x) => { x.passed.both = true; });
     out.append(h('section', { class: 'rg-proof' }, h('h3', {}, 'What you have shown'), h('p', {}, done ? 'Executed: one set of rules passed this week and next quarter, on the same seed. That shows the rules work in this model. Write the decision record below to show why, and a reviewer can ask you to defend it.' : 'Not yet: one set of rules must pass both runs. Compare the two results and see what the second condition exposes.'),
       h('div', { class: 'rg-actions' }, h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-export' }, 'Download my receipts'), server.enabled ? h('button', { type: 'button', class: 'btn btn-ghost', id: 'rg-verify' }, 'Check my results on the server') : null),
       h('p', { id: 'rg-verify-out', class: 'rg-help', 'aria-live': 'polite' })));
@@ -109,21 +113,23 @@ async function verifyOnServer() {
   o.textContent = lines.join(' ');
 }
 function exportReceipts() {
-  const data = { lab: LAB.id, engine: D.ENGINE, seed: state.seed, hintsUsed: state.hints, failedRuns: state.fails, runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { rules: r.rules, receipt: r.rec }])) };
+  const data = { lab: LAB.id, engine: D.ENGINE, seed: state.seed, hintsUsed: P.p.hints, failedRuns: P.p.fails, help: summary(P.p), runs: Object.fromEntries(Object.entries(state.runs).map(([k, r]) => [k, { rules: r.rules, receipt: r.rec }])) };
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `range-${LAB.id}-receipts.json` });
   document.body.append(a); a.click(); a.remove();
+  P.update((x) => { x.exported = true; });
 }
-const HINT_RULES = ['after 3 minutes on this page', 'after your first run that does not pass', 'after your second run that does not pass'];
-const PAGE_OPENED = Date.now();
-function hintAvailable(i) { return i === 0 ? Date.now() - PAGE_OPENED >= 180000 : i === 1 ? state.fails >= 1 : state.fails >= 2; }
 function hintsInit() {
   const box = $('#rg-hints'); if (!box) return; box.textContent = '';
   const list = h('ol', { class: 'rg-hintlist' }), msg = h('p', { class: 'rg-help', id: 'rg-hint-msg', role: 'status' }), b = h('button', { type: 'button', class: 'btn btn-ghost' }, 'Show the next hint');
+  const sync = () => { if (P.p.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; } };
+  for (let i = 0; i < Math.min(P.p.hints, HINTS.length); i++) list.append(h('li', {}, HINTS[i])); // hints already seen stay visible after a reload
   b.addEventListener('click', () => {
-    if (state.hints >= HINTS.length) return;
-    if (!hintAvailable(state.hints)) { msg.textContent = `The next hint unlocks ${HINT_RULES[state.hints]}. Try something first: the hints are built to follow your attempts.`; return; }
-    msg.textContent = ''; list.append(h('li', {}, HINTS[state.hints++]));
-    if (state.hints >= HINTS.length) { b.disabled = true; b.textContent = 'No more hints'; }
+    if (P.p.hints >= HINTS.length) return;
+    if (!hintUnlocked(P.p.hints, P.p)) { msg.textContent = `The next hint unlocks ${hintRule(P.p.hints)}. Try something first: the hints are built to follow your attempts.`; return; }
+    msg.textContent = ''; list.append(h('li', {}, HINTS[P.p.hints])); P.update((x) => { x.hints++; }); sync();
   });
-  box.append(h('p', { class: 'rg-help' }, 'Hints start as questions and end with a clue. They unlock as you work, and the number you used is recorded in your downloaded receipts.'), b, msg, list);
+  box.append(h('p', { class: 'rg-help' }, 'Hints start as questions and end with a clue. They unlock as you work, and the number you used is recorded in your downloaded receipts.'), b, msg, list); sync();
 }
+// The worked solution can load its rules into the design; the learner still runs them and writes the record.
+document.addEventListener('range:apply', (e) => { state.rules = D.clampRules(e.detail); store.set('rules', state.rules); state.runs = {}; build(); });
+mountSupport(P, { labId: LAB.id, hintTotal: HINTS.length });

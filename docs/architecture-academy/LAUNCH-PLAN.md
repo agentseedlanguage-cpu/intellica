@@ -58,7 +58,7 @@ Numbers are the shared cp sequence: each step takes the next free number when sh
 | Step | Contents | Needs | Research focus |
 |---|---|---|---|
 | cp83 (this) | Research round, this plan, the drift installed (page, card, registry, server hook, tests), the two older labs promoted to gold | cp80 answers | competitors and frontier (done) |
-| S2 | Never-stuck layer v1 on all labs: save and resume, export and import, worked-solution gate, cheat sheet per lab, next-step checklist, keyboard and screen-reader pass; lesson, lab and question registry with a completeness gate (B1) | REQ-0203 answered for the shared progress shape | HTB and Skills Boost lab mechanics; WCAG for interactive tasks |
+| S2 (delivered in cp91) | Never-stuck layer v1 on all labs: save and resume, export and import, worked-solution gate, cheat sheet per lab, next-step checklist, keyboard and screen-reader pass; lesson, lab and question registry with a completeness gate (B1) | REQ-0203 answered for the shared progress shape | HTB and Skills Boost lab mechanics; WCAG for interactive tasks |
 | S3 | Do-it-now engine design and the Level 1 set (14 tasks), Level 1 recall-check repair (70 items, A4), a Level 1 flagship lab | REQ-0204 (engine) | task checkers that give specific feedback; productive failure |
 | S4 | Level 2 set (19 tasks), Level 2 source comparison (B2), Level 2 lab on arc42 traceability | owner confirms where the 19 lessons were authored | arc42 and 42010 correspondence checking |
 | S5 | Level 3 set (20 tasks), Level 3 assignment mode (E1: task-led, not arc42-shaped, AI off in rehearsal, two-marker sheet) | S3 engine | iSAQB rules, assignment practice |
@@ -105,3 +105,5 @@ The Academy is being built with the practices it teaches. Each of these is a rea
 3. Approve using our process as course content (section 6) with private details removed. Default: yes, after you read each case.
 4. Whether streaks and leaderboards are tested in the pilot. Default: no streaks or leaderboards at launch.
 5. The price ladder, the payment method, the hero wording and D16 are still open (see the handover).
+
+**Numbering note (2026-12-12):** cp86 to cp90 were taken by other work while S2 was built, so S2 shipped as cp91. A number is taken only after the owner has uploaded the previous cp, never planned ahead; later steps are numbered when they ship.

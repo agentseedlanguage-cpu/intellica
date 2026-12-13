@@ -1,0 +1,2572 @@
+{
+ "note": "First-pass audit tags, assigned by hand from lesson titles and module names. A working map, not a coverage claim.",
+ "swebok": "SWEBOK Guide V4.0 (IEEE Computer Society): 15 knowledge areas plus foundations",
+ "areas": {
+  "REQ": "Software requirements",
+  "ARC": "Software architecture",
+  "DES": "Software design",
+  "CON": "Software construction",
+  "TST": "Software testing",
+  "OPS": "Engineering operations",
+  "MNT": "Software maintenance",
+  "CM": "Configuration management",
+  "MGT": "Engineering management",
+  "PRC": "Engineering process",
+  "MOD": "Models and methods",
+  "QUA": "Software quality",
+  "SEC": "Software security",
+  "PRO": "Professional practice",
+  "ECO": "Engineering economics",
+  "FND": "Computing, mathematical and engineering foundations"
+ },
+ "competencies": {
+  "I": "Specify intent",
+  "O": "Orchestrate and delegate",
+  "V": "Verify and evaluate",
+  "G": "Govern and be accountable",
+  "L": "Keep learning"
+ },
+ "live": [
+  {
+   "id": "1.1",
+   "level": 1,
+   "module": "Basic concepts",
+   "title": "What Software Architecture Is and What Architects Do",
+   "url": "/training/software-architecture-foundations/course/what-software-architecture-is-and-what-architects-do/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.2",
+   "level": 1,
+   "module": "Requirements, constraints and quality",
+   "title": "Stakeholders, Requirements and Constraints",
+   "url": "/training/software-architecture-foundations/course/stakeholders-requirements-and-constraints/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.3",
+   "level": 1,
+   "module": "Requirements, constraints and quality",
+   "title": "Quality Attributes and Measurable Scenarios",
+   "url": "/training/software-architecture-foundations/course/quality-attributes-and-measurable-scenarios/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "QUA"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.4",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Design Approaches and Decomposition",
+   "url": "/training/software-architecture-foundations/course/design-approaches-and-decomposition/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.5",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Design Principles and Patterns",
+   "url": "/training/software-architecture-foundations/course/design-principles-and-patterns/",
+   "tagged": true,
+   "areas": [
+    "DES"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.6",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Interfaces, Contracts and Data Models",
+   "url": "/training/software-architecture-foundations/course/interfaces-contracts-and-data-models/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.7",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Runtime Views and Distributed Systems",
+   "url": "/training/software-architecture-foundations/course/runtime-views-and-distributed-systems/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.8",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Deployment and Infrastructure",
+   "url": "/training/software-architecture-foundations/course/deployment-and-infrastructure/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.9",
+   "level": 1,
+   "module": "Design and development",
+   "title": "Cross-Cutting Concepts",
+   "url": "/training/software-architecture-foundations/course/cross-cutting-concepts/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.10",
+   "level": 1,
+   "module": "Specification and communication",
+   "title": "Documenting and Communicating Architecture",
+   "url": "/training/software-architecture-foundations/course/documenting-and-communicating-architecture/",
+   "tagged": true,
+   "areas": [
+    "MOD",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.11",
+   "level": 1,
+   "module": "Analysis and a worked example",
+   "title": "Analysing and Assessing Architecture",
+   "url": "/training/software-architecture-foundations/course/analysing-and-assessing-architecture/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "ARC"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.12",
+   "level": 1,
+   "module": "Analysis and a worked example",
+   "title": "Worked Example: The Integrated Case Study",
+   "url": "/training/software-architecture-foundations/course/worked-example-the-integrated-case-study/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "DES"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.13",
+   "level": 1,
+   "module": "AI and exam readiness",
+   "title": "AI-Assisted Architecture Work",
+   "url": "/training/software-architecture-foundations/course/ai-assisted-architecture-work/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.14",
+   "level": 1,
+   "module": "AI and exam readiness",
+   "title": "Exam Strategy and the Final Mock",
+   "url": "/training/software-architecture-foundations/course/exam-strategy-and-the-final-mock/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.1",
+   "level": 2,
+   "module": "Start here",
+   "title": "Opening",
+   "url": "/training/arc42/course/part-0-opening/",
+   "tagged": true,
+   "areas": [
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.2",
+   "level": 2,
+   "module": "Start here",
+   "title": "Foundations of architecture documentation",
+   "url": "/training/arc42/course/part-1-foundations/",
+   "tagged": true,
+   "areas": [
+    "MOD",
+    "PRO"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.3",
+   "level": 2,
+   "module": "Morning: goals to strategy",
+   "title": "Section 1: Introduction and goals",
+   "url": "/training/arc42/course/part-2-1-goals/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.4",
+   "level": 2,
+   "module": "Morning: goals to strategy",
+   "title": "Section 2: Constraints",
+   "url": "/training/arc42/course/part-3-2-constraints/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.5",
+   "level": 2,
+   "module": "Morning: goals to strategy",
+   "title": "Section 3: Context and scope",
+   "url": "/training/arc42/course/part-4-3-context/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.6",
+   "level": 2,
+   "module": "Morning: goals to strategy",
+   "title": "Section 4: Solution strategy",
+   "url": "/training/arc42/course/part-5-4-strategy/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.7",
+   "level": 2,
+   "module": "Morning: goals to strategy",
+   "title": "Recall: morning review",
+   "url": "/training/arc42/course/recall/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.8",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 5: Building blocks",
+   "url": "/training/arc42/course/part-6-5-building-blocks/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.9",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 6: Runtime view",
+   "url": "/training/arc42/course/part-7-6-runtime/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.10",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 7: Deployment view",
+   "url": "/training/arc42/course/part-8-7-deployment/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "ARC",
+    "MOD"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.11",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 8: Cross-cutting concepts",
+   "url": "/training/arc42/course/part-9-8-crosscutting-concepts/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.12",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "See it run: the worked example",
+   "url": "/training/arc42/course/part-9b-see-it-run/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.13",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 9: Architecture decisions",
+   "url": "/training/arc42/course/part-10-9-decisions/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.14",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Section 10: Quality requirements",
+   "url": "/training/arc42/course/part-11-10-quality-requirements/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "REQ"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.15",
+   "level": 2,
+   "module": "Afternoon: structure, behaviour and decisions",
+   "title": "Sections 11 and 12: Risks and glossary",
+   "url": "/training/arc42/course/part-12-11-risks-and-12-glossary/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.16",
+   "level": 2,
+   "module": "AI and agents",
+   "title": "AI lab",
+   "url": "/training/arc42/course/part-13-ai-lab/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "2.17",
+   "level": 2,
+   "module": "AI and agents",
+   "title": "Agents as readers of your documentation",
+   "url": "/training/arc42/course/part-14-agents-as-readers/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "2.18",
+   "level": 2,
+   "module": "AI and agents",
+   "title": "Close",
+   "url": "/training/arc42/course/part-15-close/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "2.19",
+   "level": 2,
+   "module": "AI and agents",
+   "title": "Appendix: quiz and quick card",
+   "url": "/training/arc42/course/appendix-quiz-and-quick-card/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.1",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "Quality Models and the Quality Tree",
+   "url": "/training/quality-decisions/course/quality-models-and-the-quality-tree/",
+   "tagged": true,
+   "areas": [
+    "QUA"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.2",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "Writing Quality Scenarios",
+   "url": "/training/quality-decisions/course/writing-quality-scenarios/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "REQ"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.3",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "Latency and Capacity Budgets",
+   "url": "/training/quality-decisions/course/latency-and-capacity-budgets/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "ARC"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.4",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "Availability and Error Budgets",
+   "url": "/training/quality-decisions/course/availability-and-error-budgets/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "OPS"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.5",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "Cost and Security as Measurable Qualities",
+   "url": "/training/quality-decisions/course/cost-and-security-as-measurable-qualities/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "SEC",
+    "ECO"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.6",
+   "level": 3,
+   "module": "Quality in numbers",
+   "title": "When Qualities Conflict",
+   "url": "/training/quality-decisions/course/when-qualities-conflict/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.7",
+   "level": 3,
+   "module": "Deciding well",
+   "title": "Decision Drivers and Constraints",
+   "url": "/training/quality-decisions/course/decision-drivers-and-constraints/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "REQ"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.8",
+   "level": 3,
+   "module": "Deciding well",
+   "title": "Options, Criteria and Trade-off Analysis",
+   "url": "/training/quality-decisions/course/options-criteria-and-trade-off-analysis/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "ECO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.9",
+   "level": 3,
+   "module": "Deciding well",
+   "title": "Architecture Decision Records in Practice",
+   "url": "/training/quality-decisions/course/architecture-decision-records-in-practice/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.10",
+   "level": 3,
+   "module": "Deciding well",
+   "title": "Spikes and Cheap Evidence",
+   "url": "/training/quality-decisions/course/spikes-and-cheap-evidence/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.11",
+   "level": 3,
+   "module": "Deciding well",
+   "title": "Reversible and Irreversible Decisions",
+   "url": "/training/quality-decisions/course/reversible-and-irreversible-decisions/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.12",
+   "level": 3,
+   "module": "Structure for change",
+   "title": "Modularity and Boundaries",
+   "url": "/training/quality-decisions/course/modularity-and-boundaries/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.13",
+   "level": 3,
+   "module": "Structure for change",
+   "title": "Interfaces and Contracts",
+   "url": "/training/quality-decisions/course/interfaces-and-contracts/",
+   "tagged": true,
+   "areas": [
+    "DES"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.14",
+   "level": 3,
+   "module": "Structure for change",
+   "title": "Data Ownership and Consistency",
+   "url": "/training/quality-decisions/course/data-ownership-and-consistency/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.15",
+   "level": 3,
+   "module": "Structure for change",
+   "title": "Fitness Functions and Architecture Drift",
+   "url": "/training/quality-decisions/course/fitness-functions-and-architecture-drift/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "TST",
+    "QUA"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.16",
+   "level": 3,
+   "module": "Review and risk",
+   "title": "Risk Storming",
+   "url": "/training/quality-decisions/course/risk-storming/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MGT"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.17",
+   "level": 3,
+   "module": "Review and risk",
+   "title": "Scenario-Based Design Review",
+   "url": "/training/quality-decisions/course/scenario-based-design-review/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "QUA"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.18",
+   "level": 3,
+   "module": "Review and risk",
+   "title": "Risks and Technical Debt",
+   "url": "/training/quality-decisions/course/risks-and-technical-debt/",
+   "tagged": true,
+   "areas": [
+    "MNT",
+    "MGT",
+    "QUA"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "3.19",
+   "level": 3,
+   "module": "Decisions in the AI era",
+   "title": "Using LLMs to Draft Options and Records",
+   "url": "/training/quality-decisions/course/using-llms-to-draft-options-and-records/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.20",
+   "level": 3,
+   "module": "Decisions in the AI era",
+   "title": "Decisions Your Coding Agents Can Follow",
+   "url": "/training/quality-decisions/course/decisions-your-coding-agents-can-follow/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.1",
+   "level": 4,
+   "module": "Agents as components",
+   "title": "Workflows, assistants and agents: choosing the shape",
+   "url": "/training/agentic-architecture/course/workflows-assistants-and-agents-choosing-the-shape/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.2",
+   "level": 4,
+   "module": "Agents as components",
+   "title": "The agentic loop and tools as contracts",
+   "url": "/training/agentic-architecture/course/the-agentic-loop-and-tools-as-contracts/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "DES"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.3",
+   "level": 4,
+   "module": "Agents as components",
+   "title": "Levels of autonomy and the human in the loop",
+   "url": "/training/agentic-architecture/course/levels-of-autonomy-and-the-human-in-the-loop/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.4",
+   "level": 4,
+   "module": "Agents as components",
+   "title": "Context and memory as architecture",
+   "url": "/training/agentic-architecture/course/context-and-memory-as-architecture/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.5",
+   "level": 4,
+   "module": "Deciding with AI",
+   "title": "Decisions as testable hypotheses",
+   "url": "/training/agentic-architecture/course/decisions-as-testable-hypotheses/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.6",
+   "level": 4,
+   "module": "Deciding with AI",
+   "title": "Design exploration with AI: options, drivers and review points",
+   "url": "/training/agentic-architecture/course/design-exploration-with-ai-options-drivers-and-review-points/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.7",
+   "level": 4,
+   "module": "Knowledge and control for coding agents",
+   "title": "Architecture knowledge agents can read: decision records, rules and specifications",
+   "url": "/training/agentic-architecture/course/architecture-knowledge-agents-can-read-decision-records-rules-and-specifications/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MOD"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.8",
+   "level": 4,
+   "module": "Knowledge and control for coding agents",
+   "title": "Delivering knowledge at the right moment: retrieval, skills and tool servers",
+   "url": "/training/agentic-architecture/course/delivering-knowledge-at-the-right-moment-retrieval-skills-and-tool-servers/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.9",
+   "level": 4,
+   "module": "Knowledge and control for coding agents",
+   "title": "A harness of preventive and detective controls",
+   "url": "/training/agentic-architecture/course/a-harness-of-preventive-and-detective-controls/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "QUA",
+    "SEC"
+   ],
+   "comps": [
+    "G",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.10",
+   "level": 4,
+   "module": "Knowledge and control for coding agents",
+   "title": "Architecture tests and drift checks in the pipeline",
+   "url": "/training/agentic-architecture/course/architecture-tests-and-drift-checks-in-the-pipeline/",
+   "tagged": true,
+   "areas": [
+    "TST",
+    "ARC"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.11",
+   "level": 4,
+   "module": "Knowledge and control for coding agents",
+   "title": "Extracting architecture from existing code, and checking what the agent found",
+   "url": "/training/agentic-architecture/course/extracting-architecture-from-existing-code-and-checking-what-the-agent-found/",
+   "tagged": true,
+   "areas": [
+    "MNT",
+    "ARC"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.12",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "Orchestration patterns and when multi-agent designs help",
+   "url": "/training/agentic-architecture/course/orchestration-patterns-and-when-multi-agent-designs-help/",
+   "tagged": true,
+   "areas": [
+    "ARC"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.13",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "Failure modes, retries and cost budgets",
+   "url": "/training/agentic-architecture/course/failure-modes-retries-and-cost-budgets/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "ECO"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.14",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "Evaluation plans and tracing",
+   "url": "/training/agentic-architecture/course/evaluation-plans-and-tracing/",
+   "tagged": true,
+   "areas": [
+    "TST",
+    "OPS"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.15",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "Governance, law and safe integrations",
+   "url": "/training/agentic-architecture/course/governance-law-and-safe-integrations/",
+   "tagged": true,
+   "areas": [
+    "SEC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.16",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "Keeping judgment: ownership, skill and the architect’s changing role",
+   "url": "/training/agentic-architecture/course/keeping-judgment-ownership-skill-and-the-architect-s-changing-role/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "G",
+    "L"
+   ],
+   "agent": true
+  },
+  {
+   "id": "5.1",
+   "level": 5,
+   "module": "Governance that teams accept",
+   "title": "Principles and guardrails",
+   "url": "/training/architecture-governance/course/principles-and-guardrails/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.2",
+   "level": 5,
+   "module": "Governance that teams accept",
+   "title": "Decision review without a bottleneck",
+   "url": "/training/architecture-governance/course/decision-review-without-a-bottleneck/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "PRC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.3",
+   "level": 5,
+   "module": "Governance that teams accept",
+   "title": "Fitness functions: checks that run automatically",
+   "url": "/training/architecture-governance/course/fitness-functions-checks-that-run-automatically/",
+   "tagged": true,
+   "areas": [
+    "TST",
+    "ARC"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.4",
+   "level": 5,
+   "module": "Governance that teams accept",
+   "title": "Measuring architectural health",
+   "url": "/training/architecture-governance/course/measuring-architectural-health/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "MGT"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.5",
+   "level": 5,
+   "module": "Evolving systems",
+   "title": "Migration strategies",
+   "url": "/training/architecture-governance/course/migration-strategies/",
+   "tagged": true,
+   "areas": [
+    "MNT"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.6",
+   "level": 5,
+   "module": "Evolving systems",
+   "title": "Technical debt as a list of decisions",
+   "url": "/training/architecture-governance/course/technical-debt-as-a-list-of-decisions/",
+   "tagged": true,
+   "areas": [
+    "MNT",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.7",
+   "level": 5,
+   "module": "Evolving systems",
+   "title": "Vendor, platform and AI dependency risk",
+   "url": "/training/architecture-governance/course/vendor-platform-and-ai-dependency-risk/",
+   "tagged": true,
+   "areas": [
+    "ECO",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "5.8",
+   "level": 5,
+   "module": "Evolving systems",
+   "title": "Open source and sovereign options",
+   "url": "/training/architecture-governance/course/open-source-and-sovereign-options/",
+   "tagged": true,
+   "areas": [
+    "ECO",
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.9",
+   "level": 5,
+   "module": "Risk and compliance",
+   "title": "Risk registers that get used",
+   "url": "/training/architecture-governance/course/risk-registers-that-get-used/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.10",
+   "level": 5,
+   "module": "Risk and compliance",
+   "title": "Mapping architecture to compliance needs",
+   "url": "/training/architecture-governance/course/mapping-architecture-to-compliance-needs/",
+   "tagged": true,
+   "areas": [
+    "SEC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.11",
+   "level": 5,
+   "module": "Risk and compliance",
+   "title": "Auditability and records",
+   "url": "/training/architecture-governance/course/auditability-and-records/",
+   "tagged": true,
+   "areas": [
+    "PRO",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.12",
+   "level": 5,
+   "module": "Risk and compliance",
+   "title": "Incidents and what they teach",
+   "url": "/training/architecture-governance/course/incidents-and-what-they-teach/",
+   "tagged": true,
+   "areas": [
+    "OPS"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.13",
+   "level": 5,
+   "module": "Regulation, sustainability and records",
+   "title": "Sustainability as a measured quality",
+   "url": "/training/architecture-governance/course/sustainability-as-a-measured-quality/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "ECO"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.14",
+   "level": 5,
+   "module": "Regulation, sustainability and records",
+   "title": "Reporting clocks: designing to detect, decide and tell",
+   "url": "/training/architecture-governance/course/reporting-clocks-designing-to-detect-decide-and-tell/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.15",
+   "level": 5,
+   "module": "Regulation, sustainability and records",
+   "title": "Deadlines that move: managing regulatory change",
+   "url": "/training/architecture-governance/course/deadlines-that-move-managing-regulatory-change/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "5.16",
+   "level": 5,
+   "module": "Regulation, sustainability and records",
+   "title": "Architecture records with AI assistance",
+   "url": "/training/architecture-governance/course/architecture-records-with-ai-assistance/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "PRO"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.1",
+   "level": 6,
+   "module": "Strategy and the business case",
+   "title": "Strategy: diagnosis, policy and action",
+   "url": "/training/lead-architect/course/strategy-diagnosis-policy-and-action/",
+   "tagged": true,
+   "areas": [
+    "ECO",
+    "MGT"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.2",
+   "level": 6,
+   "module": "Strategy and the business case",
+   "title": "Capability maps and situational awareness",
+   "url": "/training/lead-architect/course/capability-maps-and-situational-awareness/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "ECO"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.3",
+   "level": 6,
+   "module": "Strategy and the business case",
+   "title": "Value, cost and the business case",
+   "url": "/training/lead-architect/course/value-cost-and-the-business-case/",
+   "tagged": true,
+   "areas": [
+    "ECO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.4",
+   "level": 6,
+   "module": "Strategy and the business case",
+   "title": "Roadmaps a board can read",
+   "url": "/training/lead-architect/course/roadmaps-a-board-can-read/",
+   "tagged": true,
+   "areas": [
+    "MGT"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.5",
+   "level": 6,
+   "module": "People, teams and influence",
+   "title": "Stakeholders and the architect elevator",
+   "url": "/training/lead-architect/course/stakeholders-and-the-architect-elevator/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.6",
+   "level": 6,
+   "module": "People, teams and influence",
+   "title": "Teams and ownership across humans and agents",
+   "url": "/training/lead-architect/course/teams-and-ownership-across-humans-and-agents/",
+   "tagged": true,
+   "areas": [
+    "MGT"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.7",
+   "level": 6,
+   "module": "People, teams and influence",
+   "title": "Communicating with executives and boards",
+   "url": "/training/lead-architect/course/communicating-with-executives-and-boards/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.8",
+   "level": 6,
+   "module": "People, teams and influence",
+   "title": "Conflict, negotiation and saying no",
+   "url": "/training/lead-architect/course/conflict-negotiation-and-saying-no/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.9",
+   "level": 6,
+   "module": "Portfolio and enterprise",
+   "title": "The portfolio view and rationalisation",
+   "url": "/training/lead-architect/course/the-portfolio-view-and-rationalisation/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "ECO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.10",
+   "level": 6,
+   "module": "Portfolio and enterprise",
+   "title": "Build, buy, partner or sovereign",
+   "url": "/training/lead-architect/course/build-buy-partner-or-sovereign/",
+   "tagged": true,
+   "areas": [
+    "ECO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.11",
+   "level": 6,
+   "module": "Portfolio and enterprise",
+   "title": "Platforms as products and paved roads",
+   "url": "/training/lead-architect/course/platforms-as-products-and-paved-roads/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "OPS"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.12",
+   "level": 6,
+   "module": "Portfolio and enterprise",
+   "title": "Mergers, acquisitions and divestments",
+   "url": "/training/lead-architect/course/mergers-acquisitions-and-divestments/",
+   "tagged": true,
+   "areas": [
+    "MNT",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.13",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "What research says about AI-assisted engineering",
+   "url": "/training/lead-architect/course/what-research-says-about-ai-assisted-engineering/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.14",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "AI in the architect’s own work",
+   "url": "/training/lead-architect/course/ai-in-the-architect-s-own-work/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.15",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "An operating model for agents",
+   "url": "/training/lead-architect/course/an-operating-model-for-agents/",
+   "tagged": true,
+   "areas": [
+    "MGT"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.16",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "Standards and protocols strategy",
+   "url": "/training/lead-architect/course/standards-and-protocols-strategy/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.17",
+   "level": 6,
+   "module": "Risk, regulation and resilience",
+   "title": "Risk appetite and the risk portfolio",
+   "url": "/training/lead-architect/course/risk-appetite-and-the-risk-portfolio/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.18",
+   "level": 6,
+   "module": "Risk, regulation and resilience",
+   "title": "Regulation as a design input across the portfolio",
+   "url": "/training/lead-architect/course/regulation-as-a-design-input-across-the-portfolio/",
+   "tagged": true,
+   "areas": [
+    "PRO",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.19",
+   "level": 6,
+   "module": "Risk, regulation and resilience",
+   "title": "Resilience, exit and continuity at portfolio level",
+   "url": "/training/lead-architect/course/resilience-exit-and-continuity-at-portfolio-level/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.20",
+   "level": 6,
+   "module": "Risk, regulation and resilience",
+   "title": "Sustainability and responsible AI at portfolio level",
+   "url": "/training/lead-architect/course/sustainability-and-responsible-ai-at-portfolio-level/",
+   "tagged": true,
+   "areas": [
+    "ECO",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "6.21",
+   "level": 6,
+   "module": "Leading the practice",
+   "title": "Building the architecture practice",
+   "url": "/training/lead-architect/course/building-the-architecture-practice/",
+   "tagged": true,
+   "areas": [
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.22",
+   "level": 6,
+   "module": "Leading the practice",
+   "title": "Reviews and the quality system",
+   "url": "/training/lead-architect/course/reviews-and-the-quality-system/",
+   "tagged": true,
+   "areas": [
+    "QUA",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.23",
+   "level": 6,
+   "module": "Leading the practice",
+   "title": "Measuring the impact of architecture",
+   "url": "/training/lead-architect/course/measuring-the-impact-of-architecture/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "QUA"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "6.24",
+   "level": 6,
+   "module": "Leading the practice",
+   "title": "Capstone: the strategy and its defence",
+   "url": "/training/lead-architect/course/capstone-the-strategy-and-its-defence/",
+   "tagged": true,
+   "areas": [
+    "ARC",
+    "MGT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  }
+ ],
+ "planned": [
+  {
+   "id": "P1.1",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "What software engineering is, and professional responsibility",
+   "areas": [
+    "PRO",
+    "FND"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.2",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Lifecycle models, and where agents change the loop",
+   "areas": [
+    "PRC"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P1.3",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Signed-off design, staged build: compared with prototype-first and MVP-first",
+   "areas": [
+    "PRC",
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.4",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Computing, mathematical and engineering foundations: a self-check",
+   "areas": [
+    "FND"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.5",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Construction basics: writing and reading code well",
+   "areas": [
+    "CON"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.6",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Testing fundamentals",
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.7",
+   "level": 1,
+   "module": "Engineering foundations and lifecycle",
+   "title": "Version control and configuration management",
+   "areas": [
+    "CM",
+    "CON"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.8",
+   "level": 1,
+   "module": "Requirements engineering",
+   "title": "Eliciting requirements: interviews, observation, workshops",
+   "areas": [
+    "REQ"
+   ],
+   "comps": [
+    "I"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.9",
+   "level": 1,
+   "module": "Requirements engineering",
+   "title": "Testable requirements and acceptance criteria",
+   "areas": [
+    "REQ",
+    "TST"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.10",
+   "level": 1,
+   "module": "Requirements engineering",
+   "title": "Validating, changing and tracing requirements",
+   "areas": [
+    "REQ",
+    "CM"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P1.11",
+   "level": 1,
+   "module": "Requirements engineering",
+   "title": "Requirements an agent can act on: the brief",
+   "areas": [
+    "REQ"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P1.12",
+   "level": 1,
+   "module": "Working safely with AI tools",
+   "title": "What agents can and cannot do, and what the evidence says",
+   "areas": [
+    "PRO",
+    "PRC"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P1.13",
+   "level": 1,
+   "module": "Working safely with AI tools",
+   "title": "Privacy, secrets and declared use",
+   "areas": [
+    "SEC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P1.14",
+   "level": 1,
+   "module": "Working safely with AI tools",
+   "title": "The verify habit and comprehension debt",
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P2.1",
+   "level": 2,
+   "module": "Documentation that agents and teams act on",
+   "title": "Handover documents that survive the end of a session",
+   "areas": [
+    "MOD",
+    "CM"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P2.2",
+   "level": 2,
+   "module": "Documentation that agents and teams act on",
+   "title": "Briefs and decision records as living documents",
+   "areas": [
+    "MOD",
+    "ARC"
+   ],
+   "comps": [
+    "I",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P2.3",
+   "level": 2,
+   "module": "AI and agents",
+   "title": "Agent instruction files that earn their place: test them, do not assume",
+   "areas": [
+    "MOD"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "2.17"
+   ]
+  },
+  {
+   "id": "P3.1",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Test strategy for agent-built code",
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P3.2",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Contract tests and frozen-behaviour (golden) tests",
+   "areas": [
+    "TST",
+    "CM"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P3.3",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Testing your tests: seeded defects and negative controls",
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P3.4",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Reviewing generated code",
+   "areas": [
+    "CON",
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P3.5",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Comprehension debt: measuring it and paying it down",
+   "areas": [
+    "CON"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P3.6",
+   "level": 3,
+   "module": "Secure design basics",
+   "title": "Threat modelling, least privilege and trust boundaries",
+   "areas": [
+    "SEC",
+    "DES"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "3.5"
+   ]
+  },
+  {
+   "id": "P4.1",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "The delegation loop: plan, run, review, correct, update the instructions",
+   "areas": [
+    "PRC",
+    "CON"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.2",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Writing a brief an agent can execute: scope, files it may change, done-when, stop conditions",
+   "areas": [
+    "REQ",
+    "CON"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.3",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Bounded delegation: ownership, declared files, protected files",
+   "areas": [
+    "CM",
+    "SEC"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.4",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Review as evidence: the merge-readiness record",
+   "areas": [
+    "CON",
+    "QUA"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.5",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Change control for agent work: small, reversible, safe to run twice",
+   "areas": [
+    "CM",
+    "CON"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.6",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Coordinating several agents or teams: interfaces, requests, collisions",
+   "areas": [
+    "MGT",
+    "CM"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.7",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "What stays human: decisions, approvals, claims",
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P4.8",
+   "level": 4,
+   "module": "Running agent systems you can trust",
+   "title": "When the agent is wrong: failure modes and repair",
+   "areas": [
+    "OPS",
+    "CON"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "4.13"
+   ]
+  },
+  {
+   "id": "P5.1",
+   "level": 5,
+   "module": "Delivery and operations",
+   "title": "Staged delivery: small live parts of a signed-off design",
+   "areas": [
+    "OPS",
+    "PRC"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P5.2",
+   "level": 5,
+   "module": "Delivery and operations",
+   "title": "Pipelines and the deploy gate",
+   "areas": [
+    "OPS",
+    "CM"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P5.3",
+   "level": 5,
+   "module": "Delivery and operations",
+   "title": "Observability and on-call",
+   "areas": [
+    "OPS"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P5.4",
+   "level": 5,
+   "module": "Delivery and operations",
+   "title": "Safe automated change: migrations and scripts you can run twice",
+   "areas": [
+    "OPS",
+    "CM"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P5.5",
+   "level": 5,
+   "module": "Delivery and operations",
+   "title": "Verify the live system, not your cache",
+   "areas": [
+    "OPS",
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "P5.6",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "The process as a system: lanes, handovers, checkpoints, requests, decision records",
+   "areas": [
+    "PRC",
+    "CM"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P5.7",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "The evidence ladder and the claims register: say only what you can show",
+   "areas": [
+    "PRC",
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P5.8",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "Coordination failures and their fixes",
+   "areas": [
+    "PRC",
+    "MGT"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P5.9",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "Auditing your own process: what the studies measured and what they did not",
+   "areas": [
+    "PRC"
+   ],
+   "comps": [
+    "V",
+    "L"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P5.10",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "When a signed-off design turns out to be wrong",
+   "areas": [
+    "PRC",
+    "ARC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P5.11",
+   "level": 5,
+   "module": "The orchestrated build",
+   "title": "Adopting the method in a team of three",
+   "areas": [
+    "PRC",
+    "MGT"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "P6.1",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "Measuring the effect of agents on a team: why productivity numbers mislead",
+   "areas": [
+    "MGT",
+    "ECO"
+   ],
+   "comps": [
+    "V",
+    "L"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "6.13",
+    "6.23"
+   ]
+  },
+  {
+   "id": "P6.2",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "The cost of agents: tokens, review time and rework",
+   "areas": [
+    "ECO",
+    "OPS"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "P6.3",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "Accountability and audit trail when agents act",
+   "areas": [
+    "PRO",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "5.11"
+   ]
+  },
+  {
+   "id": "P6.4",
+   "level": 6,
+   "module": "AI in the practice",
+   "title": "How juniors learn when agents write the code",
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": true,
+   "extendsLive": [
+    "6.6"
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "level": 1,
+   "id": "the-brief",
+   "title": "The brief",
+   "idea": "Turn an ambiguous requirement into a brief; a deterministic stand-in agent builds from it, and seeded misreadings show what the brief left open."
+  },
+  {
+   "level": 2,
+   "id": "cold-start",
+   "title": "Cold start",
+   "idea": "The stand-in agent gets only your documents and must answer five questions about the system; the score shows what the documents did not say."
+  },
+  {
+   "level": 3,
+   "id": "test-the-tests",
+   "title": "Test the tests",
+   "idea": "Seeded defects in a small system; your tests must catch them and must not fail a correct change (negative controls)."
+  },
+  {
+   "level": 4,
+   "id": "the-hand-over",
+   "title": "The hand-over",
+   "idea": "Delegate a change to the stand-in agent with a brief, files it may touch and done-when; review its merge-readiness record and find what it missed."
+  },
+  {
+   "level": 5,
+   "id": "the-board",
+   "title": "The board",
+   "idea": "A staged build with a signed-off design: choose the next stage, handle a collision and a changed requirement, keep the evidence honest."
+  }
+ ],
+ "coverage": {
+  "REQ": {
+   "live": 8,
+   "planned": 5
+  },
+  "ARC": {
+   "live": 59,
+   "planned": 3
+  },
+  "DES": {
+   "live": 10,
+   "planned": 1
+  },
+  "CON": {
+   "live": 0,
+   "planned": 9
+  },
+  "TST": {
+   "live": 6,
+   "planned": 8
+  },
+  "OPS": {
+   "live": 9,
+   "planned": 7
+  },
+  "MNT": {
+   "live": 5,
+   "planned": 0
+  },
+  "CM": {
+   "live": 0,
+   "planned": 10
+  },
+  "MGT": {
+   "live": 26,
+   "planned": 4
+  },
+  "PRC": {
+   "live": 1,
+   "planned": 11
+  },
+  "MOD": {
+   "live": 9,
+   "planned": 3
+  },
+  "QUA": {
+   "live": 17,
+   "planned": 1
+  },
+  "SEC": {
+   "live": 8,
+   "planned": 4
+  },
+  "PRO": {
+   "live": 18,
+   "planned": 7
+  },
+  "ECO": {
+   "live": 12,
+   "planned": 2
+  },
+  "FND": {
+   "live": 0,
+   "planned": 2
+  }
+ },
+ "byLevel": {
+  "1": {
+   "live": 14,
+   "planned": 14,
+   "total": 28,
+   "agentAwareLive": 1
+  },
+  "2": {
+   "live": 19,
+   "planned": 3,
+   "total": 22,
+   "agentAwareLive": 2
+  },
+  "3": {
+   "live": 20,
+   "planned": 6,
+   "total": 26,
+   "agentAwareLive": 2
+  },
+  "4": {
+   "live": 16,
+   "planned": 8,
+   "total": 24,
+   "agentAwareLive": 16
+  },
+  "5": {
+   "live": 16,
+   "planned": 11,
+   "total": 27,
+   "agentAwareLive": 2
+  },
+  "6": {
+   "live": 24,
+   "planned": 4,
+   "total": 28,
+   "agentAwareLive": 5
+  }
+ }
+}

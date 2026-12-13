@@ -65,3 +65,8 @@ Paste this whole document into the new chat as the first message, with the lates
 - Home-page cards that depended on a catalogue field the owner's catalogue lacked: never assume data exists; make it optional.
 - Patch marks that did not match the inserted text (patch re-applied on a second run): always run the patch twice.
 - A hard-coded count in a platform test broke on promoting labs: ask first when a protected check blocks you.
+
+## Update 2026-12-12 (cp91 and cp92)
+- The academy is being reworked as the **Software Engineering Academy**: read `SE-ACADEMY-REWORK-PLAN.md`, `SE-ACADEMY-LAUNCH-PLAN.md` and `CURRICULUM-MAP.md` first. The owner's rule on cp numbers: take a number only after he has uploaded the previous cp; never plan numbers ahead.
+- Owner's method wording: design the whole production system and sign it off before any coding; then build in stages that act as prototypes but are small parts of the signed-off whole. Do not write "no prototypes".
+- cp91 added the never-stuck layer (`range/stuck*.mjs`, `help.mjs`); cp92 adds the plan, benchmark and curriculum map. Open requests: REQ-0203, REQ-0205, REQ-0206.

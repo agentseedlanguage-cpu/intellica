@@ -47,3 +47,6 @@ Step 3, first half done (cp94): the do-it-now engine and the 14 Level 1 tasks ar
 
 ## Status after cp95
 Step 3 second half: the lab "The brief" engine (brief-0.1.0, scripted client) is built and tested and shipped as a proposal under `docs/architecture-academy/proposals/the-brief/`, with REQ-0207 asking platform to register the engine. Nothing is built on top until platform answers, as with drift. Next work that does not wait on platform: step 5 (Level 2 do-it-now tasks and three new lessons).
+
+## Status after cp97
+Step 5 first part done: 13 do-it-now tasks for the arc42 section lessons (Level 2) are built on the same engine as Level 1. The three new lessons need the arc42 course owner (REQ-0208). The lab "Cold start" waits on an engine registration like The brief. Next without waiting: step 6 (Level 3 tasks), after cp97 is uploaded.

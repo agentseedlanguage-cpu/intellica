@@ -11,7 +11,7 @@ test('six scenarios, one per level, eight tasks each, with evidence and somethin
   assert.equal(Object.keys(LEVEL_WORK).length, 6); assert.equal(METHOD.length, 3);
 });
 test('every link in the scenario cards points at a page that exists', () => {
-  for (const s of SCENARIOS) for (const [, u] of s.now) assert.ok(fs.existsSync('site' + u + 'index.html'), u);
+  for (const s of SCENARIOS) for (const [, u] of s.now) assert.ok(fs.existsSync('site' + u.split('#')[0] + 'index.html'), u);
 });
 test('copy names no competitor, ranking, price or outcome claim', () => {
   const text = JSON.stringify([SCENARIOS, LEVEL_WORK, METHOD]).toLowerCase();

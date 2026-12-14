@@ -26,7 +26,7 @@ export const SCENARIOS = [
       'Add the quality scenarios and the glossary.',
       'Hand the document to a reader who did not build it, and fix what they could not answer.'],
     evidence: 'An arc42 documentation set with context, building blocks, runtime and deployment views, decisions, risks and quality scenarios.',
-    now: [['Level 2 course and lessons', B + 'level-2/']], soon: 'Do-it-now tasks and a Range lab for Level 2 are planned and not yet built.' },
+    now: [['Do-it-now tasks for the arc42 sections', B + 'practice/#level-2'], ['Level 2 course and lessons', B + 'level-2/']], soon: 'A Range lab for Level 2 is planned and not yet built.' },
   { n: 3, level: 3, title: 'Survive the lunchtime spike', tags: ['Quality', 'Trade-offs', 'Decisions'],
     lead: 'Orders triple for two minutes at noon, then the database slows down eightfold. You design a three-tier system, read what failed first and pay for the right fix.',
     tasks: ['Read the three targets: response time, failure rate and cost.',

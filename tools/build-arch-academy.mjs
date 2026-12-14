@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the Software Architecture Academy pages under /training/architecture-academy/.
+// Builds the Software Engineering Academy pages under /training/architecture-academy/.
 // Same layout as the Cybersecurity Academy (tools/build-cyber-academy.mjs). Data: tools/arch-academy/*.mjs.
 // Lesson titles, free lessons and counts come from the live catalogue, so the academy cannot disagree with the courses.
 // Usage: node tools/build-arch-academy.mjs [--check]   (--check writes nothing and fails if any page on disk is stale)
@@ -10,7 +10,7 @@ import { LEVELS, REVIEWED } from './arch-academy/levels.mjs';
 import { PATHS, CHAPTERS, RATING, RC, GAPS, ROADMAP, STATUS_LABEL, ENDORSEMENTS, POLICY, ASSESSMENT, CREDENTIALS } from './arch-academy/meta.mjs';
 import { SOURCES } from './arch-academy/sources.mjs';
 import { allLessons, bankStats } from './arch-academy/data.mjs';
-import { practiceSection } from './build-arch-practice.mjs'; // do-it-now tasks (cp94)
+import { practiceSection } from './build-arch-practice.mjs'; // do-it-now tasks (cp93)
 import './build-arch-range.mjs'; // Range lab page (cp68)
 import { AREAS, SUBTASKS, TASKS, RUBRIC, DEFENCE, SCENARIOS, SCENARIO_RULES } from './arch-academy/exam-practice.mjs';
 import { scenariosSection, levelWorkSection, overviewSections } from './arch-academy/scenarios.mjs'; // learner scenarios (cp96)
@@ -36,7 +36,7 @@ const lessonRow = (l) => `<li><span class="ac-ln">${l.n}</span>${l.url ? `<a hre
 
 const NAV = [['', 'Overview'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['cpsa/', 'Curriculum mapping'], ['exam-practice/', 'Exam practice'], ['range/', 'Range labs'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
 const nav = (cur) => `<nav aria-label="Academy sections"><ul class="ac-nav">${NAV.map(([p, t]) => `<li><a href="${BASE}${p}"${p === cur ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}<li><a href="${BASE}level-1/"${/^level-/.test(cur) ? ' aria-current="page"' : ''}>The six levels</a></li></ul></nav>`;
-const crumb = (label) => `<nav class="subnav" aria-label="Academy"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>${label === 'Academy' ? 'Software Architecture Academy' : `<a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>${esc(label)}`}</p><a class="sn-code" href="/training/my-pathway/">My pathway</a><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
+const crumb = (label) => `<nav class="subnav" aria-label="Academy"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>${label === 'Academy' ? 'Software Engineering Academy' : `<a href="${BASE}">Software Engineering Academy</a><span aria-hidden="true"> / </span>${esc(label)}`}</p><a class="sn-code" href="/training/my-pathway/">My pathway</a><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
 const hero = (h, lead, actions = '', tag = 'Academy', boxes = '') => `<section class="t-hero ${boxes ? 't-hero-split' : 't-hero-single'}" aria-labelledby="ac-title"><div class="t-hero-copy"><p class="cat-tag"><span>${esc(tag)}</span></p><h1 id="ac-title" class="t-title-sm">${esc(h)}</h1><p class="lead">${esc(lead)}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${boxes ? `<aside class="t-hero-side">${boxes}</aside>` : ''}</section>`;
 const btn = (href, text, primary) => `<a class="btn ${primary ? 'btn-primary' : 'btn-ghost'}" href="${href}">${esc(text)}</a>`;
 const INDEP = 'Intellica is independent of iSAQB, arc42, ISO, IEC, IEEE and the Software Engineering Institute. Mappings show how our lessons relate to published topics. They are not an affiliation, an approval or a prediction of any exam result.';
@@ -57,26 +57,26 @@ function emit(rel, o) {
 
 /* ---------- landing ---------- */
 const THESIS = [
-  ['Architecture is decisions, not diagrams', 'The valuable part is which choices were made, why, and what they cost. Pictures are one way to share them.'],
-  ['Quality needs numbers', 'A goal such as “fast” or “secure” cannot be designed for or tested until it is written as a measurable scenario.'],
-  ['Others must be able to read it', 'A structure that only its author understands is a risk. Views, interfaces and records exist so the next person can act.'],
-  ['Evidence beats opinion', 'Compare options against the scenarios that matter most, and say what you assumed and what you checked.'],
-  ['Systems keep changing', 'Governance, migration and dependency choices decide whether a system can still change in five years.'],
-  ['Agents are now part of the work', 'AI can draft options and code, and agents can run parts of the system. Both need verification, limits and records of who decided.'],
+  ['Design first, then build in stages', 'Sign off the design for the full system before any code, then build it in working parts that go live one at a time. Each stage is small, and the whole stays in view.'],
+  ['Quality needs numbers', 'A goal such as \u201cfast\u201d or \u201csecure\u201d cannot be designed for or tested until it is written as a measurable scenario.'],
+  ['The human stays in the loop', 'Agents draft, build and check. People decide, review and answer for the result. Every action traces back to someone who decided.'],
+  ['Evidence beats opinion', 'Compare options against the scenarios that matter most, say what you assumed, and check what an agent or a draft claims against the source.'],
+  ['Others must be able to read it', 'A design that only its author, or one agent session, understands is a risk. Views, interfaces, handovers and records exist so the next person can act.'],
+  ['Systems keep changing', 'Governance, checks on decisions and migration choices decide whether a system can still change in five years.'],
 ];
 emit('', {
-  title: 'Software Architecture Academy', crumb: 'Academy', cur: '',
-  description: 'A six-level programme from software architecture foundations to leading architecture for an organisation, with original teaching, hands-on labs and a published policy for independent credentials.',
-  body: hero('Software Architecture Academy', `A six-level programme from the foundations of software architecture to leading architecture across an organisation. Original teaching, a lab at every step, and a published policy for independent credentials.`, btn(firstOpen, 'Start with Level 1', true) + btn('#levels', 'See the six levels') + btn(`${BASE}range/`, 'Try a lab free'), 'Software architecture \u00b7 6 levels', `<ul class="hero-boxes" aria-label="The six levels">${LEVELS.map((v) => `<li><a href="${BASE}${v.id}/"><b>Level ${v.n}</b><span>${esc(S.titles[v.n])}</span><i>${S.counts[v.n]} lessons</i></a></li>`).join('')}</ul>`)
+  title: 'Software Engineering Academy', crumb: 'Academy', cur: '',
+  description: 'A six-level programme in software engineering for agentic environments: requirements, design, quality, verification, delivery and governance, working with AI agents under human oversight. Original teaching, hands-on labs and a published policy for independent credentials.',
+  body: hero('Software Engineering Academy', `Software engineering for teams that work with AI agents. Six levels from requirements, design and quality to delivery, governance and leading engineering across an organisation, with the human kept in charge of every decision that matters. Original teaching, practice at every step, and a published policy for independent credentials.`, btn(firstOpen, 'Start with Level 1', true) + btn('#levels', 'See the six levels') + btn(`${BASE}range/`, 'Try a lab free'), 'Software engineering \u00b7 6 levels', `<ul class="hero-boxes" aria-label="The six levels">${LEVELS.map((v) => `<li><a href="${BASE}${v.id}/"><b>Level ${v.n}</b><span>${esc(S.titles[v.n])}</span><i>${S.counts[v.n]} lessons</i></a></li>`).join('')}</ul>`)
     + scenariosSection({ sect: (id, h, intro, html) => sect(id, h, intro, html), esc })
     + sect('today', 'The programme in numbers', 'Counted from the course files.',
-      `<ul class="ac-stats"><li><b>${num(S.lessons + S.plannedLessons)}</b><span>lessons across the six levels</span></li><li><b>${num(S.labSteps)}</b><span>lab sections</span></li><li><b>${num(S.bank)}</b><span>practice exam questions in the Level 1 bank</span></li><li><b>${num(S.mocks)}</b><span>timed mock exam papers</span></li><li><b>${LEVELS.length}</b><span>levels, from foundations to leading architecture</span></li></ul>
+      `<ul class="ac-stats"><li><b>${num(S.lessons + S.plannedLessons)}</b><span>lessons across the six levels</span></li><li><b>${num(S.labSteps)}</b><span>lab sections</span></li><li><b>${num(S.bank)}</b><span>practice exam questions in the Level 1 bank</span></li><li><b>${num(S.mocks)}</b><span>timed mock exam papers</span></li><li><b>${LEVELS.length}</b><span>levels, from foundations to leading engineering</span></li></ul>
 <div class="ac-note"><p><strong>Certificates and credentials.</strong> Each course comes with a lab and a completion certificate. The academy portfolio, assessments and credentials are described under Certification policy.</p></div>`)
-    + sect('why', 'What the academy teaches', 'Software architecture is the set of decisions that are hard to change later. The academy teaches how to find them, make them well, describe them and keep them healthy.',
+    + sect('why', 'What the academy teaches', 'Software engineering is the work of deciding, building, checking and changing software over time, now with AI agents on the team. The academy teaches how to specify, design, verify and govern that work, with a person accountable for every decision that matters.',
       `<div class="ac-grid ac-grid-3">${THESIS.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`)
     + sect('exams', 'Prepare for the exams that matter', 'Each level is independent self-study built on the public topics of an external exam or evidence route. Exams are booked separately with their certification bodies; credit towards iSAQB schemes is awarded through iSAQB-accredited providers.',
       `<div class="ac-grid ac-grid-3">${[['Level 1', 'iSAQB CPSA-F, Foundation', `Follows the topics of curriculum 2025.1-rev2. ${num(S.bank)} practice questions and ${num(S.mocks)} timed mock papers.`], ['Levels 2 and 3', 'Written design assignments', 'Three original assignments, a rubric and thirty defence questions in Exam practice, using the views, scenarios and decision records you build.'], ['Level 4', 'iSAQB CPSA-A, AGENTA module', 'Written against the public curriculum 2026.1-rev5: seven sections and 34 learning goals.'], ['Level 5', 'iSAQB CPSA-A, IMPROVE module', 'Follows the themes of the module description: current state, problem and solution, and short, mid and long-term strategy.'], ['Level 6', 'Open CA and experience-based routes', 'Strategy, roadmap, memos, risk portfolio and measures you can adapt as written evidence.']].map(([k, h, t]) => `<div class="ac-card"><span class="ac-k">${esc(k)}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div><p><a href="${BASE}exam-practice/">See exam practice</a></p>`)
-    + sect('levels', 'The six levels', 'Understand, document, decide, design with agents, govern, lead. Each level ends in an artefact you can inspect, not only a score.',
+    + sect('levels', 'The six levels', 'Learn the foundations, document, verify and decide, engineer with agents, deliver and govern, lead. Each level ends in an artefact you can inspect, not only a score.',
       `<div class="ac-grid ac-grid-3">${LEVELS.map((v) => `<div class="ac-card"><span class="ac-k">Level ${v.n} · ${esc(v.short)}</span><h3>${esc(S.titles[v.n])}</h3><p>${esc(v.tagline)}</p><p class="ac-fine">${S.counts[v.n]} lessons${S.prices[v.n] ? ' · ' + esc(S.prices[v.n]) : ''}</p><a class="ac-more" href="${BASE}${v.id}/">Level ${v.n} details</a></div>`).join('')}</div>
 <p class="ac-fine">Specialist modules stack on Levels 3 to 5: ${esc(ENDORSEMENTS.join('; '))}.</p>`)
     + sect('paths', 'Choose a pathway', 'Six pathways by goal, each a sequence of levels and lessons.',
@@ -94,10 +94,10 @@ LEVELS.forEach((v, i) => {
   const mods = LV[v.n].modules;
   emit(`${v.id}/`, {
     title: `Level ${v.n}: ${S.titles[v.n]}`, crumb: `Level ${v.n}`, cur: v.id,
-    description: `${v.tagline} Modules, evidence, lessons and honest external mapping for Level ${v.n} of the Software Architecture Academy.`,
+    description: `${v.tagline} Modules, evidence, lessons and honest external mapping for Level ${v.n} of the Software Engineering Academy.`,
     body: hero(`Level ${v.n}: ${S.titles[v.n]}`, v.tagline, (OPEN(v) ? btn(LV[v.n].path, 'Open the course', true) : '') + btn(`${BASE}paths/`, 'See pathways'), `Level ${v.n} · ${v.short}`)
       + `${S.prices[v.n] ? `<p>${pill('free', S.prices[v.n])}</p>` : ''}<dl class="ac-facts"><div><dt>Who it is for</dt><dd>${esc(v.audience)}</dd></div><div><dt>Before you start</dt><dd>${esc(v.prereq)}</dd></div><div><dt>Capstone evidence</dt><dd>${esc(v.capstone)}</dd></div><div><dt>How it is assessed</dt><dd>${esc(v.assessment)}</dd></div></dl>`
-      + levelWorkSection(v.n, { sect: (id, h, intro, html) => sect(id, h, intro, html), esc, title: S.titles[v.n] })
+      + levelWorkSection(v.n, { sect: (id, h, intro, html) => sect(id, h, intro, html), esc, title: S.titles[v.n], courseTitle: S.courseTitles[v.n] })
       + sect('modules', 'Modules and evidence', 'Each module ends in an artefact that goes into your record.', table(['Module', 'What it covers', 'Evidence'], mods.map((m, k) => [m.title, m.note || '', v.evidence[k] || ''])))
       + practiceSection(v.n)
       + (v.n === 3 ? sect('range', 'Range lab: the lunchtime spike', 'Practise the quality decisions in a simulator.', `<p>Design a three-tier system, run it against a seeded traffic spike and then against a slow database, and write the decision record that explains your choices. Each learner gets a slightly different spike, and the result comes with a receipt that can be re-run.</p>` + btn(`${BASE}range/lunchtime-spike/`, 'Open the lab', true)) : '')
@@ -114,7 +114,7 @@ LEVELS.forEach((v, i) => {
 const need = ([n, i]) => { const l = lessonOf(n, i); if (!l) throw new Error(`pathway names lesson ${i} of level ${n}, which does not exist`); return l; };
 emit('paths/', {
   title: 'Pathways by goal', crumb: 'Pathways', cur: 'paths/',
-  description: 'Six pathways through the Software Architecture Academy by goal: newcomer, exam preparation, documentation, decisions, AI agents and leadership.',
+  description: 'Six pathways through the Software Engineering Academy by goal: newcomer, exam preparation, documentation, decisions, AI agents and leadership.',
   body: hero('Pathways by goal', 'Pick the sequence that matches what you want to do. Each pathway names the levels and the lessons that serve it.', btn(firstOpen, 'Start with Level 1', true), 'Pathways')
     + PATHS.map((p) => sect(p.id, p.title, `${p.who} ${p.note}`, `<p class="ac-fine">Levels: ${p.levels.map((n) => `<a href="${BASE}level-${n}/">Level ${n}</a>`).join(', ')}</p><ul class="ac-lessons">${p.lessons.map((x) => { const l = need(x); return `<li><span class="ac-ln">L${x[0]}</span>${l.url ? `<a href="${l.url}">${esc(l.title)}</a>` : esc(l.title)}${l.free ? pill('free', 'Free') : ''}</li>`; }).join('')}</ul>`)).join(''),
 });
@@ -151,7 +151,7 @@ emit('cpsa/', {
 /* ---------- standards ---------- */
 emit('standards/', {
   title: 'Standards and sources', crumb: 'Standards and sources', cur: 'standards/',
-  description: 'The dated source register behind the Software Architecture Academy, with what was verified and what must be rechecked.',
+  description: 'The dated source register behind the Software Engineering Academy, with what was verified and what must be rechecked.',
   body: hero('Standards and sources', 'Every claim in the academy traces to a source with a version and a review date. This is the register, including what is verified and what still needs rechecking.', '', 'Sources')
     + sect('register', 'Source register', `Review date ${REVIEWED}. Verified means read on a date shown. Carried means kept from the research blueprint and rechecked before release.`,
       table(['Source', 'Role', 'Version and status', 'Notes'], SOURCES.map((s) => [{ html: (s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)) + `<br><span class="ac-fine">${esc(s.owner)}</span>` }, s.role, { html: `${pill(s.status === 'verified' ? 'taught' : 'verify', s.status === 'verified' ? 'Verified' : 'Carried')}<br>${esc(s.pin)}` }, s.note])))

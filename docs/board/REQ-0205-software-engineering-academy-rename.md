@@ -27,3 +27,7 @@ Answers to the three points above. Until then arch builds under the old address 
 
 ## Default if nobody answers
 Arch ships content under the old name and address and asks again before the switch checkpoint.
+
+
+## Update 2026-12-14 (cp99)
+The owner asked for the rename now. Arch has applied the **display** rename: names, headings, overview text and level names on all arch pages, and by an exact-match patch (`tools/patch-arch-cp99.mjs`) the academy name in `tools/build-training.mjs`, `tools/build-catalog.mjs`, `tools/catalog-html.mjs`, `tools/build-ai-business-academy.mjs`, `site/training/catalog.json` (academy title, tag and lead only) and `site/training/my-pathway/levels.json` (academy name only). Ids, the address `/training/architecture-academy/`, the credential key and certificate records are unchanged. **Still open for platform:** the address change with a permanent redirect, the certificate worker text and verification pages, the footer and sitemap. Point 2 of the ask is therefore reduced to those items.

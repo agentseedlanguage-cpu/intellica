@@ -1,4 +1,4 @@
-// Exam practice data for the Software Architecture Academy (cp55). All cases and questions are original Intellica work.
+// Exam practice data for the Software Engineering Academy (cp55). All cases and questions are original Intellica work.
 // Shape facts were read on 2026-11-29 (docs/CP55-EXAM-AND-COMPETITOR-REGISTER.md): the iSAQB advanced exam is a written assignment plus an oral defence,
 // not multiple choice; the TOGAF Practitioner exam uses gradient-scored scenarios (5, 3, 1, 0 points). No real exam task or question is reproduced.
 export const AREAS = ['Methodical', 'Technological', 'Communicative'];

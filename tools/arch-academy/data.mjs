@@ -1,5 +1,6 @@
-// Reads the live catalogue and course data so the Architecture Academy pages can never disagree with the courses.
+// Reads the live catalogue and course data so the Software Engineering Academy pages can never disagree with the courses.
 import fs from 'node:fs';
+import { LEVEL_NAMES } from './brand.mjs';
 import path from 'node:path';
 import { slug } from '../cyber-course.mjs';
 import { loadBank } from '../validate-foundations.mjs';
@@ -66,7 +67,7 @@ export function stats() {
   const { levels, byLevel, cat } = allLessons();
   const ladder = Object.fromEntries(cat.ladder.levels.map((l) => [l.n, l]));
   const arcLab = read('site/training/arc42/course/data/lab-index.json').sections.length;
-  return (sm = { _lab: arcLab, _ladder: ladder, titles: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.title])), counts: Object.fromEntries(Object.entries(byLevel).map(([n, l]) => [n, l.length])), prices: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.price])), free: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.free])), lessons: [1, 2, 3, 4, 5, 6].filter((n) => !byLevel[n][0].planned).reduce((s, n) => s + byLevel[n].length, 0), plannedLessons: [1, 2, 3, 4, 5, 6].filter((n) => byLevel[n][0].planned).reduce((s, n) => s + byLevel[n].length, 0), labSteps: arcLab + [1, 3, 4, 5].filter((n) => !byLevel[n][0].planned).reduce((s, n) => s + ladder[n].lab.steps.length, 0), bank: 0, mocks: 0 });
+  return (sm = { _lab: arcLab, _ladder: ladder, titles: Object.fromEntries(Object.entries(levels).map(([n]) => [n, LEVEL_NAMES[n]])), courseTitles: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.title])), counts: Object.fromEntries(Object.entries(byLevel).map(([n, l]) => [n, l.length])), prices: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.price])), free: Object.fromEntries(Object.entries(levels).map(([n, l]) => [n, l.free])), lessons: [1, 2, 3, 4, 5, 6].filter((n) => !byLevel[n][0].planned).reduce((s, n) => s + byLevel[n].length, 0), plannedLessons: [1, 2, 3, 4, 5, 6].filter((n) => byLevel[n][0].planned).reduce((s, n) => s + byLevel[n].length, 0), labSteps: arcLab + [1, 3, 4, 5].filter((n) => !byLevel[n][0].planned).reduce((s, n) => s + ladder[n].lab.steps.length, 0), bank: 0, mocks: 0 });
 }
 // The bank is loaded asynchronously (its files are modules), so the builder awaits this once at the top.
 export async function bankStats() {

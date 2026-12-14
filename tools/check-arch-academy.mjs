@@ -1,4 +1,4 @@
-// Fails when the Software Architecture Academy says one thing and the catalogue, the code or the course says another.
+// Fails when the Software Engineering Academy says one thing and the catalogue, the code or the course says another.
 import fs from 'node:fs';
 import path from 'node:path';
 import { LEVELS } from './arch-academy/levels.mjs';

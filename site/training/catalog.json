@@ -1019,10 +1019,10 @@
   "academies": [
     {
       "id": "architecture",
-      "title": "Architecture Academy",
-      "tag": "Software architecture",
+      "title": "Software Engineering Academy",
+      "tag": "Software engineering",
       "path": "/training/architecture-academy/",
-      "lead": "Six levels from foundations to architecture leadership, starting with a 14-lesson foundations course and five timed mock exams. Every course ends in a lab and a certificate you can verify.",
+      "lead": "Six levels from software engineering foundations to leading engineering, with AI agents as part of the team, starting with a 14-lesson foundations course and five timed mock exams. Every course ends in a lab and a certificate you can verify.",
       "status": "Six levels"
     },
     {

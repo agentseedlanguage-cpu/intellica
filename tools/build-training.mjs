@@ -522,7 +522,7 @@ function openNow() {
   return `<section class="t-block" id="courses" aria-labelledby="open-t">
       <p class="eyebrow">Courses</p>
       <h2 id="open-t">Architecture and cyber security courses</h2>
-      <p class="sub">Each has free preview lessons, a guided lab and a verifiable completion certificate. The courses form the levels of the Software Architecture Academy and the Cyber Security Academy.</p>
+      <p class="sub">Each has free preview lessons, a guided lab and a verifiable completion certificate. The courses form the levels of the Software Engineering Academy and the Cyber Security Academy.</p>
       <div class="open-grid">${items.map((c) => `
         <article class="open-card">
           <p class="cat-tag">${esc(c.tag)}</p>

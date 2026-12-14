@@ -50,7 +50,7 @@ export function catalogSections(catalog, arc, startN) {
       ${kicker(startN, 'Courses')}
       <h2 id="crs-t">All courses</h2>
       <p class="sub">${esc(catalog.coursesLead)}</p>
-      ${track('architecture', catalog.ladder.title, `Six levels from foundations to leadership.`, levels, (l) => `Level ${l.n} of ${levels.length}`, ['/training/architecture-academy/', 'See the whole Architecture Academy'])}
+      ${track('architecture', catalog.ladder.title, `Six levels from foundations to leadership.`, levels, (l) => `Level ${l.n} of ${levels.length}`, ['/training/architecture-academy/', 'See the whole Software Engineering Academy'])}
       ${track('cyber', t.cyber.title, t.cyber.lead, cyberLevels, (l) => `Level ${l.n} of 6`, [cyberAcademy.path, 'See the whole Cyber Security Academy'], () => false)}
       ${track('aibiz', t.aibiz.title, t.aibiz.lead, bizCourses, () => 'Online course', [biz.path, 'See the whole AI for Business Academy'], (c) => !isOpen(c))}
     </section>`;
@@ -115,7 +115,7 @@ export function coursePage(c, { catalog, levels, kindLabel, series }) {
   const isLive = Boolean(c.course && c.course.enabled);
   const interest = wa(`Hello, I would like to hear when "${c.title}" opens.`);
   const nav = levels
-    ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/">Architecture Academy</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/level-${c.n}/">Level ${c.n}</a></p>`
+    ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/">Software Engineering Academy</a><span aria-hidden="true"> / </span><a href="/training/architecture-academy/level-${c.n}/">Level ${c.n}</a></p>`
     : c.academy === 'cybersecurity'
       ? `<p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/">Cyber Security Academy</a>${c.supersededBy ? '' : `<span aria-hidden="true"> / </span><a href="/training/cybersecurity/academy/level-${c.level}/">Level ${c.level}</a>`}</p>`
       : c.id === 'ai-governance-foundations'
@@ -242,15 +242,15 @@ export function academyPage(catalog, arc) {
         </article>`;
   const nOpen = levels.filter(open).length;
   return `
-    <nav class="subnav" aria-label="Architecture Academy">
-      <p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>Architecture Academy</p>
+    <nav class="subnav" aria-label="Software Engineering Academy">
+      <p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>Software Engineering Academy</p>
       <a class="sn-code" href="/training/my-courses/">Enter access code</a>
     </nav>
 
     <section class="t-hero t-hero-single" aria-labelledby="ac-title">
       <div class="t-hero-copy">
         <p class="cat-tag"><span>Software architecture · ${levels.length} levels</span></p>
-        <h1 id="ac-title">Intellica Architecture Academy</h1>
+        <h1 id="ac-title">Intellica Software Engineering Academy</h1>
         <p class="lead">${esc(catalog.ladder.lead)}</p>
       </div>
     </section>

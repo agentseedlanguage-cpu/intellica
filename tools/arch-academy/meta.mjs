@@ -1,4 +1,4 @@
-// Architecture Academy: pathways, curriculum crosswalk, gap register, roadmap, policy and assessment text.
+// Software Engineering Academy: pathways, curriculum crosswalk, gap register, roadmap, policy and assessment text.
 // Same shape as the Cybersecurity Academy (tools/cyber-academy/meta.mjs) so the two academies read alike.
 
 // Lessons are named as [level, lesson number inside that level's course]. The builder fails if one does not exist.
@@ -82,10 +82,10 @@ export const ASSESSMENT = [
 ];
 
 export const CREDENTIALS = [
-  [1, 'Intellica Foundation Architecture Certificate (working title)'],
-  [2, 'Intellica Architecture Documentation Professional (working title)'],
-  [3, 'Intellica Architecture Design and Evaluation Professional (working title)'],
-  [4, 'Intellica Agentic Architecture Specialist (working title)'],
-  [5, 'Intellica Architecture Governance Professional (working title)'],
-  [6, 'Intellica Lead Architect (working title)'],
+  [1, 'Intellica Software Engineering Foundations Certificate (working title)'],
+  [2, 'Intellica Software Architecture Documentation Professional (working title)'],
+  [3, 'Intellica Software Quality and Decisions Professional (working title)'],
+  [4, 'Intellica Agentic Software Engineering Specialist (working title)'],
+  [5, 'Intellica Software Delivery and Governance Professional (working title)'],
+  [6, 'Intellica Lead Software Engineer and Architect (working title)'],
 ];

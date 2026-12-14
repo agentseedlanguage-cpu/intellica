@@ -1,4 +1,4 @@
-// Software Architecture Academy: the six levels. Titles, lesson lists, counts and free lessons are read from the live catalogue
+// Software Engineering Academy: the six levels. Titles, lesson lists, counts and free lessons are read from the live catalogue
 // when the pages are built; this file holds only what the catalogue does not: audience, evidence, assessment and mappings.
 // Edit the data, not the generated pages. Statuses describe build progress: "available" means the course is written.
 export const REVIEWED = '2026-11-25';
@@ -6,7 +6,7 @@ export const REVIEWED = '2026-11-25';
 export const LEVELS = [
   {
     n: 1, id: 'level-1', course: 'software-architecture-foundations', short: 'Foundations',
-    tagline: 'What software architecture is and how to practise it on a small system: requirements, quality, design, description and analysis, with exam readiness built in.',
+    tagline: 'The foundations of software engineering for teams that work with AI agents: requirements, design, quality, testing, delivery and architecture, practised on one small system, with exam readiness built in.',
     audience: 'Developers, aspiring architects and IT professionals who take part in software projects and want to design, describe and assess architecture for small and medium systems.',
     prereq: 'No earlier level. Some experience building or maintaining software helps, and basic UML (the Unified Modeling Language) and object-oriented ideas are assumed.',
     status: { key: 'available', label: 'Course built' },
@@ -20,8 +20,8 @@ export const LEVELS = [
     caveat: 'Level 1 is independent self-study that follows the topics of the iSAQB Foundation curriculum. The external exam is booked separately; check its current rules with a certification body.',
   },
   {
-    n: 2, id: 'level-2', course: 'arc42', short: 'Mastering arc42',
-    tagline: 'Document one real system with the arc42 template, section by section, with a lab on your own document and a worked example you can read and run.',
+    n: 2, id: 'level-2', course: 'arc42', short: 'Documentation',
+    tagline: 'Document one real system with the arc42 template and keep the document alive, so that people and agents can both act on it.',
     audience: 'Engineers, architects and tech leads who must leave a system understandable to the next team, and teams that want documentation that stays alive.',
     prereq: 'Level 1 is recommended, not required. You need a system you know well enough to describe.',
     status: { key: 'available', label: 'Course built' },
@@ -36,8 +36,8 @@ export const LEVELS = [
     caveat: 'arc42 is created by Gernot Starke and Peter Hruschka. This course is independent teaching material about arc42.',
   },
   {
-    n: 3, id: 'level-3', course: 'quality-decisions', short: 'Quality and Decisions',
-    tagline: 'Turn vague goals into numbers, weigh options honestly and record the decisions your team will have to live with.',
+    n: 3, id: 'level-3', course: 'quality-decisions', short: 'Quality and decisions',
+    tagline: 'Turn vague goals into numbers, verify them with cheap evidence, weigh options honestly and record the decisions your team has to live with.',
     audience: 'Architects, senior engineers and tech leads who choose between designs and must defend the choice.',
     prereq: 'Level 2, Mastering arc42, or equivalent experience writing architecture documentation.',
     status: { key: 'available', label: 'Course built' },
@@ -52,8 +52,8 @@ export const LEVELS = [
     caveat: 'Level 3 teaches evaluation practice. It does not replace an independent review of your own architecture.',
   },
   {
-    n: 4, id: 'level-4', course: 'agentic-architecture', short: 'Agentic AI',
-    tagline: 'Design systems where AI agents do real work: tools, memory, limits, evaluation and human approval, documented so the next engineer can trust them.',
+    n: 4, id: 'level-4', course: 'agentic-architecture', short: 'Engineering with agents',
+    tagline: 'Engineer systems that include AI agents, and work with agents as a team member under human oversight: delegation, specification, verification, tool contracts, limits and a record of who decided.',
     audience: 'Architects and engineers who add agents to products or run agents inside their organisation.',
     prereq: 'Level 3, Quality, Decisions and Evaluation, or equivalent experience designing systems against quality goals.',
     status: { key: 'available', label: 'Course built' },
@@ -67,8 +67,8 @@ export const LEVELS = [
     caveat: 'Level 4 is independent self-study on the topics of the iSAQB AGENTA curriculum. Research it cites is recent, mostly preprints, and its limits are stated in each lesson.',
   },
   {
-    n: 5, id: 'level-5', course: 'architecture-governance', short: 'Governance and Evolution',
-    tagline: 'Keep architecture healthy across many teams and many years: guardrails teams accept, migrations that finish and dependencies you can leave.',
+    n: 5, id: 'level-5', course: 'architecture-governance', short: 'Delivery and evolution',
+    tagline: 'Deliver and evolve software across many teams and many years: guardrails teams accept, checks that keep decisions alive, safe migration and governance that people follow.',
     audience: 'Lead engineers, platform owners and architects responsible for more than one team or system.',
     prereq: 'Level 4, Agentic AI Architecture, or equivalent experience across more than one system.',
     status: { key: 'available', label: 'Course built' },
@@ -83,8 +83,8 @@ export const LEVELS = [
     caveat: 'Level 5 is independent self-study. Several of its sources are single case studies or practitioner articles, and their limits are stated in each lesson.',
   },
   {
-    n: 6, id: 'level-6', course: 'lead-architect', short: 'Lead Architect Practice',
-    tagline: 'Lead architecture across an organisation: strategy, money, people, portfolio, regulation and the AI agents that now work beside the team.',
+    n: 6, id: 'level-6', course: 'lead-architect', short: 'Leadership',
+    tagline: 'Lead software engineering and architecture across an organisation: strategy, money, people, portfolio, regulation and the age of AI agents.',
     audience: 'Senior architects, principal engineers and heads of engineering who set architecture direction for an organisation and make the case for it to executives and boards.',
     prereq: 'Level 5, Architecture Governance and Evolution, or equivalent experience leading architecture work.',
     status: { key: 'available', label: 'Course built' },

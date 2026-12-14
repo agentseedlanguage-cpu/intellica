@@ -52,7 +52,7 @@ const cyberLevels = (await import('./cyber-academy/levels.mjs')).LEVELS;
 const aibiz = catalog.academies.find((a) => a.id === 'aibusiness');
 const aigovLevels = (await import('./aigov-academy/levels.mjs')).LEVELS;
 const PATHWAYS = [
-  { slug: '', academy: { id: 'architecture', name: 'Software Architecture Academy', home: '/training/architecture-academy/', credential: 'Architecture' },
+  { slug: '', academy: { id: 'architecture', name: 'Software Engineering Academy', home: '/training/architecture-academy/', credential: 'Architecture' },
     levels: levels.map((l) => ({ n: l.n, id: l.id, title: l.title, short: l.short, path: l.path, capstone: archCapstone[l.n] || '' })) },
   { slug: 'cyber-security/', academy: { id: 'cybersecurity', name: 'Cyber Security Academy', home: '/training/cybersecurity/academy/', credential: 'Cyber Security' },
     levels: cyberLevels.map((l) => ({ n: l.n, id: ((cc) => (cc ? cc.id : null))(catalog.series.courses.find((x) => x.academy === 'cybersecurity' && x.level === l.n)), title: l.title, short: l.short, path: `/training/cybersecurity/academy/${l.id}/`, capstone: l.capstone || '' })) },

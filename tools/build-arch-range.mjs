@@ -112,7 +112,7 @@ const extra = (spec) => (spec.lab.id === 'agent-desk' ? '<li>It does not model t
 function render(spec) {
   const { lab: LAB } = spec;
   return `
-    <nav class="subnav" aria-label="Range lab"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>Range lab</p></nav>
+    <nav class="subnav" aria-label="Range lab"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${BASE}">Software Engineering Academy</a><span aria-hidden="true"> / </span>Range lab</p></nav>
     <div class="rg-wrap">
     <section class="t-hero t-hero-single" aria-labelledby="rg-title"><div class="t-hero-copy">
       <p class="cat-tag"><span>Range lab · ${esc(spec.level)}</span></p>
@@ -145,7 +145,7 @@ function hubBody() {
   const cards = SPECS.map((sp) => `<div class="ac-card"><span class="ac-k">${esc(sp.level)}</span><h3>${esc(sp.lab.title)}</h3><p>${esc(sp.lead)}</p><p class="ac-fine">Passes when one ${sp.passWord || "design"} meets ${sp.lab.scenarios.length} targets in two runs. About 20 to 40 minutes, with a decision record at the end.</p><p><a class="btn btn-primary" href="${R}${sp.rel}">Open the lab</a></p></div>`).join('');
   const steps = [['Design', 'Set the controls: capacity, caches, time-outs, retries, limits and who reviews what.'], ['Run', 'A seeded simulator sends a surge at your design. You see which tier failed first, in numbers.'], ['Face a changed condition', 'A second run breaks something else. One design must pass both, and money alone will not.'], ['Write the record', 'Explain your choices in about 150 words and mark yourself against a rubric with three samples.']];
   return `
-    <nav class="subnav" aria-label="Range labs"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${BASE}">Software Architecture Academy</a><span aria-hidden="true"> / </span>Range labs</p></nav>
+    <nav class="subnav" aria-label="Range labs"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${BASE}">Software Engineering Academy</a><span aria-hidden="true"> / </span>Range labs</p></nav>
     <div class="rg-wrap">
     <section class="t-hero t-hero-single" aria-labelledby="rg-title"><div class="t-hero-copy">
       <p class="cat-tag"><span>Range labs</span></p>

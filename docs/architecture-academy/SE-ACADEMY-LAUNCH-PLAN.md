@@ -53,3 +53,8 @@ Step 5 first part done: 13 do-it-now tasks for the arc42 section lessons (Level 
 
 ## Status after cp98
 Step 6 first part done: 20 do-it-now tasks for the Level 3 lessons are built. Six new Level 3 lessons and the lab "Test the tests" are still to do (the lessons need the course owner, as for Level 2; the lab needs an engine registration). Next without waiting: step 7 (Level 4 tasks), after cp98 is uploaded.
+
+## Status after cp99 (owner instruction 2026-12-14)
+- The owner asked for the rename now and corrected the plan: all lessons in all six levels are arch's responsibility, including the arc42 course (listed under the arch lane in `docs/registry/owners.json`). REQ-0208 is withdrawn.
+- Done in cp99: the display rename (name, headings, overview text, level names, credential working titles) on every arch page, and in the shared builders and catalogue data by an exact-match patch. Address, certificate worker text and footer still wait for platform (REQ-0205, now reduced to those items).
+- **Re-sequenced:** from cp100 the new lessons are written first, level by level, ahead of the remaining do-it-now tasks and labs, because the owner wants the software-engineering content visible: Level 1 modules (14 lessons beyond the exam syllabus), then Level 2 (3), Level 3 (6), Level 4 (8), Level 5 (11), Level 6 (4). Each cp writes a small batch to full lesson standard (8 slides, guide, case, lab with model answer, rubric, 5-question quiz, sources), validates it and registers it. Numbers are taken only after each upload.

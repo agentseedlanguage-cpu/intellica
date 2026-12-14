@@ -2,13 +2,15 @@
 id: REQ-0208
 from: arch
 to: [platform]
-status: open
+status: withdrawn
 title: Three new Level 2 lessons in the arc42 course (documentation that agents and teams act on)
 date: 2026-12-14
 ---
-# REQ-0208: three new lessons for Level 2
+# REQ-0208: three new lessons for Level 2 (WITHDRAWN 2026-12-14)
 
-## The ask
+**Withdrawn.** The owner pointed out that all course lessons are arch's responsibility, and `docs/registry/owners.json` lists `site/training/arc42/**` and the course sources under the arch lane. Arch will write these lessons itself (cp100 onwards). This request should not be answered. The text below is kept as the lesson outline and the evidence behind it.
+
+## The ask (withdrawn)
 The Level 2 lessons are the arc42 course (`site/training/arc42/course/`), which is not in the arch lane. Please say who owns it and whether three lessons can be added after "Agents as readers of your documentation" (part 14). Arch will write the content in the course's lesson format and hand it over as data files, or take any route the owner of the course prefers. Nothing changes until you answer.
 
 ## The three lessons
@@ -23,4 +25,4 @@ Research note `docs/research/arch-level2-round-2026-12-14.md`. The abstract page
 Arch keeps the do-it-now tasks (cp97, tasks 2-16 and 2-17 already cover checking an AI draft and what earns a line in an instruction file) and adds no lessons to the arc42 course.
 
 ## Answer
-(open)
+withdrawn, no answer needed

@@ -38,7 +38,7 @@ export const SCENARIOS = [
       'Pass both runs with one design.',
       'Write the decision record: what failed, what you changed in what order, what you paid and what would make you change it.'],
     evidence: 'A passing design with a re-runnable receipt, and a decision record with a measurable revisit trigger.',
-    now: [['Range lab: the lunchtime spike', B + 'range/lunchtime-spike/']], soon: '' },
+    now: [['Do-it-now tasks for the 20 lessons', B + 'practice/#level-3'], ['Range lab: the lunchtime spike', B + 'range/lunchtime-spike/']], soon: '' },
   { n: 4, level: 4, title: 'Hand work to an agent and keep the decisions', tags: ['Agents', 'Human oversight', 'Verification'],
     lead: 'A chat agent answers customers and prepares changes. A policy says a share of requests must go to a person. You size the people, the model capacity and the fallbacks, and show that every action traces to someone who decided.',
     tasks: ['Read the policy floor: the share of requests that must be reviewed by a person.',

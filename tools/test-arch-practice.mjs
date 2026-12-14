@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { TASKS_L1 } from '../site/training/architecture-academy/practice/tasks-l1.mjs';
 import { TASKS_L2 } from '../site/training/architecture-academy/practice/tasks-l2.mjs';
-const ALL = [...TASKS_L1, ...TASKS_L2];
+import { TASKS_L3 } from '../site/training/architecture-academy/practice/tasks-l3.mjs';
+const ALL = [...TASKS_L1, ...TASKS_L2, ...TASKS_L3];
 import { buildCase, check, solve, wrong, bestOption, makeReceipt, verifyReceipt, ENGINE } from '../site/training/architecture-academy/practice/engine.mjs';
 const sha = async (s) => createHash('sha256').update(s).digest('hex');
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
@@ -17,6 +18,11 @@ test('there is one task for each of the 14 Level 1 lessons, with two rounds, hin
 test('Level 2 has one task for each arc42 section lesson, with the lesson number in the id', () => {
   assert.equal(TASKS_L2.length, 13);
   TASKS_L2.forEach((t) => { assert.equal(t.level, 2); assert.equal(t.id, `2-${t.lesson}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
+  assert.equal(new Set(ALL.map((t) => t.id)).size, ALL.length);
+});
+test('Level 3 has one task for each of the 20 lessons', () => {
+  assert.equal(TASKS_L3.length, 20);
+  TASKS_L3.forEach((t, i) => { assert.equal(t.level, 3); assert.equal(t.lesson, i + 1); assert.equal(t.id, `3-${i + 1}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
   assert.equal(new Set(ALL.map((t) => t.id)).size, ALL.length);
 });
 test('every round builds for 200 seeds, the worked answer passes and a wrong answer fails', () => {

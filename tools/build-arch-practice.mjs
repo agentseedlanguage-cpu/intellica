@@ -7,12 +7,13 @@ import path from 'node:path';
 import { page, esc } from './training-shell.mjs';
 import { TASKS_L1 } from '../site/training/architecture-academy/practice/tasks-l1.mjs';
 import { TASKS_L2 } from '../site/training/architecture-academy/practice/tasks-l2.mjs';
+import { TASKS_L3 } from '../site/training/architecture-academy/practice/tasks-l3.mjs';
 
 const CHECK = process.argv.includes('--check');
 const BASE = '/training/architecture-academy/', P = BASE + 'practice/';
-export const TASKS = { 1: TASKS_L1, 2: TASKS_L2 };
-const LEVEL_TITLE = { 1: 'Software Architecture Foundations', 2: 'Mastering arc42' };
-const ALL = [...TASKS_L1, ...TASKS_L2];
+export const TASKS = { 1: TASKS_L1, 2: TASKS_L2, 3: TASKS_L3 };
+const LEVEL_TITLE = { 1: 'Software Architecture Foundations', 2: 'Mastering arc42', 3: 'Quality, Decisions and Evaluation' };
+const ALL = [...TASKS_L1, ...TASKS_L2, ...TASKS_L3];
 const sect = (id, h, inner) => `<section class="ac-sec" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${esc(h)}</h2>${inner}</section>`;
 
 export function practiceSection(n) {
@@ -47,9 +48,9 @@ function hubBody() {
       <h1 id="pr-title" class="t-title-sm">Do it, then read about it.</h1>
       <p class="lead">Short tasks that check your work the moment you press a button. Each has two rounds: the task, then the same skill under changed conditions. Free, no sign-up, in your browser.</p>
     </div></section>
-    ${[1, 2].map((n) => sect('level-' + n, `Level ${n}: ${LEVEL_TITLE[n]}`, `<ul class="ac-lessons">${TASKS[n].map((t) => `<li><span class="ac-ln">L${t.lesson}</span><a href="${P}${t.id}/">${esc(t.title)}</a></li>`).join('')}</ul>`)).join('')}
+    ${[1, 2, 3].map((n) => sect('level-' + n, `Level ${n}: ${LEVEL_TITLE[n]}`, `<ul class="ac-lessons">${TASKS[n].map((t) => `<li><span class="ac-ln">L${t.lesson}</span><a href="${P}${t.id}/">${esc(t.title)}</a></li>`).join('')}</ul>`)).join('')}
     ${sect('how', 'How a task works', `<ol class="ac-lessons"><li><strong>Try first.</strong> Answer before you look at any help.</li><li><strong>Check.</strong> Each item is marked right or wrong with a reason.</li><li><strong>Help comes in steps.</strong> Hints after your first miss, the worked answer after two misses.</li><li><strong>Round 2.</strong> Same skill, changed conditions.</li><li><strong>Say it in your words.</strong> Two sentences, then download your receipt.</li></ol>`)}
-    ${sect('limits', 'What this proves, and what it does not', `<p class="ac-intro">A receipt shows the tasks were done with your seed and that the answers re-check. It does not prove who did them, and it is not an exam result. Levels 3 to 6 get their own tasks in later releases.</p>`)}
+    ${sect('limits', 'What this proves, and what it does not', `<p class="ac-intro">A receipt shows the tasks were done with your seed and that the answers re-check. It does not prove who did them, and it is not an exam result. Levels 4 to 6 get their own tasks in later releases.</p>`)}
     </div>
 `;
 }

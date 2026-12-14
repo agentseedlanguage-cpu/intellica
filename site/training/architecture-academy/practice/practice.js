@@ -1,10 +1,11 @@
 // Page script for a do-it-now task. Reads data-task on #pr-root, builds the cases from a seed, checks answers in the browser, keeps state in localStorage.
 import { TASKS_L1 } from './tasks-l1.mjs';
 import { TASKS_L2 } from './tasks-l2.mjs';
+import { TASKS_L3 } from './tasks-l3.mjs';
 import { buildCase, check, solve, makeReceipt } from './engine.mjs';
 
 const root = document.getElementById('pr-root');
-const task = [...TASKS_L1, ...TASKS_L2].find((t) => t.id === root.dataset.task);
+const task = [...TASKS_L1, ...TASKS_L2, ...TASKS_L3].find((t) => t.id === root.dataset.task);
 const KEY = `practice.${task.id}.state`;
 const newSeed = () => (Math.floor(Math.random() * 1e9) >>> 0) || 1;
 const words = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);

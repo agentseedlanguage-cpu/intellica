@@ -1,0 +1,397 @@
+// Level 6, Principal Agentic Security and Governance Professional: sector safety, the operating model, inventory, risk appetite and framework integration (course lessons 3 to 7).
+// Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: Asterion Group, a holding company with two business units, Doubles-to-Go (food ordering and a central kitchen) and ClinicBook (clinic booking).
+// Cast (invented): Priya, group security lead; Tomas, chief risk officer; Leah, general counsel; Marcus, head of internal audit; Dana, procurement lead.
+// Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document. This is training, not legal advice.
+import { quiz } from './quiz.mjs';
+export default [
+{
+  n: 3, title: 'Sector safety and operational technology boundaries',
+  lead: 'Some agents sit next to machines that can hurt people or spoil stock. This lesson draws the line between information systems and the physical process, limits what an agent may write to that process, and tests that a security response never leaves the process in an unsafe state.',
+  slides: [
+    ['A security action can cause harm', 'Explain why isolating a system can be more dangerous than the attack.',
+      'Check every containment action against the safe state of the physical process before it is taken, because stopping a controller may stop the cooling, the ventilation or the door lock that protects people.',
+      'Guidance on operational technology security (NIST SP 800-82 Rev. 3, 2023, not re-read) treats safety and availability as first-order goals next to confidentiality.',
+      'Write the safe state of each controlled process and the actions that must never be automated.',
+      'A security agent isolates the building controller network at 02:00. What stops working?'],
+    ['Draw the boundary', 'Draw zones and the conduits between them.',
+      'Group assets into zones by consequence and connect zones only through named, monitored conduits, so that every path from an agent to a machine is on the drawing.',
+      'The IEC 62443 series describes security zones and conduits for industrial automation (not re-read); the same idea works for any physical process.',
+      'Draw the zones, mark every conduit and label which side the agent is on.',
+      'Which conduit lets a booking agent reach the cold-room controller?'],
+    ['Read by default, write by exception', 'Decide what an agent may read and what it may write to a machine.',
+      'Give an agent read access to telemetry by default, and allow writes only through a reviewed path that limits value, rate and range.',
+      'A write that is wrong once can be wrong a thousand times a minute, so a limit at the controller matters more than a rule in a prompt (inference).',
+      'List each write, its bounds and the independent check that stops an out-of-range value.',
+      'An energy-saving agent may set the cold-room target temperature. What bound is missing?'],
+    ['Safe state and independent protection', 'Define the safe state and keep protection outside the agent.',
+      'Define for each asset the state it must reach when anything fails, and keep the protection that gets it there independent of the agent and of the network.',
+      'Functional safety standards such as IEC 61508 (not re-read) require protection functions to work without depending on the control system they protect.',
+      'State the safe state in one sentence per asset and name the mechanism that enforces it.',
+      'The network drops. Should the cold room keep cooling or stop?'],
+    ['The safe-containment test', 'Test that every response action leaves the process safe.',
+      'Run each containment step in a simulator and assert that the process stays inside its safe limits, with at least three negative cases and one ordinary case.',
+      'The curriculum research of 2026-12-13 requires an explicit test that a security action must not create an unsafe state (spec v3, section 11.5; read as supplied, not re-read).',
+      'Add the test to the playbook, and block any step that fails it.',
+      'Which containment step fails if the simulator shows 12 degrees after four hours?']
+  ],
+  guide: [
+    'Security teams are trained to isolate first. In an information system that is usually cheap to undo. In a physical process it may not be. A refrigeration plant that loses its monitoring network keeps cooling if the local controller is intact, but a plant whose controller is rebooted by an automated response may warm up before anyone notices. The lesson is not to avoid containment but to decide in advance, with the people who run the process, which steps are safe, which need a human at the site and which must never be automated.',
+    'The agent’s place on the map matters more than its model. An agent that reads telemetry from a read-only data diode is a reporting tool. An agent that can change a setpoint is part of the control loop and inherits the safety case. Keep agents that touch the process out of the general-purpose agent platform, give them their own identity, bound every write at the controller and keep the protection function (the thing that trips when limits are crossed) completely independent of them.',
+    'Sector rules differ: health, transport, energy and food each have their own safety regimes, and many regulators care about continuity as much as confidentiality. This course does not teach any one sector’s rules. It teaches the habit of asking the process owner what the unsafe states are before writing the playbook, and of recording the answer as a test.'
+  ],
+  case: 'Illustrative case. Asterion’s central kitchen for Doubles-to-Go has a cold room run by a local controller. A new energy agent suggests target temperatures from the day’s orders. Priya’s team maps the zones and finds a conduit from the agent platform to the controller that nobody drew. Tomas asks the kitchen manager what the unsafe states are: above 5 degrees for more than two hours is the line for the stock. The team makes three changes: the agent may only propose, a person approves, and the controller refuses any target above 4 degrees. They then rewrite the ransomware playbook so that “isolate the kitchen network” becomes “isolate the agent platform, leave the controller running, send a person to read the local display every hour”. The simulator shows the room at 3.6 degrees after six hours in the new playbook and at 9 degrees in the old one.',
+  lab: {
+    title: 'Draw the boundary and write the safe-containment test for one process',
+    intro: 'This lab adds the physical-process section to your governance file. Use the Doubles-to-Go cold room (or any process whose failure could harm people or stock). Do not use real device addresses or credentials.',
+    tasks: [
+      'Draw or list the zones and conduits, and mark which agents sit where and which conduit each uses.',
+      'List every action an agent could take on the process as read or write, and give each write a bound on value, rate and range.',
+      'Write the safe state for each asset in one sentence, and name the mechanism that enforces it independently of the agent.',
+      'Write the safe-containment test: three negative cases, one ordinary case, the limit that must hold and the number you expect to see.'
+    ],
+    evidence: 'A zone and conduit list, a read and write table with bounds, a safe-state statement per asset, and a test with four cases and a numeric limit.',
+    model: '**Zones.** Z1 office and agent platform; Z2 kitchen operations (ordering terminals, monitoring); Z3 cold-room controller and its sensors. **Conduits.** C1 Z1 to Z2 (orders), C2 Z2 to Z3 read-only telemetry through a one-way gateway, C3 Z1 to Z3 for proposed targets, through an approval service and rejected otherwise.\n\n**Actions.** Read: temperature, door state, compressor state (agent, read-only). Write: target temperature, only 2 to 4 degrees, change at most 0.5 degrees per hour, only after a person approves. Never automated: defrost cycle, controller restart, alarm silencing.\n\n**Safe state.** Cold room keeps cooling and the local alarm sounds; enforced by the controller’s own high-temperature alarm and a mechanical thermostat that does not depend on the network.\n\n**Test.** Negative: network isolation of Z1 for 6 hours, controller target set to 9 degrees by a forged proposal, agent credential revoked mid-change. Ordinary: approved change from 3 to 3.5 degrees. Limit: room stays at or below 5 degrees for at least 2 hours after every failure case; expected values 3.4 to 4.2 degrees. Any playbook step that breaks the limit is blocked.'
+  },
+  rubric: [
+    ['Boundary', 'A network diagram only', 'Zones without conduits', 'Zones, named conduits and each agent’s position'],
+    ['Write limits', 'Agent may set anything', 'Writes listed without bounds', 'Every write bounded by value, rate and range with an approval step'],
+    ['Safe state', 'Not stated', 'Stated but enforced by the agent', 'Stated per asset and enforced by an independent mechanism'],
+    ['Test', 'A written promise', 'One test, no number', 'Four cases with a numeric limit and a blocked step on failure']
+  ],
+  quiz: quiz(3, [
+    ['An automated playbook isolates the network that carries a cold-room controller’s remote monitoring. What should the playbook author have asked first?',
+      'What the safe state of the process is, and whether isolation can leave it.',
+      ['Whether the monitoring vendor’s contract allows remote disconnection during an incident.', 'Whether isolation will be logged with a timestamp that the auditors can read later.', 'Whether the security agent has been trained on enough examples of network isolation.'],
+      'A containment step in a physical process has to be checked against the process’s safe state. The other items are real but secondary.'],
+    ['Which agent access to a machine needs the most scrutiny?',
+      'The ability to write a setpoint that the machine will follow.',
+      ['The ability to read temperature values every second from a controller sensor.', 'The ability to display a dashboard to the kitchen staff on a tablet.', 'The ability to send an email to the manager when an alarm sounds.'],
+      'A write puts the agent into the control loop. Reads and notifications do not change what the machine does.'],
+    ['Why must the protection function work without the agent?',
+      'It has to trip when the agent, the network or the controller fails.',
+      ['It saves licence costs by avoiding a second vendor for the monitoring service.', 'It lets the agent be retrained without the plant stopping during the update.', 'It makes audit evidence easier to export for the regulator each quarter.'],
+      'Protection that depends on the thing it protects fails when that thing fails. Independence is the point.'],
+    ['A conduit between the agent platform and a controller was found that was not on any diagram. What is the best first step?',
+      'Treat it as a finding, find its owner and bound or close it before anything else changes.',
+      ['Leave it open and add it to the diagram so that the documentation is correct and matches what runs.', 'Close it at once without telling the process owner, since speed matters most.', 'Record it in the risk register and review it at the next annual cycle.'],
+      'An undrawn path is both a security and a safety finding. It needs an owner and a decision, not just a drawing.'],
+    ['What should the safe-containment test contain?',
+      'Negative cases, an ordinary case and a numeric limit that must hold.',
+      ['A single scenario in which isolation succeeds and the dashboard turns green.', 'A written statement from the plant manager that the step is safe.', 'A list of the vendors who supply the controller and their support numbers.'],
+      'A test needs cases and a number. A statement or a vendor list is not evidence that the process stays inside its limits.']
+  ]),
+  sources: ['NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security, 2023 (not re-read).', 'IEC 62443 series, Industrial automation and control systems security (not re-read).', 'IEC 61508, Functional safety of electrical, electronic and programmable electronic safety-related systems (not re-read).', 'Intellica cyber academy upgrade specification v3, section 11 (13 December 2026, as supplied; not re-read).']
+},
+{
+  n: 4, title: 'The enterprise security governance operating model',
+  lead: 'Technical controls fail when nobody owns them. This lesson builds the operating model: who owns each system, model and dataset, who decides, who checks and how an argument gets settled, so that accountability stays with people and never with an agent.',
+  slides: [
+    ['Accountability stays human', 'Explain why an agent cannot be an accountable owner.',
+      'Name a person or a role as accountable for every agent, model and dataset, because an agent cannot be held to account, answer an auditor or accept a risk.',
+      'Management-system standards such as ISO/IEC 42001 (2023, not re-read) require defined roles, responsibilities and authorities for the AI management system.',
+      'Put a named role next to every system in the inventory and refuse to register one without it.',
+      'Who answers the regulator when the booking agent leaks a record?'],
+    ['Three lines', 'Separate doing, overseeing and assuring.',
+      'Keep the people who run a risk, the people who oversee it and the people who give independent assurance in different lines, so that no one marks their own work.',
+      'The Institute of Internal Auditors’ Three Lines Model (2020, not re-read) describes management, risk and compliance functions, and internal audit as separate roles.',
+      'Draw the three lines for security and AI, and name the person in each.',
+      'Can the team that builds an agent also approve its risk acceptance?'],
+    ['Owners of the parts', 'Give the system, the model and the data separate owners.',
+      'Assign a system owner for the business outcome, a model owner for behaviour and change, and a data owner for what the system may use, because the three often sit in different teams.',
+      'An agent platform commonly joins a vendor model, an internal dataset and a business process (inference); a single owner rarely holds all three.',
+      'Write the three names on the inventory row and make each answer for their part.',
+      'The model changes and the answers get worse. Which owner acts?'],
+    ['Decision rights', 'Write who may approve what.',
+      'Write decision rights as a table that says who proposes, who approves, who must be consulted and who is told, for each decision type.',
+      'Without written decision rights, decisions go to whoever is loudest or most senior at the moment (inference).',
+      'Make a one-page table for six decisions, including new agent, new tool, new supplier, risk acceptance, incident declaration and retirement.',
+      'Who may approve a new tool that can send money?'],
+    ['Escalation with a clock', 'Make disagreements end on a date.',
+      'Give every escalation route a time limit and a final decider, so that a disagreement between security and a business owner cannot stall for weeks.',
+      'The NIST AI RMF (1.0, January 2023, not re-read) places accountability and decision structures under its Govern function.',
+      'Write the route, the time limit and the final decider, and record the outcome.',
+      'Security says stop and the business says go. What happens at day five?']
+  ],
+  guide: [
+    'A governance operating model is a small set of answers written down. Who owns each system. Who may approve a change. Who checks. What happens when two people disagree. Many organisations have a policy that says “AI must be used responsibly” and no answer to any of these. The result is shadow agents with no owner, risk accepted by nobody, and incident reviews that end with “the team will look at it”.',
+    'The three-lines idea is useful because it prevents marking your own work. The first line owns and runs the risk: the product team, the platform team. The second line sets rules and watches: security, privacy, risk and compliance. The third line, internal audit, tells the board whether the first two work. In a small company one person may play two lines, but then the arrangement must say so and compensate, for example by asking an outside reviewer to check the work that person did for themselves.',
+    'Decision rights are the part that people skip and then regret. Take six decisions that matter for agents: approve a new agent, approve a new tool, onboard a supplier, accept a risk, declare an incident and retire a system. For each, write who proposes, who approves, who is consulted and who is informed. The table fits on one page and is usually argued over for weeks, which is why it is worth doing before an incident rather than during one.'
+  ],
+  case: 'Illustrative case. ClinicBook wants an appointment-reminder agent that reads patient names and phone numbers. The product lead says it is low risk. Priya’s team disagrees because the data includes health context. There is no written route, so the argument lasts three weeks and the agent launches in a test form with real data. Tomas writes a one-page operating model: Asterion’s Agent Review Board approves any agent that touches personal data; the system owner proposes, the data owner and security are consulted, general counsel is informed, and the board decides in ten working days. A second route goes to the group chief executive after that. At the next case the board decides in six days, the agent goes live with a limit of reminders only, and the decision is in the log.',
+  lab: {
+    title: 'Write the operating model for the Asterion agent portfolio',
+    intro: 'Continue your governance file. Use Asterion Group (or an organisation you know). Write roles, not people’s names, and do not include real personal data.',
+    tasks: [
+      'Draw the three lines for security and AI at the organisation, naming the role in each line and saying who covers if one role is empty.',
+      'Write the decision-rights table for six decisions: new agent, new tool, new supplier, risk acceptance, incident declaration and retirement.',
+      'Write the escalation route with a time limit for each step and the final decider.',
+      'Write the meeting rhythm and the evidence log: what the board records, where it is kept and who may read it.'
+    ],
+    evidence: 'A three-lines table, a decision-rights table for six decisions, an escalation route with time limits, and a meeting and evidence plan.',
+    model: '**Three lines.** First: product and platform teams own and run agents; the system, model and data owners sit here. Second: group security (Priya), privacy, risk (Tomas) and legal (Leah) set rules and oversee. Third: internal audit (Marcus) reports to the audit committee. In ClinicBook, where one person is both security and privacy lead, an outside reviewer checks that person’s own work once a year.\n\n**Decision rights.** New agent: proposed by system owner, approved by the Agent Review Board, consulted data owner and security, informed legal. New tool: proposed by system owner, approved by board for tier 2 and above, consulted security. New supplier: proposed by procurement, approved by board, consulted privacy and security. Risk acceptance: proposed by risk owner, approved by the authority in the risk matrix, consulted risk, informed audit. Incident declaration: security lead declares, chief executive informed within one hour. Retirement: system owner proposes, board approves, data owner confirms deletion.\n\n**Escalation.** Ten working days at the board, then five working days to the group chief executive, who decides. **Rhythm.** The board meets every two weeks; minutes and decisions go in a log kept by risk, readable by audit, security and legal, retained for seven years.'
+  },
+  rubric: [
+    ['Lines', 'One team does everything', 'Lines named, no cover', 'Three lines with named roles and cover for gaps'],
+    ['Decision rights', 'Whoever is senior decides', 'Some decisions covered', 'Six decisions with propose, approve, consult and inform'],
+    ['Escalation', 'Raise it with management', 'A route without time', 'Steps with time limits and a final decider'],
+    ['Evidence', 'Minutes if someone remembers', 'Meetings but no log', 'A log with owners, access and retention']
+  ],
+  quiz: quiz(4, [
+    ['Who should be accountable for an AI agent that refunds customers?',
+      'A named person or role who can answer for it and accept its risks.',
+      ['The agent’s vendor, because the vendor built and maintains the underlying model.', 'The agent itself, recorded as an identity with its own audit trail.', 'The security team, because the agent’s actions create security risk.'],
+      'Accountability needs someone who can answer to a regulator or a court. A vendor, an identity or a function that only advises cannot be the owner.'],
+    ['In the three-lines model, who gives the board independent assurance that the controls work?',
+      'Internal audit, which sits apart from the teams that run and oversee the risk.',
+      ['The product team that built the controls, because it knows them best.', 'The risk function that wrote the policy and checks it each month.', 'The vendor whose product implements the controls on the platform.'],
+      'Independence is the point of the third line. Teams that run or oversee the risk are checking their own arrangements.'],
+    ['Why separate the system owner, model owner and data owner?',
+      'The three parts often sit in different teams and each can fail independently.',
+      ['Three owners create three sets of fees that the finance team can then track.', 'It lets each owner blame the other two when something goes wrong.', 'Regulation requires exactly three owners for every deployment of an agent.'],
+      'The business outcome, the model’s behaviour and the data used are different responsibilities. A change in one needs the right owner to act.'],
+    ['What makes an escalation route useful?',
+      'A time limit and a named final decider for each step.',
+      ['A requirement that every disagreement be discussed at a full committee meeting.', 'A rule that the most senior person present always decides on the spot.', 'A list of everyone who might have an opinion on the question.'],
+      'Without a clock and a final decider, a disagreement can stall indefinitely. The route has to end on a date.'],
+    ['A small company has one person who is both security lead and privacy lead. What is the best way to handle the weak separation?',
+      'Say so in the model and add an outside check of that person’s own work.',
+      ['Ignore it, since a small company cannot afford any separation of roles.', 'Give the same person the internal audit role as well, to save time.', 'Ask the vendor to confirm that the arrangement is satisfactory in writing.'],
+      'When lines cannot be separated, the weakness is recorded and compensated for. Doing nothing leaves the person marking their own work.']
+  ]),
+  sources: ['Institute of Internal Auditors, The IIA’s Three Lines Model, 2020 (not re-read).', 'ISO/IEC 42001:2023, Artificial intelligence management system, clause 5 leadership and roles (not re-read).', 'NIST AI Risk Management Framework 1.0, January 2023, Govern function (not re-read).']
+},
+{
+  n: 5, title: 'AI inventory, classification and autonomy tiers',
+  lead: 'You cannot govern what you cannot list. This lesson builds an inventory of every agent, model, tool and identity, classifies each by how much it can do on its own, and finds the ones nobody owns.',
+  slides: [
+    ['The inventory is the base', 'Explain what a governance inventory must record.',
+      'Record for each system an owner, a model and provider, a data class, an autonomy tier, the tools and identities it holds, a jurisdiction, a criticality, a supplier and a review date.',
+      'The curriculum specification of 2026-12-13 lists these fields for the structured inventory (spec v3, section 11.5; as supplied, not re-read).',
+      'Start the inventory as a table with one row per system and one column per field.',
+      'Which field would have told you the supplier of a model before it changed?'],
+    ['Find the ones nobody told you about', 'Discover agents outside the official list.',
+      'Look for agents where they leave traces: service principals in the identity provider, calls in the API gateway, model-API charges on invoices, expense claims, repositories and the tool registry.',
+      'Staff adopt AI tools faster than central teams approve them (inference); billing and identity records show use that no registration does.',
+      'Compare each source with the inventory and list every system found in a source but not in the register.',
+      'An invoice shows a model-API charge from a team with no registered agent. What is it?'],
+    ['Autonomy tiers', 'Classify by what the agent may do alone.',
+      'Define tiers by independence, for example advise only, act after a person approves each action, act within set limits, and act across systems with review afterwards.',
+      'The tier follows the authority the agent holds, not the cleverness of the model (inference).',
+      'Write the tier definitions in one sentence each and what controls each tier needs.',
+      'A refund agent pays up to 50 units without asking. Which tier?'],
+    ['Authority, data and consequence', 'Add the other axes to the tier.',
+      'Classify also by the tools that change things, the sensitivity of the data, who is affected and the consequence of a wrong action, because a low tier on sensitive data can still be high risk.',
+      'The OWASP Top 10 for Agentic Applications 2026 (ASI01 to ASI10, read as a mapping page 2026-12-08) shows that tools and identity, not model quality, set the damage.',
+      'Score each system on tier, data, affected parties and consequence, and keep the scores with the reasons.',
+      'An advise-only agent reads health records. Is it low risk?'],
+    ['Hidden checks', 'Test the inventory the way an auditor would.',
+      'Test the register for unowned systems, missing suppliers, unknown identities, stale review dates and incomplete classification, and treat each gap as a finding.',
+      'An inventory that is not checked against independent sources goes stale within months (inference).',
+      'Write five checks, run them and count the failures.',
+      'Which check finds an agent that was registered and later abandoned?']
+  ],
+  guide: [
+    'An inventory sounds dull and is where governance usually fails. Most organisations discover, the first time they look, that there are more agents than anyone thought, that several use personal accounts or shared keys, and that nobody owns a few of them. The first goal is not a perfect list but an honest one: every system found goes on it, with an owner or with a flag that says “owner missing”.',
+    'Discovery needs independent sources. A registration form tells you what teams chose to declare. The identity provider tells you which service accounts exist. The API gateway tells you which model endpoints are being called. The invoices tell you what is being paid for. The tool registry tells you which tools agents can use. Compare each source against the register and the differences are your first findings.',
+    'The autonomy tier is the most useful single column. An agent that only drafts text for a person is one kind of risk. An agent that pays refunds within a limit is another. An agent that calls other agents and changes records across systems is a third. Tie each tier to the controls it needs: approval gates, spending limits, review sampling, logging and an owner who can stop it.'
+  ],
+  case: 'Illustrative case. Asterion’s register lists eleven agents. Marcus’s team compares it with the identity provider and finds nineteen service principals with names that suggest agents, six model-API charges from teams that have no registration, and an old Doubles-to-Go promotions agent that still holds a key to the customer database. Priya adds the extra rows. Four have no owner. Two belong to a team that left the company. One uses a shared key that three people know. The team sorts the rows by tier and data class: the abandoned promotions agent, at tier 2 on personal data with no owner, is switched off the same day; the shared-key agent gets its own identity within a week; and every row now has a review date that audit checks each quarter.',
+  lab: {
+    title: 'Build the Asterion AI inventory and find what is missing',
+    intro: 'Continue your governance file. The inventory table is the check for this section, so number every row. Use invented system names and no real keys.',
+    tasks: [
+      'Build an inventory with at least six numbered systems, using the ten fields (owner, model and provider, data class, tier, tools, identities, jurisdiction, criticality, supplier, review date).',
+      'List the sources you will compare the inventory with and what each would reveal that the register does not.',
+      'Define four autonomy tiers in one sentence each and say which controls each tier needs.',
+      'Write five hidden checks, run them against your table and record the count of failures.'
+    ],
+    evidence: 'An inventory table with at least six numbered rows, a list of independent sources, four tier definitions with controls, and five checks with a failure count.',
+    model: '| 1 | Order status agent | Doubles-to-Go | Vendor model A | Customer names | Tier 1 | read orders | agent-os-01 | Trinidad and Tobago | Medium | Vendor A | 2027-03-01 |\n| 2 | Refund agent | Doubles-to-Go | Vendor model A | Payment references | Tier 2 | issue refund up to 50 | agent-rf-01 | Trinidad and Tobago | High | Vendor A | 2027-01-15 |\n| 3 | Reminder agent | ClinicBook | Vendor model B | Health context | Tier 1 | send message | agent-rm-01 | Trinidad and Tobago | High | Vendor B | 2027-01-15 |\n| 4 | Promotions agent | Doubles-to-Go | Vendor model A | Customer database | Tier 2 | write offers | agent-pr-01 | Trinidad and Tobago | Medium | Vendor A | 2026-06-01 |\n| 5 | Code review agent | Group IT | Vendor model C | Source code | Tier 1 | comment on changes | agent-cr-01 | Group | Medium | Vendor C | 2027-02-01 |\n| 6 | Procurement assistant | Group IT | Vendor model B | Supplier records | Tier 1 | draft orders | agent-pa-01 | Group | Low | Vendor B | 2027-02-01 |\n\n**Sources.** Identity provider service principals, API gateway model calls, supplier invoices, expense claims, repositories and the tool registry. **Tiers.** Tier 0 advise only, controls: logging. Tier 1 acts after approval of each action, controls: approval gate, logging. Tier 2 acts within limits, controls: spend and rate limits, sampling review, kill switch. Tier 3 acts across systems, controls: all of tier 2 plus board approval and independent monitoring.\n\n**Checks.** Owner missing: 1 of 6 rows if the promotions agent has none. Review date past: 1. Identity not in the provider: 0. Supplier missing: 0. Tool list incomplete against the registry: 2. Total failures 4.'
+  },
+  rubric: [
+    ['Completeness', 'A list of names', 'Some fields filled', 'All ten fields for six or more numbered systems'],
+    ['Discovery', 'Ask teams what they use', 'One extra source', 'Independent sources compared with the register'],
+    ['Tiers', 'High, medium, low', 'Tiers without controls', 'Four tiers by authority with the controls each needs'],
+    ['Checks', 'None', 'Checks without a count', 'Five checks run with a failure count']
+  ],
+  quiz: quiz(5, [
+    ['Which source is most likely to reveal an agent that nobody registered?',
+      'Service accounts in the identity provider and model-API charges on invoices.',
+      ['The registration form that new projects are supposed to complete before launch.', 'The company’s published policy on responsible use of AI tools.', 'The vendor’s marketing page that lists its customers by industry.'],
+      'Registration only shows what teams chose to declare. Identity and billing records show what exists and what is being paid for.'],
+    ['What should set an agent’s autonomy tier?',
+      'The authority it holds to act without a person, not the quality of its model.',
+      ['The parameter count of the model that it uses to plan its actions, as the vendor publishes it.', 'The number of users that interact with it in a typical week.', 'The date on which it was first deployed in the organisation.'],
+      'A weak model with a payment tool is riskier than a strong model that only drafts text. Authority sets the tier.'],
+    ['An agent advises staff and cannot act, but reads health records. How should it be classified?',
+      'Low autonomy tier, but high on data sensitivity, so it still needs strong controls.',
+      ['Low risk overall, because it cannot take any action in the systems.', 'High risk overall, because it uses a language model to generate its answers at all.', 'Unclassified until it is given a tool that can change a record.'],
+      'The axes are separate. A low tier on sensitive data is still a privacy risk, and a leak of the output is the harm.'],
+    ['An inventory check finds a registered agent that still holds a database key and has no owner. What is the best response?',
+      'Treat it as a finding: switch it off or assign an owner and rotate the key.',
+      ['Record it and wait for the annual review before deciding what to do.', 'Assign it to the security team, since security cares about keys.', 'Remove it from the register so that the list shows only active systems.'],
+      'An unowned agent with a live key is exposure now. Hiding it from the register removes the evidence and the risk remains.'],
+    ['Why give every inventory row a review date?',
+      'An inventory that is not checked goes stale, and the date makes someone look.',
+      ['The date is needed to calculate the licence fee for the platform.', 'Regulators require every row to show the date of its first deployment.', 'It lets the owner avoid reviewing the system until the date arrives.'],
+      'A review date creates a trigger and a record. Without it the register decays as systems change.']
+  ]),
+  sources: ['OWASP Top 10 for Agentic Applications 2026, ASI01 to ASI10 (names read 2026-12-08 on a mapping page; the full document was not read).', 'ISO/IEC 42001:2023, AI management system (not re-read).', 'Intellica cyber academy upgrade specification v3, sections 11.3 and 11.5 (13 December 2026, as supplied; not re-read).']
+},
+{
+  n: 6, title: 'Enterprise risk management and risk appetite',
+  lead: 'A risk register full of items is not a decision. This lesson writes a risk appetite statement in numbers, assigns who may accept which risk and for how long, and ties each material agent risk to an owner, a treatment and a date.',
+  slides: [
+    ['Appetite in numbers', 'Write a risk appetite statement that can be tested.',
+      'State how much of a given loss or disruption the organisation will tolerate, in numbers and periods, so that a risk is either inside the limit or outside it.',
+      'Risk management guidance such as ISO 31000:2018 (not re-read) asks organisations to define criteria for the amount and type of risk they may or may not take.',
+      'Write four limits, such as hours of downtime, units of loss and records exposed, and name the owner of each.',
+      'Is “low appetite for data loss” a statement you can test?'],
+    ['Who may accept what', 'Set acceptance authority by size.',
+      'Give each level of residual risk a named authority who may accept it and a time after which the acceptance expires and must be renewed.',
+      'A risk accepted without a name or an end date usually becomes permanent by neglect (inference).',
+      'Write a table of rating, authority and maximum period.',
+      'A product lead accepts a high risk for two years. What is wrong?'],
+    ['Four treatments', 'Choose a treatment and say why.',
+      'Treat each material risk by avoiding it, reducing it, transferring it or accepting it, and record the reason and the residual risk that remains.',
+      'Transfer through insurance or contract moves the cost but not the accountability or the harm to customers (inference).',
+      'For each of five risks, write the treatment, the control, the owner and the residual rating.',
+      'Insurance pays for a breach. Is the risk gone?'],
+    ['Indicators that warn', 'Pick measures that move before the loss.',
+      'Choose a few key risk indicators that change before an incident, such as unowned agents, overdue reviews, approval overrides and spend spikes.',
+      'A count of policies written says nothing about risk; a count of unowned systems does (inference).',
+      'Write five indicators with a threshold and an action when it is crossed.',
+      'What threshold on unowned agents would make you act?'],
+    ['Agent-specific entries', 'Write agent risks as scenarios.',
+      'Write each agent risk as a scenario with a cause, an event and a consequence, such as a tool misuse that causes a payment, so that the owner can see what would happen.',
+      'The OWASP agentic list (names read 2026-12-08) gives ten recurring causes that fit this form.',
+      'Write three scenarios, each tied to one ASI risk and one inventory row.',
+      'What makes a scenario more useful than the label “prompt injection”?']
+  ],
+  guide: [
+    'A risk register often records fears, not decisions. “AI may leak data” is a fear. A decision says: we accept up to 100 exposed records in a year from the reminder agent, the owner is the head of ClinicBook, the control is a masking layer, the residual rating is medium, and the acceptance ends in June. The second statement can be checked and can expire. That is what appetite and ownership are for.',
+    'Appetite statements work best with numbers and time. How many hours can the ordering service be down before the board wants to hear? How many customer records may be exposed before notification is certain? How much money may an agent move without a person? These are policy choices, not technical ones, and they belong to the people who answer for the business. The security team supplies the evidence and the estimate.',
+    'Treat agent risks as scenarios. “Excessive agency” is a category. “The refund agent is tricked into paying 50 units to a stranger sixty times in an hour” is a scenario that has a cause, a consequence and a number. Scenarios feed straight into the quantitative lesson later in this course and make the board conversation concrete.'
+  ],
+  case: 'Illustrative case. Tomas asks every unit for its top agent risks. The lists are long and unranked. He sets four limits: no more than 4 hours of ordering downtime, no more than 100 personal records exposed in a year, no agent moves more than 50 units without a person, and no high residual risk accepted for longer than 6 months. The reminder agent’s owner has accepted “medium” risk indefinitely; the new table says only the head of the unit may accept medium risk and for no more than 12 months. A key risk indicator, the count of agents without an owner, was 4 in January and 1 in March, and the board sees the trend. Two risks are transferred by insurance and still need controls, because the insurer will ask for evidence at claim time.',
+  lab: {
+    title: 'Write the appetite statement, acceptance table and five risk entries',
+    intro: 'Continue your governance file. Use invented numbers for Asterion (or your own organisation) and mark them as assumptions. Do not copy real loss data.',
+    tasks: [
+      'Write four numeric risk appetite limits, each with a period, an owner and the evidence that would show a breach.',
+      'Write the acceptance table: residual rating, who may accept, maximum period and what renews it.',
+      'Write five agent risk scenarios, each with treatment, control, owner, residual rating and the ASI risk it relates to.',
+      'Write five key risk indicators with a threshold and the action when it is crossed.'
+    ],
+    evidence: 'Four numeric limits with owners, an acceptance table, five scenarios with treatments, and five indicators with thresholds and actions.',
+    model: '**Appetite.** 1) Ordering service down no more than 4 hours in a month; owner head of Doubles-to-Go; evidence uptime log. 2) Personal records exposed no more than 100 in a year; owner head of ClinicBook; evidence incident log. 3) An agent moves no more than 50 units without a person; owner system owner; evidence ledger. 4) High residual risk accepted no longer than 6 months; owner chief risk officer; evidence register dates.\n\n**Acceptance.** Low: system owner, 24 months. Medium: head of unit, 12 months. High: chief executive, 6 months. Critical: not accepted; must be treated. Renewal needs fresh evidence from the control test.\n\n**Scenarios.** 1) Refund agent tricked by a forged note into 60 refunds of 50 units in one hour (ASI01); treatment reduce; control per-hour cap of 200 units and approval above it; owner head of Doubles-to-Go; residual medium. 2) Reminder agent sends 400 messages to the wrong list (ASI02); reduce, recipient check; medium. 3) Promotions agent keeps a database key after its owner left (ASI03); avoid, switch off and rotate; low. 4) Supplier model changes behaviour without notice (ASI04); transfer part by contract, reduce by regression tests; medium. 5) Inter-agent loop runs up 3,000 units of model cost in a night (ASI08); reduce, budget and circuit breaker; low.\n\n**Indicators.** Unowned agents above 0: act within 5 days. Reviews more than 30 days overdue above 2: board note. Approval overrides above 3 in a month: review. Model spend above 150 percent of baseline: investigate within 1 day. Failed control tests above 10 percent: pause new agents.'
+  },
+  rubric: [
+    ['Appetite', 'Low appetite for loss', 'Numbers without periods', 'Four testable limits with periods, owners and evidence'],
+    ['Acceptance', 'Anyone senior may accept', 'Authority without a period', 'Rating, authority, period and renewal rule'],
+    ['Scenarios', 'Category labels only', 'Causes without consequences', 'Five scenarios with treatment, owner and residual rating'],
+    ['Indicators', 'Counts of policies', 'Indicators with no action', 'Five leading indicators with thresholds and actions']
+  ],
+  quiz: quiz(6, [
+    ['Which is a testable risk appetite statement?',
+      'No more than 100 personal records exposed in a year.',
+      ['The organisation has a low appetite for data protection risk.', 'The organisation will manage data risks responsibly at all times.', 'The organisation prefers not to expose personal data wherever possible.'],
+      'A limit with a number and a period can be checked. The others cannot be shown to be met or breached.'],
+    ['Why should a risk acceptance expire?',
+      'Conditions and controls change, so the decision has to be renewed on fresh evidence.',
+      ['Expiry lets the original owner change their mind without admitting error or explaining why.', 'Regulators require every acceptance to last exactly twelve months.', 'It keeps the register short by removing old entries automatically.'],
+      'An acceptance reflects the facts when it was made. An end date forces a new look, which an indefinite acceptance never gets.'],
+    ['A company buys insurance against a data breach. What has been treated?',
+      'The financial cost is partly transferred; the harm to people and the duty to control it remain.',
+      ['The risk has been fully eliminated, so no controls are needed any longer and none should be kept.', 'The accountability has passed to the insurer who now owns the risk.', 'The regulator will no longer require notification of any breach.'],
+      'Insurance moves some cost. Customers are still harmed, the legal duties still apply and insurers expect evidence of controls.'],
+    ['Which is the best key risk indicator for agent governance?',
+      'The number of agents found with no named owner.',
+      ['The number of pages in the AI policy document.', 'The number of staff who attended the annual awareness session.', 'The number of vendors on the approved supplier list.'],
+      'An indicator should move before a loss and trigger an action. Unowned agents predict unmanaged risk; counts of documents or sessions do not.'],
+    ['What makes a risk scenario more useful than a category label?',
+      'It names a cause, an event and a consequence with a number that an owner can act on.',
+      ['It is shorter, so it fits in one cell of the register spreadsheet without wrapping.', 'It uses the same words as the vendor’s security brochure.', 'It avoids naming the system, so it can be reused for any agent.'],
+      'A scenario shows what would happen and how bad it would be. A label such as excessive agency gives the owner nothing to decide.']
+  ]),
+  sources: ['ISO 31000:2018, Risk management guidelines (not re-read).', 'OWASP Top 10 for Agentic Applications 2026, ASI01 to ASI10 (names read 2026-12-08 on a mapping page).', 'Intellica cyber academy upgrade specification v3, section 11.4, lab L6-R2 (13 December 2026, as supplied; not re-read).']
+},
+{
+  n: 7, title: 'NIST AI RMF and CSF 2.0 integration',
+  lead: 'Frameworks are only useful when they point at evidence. This lesson maps the controls and tests from Levels 1 to 5 to the NIST AI Risk Management Framework and the Cybersecurity Framework 2.0 in one versioned crosswalk, and records which rows have evidence and which are gaps.',
+  slides: [
+    ['Two frameworks, one programme', 'Place the two frameworks side by side.',
+      'Use the AI Risk Management Framework (Govern, Map, Measure, Manage) for AI-specific risk and the Cybersecurity Framework 2.0 (Govern, Identify, Protect, Detect, Respond, Recover) for the security programme, and run them as one.',
+      'The AI RMF 1.0 was published in January 2023 and CSF 2.0 in February 2024 (both not re-read); both place Govern first.',
+      'Draw one table with the functions of each framework as rows.',
+      'Which function in each framework covers who is accountable?'],
+    ['Pin the version', 'Record exactly which text you mapped to.',
+      'Record the framework name, version and access date on every mapping, because a changed text can silently invalidate an assessment.',
+      'The curriculum research of 2026-12-13 requires version-pinned mappings and a record of the delta when a framework changes (spec v3, section 4.3; as supplied).',
+      'Add version and date columns to the crosswalk before any row.',
+      'A framework publishes a revision. What do you update first?'],
+    ['Map controls, not words', 'Link each requirement to something that exists.',
+      'Map each requirement to a control, a test and a piece of evidence, so that a row says what is done and how you know, not just which clause it relates to.',
+      'A crosswalk with clauses and no evidence is a vocabulary list (inference).',
+      'Write each row as requirement, applicability, control, evidence, test result, owner and gap status.',
+      'What does a row with no evidence show?'],
+    ['The generative AI profile', 'Use the profile for generative systems.',
+      'Add the generative AI profile to the crosswalk for systems built on language models, since it names risks such as confabulation, data privacy and information security that the core text treats broadly.',
+      'NIST published AI 600-1, the Generative AI Profile, in July 2024 (not re-read).',
+      'Pick six profile risks that apply to your inventory and map each to a control.',
+      'Which profile risk matters for a refund agent that reads customer notes?'],
+    ['Gaps are findings', 'Report what is not covered.',
+      'Mark each row as covered, partly covered, not covered or not applicable, with a reason for the last, and treat a gap as a finding with an owner and a date.',
+      'An all-green crosswalk is more likely to be a sign of weak testing than of strong controls (inference).',
+      'Count the rows by status and name the three largest gaps.',
+      'Why should not-applicable need a reason?']
+  ],
+  guide: [
+    'The two frameworks are not rivals. The AI RMF asks how an organisation governs, maps, measures and manages risk from AI systems. The CSF asks how it governs, identifies, protects, detects, responds to and recovers from cyber risk. An agent platform sits in both: it is an AI system with its own risks and a piece of infrastructure with ordinary security needs. A single crosswalk shows where the same control serves both.',
+    'The difficult part is evidence. For each row, name the control, the place the evidence lives and the date of the last test. “We have an incident plan” is a policy. “The incident plan was exercised on 14 November, with these decisions and these three gaps” is evidence. A framework maps onto your work only to the extent that each row points at something a reviewer can open.',
+    'Treat the crosswalk as a living document. Frameworks change, products change and agents change. Pin versions, date every review and keep a short change log so a reader can tell whether a green row is green because the control improved or because the text moved.'
+  ],
+  case: 'Illustrative case. Priya’s team wants to show the board where Asterion stands. They build a crosswalk with 40 rows: 20 from the AI RMF and 20 from CSF 2.0. Twelve rows are fully covered with evidence from Level 3 architecture reviews and Level 4 incident exercises. Fourteen are partly covered, mostly because evidence is old. Nine have no control, including measurement of model behaviour after a supplier change and a documented process to retire an agent. Five are not applicable, each with a reason. The board does not see a score. It sees three funded actions, each with an owner and a date, and a note that the crosswalk is pinned to the 2023 and 2024 texts reviewed on 13 December 2026.',
+  lab: {
+    title: 'Build a version-pinned crosswalk with evidence and gaps',
+    intro: 'Continue your governance file. Use controls and tests from earlier levels or invent plausible ones for Asterion. Mark invented evidence as Illustrative.',
+    tasks: [
+      'Write the header: framework names, versions and the date you reviewed them, and the change-log rule.',
+      'Write at least ten crosswalk rows covering both frameworks, each with requirement, applicability, control, evidence, test result, owner and gap status.',
+      'Add three rows from the generative AI profile for systems built on language models.',
+      'Count the rows by status and write the three largest gaps as findings with owners, dates and the evidence that would close them.'
+    ],
+    evidence: 'A header with versions and dates, ten or more rows with the seven fields, three profile rows, and a status count with three gaps and owners.',
+    model: '**Header.** NIST AI RMF 1.0 (January 2023); NIST CSF 2.0 (February 2024); NIST AI 600-1 Generative AI Profile (July 2024). Reviewed 13 December 2026. Rule: on any new version, add a change-log entry and re-test affected rows within 30 days.\n\n**Rows (sample).** 1) AI RMF Govern: roles and accountability; applicable; Agent Review Board and operating model; board minutes of 3 November; evidence current; owner chief risk officer; covered. 2) AI RMF Map: system context and impacts; inventory with tiers; inventory export of 1 December; owner group security; covered. 3) AI RMF Measure: tracking of behaviour after change; regression suite for refund agent only; run of 28 November; owner platform lead; partly covered. 4) AI RMF Manage: responses to incidents; playbooks; exercise of 14 November; covered. 5) CSF Govern: risk strategy; appetite statement; signed 10 November; covered. 6) CSF Identify: asset inventory; as row 2; covered. 7) CSF Protect: identity and access; agent identities; Level 3 review; partly covered. 8) CSF Detect: continuous monitoring; tool-call logging; sampled in October; partly covered. 9) CSF Respond: incident management; as row 4; covered. 10) CSF Recover: recovery planning; restoration test not yet run; not covered.\n\n**Profile.** Confabulation: output check on refund notes; data privacy: masking; information security: injection tests.\n\n**Status count.** 4 covered, 3 partly, 1 not covered, 2 not applicable out of the ten sample rows. **Gaps.** 1) Recovery test, owner head of platform, due 31 January, evidence a restoration report. 2) Behaviour measurement for all agents, owner platform lead, due 28 February, evidence a regression run per agent. 3) Monitoring sampling frequency, owner security lead, due 15 January, evidence monthly samples.'
+  },
+  rubric: [
+    ['Versions', 'Framework names only', 'Versions without a date', 'Versions, review date and a change-log rule'],
+    ['Rows', 'Clause numbers only', 'Control named, no evidence', 'Seven fields filled, evidence you could open'],
+    ['Profile', 'Not used', 'Mentioned without a mapping', 'Three profile risks mapped to controls'],
+    ['Gaps', 'All rows green', 'Gaps listed without owners', 'Status count, three gaps with owners, dates and closing evidence']
+  ],
+  quiz: quiz(7, [
+    ['Why record the framework version and the date of each mapping?',
+      'A changed text can silently invalidate a mapping and the assessment built on it.',
+      ['Every regulator requires the access date to appear on each page of a report.', 'It allows the vendor to bill for updates at the correct rate.', 'It makes the document look more formal for the board and for auditors.'],
+      'Frameworks are revised. A pinned version and date let a reader see what the mapping was tested against and what changed since.'],
+    ['What should a crosswalk row contain beyond the requirement?',
+      'A control, the place the evidence lives, a test result and an owner.',
+      ['A short quotation of the clause and the page number where it appears.', 'The name of the vendor whose tool is expected to meet the requirement.', 'A colour that shows how important the clause is to the board.'],
+      'A row that points at a control and its evidence can be checked. A quotation or a colour tells the reader nothing about what is done.'],
+    ['Which statement best describes how the AI RMF and CSF 2.0 relate?',
+      'They overlap and complement each other, and one crosswalk can serve both.',
+      ['They are alternatives, so an organisation must choose one and ignore the other.', 'CSF 2.0 replaces the AI RMF for any system that uses a language model.', 'The AI RMF applies only to developers and the CSF only to deployers.'],
+      'An agent platform is both an AI system and infrastructure. Using one table avoids duplicate work and shows where a control serves both.'],
+    ['A crosswalk shows every row as covered. What is the most reasonable reaction?',
+      'Ask how each row was tested, since an all-green table may reflect weak testing.',
+      ['Accept it as proof that the organisation has no gaps.', 'Remove the rows to shorten the crosswalk for the board.', 'Request a longer framework from the standards body so that more rows can be added later.'],
+      'No real programme covers everything. Uniform green suggests that evidence was not checked or that gaps were not looked for.'],
+    ['Why should “not applicable” need a written reason?',
+      'Otherwise it becomes a way to hide a gap without anyone being able to check it.',
+      ['The reason is needed to calculate the average score across all rows of the table.', 'It tells the vendor which features to remove from the product.', 'Auditors accept only rows that are marked as covered by a control.'],
+      'A bare not-applicable cannot be tested. A reason shows that the requirement was considered and lets a reviewer challenge it.']
+  ]),
+  sources: ['NIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0), January 2023 (not re-read).', 'NIST, The NIST Cybersecurity Framework (CSF) 2.0, February 2024 (not re-read).', 'NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, July 2024 (not re-read).', 'Intellica cyber academy upgrade specification v3, section 4.3 (13 December 2026, as supplied; not re-read).']
+}
+];

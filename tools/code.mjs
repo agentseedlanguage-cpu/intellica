@@ -17,6 +17,7 @@ export const COURSES = {
   'cyber-architect': { title: 'Agentic Security Architect, online course', path: '/training/cyber-architect/course/' },
   'cyber-operations': { title: 'Agentic Security Operations Professional, online course', path: '/training/cyber-operations/course/' },
   'cyber-assurance': { title: 'Agentic Red Teaming and Assurance Professional, online course', path: '/training/cyber-assurance/course/' },
+  'cyber-governance': { title: 'Principal Agentic Security and Governance Professional, online course', path: '/training/cyber-governance/course/' },
   'software-architecture-foundations': { title: 'Software Architecture Foundations, online course', path: '/training/software-architecture-foundations/course/' },
   'quality-decisions': { title: 'Quality, Decisions and Evaluation, online course', path: '/training/quality-decisions/course/' },
   'agentic-architecture': { title: 'Agentic AI Architecture, online course', path: '/training/agentic-architecture/course/' },

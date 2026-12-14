@@ -42,6 +42,11 @@ export const LEVELS = {
       labFor: 'Build your own engagement file', store: 'iwu-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Engagement file header', example: 'Quayside Repairs agent platform',
       tools: [] },
     sectionsWord: 'sections', headingExample: '## 1. Engagement authorization, scope and rules of engagement', toolDir: 'tools/cyber-l5-tools', writeTools: () => {} },
+  6: { id: 'cyber-governance', dir: 'training-private/cyber-level-6', prefix: 'iwt-', health: 'tools/cyber-l6-health.js', sections: 22, reuse: { 18: 1, 19: 2, 20: 22 },
+    copy: { noun: 'governance file', own: 'your own governance file', doc: 'Your governance file', file: 'governance-file.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
+      labFor: 'Build your own governance file', store: 'iwt-course-code', sysEx: 'e.g. Asterion Group agent portfolio', head: 'Governance file header', example: 'Asterion Group agent portfolio',
+      tools: [] },
+    sectionsWord: 'sections', headingExample: '## 1. Governance, Regulation and Enterprise Risk', toolDir: 'tools/cyber-l6-tools', writeTools: () => {} },
 };
 export const ID = LEVELS[1].id;
 export const COPY = LEVELS[1].copy;

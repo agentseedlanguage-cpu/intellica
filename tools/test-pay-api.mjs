@@ -165,6 +165,21 @@ assert.equal((await call('GET', '/api/pay/region')).body.tt, false);
   const { OFFERS } = await import('../worker/pay-api.js');
   assert.equal(cat.ttd, OFFERS['cyber-assurance'].ttd, 'catalog TT$ price matches the payment API'); assert.equal(cat.label, 'US$' + OFFERS['cyber-assurance'].usd);
 }
+// Cyber Level 6, Principal Agentic Security and Governance: its own price and derived key; no other course key opens it
+{
+  const ca = (await call('POST', '/api/pay/order', { body: { course: 'cyber-governance', name: 'Govern Buyer', email: 'govern@example.com' } })).body;
+  assert.equal(ca.amount, 3149);
+  reading = good({ amount: 3149, reference: ca.ref });
+  assert.equal((await call('POST', '/api/pay/receipt?o=' + ca.id, { raw: img(86) })).body.status, 'paid');
+  const cl = await call('GET', '/api/pay/claim?o=' + ca.id);
+  const hm = (id) => crypto.createHmac('sha256', Buffer.from(KEY, 'base64url')).update('course:' + id).digest('base64url');
+  assert.deepEqual(JSON.parse(Buffer.from(cl.body.code, 'base64url').toString()), { v: 1, b: 'Govern Buyer', k: hm('cyber-governance') });
+  for (const other of ['cybersecurity', 'cyber-foundations', 'cyber-application', 'cyber-architect', 'cyber-operations', 'cyber-assurance']) assert.notEqual(hm('cyber-governance'), hm(other));
+  assert.match(cl.body.learn, /cyber-governance/);
+  const cat = JSON.parse((await import('node:fs')).readFileSync('site/training/catalog.json', 'utf8')).series.courses.find((x) => x.id === 'cyber-governance').course.price;
+  const { OFFERS } = await import('../worker/pay-api.js');
+  assert.equal(cat.ttd, OFFERS['cyber-governance'].ttd, 'catalog TT$ price matches the payment API'); assert.equal(cat.label, 'US$' + OFFERS['cyber-governance'].usd);
+}
 // Level 3, Quality, Decisions and Evaluation
 {
   const q = (await call('POST', '/api/pay/order', { body: { course: 'quality-decisions', name: 'Q Buyer', email: 'q@example.com' } })).body;

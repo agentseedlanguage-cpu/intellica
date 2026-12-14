@@ -165,7 +165,7 @@ export const LEVELS = [
     tagline: 'Turn technical risk into accountable organisational decisions.',
     audience: 'Security leaders, risk and compliance leads, product owners and senior architects.',
     prereq: 'Levels 1 and 3, or equivalent senior experience.',
-    status: { key: 'partial', label: 'Three core lessons live; programme assessment in design' },
+    status: { key: 'available', label: 'Level 6 course available' },
     core: [18, 19, 20], planned: ['P10', 'P11'],
     modules: [
       ['Governance operating model', 'Name the accountable, risk, system, model or provider, data and control owners, plus legal, privacy, procurement and audit.', 'Operating-model chart'],

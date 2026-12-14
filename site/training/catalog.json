@@ -1036,6 +1036,7 @@
         "cyber-architect",
         "cyber-operations",
         "cyber-assurance",
+        "cyber-governance",
         "cybersecurity"
       ],
       "levels": 6,
@@ -2088,6 +2089,213 @@
         }
       },
       {
+        "id": "cyber-governance",
+        "title": "Principal Agentic Security and Governance Professional",
+        "short": "Governance and Assurance",
+        "academy": "cybersecurity",
+        "level": 6,
+        "lead": "Govern an enterprise agent portfolio: who owns what, how much risk is accepted and by whom, how suppliers, regulation and privacy are managed, how control effectiveness is proved, and how you lead when it goes wrong. Twenty-two lessons and one governance file you defend at the end.",
+        "why": "Technical controls fail when nobody owns them, nobody checks them and nobody decides what risk is acceptable. A principal practitioner turns technical evidence into accountable decisions, writes assurance claims that say no more than the tests show, and keeps the programme working as models, suppliers and laws change.",
+        "needs": "Level 1 and Level 3 knowledge, or senior experience in security, risk, architecture or compliance. You work only on synthetic cases; legal duties differ by country and nothing in the course is legal advice.",
+        "outcomes": [
+          {
+            "title": "Set up accountable governance",
+            "text": "Write the operating model, decision rights, inventory, autonomy tiers and escalation routes so every agent has an owner and every decision has an approver."
+          },
+          {
+            "title": "Decide risk in numbers",
+            "text": "State risk appetite as limits, set who may accept what and for how long, and compare a control’s cost with the loss it prevents using ranges and stated assumptions."
+          },
+          {
+            "title": "Align frameworks, law and suppliers",
+            "text": "Keep a version-pinned crosswalk to NIST and ISO standards, an obligations register that absorbs change, and supplier, privacy and supply-chain decisions with exit plans."
+          },
+          {
+            "title": "Prove it honestly",
+            "text": "Design independent tests of design, implementation and operation, sample fairly, and word assurance claims with their scope, period and limits."
+          },
+          {
+            "title": "Lead through failure",
+            "text": "Run a crisis with roles, a decision log and notification clocks, stress-test recovery against stated targets and defend the whole programme to a panel."
+          }
+        ],
+        "modules": [
+          {
+            "title": "Foundations of governance",
+            "note": "Governance, critical sectors, the process boundary and the operating model.",
+            "lessons": [
+              "Governance, Regulation and Enterprise Risk",
+              "Securing Agentic AI in Critical Industries",
+              "Sector safety and operational technology boundaries",
+              "The enterprise security governance operating model"
+            ]
+          },
+          {
+            "title": "Inventory, risk and frameworks",
+            "note": "What exists, how much risk is accepted and how standards map to evidence.",
+            "lessons": [
+              "AI inventory, classification and autonomy tiers",
+              "Enterprise risk management and risk appetite",
+              "NIST AI RMF and CSF 2.0 integration"
+            ]
+          },
+          {
+            "title": "Management systems, law and data",
+            "note": "ISO management systems, regulatory mapping and privacy.",
+            "lessons": [
+              "ISO/IEC 42001 and the AI management system",
+              "ISO/IEC 27001 and integrating AI controls into security management",
+              "Regulatory mapping and jurisdictional change control",
+              "Privacy, data governance and cross-border processing"
+            ]
+          },
+          {
+            "title": "Quantifying risk and managing suppliers",
+            "note": "Loss in numbers, contracts, the supply chain and model change.",
+            "lessons": [
+              "Quantitative cyber risk and decision analysis",
+              "Procurement, contracts and model-provider assurance",
+              "AI and software supply-chain governance",
+              "Model change, drift, decommissioning and exit governance"
+            ]
+          },
+          {
+            "title": "Reporting, people and assurance",
+            "note": "Board reports, real human oversight and independent testing of controls.",
+            "lessons": [
+              "Board reporting, metrics and investment governance",
+              "Workforce, competence and accountability design",
+              "Audit, independent assurance and certification scheme design"
+            ]
+          },
+          {
+            "title": "Crisis, resilience and the capstone",
+            "note": "Crisis leadership, stress testing, evidence synthesis and the defence.",
+            "lessons": [
+              "Crisis leadership and enterprise incident governance",
+              "Strategic resilience, scenario planning and stress testing",
+              "Master capstone preparation: evidence synthesis and the oral defence",
+              "Capstone: Design and Assure a Secure Agentic Enterprise"
+            ]
+          }
+        ],
+        "lab": {
+          "title": "Write the governance file for one agent portfolio, and defend it",
+          "text": "Across the course you build one governance file for an agent portfolio you know: one lab section per lesson, twenty-two in all. Each lab is practice on a synthetic case with a model solution and a rubric. You do not test real systems in the course.",
+          "steps": [
+            "Lesson 1: Build an agent governance and assurance pack",
+            "Lesson 2: Create sector assurance profiles",
+            "Lesson 3: Draw the boundary and write the safe-containment test for one process",
+            "Lesson 4: Write the operating model for the Asterion agent portfolio",
+            "Lesson 5: Build the Asterion AI inventory and find what is missing",
+            "Lesson 6: Write the appetite statement, acceptance table and five risk entries",
+            "Lesson 7: Build a version-pinned crosswalk with evidence and gaps",
+            "Lesson 8: Draft the five core records and a statement of applicability extract",
+            "Lesson 9: Merge the AI controls into the security management system",
+            "Lesson 10: Build an obligations register and a change routine",
+            "Lesson 11: Map the data flow and write the privacy controls for one agent",
+            "Lesson 12: Quantify one agent risk and decide whether a control is worth buying",
+            "Lesson 13: Decide on a supplier renewal and write the exit plan",
+            "Lesson 14: Build the registry, the intake gate and the compromise rule",
+            "Lesson 15: Write the change classes, drift triggers, rollback and decommission checklist",
+            "Lesson 16: Write a one-page board report with sourced metrics and decisions",
+            "Lesson 17: Design six roles, an approval workload and an accountability record",
+            "Lesson 18: Design six control tests and write bounded assurance statements",
+            "Lesson 19: Run a board-level incident wargame and keep the decision log",
+            "Lesson 20: Stress-test the Asterion recovery plan against stated targets",
+            "Lesson 21: Build the claim-and-evidence map and rehearse the defence",
+            "Lesson 22: Capstone: design, test and defend a secure agentic enterprise"
+          ],
+          "checks": [
+            "All 22 section headings are present",
+            "Every section has been started",
+            "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
+            "The quantitative-risk, board-reporting, stress-test and capstone-preparation sections contain numbers",
+            "Section 5 has an inventory with at least six numbered systems",
+            "Nothing in the governance file looks confidential"
+          ],
+          "intro": "One governance file, built in steps after each lesson. Each step has instructions, a model solution and a rubric to mark your own work, and saves on your device. The health check confirms the file is complete, has real answers, numbers where numbers matter and an inventory. It does not judge whether your decisions are right; that needs a human reviewer."
+        },
+        "path": "/training/cyber-governance/",
+        "track": "cyber",
+        "academyPosition": "This is the online course for Level 6 of the Cyber Security Academy. It builds on Levels 1 to 5 and shares three lessons with the complete 28-lesson course.",
+        "course": {
+          "enabled": true,
+          "headline": "Govern it, prove it, and be ready when it fails.",
+          "lead": "Twenty-two concise lessons across six modules, each with a worked case, a field guide, check questions and a guided lab. The twenty-two lab steps build one governance file that you can download and defend.",
+          "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. Testing is practised on synthetic cases only; on any real system you need the owner’s written permission, and nothing in the course is legal advice.",
+          "free": [
+            1,
+            8
+          ],
+          "method": [
+            {
+              "title": "Short lessons you control",
+              "text": "Short slide lessons, each with a transcript. Move at your own pace and go back whenever you like."
+            },
+            {
+              "title": "One growing governance file",
+              "text": "After every lesson a lab asks you to do real governance work on a synthetic case, then apply it to a portfolio you know. The twenty-two sections join into one file you download at the end."
+            },
+            {
+              "title": "Evidence over assertion",
+              "text": "Every case asks what record proves the point, how it was tested and what was not tested."
+            },
+            {
+              "title": "Mark your own work",
+              "text": "Each lab has a model solution and a four-criterion rubric. Score yourself 0, 1 or 2 on each, then close the gaps. The health check only confirms the file is complete."
+            },
+            {
+              "title": "Pause and recall",
+              "text": "Questions at the end of each lesson, with the reason for each answer. Your progress is stored in this browser only."
+            }
+          ],
+          "evidence": [
+            "Retrieval practice and spacing are among the best-studied learning techniques, so each lesson ends by asking what you remember before it shows you."
+          ],
+          "faq": [
+            {
+              "q": "Who is this for?",
+              "a": "Security leaders, risk and compliance leads, internal auditors, senior architects and product owners who must govern and assure agent systems, and who have Level 1 and Level 3 ideas or equivalent experience."
+            },
+            {
+              "q": "Do I need the earlier levels first?",
+              "a": "You need their ideas, not the courses: threat thinking, agent identity and tool design, and incident response basics. If those are new to you, start with Level 1."
+            },
+            {
+              "q": "Does the course give legal advice?",
+              "a": "No. It teaches how to build an obligations register and how to give counsel the facts they need. Rules differ by country and sector, and each lesson says what it did and did not re-read."
+            },
+            {
+              "q": "How do I get access?",
+              "a": "Pay by bank deposit from the buy button on this page, then upload a photo of the receipt. If the automatic check reads it cleanly, your course opens at once. If it cannot read the receipt, your course still opens at once as provisional access and the owner is told to check it against the bank statement; if the payment cannot be confirmed, access is closed again. Your access code is a decryption key and cannot be recalled once issued, so keep it private."
+            },
+            {
+              "q": "Can I share my code?",
+              "a": "Please do not. The code is personal and your name appears on every lesson."
+            },
+            {
+              "q": "Will it be updated?",
+              "a": "Yes. Each lesson shows the date it was last reviewed. Updates are free to buyers and are delivered on the page you already use; keep your access code."
+            },
+            {
+              "q": "What about refunds?",
+              "a": "Free lessons come first, so you can try before you pay. You can ask for a refund within 7 days of payment by WhatsApp, saying why, and we repay the account you paid from within 10 business days. After a refund your access code is withdrawn and you agree to stop using the course. No refund once you have claimed a certificate. If the course does not work as described and we cannot fix it, you get a full refund even after 7 days."
+            }
+          ],
+          "preview": {
+            "lesson": 1,
+            "slide": 3
+          },
+          "price": {
+            "label": "US$449",
+            "ttd": 3149,
+            "note": "One payment. Visitors in Trinidad and Tobago pay TT$3,149 by bank deposit."
+          },
+          "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
+        }
+      },
+      {
         "id": "cybersecurity",
         "title": "Agentic Cyber Security: the complete 28-lesson course",
         "short": "Agentic Cyber Security",
@@ -2934,7 +3142,8 @@
     "cyber-application": 249,
     "cyber-architect": 299,
     "cyber-operations": 349,
-    "cyber-assurance": 399
+    "cyber-assurance": 399,
+    "cyber-governance": 449
   },
   "tracks": [
     {

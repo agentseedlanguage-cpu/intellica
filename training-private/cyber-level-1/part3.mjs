@@ -1,8 +1,8 @@
-// Level 1, evidence and the capstone (course lessons 11 and 12).
+// Level 1, evidence and the capstone (course lessons 14 and 15).
 // Compact format as part1.mjs. Cases are invented and marked Illustrative.
 export default [
 {
-  n: 11, title: 'Logs, evidence and the security dossier',
+  n: 14, title: 'Logs, evidence and the security dossier',
   lead: 'When something goes wrong, the logs and the way you handle them decide what you can prove. This lesson shows what a good log records, how to preserve evidence, and how to keep one dossier that grows with your work.',
   slides: [
     ['What a log line should say', 'List the fields a useful log entry needs.',
@@ -69,7 +69,7 @@ export default [
   ]
 },
 {
-  n: 12, title: 'Foundation practical: your first complete security review',
+  n: 15, title: 'Foundation practical: your first complete security review',
   lead: 'The capstone brings the level together. You investigate an unseen system against a clock, handle a change in the brief, and brief the owner in plain words on what matters most.',
   slides: [
     ['How a practical works', 'Plan a timed security review.',

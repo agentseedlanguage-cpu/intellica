@@ -58,7 +58,7 @@ First written 2026-12-02 from `CLAUDE.md`, `docs/platform/ROADMAP.md`, `site/tra
 
 | Element | State | Where | Next |
 |---|---|---|---|
-| Level 1 course `cyber-foundations` (12 lessons, 52 questions, dossier lab, three practice tools) | Built, live once deployed | `tools/cyber-level-course.mjs`, `training-private/cyber-level-1/` | Seed and receipt the tools |
+| Level 1 course `cyber-foundations` (15 lessons, 67 questions, dossier lab, three practice tools; lessons 11 to 13 cover impersonation, stolen sessions and untrusted content) | Built, live once deployed | `tools/cyber-level-course.mjs`, `training-private/cyber-level-1/` | Seed and receipt the tools |
 | Level 2 course `cyber-application` (14 lessons, 54 questions, dossier lab, two practice tools) | Built not live | `tools/cyber-level-course.mjs`, `training-private/cyber-level-2/` | Deploy; seed and receipt the tools |
 | Complete 28-lesson course `cybersecurity` | Built, live | `training-private/cybersecurity-source.json` | Retire when Levels 4 to 6 exist (marked `supersededBy`) |
 | Level 3 course `cyber-architect` (16 lessons, 68 questions, dossier lab, Range lab on engine 0.2) | Built not live | `training-private/cyber-level-3/`, `tools/cyber-l3-tools/` | Deploy; browser run of the Range lab |

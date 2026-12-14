@@ -49,41 +49,41 @@ for (const f of ['packets.js', 'matrix.js', 'hash.js']) {
 const L = LEVELS[1];
 const built = await loadLevel('site', 1);
 assert.ok(built, 'the Level 1 course builds from the catalogue and the lesson files');
-assert.equal(built.lessonCount, 12);
-assert.equal(built.questionCount, 52, 'four reused lessons with 3 questions and eight new ones with 5');
-assert.equal(built.c.modules.flatMap((m) => m.lessons).length, 12);
+assert.equal(built.lessonCount, 15);
+assert.equal(built.questionCount, 67, 'four reused lessons with 3 questions and eleven new ones with 5');
+assert.equal(built.c.modules.flatMap((m) => m.lessons).length, 15);
 assert.deepEqual(built.c.free.length, 2);
-assert.equal(built.deck.slides.length, 4 * 12 + 8 * 5);
+assert.equal(built.deck.slides.length, 4 * 12 + 11 * 5);
 const { sections, steps } = built.lab(built.c.modules.flatMap((m) => m.lessons).map((id, i) => ({ id, num: i + 1, title: id, free: false })));
-assert.equal(sections.length, 13, 'a header plus one section per lesson');
-assert.equal(steps.length, 12);
-assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s12 follow lesson order');
+assert.equal(sections.length, 16, 'a header plus one section per lesson');
+assert.equal(steps.length, 15);
+assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s15 follow lesson order');
 for (const s of steps) { assert.ok(s.example && s.example.length > 200, `${s.id}: has a model solution`); assert.equal(s.do.length >= 3, true, `${s.id}: has tasks`); }
 for (const [id, parts] of Object.entries(built.reading)) assert.ok(parts.some((p) => p.h === 'Last reviewed') && parts.some((p) => p.h === 'How your lab is assessed'), `${id}: reading blocks present`);
 
 /* ---- The health check ---- */
-const model12 = (opts = {}) => {
+const model15 = (opts = {}) => {
   const texts = {};
   for (const sec of sections.filter((x) => x.key !== 'head')) {
     const body = sec.template.join('\n').replace(/_Your answer\._/g, 'This answer names the asset, the owner, the control and the date, with a number such as 14 days where one is needed.');
     texts[sec.key] = body;
   }
-  if (!opts.noRegister) texts.s11 += '\n\n| ID | What | Source | By | UTC | SHA-256 | Notes |\n|---|---|---|---|---|---|---|\n' +
+  if (!opts.noRegister) texts.s14 += '\n\n| ID | What | Source | By | UTC | SHA-256 | Notes |\n|---|---|---|---|---|---|---|\n' +
     [1, 2, 3, 4, 5].map((i) => `| E${i} | item ${i} | system | analyst | 09:5${i}:00 | ${i <= (opts.hashes ?? 2) ? 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' : 'not hashed'} | note |`).join('\n');
   if (opts.secret) texts.s3 += '\npassword: hunter2hunter2';
   return texts;
 };
 const run = (texts, started = (k) => true) => healthChecks({ text: (k) => texts[k] || '', started, arc42: () => Object.values(texts).join('\n') });
-let res = run(model12());
+let res = run(model15());
 assert.equal(res.length, 6, 'six checks');
 assert.deepEqual(res.filter((c) => !c.ok), [], 'a complete dossier with a register passes all six');
-res = run(model12({ noRegister: true }));
+res = run(model15({ noRegister: true }));
 assert.equal(res.filter((c) => !c.ok).length, 1, 'no register fails exactly the register check');
 assert.match(res.find((c) => !c.ok).label, /evidence register/);
-res = run(model12({ hashes: 1 }));
+res = run(model15({ hashes: 1 }));
 assert.match(res.find((c) => !c.ok).detail, /at least two items/);
-res = run(model12({ secret: true }));
+res = run(model15({ secret: true }));
 assert.match(res.find((c) => !c.ok).label, /confidential/, 'a password in the dossier is caught, but a SHA-256 hash is not');
-res = run(model12(), () => false);
+res = run(model15(), () => false);
 assert.ok(res.some((c) => !c.ok && /started/.test(c.label)), 'an untouched dossier fails "started"');
 console.log('cyber level 1: ok (tools, engine, health check)');

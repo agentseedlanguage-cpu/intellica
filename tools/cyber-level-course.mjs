@@ -17,7 +17,7 @@ const NEW_REVIEWED = '2026-12-01';
 
 /* One entry per level course. `reuse` maps a lesson's number in the live 28-lesson course to its position in this level's course. */
 export const LEVELS = {
-  1: { id: 'cyber-foundations', dir: 'training-private/cyber-level-1', prefix: 'iwx-', health: 'tools/cyber-l1-health.js', sections: 12, reuse: { 1: 1, 2: 2, 3: 9, 4: 10 },
+  1: { id: 'cyber-foundations', dir: 'training-private/cyber-level-1', prefix: 'iwx-', health: 'tools/cyber-l1-health.js', sections: 15, reuse: { 1: 1, 2: 2, 3: 9, 4: 10 },
     copy: { noun: 'security dossier', own: 'your own security dossier', doc: 'Your security dossier', file: 'security-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
       labFor: 'Build your own security dossier', store: 'iwx-course-code', sysEx: 'e.g. Quayside Cafe refund assistant', head: 'Dossier header', example: 'Quayside Cafe refund assistant',
       tools: [['course/lab/packets/', 'Packet trace detective'], ['course/lab/matrix/', 'Permission matrix tester'], ['course/lab/hash/', 'Evidence hasher']] },

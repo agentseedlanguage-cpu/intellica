@@ -1,6 +1,6 @@
 # Software Engineering Academy: steps to launch (arch, 2026-12-12)
 
-Supersedes the step order in `LAUNCH-PLAN.md` (its practice model, never-stuck contract and owner decisions still stand). Content scope: `SE-ACADEMY-REWORK-PLAN.md` and the generated `CURRICULUM-MAP.md`. Benchmark: `docs/research/se-academy-lab-benchmark-2026-12-12.md`.
+Supersedes the step order in `LAUNCH-PLAN.md` (its practice model, never-stuck contract and owner decisions still stand). Content scope: `SE-ACADEMY-REWORK-PLAN.md` and the generated `CURRICULUM-MAP.md`. Benchmark: `docs/research/arch-se-academy-lab-benchmark-2026-12-12.md`.
 
 State: **Planned.** Checkpoint numbers are not planned here: a number is taken only after the owner has uploaded the previous cp. Each step is one or two checkpoints; the estimate below is for planning, and depends on the usage window and on other lanes.
 
@@ -40,3 +40,7 @@ About 22 to 25 checkpoints from now. The content steps (4 to 9) are the long par
 2. Streaks and leaderboards: default none; the evidence profile replaces ranking.
 3. Whether a language-model tutor is wanted at all (needs a data-handling decision first).
 4. Accreditation after launch (partner route).
+
+
+## Status after cp94
+Step 3, first half done (cp94): the do-it-now engine and the 14 Level 1 tasks are built (Built not live until installed and deployed). The lab "The brief" is the second half of step 3 and needs the platform to register its engine first (a new REQ, written in that checkpoint). Checkpoint numbers are taken only after the owner uploads the previous one.

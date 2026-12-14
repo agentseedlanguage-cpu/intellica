@@ -13,7 +13,7 @@ date: 2026-12-12
 2. In the receipt or record shape, allow an optional `account` field (free text, hashed with the rest). Do not change `engines.json`, the golden test or the receipt v1 fields.
 
 ## Why
-Judgment-centred education research (arXiv 2609.29473, a normative framework, not validated) proposes these four obligations at every level. They fit our records and give a plain test for whether a lab shows retained human competence. See `docs/research/se-academy-research-round-2026-12-12.md`.
+Judgment-centred education research (arXiv 2609.29473, a normative framework, not validated) proposes these four obligations at every level. They fit our records and give a plain test for whether a lab shows retained human competence. See `docs/research/arch-se-academy-research-round-2026-12-12.md`.
 
 ## Evidence
 No outcome data. The pilot (LAUNCH-PLAN H1) will test whether the added field is used.

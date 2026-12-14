@@ -10,6 +10,7 @@ import { LEVELS, REVIEWED } from './arch-academy/levels.mjs';
 import { PATHS, CHAPTERS, RATING, RC, GAPS, ROADMAP, STATUS_LABEL, ENDORSEMENTS, POLICY, ASSESSMENT, CREDENTIALS } from './arch-academy/meta.mjs';
 import { SOURCES } from './arch-academy/sources.mjs';
 import { allLessons, bankStats } from './arch-academy/data.mjs';
+import { practiceSection } from './build-arch-practice.mjs'; // do-it-now tasks (cp94)
 import './build-arch-range.mjs'; // Range lab page (cp68)
 import { AREAS, SUBTASKS, TASKS, RUBRIC, DEFENCE, SCENARIOS, SCENARIO_RULES } from './arch-academy/exam-practice.mjs';
 
@@ -94,6 +95,7 @@ LEVELS.forEach((v, i) => {
     body: hero(`Level ${v.n}: ${S.titles[v.n]}`, v.tagline, (OPEN(v) ? btn(LV[v.n].path, 'Open the course', true) : '') + btn(`${BASE}paths/`, 'See pathways'), `Level ${v.n} · ${v.short}`)
       + `${S.prices[v.n] ? `<p>${pill('free', S.prices[v.n])}</p>` : ''}<dl class="ac-facts"><div><dt>Who it is for</dt><dd>${esc(v.audience)}</dd></div><div><dt>Before you start</dt><dd>${esc(v.prereq)}</dd></div><div><dt>Capstone evidence</dt><dd>${esc(v.capstone)}</dd></div><div><dt>How it is assessed</dt><dd>${esc(v.assessment)}</dd></div></dl>`
       + sect('modules', 'Modules and evidence', 'Each module ends in an artefact that goes into your record.', table(['Module', 'What it covers', 'Evidence'], mods.map((m, k) => [m.title, m.note || '', v.evidence[k] || ''])))
+      + practiceSection(v.n)
       + (v.n === 3 ? sect('range', 'Range lab: the lunchtime spike', 'Practise the quality decisions in a simulator.', `<p>Design a three-tier system, run it against a seeded traffic spike and then against a slow database, and write the decision record that explains your choices. Each learner gets a slightly different spike, and the result comes with a receipt that can be re-run.</p>` + btn(`${BASE}range/lunchtime-spike/`, 'Open the lab', true)) : '')
       + (v.n === 4 ? sect('range', 'Range lab: the agent desk', 'Practise the agent architecture decisions in a simulator.', `<p>Design a customer-chat agent with a model provider and human reviewers, run it against a seeded Monday surge and then a slow model provider, and write the decision record that explains your choices. The 5% human-review policy floor is fixed; how you staff and size around it is the decision.</p>` + btn(`${BASE}range/agent-desk/`, 'Open the lab', true)) : '')
       + (v.n === 5 ? sect('range', 'Range lab: the drift', 'Practise turning architecture decisions into checks in a simulator.', `<p>Four architecture decisions are written down and nobody checks them. Turn them into build rules, choose a ratchet for code that already breaks them, and see which changes in a seeded week your rules catch and which good changes they block. Then face next quarter's changes.</p>` + btn(`${BASE}range/the-drift/`, 'Open the lab', true)) : '')

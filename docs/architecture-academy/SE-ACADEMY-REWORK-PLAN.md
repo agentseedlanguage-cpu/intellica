@@ -1,6 +1,6 @@
 # Software Engineering Academy: rework plan (arch, 2026-12-12)
 
-Owner request (2026-12-12): rename the Architecture Academy as the **Software Engineering Academy**; make it a complete software-engineering-principles academy for agentic environments and agent-augmented coding; base it on current research and on Intellica's own process (human in the orchestration layer, rigorous documentation, no prototypes or MVPs: full production architecture first, built toward in increments that go live as they are ready); cover requirements engineering, lifecycle and process, security and the rest of the discipline. Research: `docs/research/se-academy-research-round-2026-12-12.md`. This plan sits beside `LAUNCH-PLAN.md`, which it amends (the do-it-now tasks and labs become agent-era practice; see section 5).
+Owner request (2026-12-12): rename the Architecture Academy as the **Software Engineering Academy**; make it a complete software-engineering-principles academy for agentic environments and agent-augmented coding; base it on current research and on Intellica's own process (human in the orchestration layer, rigorous documentation, no prototypes or MVPs: full production architecture first, built toward in increments that go live as they are ready); cover requirements engineering, lifecycle and process, security and the rest of the discipline. Research: `docs/research/arch-se-academy-research-round-2026-12-12.md`. This plan sits beside `LAUNCH-PLAN.md`, which it amends (the do-it-now tasks and labs become agent-era practice; see section 5).
 
 State: **Planned.** Nothing in the live academy has changed. Status words are Planned, Built not live, Built live.
 
@@ -86,7 +86,7 @@ Blast radius found 2026-12-12: "Architecture Academy" or the address appears in 
 6. **Level 6 additions** and the capstone.
 7. **Rename switch** with platform, then the calibration, certificate trust and pilot steps from `LAUNCH-PLAN.md`.
 
-Each step starts with a research round (this note and `se-academy-research-round-2026-12-12.md` are round one) and ends with the usual verified and not-verified list.
+Each step starts with a research round (this note and `arch-se-academy-research-round-2026-12-12.md` are round one) and ends with the usual verified and not-verified list.
 
 ## 8. Not claimed
 

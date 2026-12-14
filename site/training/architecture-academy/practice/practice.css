@@ -1,0 +1,20 @@
+.pr-wrap{max-width:46rem;margin:0 auto;padding:0 16px 3rem}
+.pr-round{border:1px solid var(--line,#ccc);border-radius:10px;padding:1rem;margin:1rem 0}
+.pr-round h2{margin-top:0}
+.pr-change{background:rgba(242,182,49,.15);border-left:4px solid #f2b631;padding:.5rem .75rem;margin:.5rem 0}
+.pr-item{display:block;padding:.5rem 0;border-bottom:1px solid var(--line,#ddd)}
+.pr-item select,.pr-item label{max-width:100%}
+.pr-item.ok{border-left:4px solid #2f9e44;padding-left:.5rem}
+.pr-item.bad{border-left:4px solid #c92a2a;padding-left:.5rem}
+.pr-why{display:block;font-size:.9rem;opacity:.85}
+.pr-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.4rem 0}
+.pr-row button{min-height:44px;min-width:44px}
+.pr-text{width:100%;box-sizing:border-box;min-height:7rem;font:inherit}
+.pr-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.pr-actions button{min-height:44px}
+.pr-hints{margin:.5rem 0}
+.pr-msg{font-weight:600;margin:.5rem 0}
+.pr-bad{color:#c92a2a}
+.pr-nav a{margin-right:1rem}
+.pr-opt{display:block;padding:.5rem 0}
+.pr-opt small{opacity:.8}

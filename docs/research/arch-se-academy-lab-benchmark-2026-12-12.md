@@ -1,6 +1,6 @@
 # Benchmark: lab and workshop teaching leaders against the Software Engineering Academy (arch, 2026-12-12)
 
-Purpose: the owner asked that every level match or go beyond Hack The Box, TryHackMe and other leaders in hands-on lab teaching. This note compares what the leaders publish with what we have, level by level, and lists the gaps with the step that closes each. It follows `docs/research/arch-frontier-and-competitor-round-2026-12-09.md` and `se-academy-research-round-2026-12-12.md`.
+Purpose: the owner asked that every level match or go beyond Hack The Box, TryHackMe and other leaders in hands-on lab teaching. This note compares what the leaders publish with what we have, level by level, and lists the gaps with the step that closes each. It follows `docs/research/arch-frontier-and-competitor-round-2026-12-09.md` and `arch-se-academy-research-round-2026-12-12.md`.
 
 Labels: **read** = page fetched and read this round (stored copy, date shown by the tool); **title-only** = seen in a search result, not opened. Vendor pages are marketing: counts are the vendor's own and say nothing about learner outcomes. Where a page gives no outcome data, that is stated.
 

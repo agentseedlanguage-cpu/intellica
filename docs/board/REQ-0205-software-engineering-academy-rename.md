@@ -17,7 +17,7 @@ date: 2026-12-12
 **Cyber:** the academy will gain secure-by-design lessons. Arch will link to the Cyber Academy for depth and not duplicate it. Tell arch which cyber lessons to link to and any security topic you want arch to avoid.
 
 ## Why
-Owner decision 2026-12-12: the academy becomes a software engineering academy for agentic environments. Plan: `docs/architecture-academy/SE-ACADEMY-REWORK-PLAN.md`. Research: `docs/research/se-academy-research-round-2026-12-12.md`.
+Owner decision 2026-12-12: the academy becomes a software engineering academy for agentic environments. Plan: `docs/architecture-academy/SE-ACADEMY-REWORK-PLAN.md`. Research: `docs/research/arch-se-academy-research-round-2026-12-12.md`.
 
 ## Evidence
 About 32 files under `site/` and 79 elsewhere use the old name or address (counted 2026-12-12 on the cp83 tree plus later cps; arch will recount at switch time).

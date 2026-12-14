@@ -1,0 +1,32 @@
+// Tests for the Level 1 lab "The brief" (range/brief.mjs, engine brief-0.1.0, registration requested in REQ-0207).
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import * as B from '../site/training/architecture-academy/range/brief.mjs';
+const sha = async (s) => crypto.createHash('sha256').update(s).digest('hex');
+let n = 0; const ok = (name, fn) => Promise.resolve(fn()).then(() => { n++; console.log('ok ' + name); });
+const seeds = Array.from({ length: 40 }, (_, i) => i * 7919 + 13);
+const pass = (kind, s, c) => B.judge(B.evaluate(kind, s, c).metrics).every((v) => v.pass);
+const count = (kind, mk) => seeds.filter((s) => pass(kind, s, mk(s, kind))).length;
+await ok('the worked solution passes both runs on forty seeds (positive control)', () => { assert.equal(count('base', B.referenceControls), 40); assert.equal(count('changed', B.referenceControls), 40); });
+await ok('an empty brief fails (negative control)', () => { const m = B.evaluate('base', 5, B.defaultControls()).metrics; assert.equal(m.unchecked, 6); assert.ok(!pass('base', 5, B.defaultControls())); });
+await ok('exactly right numbers that were never asked about and not flagged still fail', () => { assert.equal(count('base', (s) => ({ ...B.referenceControls(s), assumed: B.defaultControls().assumed, targets: B.needsFor('base', s) })), 0); });
+await ok('asking a question that never becomes a requirement costs a need and fails', () => { assert.equal(count('base', (s) => { const c = B.referenceControls(s); c.asked = ['logo', ...c.asked.slice(0, 4)]; const f = B.FACTS.find((x) => !c.asked.includes(x.id) && !c.assumed[x.id]); c.assumed[f.id] = true; c.targets[f.id] = B.needsFor('base', s)[f.id]; return c; }), 0); });
+await ok('padding a requirement to half the need or less fails', () => { assert.equal(count('base', (s) => { const c = B.referenceControls(s); c.targets.speed = 1; return { ...c, asked: [...new Set([...c.asked, 'speed'])].slice(0, 5), assumed: { ...c.assumed, speed: false } }; }), 0); });
+await ok('a requirement looser than the need fails', () => { assert.equal(count('base', (s) => { const c = B.referenceControls(s); c.asked = ['speed', 'downtime', 'peak', 'export', 'reminder']; for (const f of B.FACTS) c.assumed[f.id] = !c.asked.includes(f.id); c.targets.speed = B.needs(s).speed + 1; return c; }), 0); });
+await ok('after the client rings back, keeping the old number fails', () => { assert.equal(count('changed', (s) => { const c = B.referenceControls(s, 'base'); return c; }), 0); });
+await ok('the change is different for different seeds and never changes the need to the same value', () => { const ids = new Set(seeds.map((s) => B.change(s).id)); assert.ok(ids.size >= 2); for (const s of seeds) assert.notEqual(B.change(s).value, B.needs(s)[B.change(s).id]); });
+await ok('answers tell the truth: each answer text carries the real number', () => { for (const s of seeds.slice(0, 10)) for (const f of B.FACTS) assert.ok(B.answer('base', s, f.id).includes(String(B.needs(s)[f.id])), f.id); });
+await ok('the same seed gives the same needs and a different seed usually differs', () => { assert.deepEqual(B.needs(77), B.needs(77)); assert.ok(new Set(seeds.map((s) => JSON.stringify(B.needs(s)))).size > 5); });
+await ok('clampControls makes any input valid and caps the number of questions', () => { const c = B.clampControls({ asked: ['speed', 'speed', 'x', 'logo', 'peak', 'export', 'downtime', 'retention', 'reminder'], targets: { speed: -4, peak: '70', export: 'abc' }, assumed: null }, 'base'); assert.equal(c.asked.length, 5); assert.equal(c.targets.speed, null); assert.equal(c.targets.peak, 70); assert.equal(c.targets.export, null); });
+await ok('receipts verify, and a changed target or a forged hash does not', async () => {
+  for (const kind of ['base', 'changed']) {
+    const seed = 4242, ctl = B.referenceControls(seed, kind), res = B.evaluate(kind, seed, ctl), rec = await B.makeReceipt(kind, seed, ctl, res, sha);
+    const good = await B.verifyRun({ lab: 'the-brief', kind, engine: B.ENGINE, seed, controls: ctl, claimed: { inputHash: rec.inputHash, resultHash: rec.resultHash } }, sha);
+    assert.equal(good.ok, true); assert.equal(good.passed, true);
+    const bad = await B.verifyRun({ lab: 'the-brief', kind, engine: B.ENGINE, seed, controls: { ...ctl, targets: { ...ctl.targets, speed: 9 } }, claimed: { inputHash: rec.inputHash, resultHash: rec.resultHash } }, sha);
+    assert.equal(bad.ok, false);
+    const forged = await B.verifyRun({ lab: 'the-brief', kind, engine: B.ENGINE, seed, controls: ctl, claimed: { inputHash: rec.inputHash, resultHash: 'f'.repeat(64) } }, sha);
+    assert.equal(forged.ok, false);
+  }
+});
+console.log(`${n} tests passed`);

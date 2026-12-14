@@ -1,0 +1,123 @@
+// Lab definition and rule engine: "The brief" (Level 1, Software Engineering Foundations). The learner interviews an invented client with a limited number of questions, then writes
+// measurable requirements from what was said, flags what was only assumed, and revises when the client changes their mind. The engine checks each requirement against the client's
+// real need. Pure functions: no clock, no Math.random, no network, no language model, so the same choices and seed give the same receipt in a browser, in Node and on a server.
+// Why a scripted client and not a model: published classroom studies of language-model clients report contradictions, invented requirements and answers that rarely volunteer
+// anything; a scripted client says the same true thing every time, so a result can be re-run and checked. Fidelity limit: it tests whether you asked for, wrote down and flagged the
+// right needs. It does not test interviewing manner, listening or negotiation. The clinic and its owner are invented (Illustrative).
+import { rng, canonical } from './engine.mjs';
+
+export const ENGINE = 'brief-0.1.0';
+export const BUDGET = { base: 5, changed: 6 };
+export const MAX_ASSUMED = 1;
+// kind max: the target must be at or below the need; padded when it is below half the need. kind min: at or above the need; padded when above twice the need. kind exact: equal.
+export const FACTS = [
+  { id: 'speed', label: 'Confirmation time', unit: 'seconds', kind: 'max', pool: [3, 4, 5], ask: 'How long will a receptionist wait for a booking to be confirmed?', say: (v) => `A receptionist has a patient at the desk, so confirmation has to come back within ${v} seconds. Longer than that and they write it on paper.` },
+  { id: 'downtime', label: 'Downtime allowed', unit: 'minutes per month', kind: 'max', pool: [30, 60, 120], ask: 'How much time can the system be down in a month?', say: (v) => `We can live with at most ${v} minutes a month when booking is down, as long as it is outside opening hours or short.` },
+  { id: 'peak', label: 'Busiest minute', unit: 'bookings per minute', kind: 'min', pool: [40, 60, 90], ask: 'How many bookings arrive in the busiest minute?', say: (v) => `Monday between 8 and 9 in the morning, across all our clinics, we see up to ${v} bookings in one minute.` },
+  { id: 'export', label: 'Record export deadline', unit: 'days', kind: 'max', pool: [30, 21, 14], ask: 'Does any rule say how fast a patient’s records must be handed over?', say: (v) => `Yes: by law a patient’s records must be exported within ${v} days of the request.` },
+  { id: 'reminder', label: 'Reminder lead time', unit: 'hours before', kind: 'exact', pool: [24, 48], ask: 'How long before an appointment should the reminder go out?', say: (v) => `Reminders go out ${v} hours before the appointment. Our no-show numbers only improved at that setting.` },
+  { id: 'retention', label: 'Keep records for', unit: 'years', kind: 'exact', pool: [5, 7, 10], ask: 'How long must records be kept?', say: (v) => `Records must be kept for exactly ${v} years and then deleted.` },
+];
+export const DECOYS = [
+  { id: 'logo', ask: 'What colour is the clinic logo?', say: () => 'Dark green. The owner is very fond of it.' },
+  { id: 'oldapp', ask: 'What was the old booking tool called?', say: () => 'It was called BookIt. Nobody misses it.' },
+  { id: 'website', ask: 'Who built the clinic’s website?', say: () => 'A cousin of the owner built it a few years ago.' },
+];
+export const TOPICS = [...FACTS.map((f) => f.id), ...DECOYS.map((d) => d.id)];
+const FACT = Object.fromEntries(FACTS.map((f) => [f.id, f]));
+// The change: the client rings back with news about one need.
+const CHANGES = [
+  { id: 'speed', value: (v) => Math.max(2, v - 1), say: (v) => `The owner rings back: after a bad week at reception, confirmation must now come back within ${v} seconds.` },
+  { id: 'peak', value: (v) => v + 30, say: (v) => `The owner rings back: two more clinics join in March. The busiest minute is now ${v} bookings.` },
+  { id: 'export', value: (v) => Math.max(7, v - 7), say: (v) => `The regulator wrote to the owner: the export deadline is now ${v} days.` },
+];
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+export function needs(seed) { // the client's real needs for this seed, before the change
+  const r = rng((seed * 2654435761) >>> 0); r(); r();
+  return Object.fromEntries(FACTS.map((f) => [f.id, pick(r, f.pool)]));
+}
+export function change(seed) { const r = rng(((seed + 7919) * 40503) >>> 0); r(); r(); const c = pick(r, CHANGES), v = c.value(needs(seed)[c.id]); return { id: c.id, value: v, say: c.say(v) }; }
+export function needsFor(kind, seed) { const n = needs(seed); if (kind === 'changed') { const c = change(seed); n[c.id] = c.value; } return n; }
+export const topicAsk = (id) => (FACT[id] ? FACT[id].ask : DECOYS.find((d) => d.id === id).ask);
+export function answer(kind, seed, id) { const n = needsFor(kind, seed); return FACT[id] ? FACT[id].say(n[id]) : DECOYS.find((d) => d.id === id).say(); }
+
+export const LAB = {
+  id: 'the-brief', title: 'The brief', engine: ENGINE,
+  scenarios: [
+    { id: 'S1', label: 'No requirement contradicts what the client said', metric: 'contradicts', op: '<=', value: 0 },
+    { id: 'S2', label: 'No need is left blank or guessed without saying so', metric: 'unchecked', op: '<=', value: 0 },
+    { id: 'S3', label: 'No requirement is padded beyond the need', metric: 'padded', op: '<=', value: 0 },
+    { id: 'S4', label: `At most ${MAX_ASSUMED} need is left as a flagged assumption`, metric: 'assumptions', op: '<=', value: MAX_ASSUMED },
+  ],
+  changed: { id: 'client-calls-back', label: 'Changed condition: the client rings back with news about one need' },
+  groups: {},
+};
+export const RUN = { base: 'Check my brief', changed: 'The client rings back: check the revised brief' };
+export const HINTS = [
+  'Run once with nothing asked and read the result. The client’s real needs are what the requirements are checked against, so every need you did not ask about is a guess.',
+  'You can ask only a few questions and there are more needs than questions. Some questions are about things that never become a requirement. Choose questions by what would be costly to get wrong.',
+  'For the need you could not ask about, write your best number and tick it as an assumption, so someone checks it. A lucky guess that is not flagged still fails.',
+];
+export const defaultControls = () => ({ asked: [], targets: Object.fromEntries(FACTS.map((f) => [f.id, null])), assumed: Object.fromEntries(FACTS.map((f) => [f.id, false])) });
+export function clampControls(c = {}, kind = 'base') {
+  const d = defaultControls(), asked = [...new Set(Array.isArray(c.asked) ? c.asked.filter((x) => TOPICS.includes(x)) : [])].slice(0, BUDGET[kind] || BUDGET.base);
+  const t = (c.targets && typeof c.targets === 'object' ? c.targets : {}), a = (c.assumed && typeof c.assumed === 'object' ? c.assumed : {});
+  for (const f of FACTS) { const v = Number(t[f.id]); d.targets[f.id] = t[f.id] != null && t[f.id] !== '' && Number.isFinite(v) && v > 0 ? Math.min(9999, Math.round(v)) : null; d.assumed[f.id] = !!a[f.id]; }
+  return { ...d, asked };
+}
+function rule(f, target, need) {
+  if (target == null) return 'missing';
+  if (f.kind === 'exact') return target === need ? 'ok' : 'wrong';
+  if (f.kind === 'max') return target > need ? 'wrong' : target < need * 0.5 ? 'padded' : 'ok';
+  return target < need ? 'wrong' : target > need * 2 ? 'padded' : 'ok';
+}
+export function evaluate(kind, seed, controlsIn) {
+  const C = clampControls(controlsIn, kind), N = needsFor(kind, seed), chg = kind === 'changed' ? change(seed) : null;
+  const rows = FACTS.map((f) => {
+    const known = C.asked.includes(f.id) || (chg && chg.id === f.id), t = C.targets[f.id], q = rule(f, t, N[f.id]);
+    let status;
+    if (known) status = q === 'ok' ? 'right' : q; // right, wrong, padded, missing
+    else if (t == null && !C.assumed[f.id]) status = 'blank';
+    else if (!C.assumed[f.id]) status = 'guess';
+    else status = 'assumed';
+    return { id: f.id, label: f.label, unit: f.unit, known: !!known, target: t, need: known ? N[f.id] : null, status };
+  });
+  const metrics = {
+    contradicts: rows.filter((x) => x.status === 'wrong' || x.status === 'missing').length,
+    unchecked: rows.filter((x) => x.status === 'blank' || x.status === 'guess').length,
+    padded: rows.filter((x) => x.status === 'padded').length,
+    assumptions: rows.filter((x) => x.status === 'assumed').length,
+    questionsAsked: C.asked.length, decoysAsked: C.asked.filter((x) => DECOYS.some((d) => d.id === x)).length,
+  };
+  return { engine: ENGINE, seed, kind, metrics, rows, controls: C, change: chg };
+}
+export function judge(metrics, scenarios = LAB.scenarios) {
+  return scenarios.map((s) => { const v = metrics[s.metric]; return { id: s.id, label: s.label, value: v, op: s.op, target: s.value, pass: typeof v === 'number' && v <= s.value }; });
+}
+// The worked solution: ask the five costliest needs, state each exactly, and flag the one left over as an assumption.
+export function referenceControls(seed, kind = 'base') {
+  const N = needsFor(kind, seed), c = defaultControls();
+  const order = ['export', 'peak', 'speed', 'downtime', 'retention', 'reminder'], chg = kind === 'changed' ? change(seed).id : null;
+  const asked = order.filter((id) => id !== chg).slice(0, kind === 'changed' ? 5 : 5);
+  c.asked = asked;
+  for (const f of FACTS) { c.targets[f.id] = N[f.id]; c.assumed[f.id] = !asked.includes(f.id) && f.id !== chg; }
+  const left = FACTS.filter((f) => c.assumed[f.id]);
+  for (const f of left) c.targets[f.id] = f.pool[Math.floor(f.pool.length / 2)]; // a sensible default, not the real need
+  return c;
+}
+export async function makeReceipt(kind, seed, controlsIn, result, sha256hex) {
+  const C = clampControls(controlsIn, kind);
+  const input = canonical({ engine: ENGINE, lab: LAB.id, kind, seed, controls: C, scenarios: LAB.scenarios, needs: needsFor(kind, seed) });
+  const resultHash = await sha256hex(canonical({ metrics: result.metrics, rows: result.rows.map((x) => [x.id, x.status]) }));
+  return { engine: ENGINE, seed, inputHash: await sha256hex(input), resultHash, metrics: result.metrics, verdicts: judge(result.metrics) };
+}
+export async function verifyRun(sub, sha256hex) {
+  if (!['base', 'changed'].includes(sub.kind)) return { ok: false, reason: 'unknown-run' };
+  if (!Number.isInteger(sub.seed) || sub.seed < 1 || sub.seed > 999999) return { ok: false, reason: 'bad-seed' };
+  if (!sub.controls || typeof sub.controls !== 'object' || Array.isArray(sub.controls)) return { ok: false, reason: 'bad-controls' };
+  const c = sub.claimed || {}; if (typeof c.inputHash !== 'string' || typeof c.resultHash !== 'string') return { ok: false, reason: 'no-claim' };
+  if (sub.engine !== ENGINE) return { ok: false, reason: 'engine-version', serverEngine: ENGINE };
+  const res = evaluate(sub.kind, sub.seed, sub.controls), rec = await makeReceipt(sub.kind, sub.seed, sub.controls, res, sha256hex);
+  const match = rec.inputHash === c.inputHash && rec.resultHash === c.resultHash;
+  return { ok: match, reason: match ? null : 'hash-mismatch', receipt: rec, passed: rec.verdicts.every((v) => v.pass) };
+}

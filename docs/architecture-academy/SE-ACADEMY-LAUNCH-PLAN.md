@@ -44,3 +44,6 @@ About 22 to 25 checkpoints from now. The content steps (4 to 9) are the long par
 
 ## Status after cp94
 Step 3, first half done (cp94): the do-it-now engine and the 14 Level 1 tasks are built (Built not live until installed and deployed). The lab "The brief" is the second half of step 3 and needs the platform to register its engine first (a new REQ, written in that checkpoint). Checkpoint numbers are taken only after the owner uploads the previous one.
+
+## Status after cp95
+Step 3 second half: the lab "The brief" engine (brief-0.1.0, scripted client) is built and tested and shipped as a proposal under `docs/architecture-academy/proposals/the-brief/`, with REQ-0207 asking platform to register the engine. Nothing is built on top until platform answers, as with drift. Next work that does not wait on platform: step 5 (Level 2 do-it-now tasks and three new lessons).

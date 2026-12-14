@@ -1,0 +1,78 @@
+/* Learner scenarios, level work and overview blocks of the Software Architecture Academy pages (cp96).
+   Colours and fonts come only from the site tokens (site/kit/tokens.css). Own file; no inline styles or scripts (the CSP forbids them). */
+.ac-sec { --sc-c1: var(--accent); --sc-c2: color-mix(in srgb, var(--accent) 55%, var(--bad)); --sc-c3: color-mix(in srgb, var(--accent) 55%, var(--good)); --sc-c4: var(--warn); --sc-c5: var(--bad); --sc-c6: var(--good); }
+.sc-lead { max-width: 70ch; color: var(--muted); margin: var(--s5) 0 var(--s4); }
+.sc-muted { color: var(--muted); }
+.sc-fine { font-size: var(--text-xs); color: var(--muted); margin: var(--s4) 0 0; max-width: 80ch; }
+.sc-h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--text-hi); margin: var(--s6) 0 var(--s3); }
+
+/* Cards: a coloured top edge, one hue per scenario. */
+.sc-three, .sc-two, .sc-grid { display: grid; gap: var(--s4); }
+.sc-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sc-two, .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sc-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sc-card { --c: var(--accent); display: block; background: var(--card); border: 1px solid var(--line-hi); border-top: 5px solid var(--c); border-radius: var(--r); padding: var(--s5); min-width: 0; }
+.sc-card h3 { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.25; color: var(--text-hi); margin: var(--s1) 0 var(--s2); }
+.sc-card h4 { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); font-weight: 400; margin: var(--s4) 0 var(--s2); }
+.sc-card p { margin: var(--s2) 0; }
+.sc-card ul { margin: var(--s2) 0 0; padding-left: 1.2em; display: grid; gap: var(--s1); }
+.sc-num { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.sc-m1, .sc-s1 { --c: var(--sc-c1); }
+.sc-m2, .sc-s2 { --c: var(--sc-c2); }
+.sc-m3, .sc-s3 { --c: var(--sc-c3); }
+.sc-s4 { --c: var(--sc-c4); }
+.sc-s5 { --c: var(--sc-c5); }
+.sc-s6 { --c: var(--sc-c6); }
+.sc-plain { --c: var(--line-hi); }
+
+/* Tag chips. */
+.sc-tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0 0; padding: 0; }
+.sc-tags span { padding: 2px var(--s2); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--text-hi); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Numbered task list: each step has a chip with its number. */
+.sc-tasks { counter-reset: task; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.sc-tasks li { counter-increment: task; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.sc-tasks li::before { content: counter(task, decimal-leading-zero); display: grid; place-items: center; width: 28px; height: 26px; border-radius: 4px; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 50%, transparent); color: var(--text-hi); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; }
+
+/* Evidence box and callout. */
+.sc-deliver { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border: 1px dashed var(--line-hi); border-radius: var(--r); background: color-mix(in srgb, var(--card-hi) 60%, transparent); }
+.sc-deliver b { color: var(--accent-ink); }
+.sc-callout { margin: var(--s5) 0; padding: var(--s4) var(--s5); border-left: 4px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; background: color-mix(in srgb, var(--accent) 8%, var(--card)); color: var(--text); }
+.sc-callout p { margin: 0; }
+.sc-callout p + p { margin-top: var(--s2); }
+.sc-callout strong { color: var(--text-hi); }
+
+/* Step flow (the professional cycle). */
+.sc-flow { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); counter-reset: none; }
+.sc-flow li { position: relative; display: grid; gap: var(--s1); align-content: start; padding: var(--s3) var(--s4); border: 1px solid var(--line-hi); border-radius: var(--r); background: var(--card); }
+.sc-flow li b { font-family: var(--font-display); color: var(--text-hi); font-size: var(--text-sm); }
+.sc-flow li span { color: var(--muted); font-size: var(--text-xs); line-height: 1.45; }
+.sc-flow li:not(:nth-child(4n))::after { content: "\2192"; position: absolute; right: calc(var(--s3) / -2 - 6px); top: 50%; transform: translateY(-50%); color: var(--accent-ink); font-weight: 700; background: var(--bg); line-height: 1; padding: 2px 0; }
+
+/* Role grid. */
+.sc-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.sc-roles > div { padding-top: var(--s3); border-top: 2px solid var(--line-hi); }
+.sc-roles b { font-family: var(--font-display); color: var(--text-hi); }
+.sc-roles p { margin: var(--s1) 0 0; color: var(--muted); font-size: var(--text-sm); }
+
+/* Level cards: a numbered block beside the work. */
+.sc-level { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--s5); align-items: start; margin: 0 0 var(--s4); padding: var(--s5); background: var(--card); border: 1px solid var(--line-hi); border-radius: var(--r); }
+.sc-levelno { display: grid; justify-items: center; gap: var(--s1); padding: var(--s4) var(--s2); border-radius: var(--r); background: color-mix(in srgb, var(--accent) 14%, var(--card-hi)); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.sc-levelno b { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--text-hi); }
+.sc-levelno span { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
+.sc-level h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--text-hi); margin: 0 0 var(--s2); }
+.sc-level p { margin: 0 0 var(--s3); color: var(--text); }
+.sc-level ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); color: var(--text); }
+
+@media (max-width: 960px) {
+  .sc-three, .sc-grid3, .sc-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-flow li:not(:nth-child(4n))::after { content: none; }
+}
+@media (max-width: 760px) {
+  .sc-three, .sc-two, .sc-grid, .sc-grid3, .sc-roles, .sc-flow { grid-template-columns: minmax(0, 1fr); }
+  .sc-level { grid-template-columns: 64px minmax(0, 1fr); gap: var(--s4); padding: var(--s4); }
+  .sc-levelno b { font-size: 1.5rem; }
+  .sc-card { padding: var(--s4); }
+}
+@media print { .sc-card, .sc-level, .sc-flow li { break-inside: avoid; } }

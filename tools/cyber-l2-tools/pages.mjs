@@ -8,7 +8,7 @@ export function writeTools2(L, out, w) {
   const base = `${w.path}course/lab/`, put = (rel, txt) => { const f = path.join(out, 'lab', rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
   const src = path.resolve(L.toolDir);
   put('tools/data.js', fs.readFileSync(path.join(src, 'data.mjs'), 'utf8'));
-  for (const f of ['apitest.js', 'redact.js']) put(`tools/${f}`, fs.readFileSync(path.join(src, f), 'utf8'));
+  for (const f of ['apitest.js', 'redact.js', 'labs.js']) put(`tools/${f}`, fs.readFileSync(path.join(src, f), 'utf8'));
   put('tools/tools.css', fs.readFileSync(path.resolve('tools/cyber-tools/tools.css'), 'utf8') + '\n.xt textarea, .xt input[type=text], .xt input[type=number], .xt select { background: transparent; color: var(--text-hi); border: 1px solid var(--line-hi); border-radius: 4px; padding: var(--s2); font: inherit; max-width: 100%; }\n.xt textarea { width: 100%; }\n.xt pre { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, monospace; border: 1px solid var(--line-hi); border-radius: 4px; padding: var(--s2); }\n.xt .grid2 { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }\n.xt .rules li.ok::marker { content: "✓ "; } .xt .rules li.bad::marker { content: "✗ "; }\n');
   const nav = (here) => `<nav class="subnav" aria-label="Practice tools"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span><a href="${w.path}">${xesc(w.title)}</a><span aria-hidden="true"> / </span>${here}</p><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
   const css = [`${base}tools/tools.css`];
@@ -58,6 +58,29 @@ export function writeTools2(L, out, w) {
       <p class="muted small">Every value is invented. Good redaction is tested in both directions: it must remove what is sensitive and keep what engineers need to follow a request.</p>
     </div>
     <script type="module" src="${base}tools/redact.js"></script>`;
+  const LABP = [
+    ['inject', 'Injection replay', 'Replay eight inputs through a toy support agent and choose the defences that stop every planted instruction while legitimate requests still work.'],
+    ['mcp', 'MCP trust inspector', 'Send nine calls through a client to made-up tool servers and choose the checks that make each attack fail closed.'],
+    ['rag', 'RAG and memory poisoning bench', 'Stop a planted instruction and a cross-tenant leak in a small knowledge index, including long-term memory and deletion.'],
+  ];
+  for (const [id, title, lead] of LABP) {
+    const body = `${nav(title)}
+    ${hero('Practice tool', title, lead + ' It is a simulation of the design decisions with made-up data: it models decisions and does not test a real agent, server or index.')}
+    <div class="xt" data-lab="${id}">
+      <div class="grid2">
+        <div>
+          <h2>Defences</h2>
+          <ul class="rules" data-controls></ul>
+          <label>Seed (changes the made-up numbers and names) <input type="number" min="1" step="1" value="1" data-seed></label>
+          <p><button class="btn btn-primary" type="button" data-run>Replay the cases</button></p>
+        </div>
+        <div><h2>Result</h2><div data-out aria-live="polite"></div></div>
+      </div>
+      <p class="muted small">Everything here is synthetic and runs in your browser. A pass shows the design logic holds in this model, not that a real system is safe.</p>
+    </div>
+    <script type="module" src="${base}tools/labs.js"></script>`;
+    put(`${id}/index.html`, page({ title: `${title} | Application Cyber Security`, description: lead, canonicalPath: `${base}${id}/`, body, css }));
+  }
   const T = 'Application Cyber Security';
   put('apitest/index.html', page({ title: `API authorisation test bench | ${T}`, description: 'Find missing authorisation checks in a small made-up API, switch on controls and run a regression suite of negative and utility tests.', canonicalPath: `${base}apitest/`, body: api, css }));
   put('redact/index.html', page({ title: `Log redaction workbench | ${T}`, description: 'Choose redaction rules for made-up log lines and check that nothing sensitive survives and nothing needed for debugging is lost.', canonicalPath: `${base}redact/`, body: rd, css }));

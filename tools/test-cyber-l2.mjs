@@ -99,4 +99,35 @@ res = run(model14({ secret: true }));
 assert.match(res.find((c) => !c.ok).label, /confidential/, 'a password in the dossier is caught');
 res = run(model14(), () => false);
 assert.ok(res.some((c) => !c.ok && /started/.test(c.label)), 'an untouched dossier fails "started"');
-console.log('cyber level 2: ok (tools, engine, health check)');
+/* ---- The three replay labs (cp102) ---- */
+for (const [id, lab] of Object.entries(D.LABS)) {
+  const all = new Set(lab.controls.map((c) => c.id));
+  for (const seed of [1, 2, 7, 99]) {
+    const none = lab.run(seed, new Set()), full = lab.run(seed, all);
+    assert.equal(none.ok, false, `${id} seed ${seed}: with no defences some attack gets through`);
+    assert.ok(none.unsafeAllowed.length >= 4 && none.benignBlocked.length === 0, `${id} seed ${seed}: with no defences the attacks succeed and the legitimate cases work`);
+    assert.ok(full.ok && full.rows.every((r) => !r.bad), `${id} seed ${seed}: with every defence on, all attacks are stopped and all legitimate cases work`);
+    assert.deepEqual(lab.run(seed, all), full, `${id}: the same seed and defences give the same result`);
+    assert.match(D.receipt(id, seed, all, full), new RegExp(`^${id}-s${seed}-1+-PASS-[0-9a-f]{6}$`), `${id}: the result code has the expected form`);
+    assert.notEqual(D.receipt(id, seed, new Set(), none), D.receipt(id, seed, all, full), `${id}: different runs give different codes`);
+  }
+}
+assert.deepEqual(D.injRun(1, new Set(['sep'])).unsafeAllowed, ['C8'], 'separation alone does not stop a planted instruction pasted by the user: a second layer is needed');
+assert.ok(D.injRun(1, new Set(['sep', 'payee'])).ok, 'separation plus an action policy is enough');
+assert.ok(D.injRun(1, new Set(['payee', 'limit', 'secret'])).ok, 'an action policy, an approval limit and no secret in the prompt also hold');
+assert.ok(D.injRun(3, new Set(['limit'])).unsafeAllowed.includes('C5'), 'an approval limit alone does not stop an outbound email');
+assert.deepEqual(D.mcpRun(1, new Set(['identity', 'audience', 'expiry', 'revocation', 'scope', 'schema'])).unsafeAllowed, ['M9'], 'without tool pinning a changed description gets through');
+for (const [c, id] of [['audience', 'M3'], ['expiry', 'M4'], ['revocation', 'M5'], ['identity', 'M6'], ['scope', 'M7'], ['schema', 'M8'], ['pin', 'M9']]) assert.ok(!D.mcpRun(1, new Set([c])).unsafeAllowed.includes(id), `the ${c} check stops ${id}`);
+assert.ok(D.ragRun(1, new Set(['tenant', 'review'])).ok, 'tenant filter plus ingest review is a complete answer');
+assert.ok(D.ragRun(1, new Set(['tenant', 'trust', 'memwrite', 'delete'])).ok, 'tenant filter, source trust, memory control and deletion is another complete answer');
+assert.deepEqual(D.ragRun(1, new Set(['tenant', 'trust', 'memwrite'])).unsafeAllowed, ['R6'], 'without deletion that reaches every copy the deleted page is still retrievable');
+assert.deepEqual(D.ragRun(1, new Set(['trust'])).unsafeAllowed.sort(), ['R3', 'R5', 'R6'], 'source trust alone stops the immediate action but not the leak, the saved memory or the stale copy');
+const lj = fs.readFileSync(new URL('./cyber-l2-tools/labs.js', import.meta.url), 'utf8');
+for (const m of lj.matchAll(/import \{([^}]+)\} from '\.\/data\.js'/g)) for (const name of m[1].split(',').map((x) => x.trim())) assert.ok(name in D, `labs.js imports ${name}, which data.mjs exports`);
+for (const attr of ['data-lab', 'data-controls', 'data-seed', 'data-run', 'data-out']) assert.ok(pagesSrc.includes(attr) && lj.includes(attr.replace('data-', '') ) , `the lab page and script share ${attr}`);
+const out2 = fs.mkdtempSync(path.join(os.tmpdir(), 'l2labs-'));
+LEVELS[2].writeTools(LEVELS[2], out2, { path: '/training/cyber-application/', title: 'Application Cyber Security' });
+for (const f of ['lab/tools/labs.js', 'lab/inject/index.html', 'lab/mcp/index.html', 'lab/rag/index.html']) assert.ok(fs.existsSync(path.join(out2, f)), `the tools writer wrote ${f}`);
+assert.match(fs.readFileSync(path.join(out2, 'lab/mcp/index.html'), 'utf8'), /MCP trust inspector/);
+assert.ok(LEVELS[2].copy.tools.length === 5, 'the lab page lists five practice tools');
+console.log('cyber level 2: ok (tools, replay labs, engine, health check)');

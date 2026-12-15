@@ -1352,7 +1352,7 @@
         "short": "Application Security",
         "academy": "cybersecurity",
         "level": 2,
-        "lead": "Build and verify secure applications around agents: the attack surface, tool and identity controls, memory and data, the model lifecycle, privacy and logging, and verification. Fourteen lessons, two practice tools and one growing security dossier.",
+        "lead": "Build and verify secure applications around agents: the attack surface, tool and identity controls, memory and data, the model lifecycle, privacy and logging, and verification. Fourteen lessons, five practice tools and one growing security dossier.",
         "why": "Once the basics are in place, the failures that matter are in the application around the model: an API that trusts its caller, a console that renders model output as page code, a pipeline that ships unsigned weights, a log that keeps a card number. This level teaches how to find those, fix them and prove the fix with tests that fail when a control is missing.",
         "needs": "Level 1 (Agentic Cyber Security Foundations) or equivalent: comfort with hosts, networks, identity and basic cryptography, and the idea of a threat model.",
         "outcomes": [
@@ -1452,7 +1452,7 @@
         "course": {
           "enabled": true,
           "headline": "Secure the application around the agent, and prove it with tests.",
-          "lead": "Fourteen concise lessons across four modules, each with a worked case, a field guide, check questions and a guided lab. The fourteen lab steps build one security dossier. Two practice tools let you test an API for authorisation flaws and tune log redaction in your browser.",
+          "lead": "Fourteen concise lessons across four modules, each with a worked case, a field guide, check questions and a guided lab. The fourteen lab steps build one security dossier. Five practice tools run in your browser: test an API for authorisation flaws, tune log redaction, replay injection attacks against a toy agent, inspect MCP trust and poison-test a knowledge index.",
           "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. Practice tools use made-up data and test nothing real.",
           "free": [
             1,
@@ -1469,7 +1469,7 @@
             },
             {
               "title": "Practice tools",
-              "text": "An API authorisation test bench and a log redaction workbench run in your browser on made-up, seeded data, so you practise finding, fixing and proving without touching a real system."
+              "text": "An API authorisation test bench, a log redaction workbench, an injection replay, an MCP trust inspector and a RAG and memory poisoning bench run in your browser on made-up, seeded data, so you practise finding, fixing and proving without touching a real system."
             },
             {
               "title": "Mark your own work",

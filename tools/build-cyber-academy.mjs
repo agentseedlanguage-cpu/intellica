@@ -12,6 +12,7 @@ import { PLANNED, PATHS, GAPS, GAIPS, SECAI, SECAI_DOMAINS, EXAMS_CHECKED, RATIN
 import { SOURCES } from './cyber-academy/sources.mjs';
 import { QUESTIONS, PER_LEVEL, PASS } from './cyber-academy/questions.mjs';
 import { scenariosSection, levelsSection, levelWorkSection, overviewSections } from './cyber-academy/scenarios.mjs';
+import { landingPage } from './cyber-academy/landing.mjs';
 
 const CHECK = process.argv.includes('--check');
 const stale = [];
@@ -78,51 +79,8 @@ const THESIS = [
 ];
 emit('', {
   title: 'Cyber Security Academy', crumb: 'Academy', cur: '',
-  description: 'A six-level programme for securing AI agents, their tools, identities, memory and infrastructure, with original teaching, practical evidence and an independent credential scheme in development.',
-  body: hero('Intellica Cyber Security Academy', 'A six-level professional pathway for cyber security in agentic environments: from foundations and application security to architecture, operations, adversarial assurance and governance. The curriculum is grounded in current research and mapped to published security frameworks and professional objectives.', btn('/training/cybersecurity/', 'View Level 2 course', true) + btn(`${BASE}placement/`, 'Find your level') + btn('#levels', 'View the six levels'), 'Cyber security for the AI age · 6 levels', `<ul class="hero-boxes" aria-label="The six levels">${LEVELS.map((v) => `<li><a class="is-open" href="${BASE}${v.id}/"><b>Level ${v.n}</b><span>${esc(v.title)}</span><i>${Object.values(LESSON_LEVEL).filter((x) => x === v.n).length} live lessons</i></a></li>`).join('')}</ul>`)
-    + scenariosSection({ sect, esc })
-    + levelsSection({ sect, esc })
-    + sect('delivery', 'Current course and academy status', 'The complete 28-lesson Application Cyber Security for Agentic Environments course is the online course for Level 2. The six-level academy defines the broader progression, additional level outcomes and future assessments; selected course lessons also support outcomes elsewhere in the pathway.',
-      `<ul class="ac-stats"><li><b>${num(claims.counts.lessons)}</b><span>lessons in the live course</span></li><li><b>${num(claims.counts.slides)}</b><span>teaching slides</span></li><li><b>${num(claims.counts.labSteps)}</b><span>guided lab steps</span></li><li><b>${num(claims.counts.quizQuestions)}</b><span>recall questions</span></li><li><b>${PLANNED ? Object.keys(PLANNED).length : 0}</b><span>curriculum extensions specified</span></li></ul>
-<div class="ac-note"><p><strong>Credential status.</strong> The course and its self-reported completion certificate are available. Intellica’s six-level assessed credential scheme is in design; academy credentials follow once assessment rules are published. Level pages distinguish published course lessons from additional curriculum and assessment work still in development.</p></div>`)
-    + sect('level-2-course', 'Level 2 course: Application Cyber Security for Agentic Environments', 'One integrated 28-lesson course across seven modules, with a 28-step assurance-pack lab. It is the course attached to Level 2—not a separate course for each academy level.',
-      `<div class="ac-grid"><div class="ac-card"><h3><a href="/training/cybersecurity/">Application Cyber Security for Agentic Environments</a></h3><p>28 lessons · 7 modules · 28-step guided assurance-pack lab. The course covers secure agent applications, untrusted context, tools and MCP, identity, memory, execution, supply chain, monitoring and governance.</p><p>Selected lessons also support mapped outcomes in other academy levels, while the course itself remains one Level 2 course.</p></div></div>
-      <div class="actions"><a class="btn btn-primary" href="/training/cybersecurity/">Course details</a><a class="btn btn-ghost" href="${COURSE}">Open the course player</a><a class="btn btn-ghost" href="${BASE}lessons/">Review the lesson map</a></div>
-      <p class="ac-fine">The completion certificate records that the course was finished by its published rule and is self-reported; an independently assessed academy level is a separate, later step. Its scope is stated on the <a href="/training/cybersecurity/">course page</a>.</p>`)
-    + sect('cases', 'Recent incidents translated into practical study', 'The course and academy use current disclosures as engineering case studies. Evidence labels distinguish confirmed incidents from research demonstrations and attempted campaigns.',
-      table(['Case study', 'Evidence class', 'What learners investigate'], CASE_STUDIES.map((c) => [{ html: `<a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a><div class="ac-fine">${esc(c.date)}</div>` }, c.evidence, c.detail])))
-    + sect('why', 'Why agentic security is its own subject', 'Traditional application security assumes software follows explicit control flow. Agents interpret untrusted content, choose tools, hold memory and delegate work, so the security boundary moves.',
-      `<div class="ac-grid">${THESIS.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>
-<div class="ac-note"><p><strong>Design thesis.</strong> Minimise agency, constrain authority, isolate execution, authenticate every actor, validate every consequential action, treat model-visible data as untrusted, and keep measuring whether the controls work.</p></div>`)
-    + sect('levels', 'The six-level professional pathway', 'Understand, build, architect, defend, assure and govern. Each level defines the practical evidence and competence expected at that stage.',
-      levelPath(LEVELS.map((v) => ({ n: v.n, path: `${BASE}${v.id}/`, short: v.short })), 0)
-      + `<div class="cat-grid">${LEVELS.map((v) => `
-        <article class="cat-card">
-          <p class="cat-tag">Level ${v.n}<span class="cat-status is-live">${v.core.length} lessons live</span></p>
-          <h3><a href="${BASE}${v.id}/">${esc(v.title)}</a></h3>
-          <p>${esc(v.tagline)}</p>
-          <p class="ac-fine">${esc(v.status.label)}. ${v.planned.length} planned lesson${v.planned.length === 1 ? '' : 's'}.</p>
-          <a class="cat-go" href="${BASE}${v.id}/">See the level <span aria-hidden="true">\u2192</span></a>
-        </article>`).join('')}
-      </div>
-<p class="ac-fine">Specialist endorsements are planned across Levels 2 to 5: ${esc(ENDORSEMENTS.join('; '))}.</p>`)
-    + sect('paths', 'Choose a pathway', 'Six pathways by role, each a sequence of levels and live lessons.',
-      `<div class="ac-grid">${PATHS.map((p) => `<div class="ac-card"><h3>${esc(p.title)}</h3><p>${esc(p.who)}</p><p class="ac-fine">Levels ${p.levels.join(', ')} \u00b7 ${p.lessons.length} lessons</p></div>`).join('')}</div><p><a href="${BASE}paths/">See every pathway and its lessons</a></p>`)
-    + sect('method', 'Assessment principles for the academy', 'These principles govern the design of future assessed level credentials. They do not describe the current course completion certificate, which is self-reported and unproctored.', `<div class="ac-grid">${ASSESSMENT.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`)
-    + sect('how', 'How the academy works', null, `<div class="cols">
-        <div><h3>Hands on at every level</h3><p>Each lesson has a guided lab step, a worked model and a four-criterion rubric. The 28 steps build one assurance pack for an agent system you know. Browser-based policy and trace tools, plus a local reference kit, let you test selected controls and attack scenarios using synthetic data.</p></div>
-        <div><h3>Preview before enrolment</h3><p>Lessons ${[...FREE].join(' and ')} are available as a free preview, allowing learners to inspect the teaching approach and course materials before enrolment.</p></div>
-        <div><h3>Placement and progression</h3><p>Use the <a href="${BASE}placement/">placement check</a> to review your current knowledge: ${QUESTIONS.length} original practice questions, ${PER_LEVEL} per level, scored locally in your browser. Responses are not transmitted or stored by the placement tool.</p></div>
-      </div>`)
-    + sect('not', 'Programme scope and credential status', null, `<ul class="plain">
-        <li>The academy maps to public frameworks and published exam objectives. It is independent of those bodies and does not claim affiliation, accreditation, equivalence or guaranteed exam outcomes.</li>
-        <li>The placement check is a self-check made of original practice questions. It is not an assessment and does not count towards any credential.</li>
-        <li>An Intellica certificate shows that you completed an Intellica course and met its published rule. Intellica\u2019s own assessed credentials for the six levels are planned, not available.</li>
-        <li>Planned lessons have not yet been published. The <a href="${BASE}roadmap/">roadmap</a> identifies the capability gap and intended evidence for each one.</li>
-      </ul>`)
-    + overviewSections({ sect, esc, table })
-    + sect('refs', 'What it is built on', 'Public standards and exam objectives are used as references and mappings, and every source is dated.',
-      `<p>The curriculum maps to the OWASP Top 10 for Agentic Applications, OWASP AISVS, MITRE ATLAS, the NIST AI RMF and the public objectives of external exams such as GIAC GAIPS. See the <a href="${BASE}standards/">source register</a> and the <a href="${BASE}gaips/">GAIPS mapping</a>.</p>`),
+  description: 'Six courses for securing AI agents, their tools, identities, memory and infrastructure, with original teaching, hands-on labs on invented systems and evidence you keep.',
+  body: landingPage({ sect, esc, table, hero, btn, cat, LEVELS, BASE, CASE_STUDIES, THESIS, PATHS, QUESTIONS, PER_LEVEL, levelPath, num }),
 });
 
 /* ---------- levels ---------- */

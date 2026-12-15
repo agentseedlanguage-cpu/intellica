@@ -77,3 +77,6 @@
   .sc-card { padding: var(--s4); }
 }
 @media print { .sc-card, .sc-level, .sc-flow li { break-inside: avoid; } }
+
+/* cp101: two links on a course card sit apart */
+.cat-card .cat-go + .cat-go { margin-left: var(--s4, 1rem); }

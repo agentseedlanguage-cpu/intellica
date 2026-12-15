@@ -174,9 +174,9 @@ export function scenariosSection({ sect, esc }) {
     + `<p class="sc-fine">All offensive work is confined to supplied, invented systems with synthetic identities and data. Nothing in the academy authorises testing a public or third-party system.</p>`);
 }
 
-export function levelsSection({ sect, esc }) {
+export function levelsSection({ sect, esc }, opts = {}) {
   return sect('levels-work', 'How the practical work develops by level', 'The same professional activities become less guided, more connected and more demanding. What changes from level to level is your responsibility, not only the vocabulary.',
-    Object.entries(LEVEL_WORK).map(([n, w]) => levelCard(Number(n), w, esc, true)).join(''));
+    Object.entries(LEVEL_WORK).map(([n, w]) => levelCard(Number(n), w, esc, !opts.short)).join(''));
 }
 
 export function levelWorkSection(n, { sect, esc }) {

@@ -62,7 +62,7 @@ export const SCENARIOS = [
     lead: 'A simulated campaign uses generated messages, impersonation cues and workflow pressure against an invented organisation. You assess the campaign, investigate a report and redesign how requests are verified.',
     tasks: ['Examine a set of synthetic messages, voice or deepfake indicators, sender data and business context.',
       'Identify the persuasion techniques, impersonation signals, urgency cues, suspicious links or attachments and requests to bypass approval.',
-      'Map the workflow that was targeted: who can request, approve, change payment details, reset access or release information.',
+      'Map the workflow that was targeted: who can request, approve, change payment details, reset access or disclose customer details.',
       'Run a tabletop in which a staff member reports a suspicious request and the team verifies it through an independent channel.',
       'Analyse mail, identity, endpoint and collaboration evidence to decide whether an account or workflow was compromised.',
       'Contain, preserve the evidence, tell the right roles and keep a decision trail.',

@@ -12,7 +12,8 @@ import { PLANNED, PATHS, GAPS, GAIPS, SECAI, SECAI_DOMAINS, EXAMS_CHECKED, RATIN
 import { SOURCES } from './cyber-academy/sources.mjs';
 import { QUESTIONS, PER_LEVEL, PASS } from './cyber-academy/questions.mjs';
 import { scenariosSection, levelsSection, levelWorkSection, overviewSections } from './cyber-academy/scenarios.mjs';
-import { landingPage } from './cyber-academy/landing.mjs';
+import { landingPage, HOW_ASSESSED } from './cyber-academy/landing.mjs';
+import { levelBody, credentialsSection, COMPLETION_NOW, POLICY_NOW, whereTaught } from './cyber-academy/level-pages.mjs';
 
 const CHECK = process.argv.includes('--check');
 const stale = [];
@@ -40,8 +41,9 @@ const lessonRow = (n) => `<li><span class="ac-ln">${n}</span>${lessonLink(n)}${F
 const asiTags = (n) => LESSON_TAGS[n].asi.map((a) => `ASI${String(a).padStart(2, '0')}`).join(', ') || '\u2013';
 const aisvsTags = (n) => LESSON_TAGS[n].aisvs.map((c) => `C${c}`).join(', ') || '\u2013';
 const plannedRow = (id) => `<li><span class="ac-ln">${id}</span><span><strong>${esc(PLANNED[id].title)}</strong> ${pill('gap', 'Planned')}<br><span class="ac-fine">${esc(PLANNED[id].why)}</span></span></li>`;
+const RATING_NOW = { taught: 'Covered in the courses', verify: 'Covered in part', gap: 'Outside the academy\u2019s scope' };
 
-const NAV = [['', 'Overview'], ['placement/', 'Find your level'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['gaips/', 'Exam mapping'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy'], ['roadmap/', 'Roadmap']];
+const NAV = [['', 'Overview'], ['placement/', 'Find your level'], ['paths/', 'Pathways'], ['lessons/', 'Lesson map'], ['gaips/', 'Exam mapping'], ['standards/', 'Standards and sources'], ['certification/', 'Certification policy']];
 const nav = (cur) => `<nav aria-label="Academy sections"><ul class="ac-nav">${NAV.map(([p, t]) => `<li><a href="${BASE}${p}"${p === cur ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}<li><a href="${BASE}level-1/"${/^level-/.test(cur) ? ' aria-current="page"' : ''}>The six levels</a></li></ul></nav>`;
 const crumb = (label) => `<nav class="subnav" aria-label="Academy"><p class="crumb"><a href="/training/">Training</a><span aria-hidden="true"> / </span>${label === 'Academy' ? 'Cyber Security Academy' : `<a href="${BASE}">Cyber Security Academy</a><span aria-hidden="true"> / </span>${esc(label)}`}</p><a class="sn-code" href="/training/my-pathway/cyber-security/">My pathway</a><a class="sn-code" href="/training/my-courses/">Enter access code</a></nav>`;
 const hero = (h, lead, actions = '', tag = 'Academy', boxes = '') => `<section class="t-hero ${boxes ? 't-hero-split' : 't-hero-single'}" aria-labelledby="ac-title"><div class="t-hero-copy"><p class="cat-tag"><span>${esc(tag)}</span></p><h1 id="ac-title" class="t-title-sm">${esc(h)}</h1><p class="lead">${esc(lead)}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${boxes ? `<aside class="t-hero-side">${boxes}</aside>` : ''}</section>`;
@@ -85,18 +87,10 @@ emit('', {
 
 /* ---------- levels ---------- */
 LEVELS.forEach((v, i) => {
-  const prev = LEVELS[i - 1], next = LEVELS[i + 1];
   emit(`${v.id}/`, {
     title: `Level ${v.n}: ${v.title}`, crumb: `Level ${v.n}`, cur: v.id,
-    description: `${v.tagline} Modules, evidence, live lessons, planned lessons and honest external mapping for Level ${v.n} of the Cyber Security for Agentic Environments Academy.`,
-    body: hero(`Level ${v.n}: ${v.title}`, v.tagline, (v.n === 1 ? btn('/training/cyber-foundations/', 'Open the Level 1 course', true) : v.n === 2 ? btn('/training/cyber-application/', 'Open the Level 2 course', true) : v.n === 3 ? btn('/training/cyber-architect/', 'Open the Level 3 course', true) : v.n === 4 ? btn('/training/cyber-operations/', 'Open the Level 4 course', true) : v.n === 5 ? btn('/training/cyber-assurance/', 'Open the Level 5 course', true) : v.n === 6 ? btn('/training/cyber-governance/', 'Open the Level 6 course', true) : btn(COURSE, 'Open the live course', true)) + btn(`${BASE}paths/`, 'See pathways'), `Level ${v.n} \u00b7 ${v.short}`)
-      + `<p>${pill(v.status.key, v.status.label)}</p><dl class="ac-facts"><div><dt>Who it is for</dt><dd>${esc(v.audience)}</dd></div><div><dt>Before you start</dt><dd>${esc(v.prereq)}</dd></div><div><dt>Capstone evidence</dt><dd>${esc(v.capstone)}</dd></div><div><dt>How it is assessed</dt><dd>${esc(v.assessment)}</dd></div></dl>`
-      + levelWorkSection(v.n, { sect, esc })
-      + sect('modules', 'Modules and evidence', 'Each module ends in an artefact that goes into your portfolio.', table(['Module', 'You will be able to', 'Evidence'], v.modules.map((m) => [m[0], m[1], m[2]])))
-      + sect('live', v.n === 2 ? 'Core Level 2 lessons within the course' : 'Live lessons for this level', v.n === 2 ? 'The complete 28-lesson Application Cyber Security course is the Level 2 online course. These eight lesson IDs are the academy’s core mapping for Level 2; other lessons in the same course support selected outcomes elsewhere in the pathway.' : `${v.core.length} lessons in the live course are currently mapped to this level.`, `<ul class="ac-lessons">${v.core.map(lessonRow).join('')}</ul><p class="ac-fine">The free lessons open without payment. Lesson order inside the course is by module, not by level.</p>`)
-      + sect('planned', 'Planned lessons', v.planned.length ? 'These lessons are specified but not yet published. They address gaps identified in the curriculum review.' : null, v.planned.length ? `<ul class="ac-lessons">${v.planned.map(plannedRow).join('')}</ul>` : '<p>No new lessons are planned for this level.</p>')
-      + sect('mapping', 'External mapping', 'Related published credentials, as benchmarks and optional pathways only.', table(['Credential or framework', 'How we use it'], v.mapping) + `<div class="ac-note"><p>${esc(v.caveat)}</p></div>`)
-      + `<div class="ac-pager">${prev ? `<a href="${BASE}${prev.id}/">\u2190 Level ${prev.n}: ${esc(prev.short)}</a>` : '<span></span>'}${next ? `<a href="${BASE}${next.id}/">Level ${next.n}: ${esc(next.short)} \u2192</a>` : '<span></span>'}</div>`,
+    description: `${v.tagline} The course, its lessons, the evidence you produce and the external mapping for Level ${v.n} of the Cyber Security for Agentic Environments Academy.`,
+    body: levelBody({ sect, esc, table, hero, btn, cat, LEVELS, BASE, levelWorkSection, pill }, v, i),
   });
 });
 
@@ -139,7 +133,7 @@ LEVELS.forEach((v, i) => {
 emit('paths/', {
   title: 'Pathways by role', crumb: 'Pathways', cur: 'paths/',
   description: 'Six pathways through the Cyber Security for Agentic Environments Academy, by role: newcomer, builder, architect, operations, assurance and governance.',
-  body: hero('Pathways by role', 'Pick the sequence that matches your job. Each pathway names the levels to work through and the live lessons that serve them.', btn(COURSE, 'Open the live course', true), 'Pathways')
+  body: hero('Pathways by role', 'Pick the sequence that matches your job. Each pathway names the levels to work through and the live lessons that serve them.', btn(COURSE, 'Open the 28-lesson course', true), 'Pathways')
     + PATHS.map((p) => sect(p.id, p.title, `${p.who} ${p.note}`, `<p class="ac-fine">Levels: ${p.levels.map((n) => `<a href="${BASE}level-${n}/">Level ${n}</a>`).join(', ')}</p><ul class="ac-lessons">${p.lessons.map(lessonRow).join('')}</ul>`)).join(''),
 });
 
@@ -147,7 +141,7 @@ emit('paths/', {
 emit('lessons/', {
   title: 'Lesson map', crumb: 'Lesson map', cur: 'lessons/',
   description: `All ${lessons.length} live lessons placed in the six academy levels, with their OWASP Agentic Top 10 and AISVS tags.`,
-  body: hero('Lesson map', `All ${lessons.length} live lessons, placed in a level and tagged to the OWASP Agentic Top 10 and OWASP AISVS chapters they touch.`, btn(COURSE, 'Open the live course', true), 'Lesson map')
+  body: hero('Lesson map', `All ${lessons.length} live lessons, placed in a level and tagged to the OWASP Agentic Top 10 and OWASP AISVS chapters they touch.`, btn(COURSE, 'Open the 28-lesson course', true), 'Lesson map')
     + sect('map', 'Every live lesson', 'Tags show where a lesson is a main teaching source for a risk or chapter. This is an Intellica-maintained curriculum map, not an external endorsement or a claim of conformance.',
       table(['#', 'Lesson', 'Module', 'Level', 'Agentic Top 10', 'AISVS chapters'], lessons.map((l) => [{ n: l.n }, { html: `<a href="${COURSE}">${esc(l.title)}</a>${FREE.has(l.n) ? ' ' + pill('free', 'Free') : ''}` }, l.module, { html: `<a href="${BASE}level-${LESSON_LEVEL[l.n]}/">${LESSON_LEVEL[l.n]}</a>` }, asiTags(l.n), aisvsTags(l.n)])))
     + sect('keys', 'Reading the tags', null, `<div class="ac-grid"><div class="ac-card"><h3>OWASP Top 10 for Agentic Applications</h3><ul class="ac-list">${Object.entries(ASI).map(([k, v]) => `<li>ASI${String(k).padStart(2, '0')}: ${esc(v)}</li>`).join('')}</ul></div><div class="ac-card"><h3>OWASP AISVS 1.0 chapters</h3><ul class="ac-list">${Object.entries(AISVS_CH).map(([k, v]) => `<li>C${k}: ${esc(v)}</li>`).join('')}</ul><p class="ac-fine">Chapter names are abbreviated. Check the OWASP repository for exact titles.</p></div></div>`),
@@ -157,16 +151,16 @@ emit('lessons/', {
 emit('gaips/', {
   title: 'External exam alignment: GIAC GAIPS and CompTIA SecAI+', crumb: 'Exam mapping', cur: 'gaips/',
   description: 'An independent, version-aware comparison between Cyber Security Academy lessons and the published objectives of GIAC AI Platform Security (GAIPS) and CompTIA SecAI+.',
-  body: hero('External exam alignment', 'A documented comparison between the academy’s published lessons and the current objectives of two external AI security exams: GIAC AI Platform Security (GAIPS) and CompTIA SecAI+. The mapping shows what the live course covers, what it covers in part, and what it does not yet teach.', btn(COURSE, 'Explore the technical course', true), 'External benchmark')
+  body: hero('External exam alignment', 'A documented comparison between the academy\u2019s courses and the current objectives of two external AI security exams: GIAC AI Platform Security (GAIPS) and CompTIA SecAI+. The mapping shows where each objective is taught, what is covered in part and what lies outside the academy\u2019s scope.', btn(COURSE, 'Explore the 28-lesson course', true), 'External benchmark')
     + `<div class="ac-note"><p><strong>Independent curriculum mapping.</strong> Intellica and the exam owners are separate organisations. This comparison uses the exam owners’ public objectives to show what the academy teaches; it does not predict exam results. Confirm the current exam rules directly with the exam owner before booking.</p></div>`
     + sect('facts', 'GAIPS: current published exam information', `Checked ${EXAMS_CHECKED}.`, `<dl class="ac-facts"><div><dt>Exam</dt><dd>One proctored examination</dd></div><div><dt>Format</dt><dd>A proctored exam of multiple-choice and CyberLive hands-on questions; GIAC’s open-book policy applies.</dd></div><div><dt>Length</dt><dd>54 questions; 2 hours</dd></div><div><dt>Passing score</dt><dd>65% for exam versions released on or after 25 July 2026</dd></div><div><dt>Objectives</dt><dd>Eight published outcome areas, including agentic systems, AI foundations, architecture, infrastructure, risk, MLOps, retrieval and model customisation.</dd></div></dl><p class="ac-fine">GIAC states that exam specifications may change. The candidate portal is authoritative for the version attached to an individual attempt.</p>`)
-    + sect('crosswalk', 'Published-objective alignment', 'Intellica’s preliminary lesson mapping to the public GAIPS outcomes. It is subject to independent technical review.',
-      table(['Published objective area', 'Related lessons', 'Coverage status', 'Curriculum development'], GAIPS.map((g) => [g.cluster, { html: g.lessons.map((n) => `<span title="${esc(L(n).title)}">${n}</span>`).join(', ') }, { html: pill(g.rating, RATING[g.rating]) }, { html: esc(g.note) + (g.planned.length ? ` <span class="ac-fine">(${g.planned.join(', ')})</span>` : '') }])))
-    + sect('priority', 'Priority curriculum development', null, `<p>Two objective areas require additional lessons and labs: development pipelines and MLOps security (${PLANNED.P1.title}) and model customisation and alignment (${esc(PLANNED.P2.title)}). The academy will not claim full GAIPS coverage from topic titles alone. Each mapped area requires measurable outcomes, original lab evidence, original practice items and independent review.</p>`)
+    + sect('crosswalk', 'Published-objective alignment', 'Intellica\u2019s lesson mapping to the public GAIPS outcomes, with the level course where each area is taught.',
+      table(['Published objective area', 'Related lessons', 'Coverage status', 'Where it is taught'], GAIPS.map((g) => { const r = ['P1', 'P2', 'P3'].some((p) => g.planned.includes(p)) ? 'taught' : g.rating; return [g.cluster, { html: g.lessons.map((n) => `<span title="${esc(L(n).title)}">${n}</span>`).join(', ') }, { html: pill(r, RATING_NOW[r]) }, { html: whereTaught({ esc, cat }, g.planned, g.lessons) }]; })))
+    + sect('priority', 'How coverage is judged', null, `<p>The academy does not claim full GAIPS coverage from topic titles alone. Each mapped area has measurable outcomes, original lab evidence and original practice items, and the mapping is re-read whenever GIAC revises its outcome areas.</p>`)
     + sect('secai', 'CompTIA SecAI+ objective alignment', `Checked ${EXAMS_CHECKED}. Objectives are paraphrased from CompTIA’s published exam objectives for CY0-001 V1. Intellica rated coverage from a search of the lesson text for each topic, not from lesson titles.`,
       `<dl class="ac-facts"><div><dt>Exam</dt><dd>CY0-001 V1, launched 17 February 2026</dd></div><div><dt>Format</dt><dd>Multiple-choice and performance-based questions</dd></div><div><dt>Length</dt><dd>Maximum 60 questions; 60 minutes</dd></div><div><dt>Passing score</dt><dd>600 on a scale of 100 to 900</dd></div><div><dt>Domains</dt><dd>${SECAI_DOMAINS.map((d) => `${d.n}. ${esc(d.name)}, ${d.weight}%`).join('; ')}</dd></div></dl>`
-      + `<p>Of the ${SECAI.length} objectives, ${SECAI.filter((x) => x.rating === 'taught').length} are covered in the live course, ${SECAI.filter((x) => x.rating === 'verify').length} are covered in part and ${SECAI.filter((x) => x.rating === 'gap').length} are not yet taught. The live course teaches how to secure AI agents. SecAI+ also tests general AI concepts and using AI for security work (domain 3, ${SECAI_DOMAINS[2].weight}% of the exam); the planned lesson “${esc(PLANNED.P14.title)}” addresses domain 3.</p>`
-      + table(['Objective', 'Domain (exam weight)', 'Related lessons', 'Coverage status', 'Curriculum development'], SECAI.map((r) => { const d = SECAI_DOMAINS[r.domain - 1]; return [`${r.id} ${r.objective}`, `${d.n}. ${d.name} (${d.weight}%)`, { html: r.lessons.length ? r.lessons.map((n) => `<span title="${esc(L(n).title)}">${n}</span>`).join(', ') : 'None yet' }, { html: pill(r.rating, RATING[r.rating]) }, { html: esc(r.note) + (r.planned.length ? ` <span class="ac-fine">(${r.planned.join(', ')})</span>` : '') }]; }))
+      + `<p>Of the ${SECAI.length} objectives, ${SECAI.filter((x) => x.rating === 'taught').length} are covered in the courses, ${SECAI.filter((x) => x.rating === 'verify').length} are covered in part and ${SECAI.filter((x) => x.rating === 'gap').length} lie outside the academy\u2019s scope. The academy teaches how to secure AI agents. SecAI+ also tests general AI concepts and using AI for security work (domain 3, ${SECAI_DOMAINS[2].weight}% of the exam); using AI as a security tool is a different subject from securing it, so those objectives are outside this academy.</p>`
+      + table(['Objective', 'Domain (exam weight)', 'Related lessons', 'Coverage status', 'Where it is taught'], SECAI.map((r) => { const d = SECAI_DOMAINS[r.domain - 1]; return [`${r.id} ${r.objective}`, `${d.n}. ${d.name} (${d.weight}%)`, { html: r.lessons.length ? r.lessons.map((n) => `<span title="${esc(L(n).title)}">${n}</span>`).join(', ') : '\u2013' }, { html: pill(r.rating, RATING_NOW[r.rating]) }, { html: whereTaught({ esc, cat }, r.planned, r.lessons) || '\u2013' }]; }))
       + `<p class="ac-fine">CompTIA may revise the objectives. Read the current exam objectives on CompTIA’s website before relying on this mapping.</p>`)
     + sect('others', 'Related GIAC AI credentials', 'GIAC’s wider AI portfolio provides distinct benchmarks for platform security, offensive testing and security automation.', `<ul class="ac-list"><li><strong><a href="https://www.giac.org/certifications/offensive-ai-penetration-tester-gaipt" rel="noopener">GAIPT</a></strong> (AI Penetration Tester): published objectives include direct and indirect injection, RAG, agents, MCP, API security and AI architecture flaws. Check its launch status on GIAC’s page. Level 5 uses it as a benchmark, not as a credential Intellica issues.</li><li><strong><a href="https://www.giac.org/certifications/ai-security-automation-engineer-gasae" rel="noopener">GASAE</a></strong> (AI Security Automation Engineer): practical automation across offensive, defensive and cloud security operations; relevant to Level 4.</li><li><strong><a href="https://www.giac.org/certifications/offensive-ai-analyst-goaa" rel="noopener">GOAA</a></strong> (Offensive AI Analyst): a distinct offensive AI benchmark covering AI-enabled reconnaissance, vulnerability discovery, social engineering and operational security.</li></ul>`),
 });
@@ -188,11 +182,11 @@ emit('standards/', {
 /* ---------- certification ---------- */
 emit('certification/', {
   title: 'Certification and independence policy', crumb: 'Certification policy', cur: 'certification/',
-  description: 'How the academy relates to external certifications, what the Intellica credential scheme will be, and the claims the academy will not make.',
-  body: hero('Certification and independence policy', 'This policy distinguishes course completion, Intellica’s planned level credentials, external professional certifications and independently accredited personnel certification.', '', 'Policy')
-    + sect('policy', 'Our independence policy', null, `<ul class="ac-list">${POLICY.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`)
-    + sect('credentials', 'The six planned credentials', 'Working titles for the assessed scheme now in design.', table(['Level', 'Working credential title', 'Capstone evidence'], LEVELS.map((v) => [`Level ${v.n}`, { html: `<a href="${BASE}${v.id}/">${esc(v.title)}</a>` }, v.capstone])))
-    + sect('assessment', 'How a level is earned', null, `<div class="ac-grid">${ASSESSMENT.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`)
+  description: 'How the academy relates to external certifications, what each Intellica certificate records, and the claims the academy does not make.',
+  body: hero('Certification and independence policy', 'This policy separates course completion certificates, the Practitioner and Master standing on your pathway record, external professional certifications and independently accredited personnel certification.', '', 'Policy')
+    + sect('policy', 'Our independence policy', null, `<ul class="ac-list">${POLICY_NOW().map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`)
+    + credentialsSection({ sect, esc, table, LEVELS, BASE, cat })
+    + sect('assessment', 'How the work is assessed', null, `<div class="ac-grid">${HOW_ASSESSED.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`)
     + sect('kinds', 'Reading the market precisely', 'Different things get called accreditation. We keep them apart.', table(['Kind', 'What it means', 'How we use it'], [
       ['Professional certification', 'A body certifies that an individual met its own exam, experience and renewal requirements.', 'Map public domains. Never claim equivalence or award another body\u2019s credential.'],
       ['Accredited personnel certification', 'An independent accreditation body assesses a certification body against a standard such as ISO/IEC 17024.', 'A long-term design benchmark for our own scheme. GIAC states that it is an active ISO/IEC 17024 personnel-certification body accredited through ANAB; that does not establish the accreditation scope of every individual credential.'],
@@ -201,19 +195,11 @@ emit('certification/', {
       ['Framework or standard', 'A control set, taxonomy or reference architecture.', 'Source material and assessment criteria. It is not a personal certification.'],
       ['Course alignment', 'A provider maps lessons to public objectives.', 'We publish the mapping with this disclaimer.'],
     ]))
-    + sect('completion', 'Current course completion record', null, `<p>The live course already issues a completion certificate. It is a record based on your own reported progress, not an Intellica academy credential. See the <a href="/training/cybersecurity/">course page</a> for exactly what it attests.</p>`),
+    + sect('completion', 'Completion certificates and standing', null, COMPLETION_NOW),
 });
 
-/* ---------- roadmap ---------- */
-emit('roadmap/', {
-  title: 'Roadmap and gap register', crumb: 'Roadmap', cur: 'roadmap/',
-  description: 'The phased build plan for the Cyber Security for Agentic Environments Academy, the gap register from the audit and the lessons planned to close each gap.',
-  body: hero('Roadmap and gap register', 'What is done, what is next, the gaps the audit found, and the lessons planned to close them.', '', 'Roadmap')
-    + sect('phases', 'Build phases', 'Each phase has an exit gate. A phase is not finished until its gate is met.', table(['Phase', 'Work', 'Exit gate', 'Status'], ROADMAP.map((r) => [`${r.n}. ${r.name}`, r.work, r.gate, { html: pill(r.status === 'done' ? 'done' : r.status === 'active' ? 'active' : 'verify', STATUS_LABEL[r.status]) }])))
-    + sect('gaps', 'Gap register', 'Found by reconciling the research blueprint with the live course and with current sources.', table(['Gap', 'Finding', 'Source', 'Planned lesson'], GAPS.map((g) => [`${g.id}. ${g.topic}`, g.finding, g.source, g.planned])))
-    + sect('planned', 'Planned lessons', `${Object.keys(PLANNED).length} lessons, each with a lab and an artefact for the portfolio.`, `<ul class="ac-lessons">${Object.keys(PLANNED).map((id) => `<li><span class="ac-ln">${id}</span><span><strong>${esc(PLANNED[id].title)}</strong> ${pill('gap', 'Planned')} <span class="ac-fine">Level ${PLANNED[id].level} \u00b7 ${esc(PLANNED[id].tags)}</span><br><span class="ac-fine">${esc(PLANNED[id].why)}</span></span></li>`).join('')}</ul>`)
-    + sect('release', 'How releases work', null, `<ul class="ac-list"><li>Each release is a checkpoint with a changelog, a test run and a review date.</li><li>Existing course addresses, paid access and learner progress are never changed by an academy release.</li><li>Academy pages never state a price, a credential or a result that the course and its tests do not already support.</li></ul>`),
-});
+/* The roadmap and gap register are internal working papers (docs/ and tools/cyber-academy/meta.mjs), not a public page. */
+if (!CHECK) fs.rmSync(path.join(OUT, 'roadmap'), { recursive: true, force: true });
 
 if (CHECK) {
   if (stale.length) { console.error(`cyber academy: ${stale.length} stale or missing page(s). Run: node tools/build-cyber-academy.mjs\n  ${stale.join('\n  ')}`); process.exit(1); }

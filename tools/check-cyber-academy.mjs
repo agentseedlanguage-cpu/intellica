@@ -123,7 +123,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   for (const [re, why] of BAD) if (re.test(text)) errs.push(`${path.relative(root, f)}: ${why} (${re})`);
   if (!/independent of GIAC/.test(text)) errs.push(`${path.relative(root, f)}: missing the independence statement`);
 }
-if (files.filter((x) => x.endsWith('.html')).length < 14) errs.push('expected at least 14 academy pages');
+if (files.filter((x) => x.endsWith('.html')).length < 13) errs.push('expected at least 13 academy pages');
 
 if (errs.length) { console.error(`cyber academy check: ${errs.length} problem(s)\n  - ${errs.join('\n  - ')}`); process.exit(1); }
 console.log(`cyber academy check: ok (${LEVELS.length} levels, ${total} lessons mapped, ${Object.keys(PLANNED).length} planned lessons, ${files.filter((x) => x.endsWith('.html')).length} pages)`);

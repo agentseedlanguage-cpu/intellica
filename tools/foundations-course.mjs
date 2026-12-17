@@ -14,6 +14,7 @@ export const COPY = { noun: 'architecture file', own: 'your own architecture fil
   labFor: 'Build your own architecture file', store: 'iwf-course-code', sysEx: 'e.g. ClinicBook, the clinic booking case',
   tools: [['course/lab/mock/', 'Mock exams'], ['course/lab/map/', 'Curriculum map']] };
 const DIR = path.resolve('training-private/foundations');
+const TOTAL = Object.keys(MAP.lessons).length; // lessons in the course, read from the curriculum map so adding lessons never needs a second edit
 
 export async function load(SITE) {
   if (!fs.existsSync(DIR)) { console.log('foundations course: no training-private/foundations, skipped'); return null; }
@@ -80,13 +81,13 @@ function buildLab(src, lessons, idOf) {
 }
 
 const levelText = (src) => src
-  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your architecture file so far: ${started} of 14 sections started.')
+  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your architecture file so far: ${started} of ' + TOTAL + ' sections started.')
   .replaceAll('Your arc42 is yours to keep', 'Your architecture file is yours to keep').replaceAll("'Open your arc42'", "'Open your file'")
   .replaceAll('architecture documentation (arc42)', 'architecture file').replaceAll('-arc42.md', '-architecture-file.md').replaceAll("|| 'arc42'", "|| 'architecture-file'")
   .replaceAll('No arc42 sections found. The file needs headings like "## 1. Introduction and Goals".', 'No sections found. The file needs headings like "## 1. What Software Architecture Is and What Architects Do".')
   .replaceAll('See the finished version (Doubles-to-Go worked example)', 'See a model solution').replaceAll('write the next arc42 section in the lab', 'write the next section of your file in the lab')
-  .replaceAll('sectionsTotal: 12', 'sectionsTotal: 14').replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, 14, rec.sections >= 14')
-  .replaceAll('n <= 12', 'n <= 14').replaceAll('arc42.md', 'architecture-file.md')
+  .replaceAll('sectionsTotal: 12', 'sectionsTotal: ' + TOTAL).replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, ' + TOTAL + ', rec.sections >= ' + TOTAL)
+  .replaceAll('n <= 12', 'n <= ' + TOTAL).replaceAll('arc42.md', 'architecture-file.md')
   .replaceAll("/:?\\s*architecture documentation.*$/i", "/:?\\s*architecture file.*$/i").replaceAll('.*arc42.*$', '.*architecture file.*$');
 
 /* Practice pages: five timed mock exams (questions encrypted like the lessons) and a public curriculum map. */
@@ -123,10 +124,10 @@ function writeTools(out, w, key, encrypt, built) {
     </div>
     <script type="module" src="${base}tools/mock.js"></script>`;
   const map = `${nav('Curriculum map')}
-    <section class="t-hero t-hero-single"><div class="t-hero-copy"><p class="eyebrow">Reference</p><h1>Curriculum map</h1><p class="lead">How the 14 lessons map to the learning goals of the public iSAQB CPSA-F curriculum, version ${xesc(MAP.curriculum.version)} (read ${xesc(MAP.curriculum.readOn)}). R1 goals will be examined, R2 may be, R3 will not be. Chapter 6 is not relevant for the exam.</p></div></section>
+    <section class="t-hero t-hero-single"><div class="t-hero-copy"><p class="eyebrow">Reference</p><h1>Curriculum map</h1><p class="lead">How the ${TOTAL} lessons map to the learning goals of the public iSAQB CPSA-F curriculum, version ${xesc(MAP.curriculum.version)} (read ${xesc(MAP.curriculum.readOn)}). R1 goals will be examined, R2 may be, R3 will not be. Chapter 6 is not relevant for the exam.</p></div></section>
     <div class="xt">
       <table class="tbl"><thead><tr><th>Goal</th><th>Title</th><th>Relevance</th><th>Lessons</th></tr></thead><tbody>${goalRows()}</tbody></table>
-      <p class="muted small">Source: <a href="${xesc(MAP.curriculum.url)}" rel="noopener">${xesc(MAP.curriculum.url)}</a>. Intellica Level 1 is independent self-study that follows these topics. Lesson 13 (AI-assisted work) and lesson 14 (exam strategy) are Intellica additions. The next curriculum release candidate (2027.1) is provisional.</p>
+      <p class="muted small">Source: <a href="${xesc(MAP.curriculum.url)}" rel="noopener">${xesc(MAP.curriculum.url)}</a>. Intellica Level 1 is independent self-study that follows these topics. Lesson 13 (AI-assisted work) and lesson 14 (exam strategy) are Intellica additions. Lessons 15 onwards are software engineering in practice: Intellica content beyond the exam syllabus, so they have no learning goals in this table. The next curriculum release candidate (2027.1) is provisional.</p>
     </div>`;
   put('mock/index.html', page({ title: 'Mock exams | Software Architecture Foundations', description: 'Five timed practice papers with a readiness report.', canonicalPath: `${base}mock/`, body: mock, css }));
   put('map/index.html', page({ title: 'Curriculum map | Software Architecture Foundations', description: 'How the lessons map to the public CPSA-F learning goals.', canonicalPath: `${base}map/`, body: map, css }));

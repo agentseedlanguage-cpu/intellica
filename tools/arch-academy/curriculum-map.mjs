@@ -11,6 +11,7 @@ export const COMPETENCIES = { I: 'Specify intent', O: 'Orchestrate and delegate'
 export const LIVE = {
   '1.1': 'ARC,PRO|G|0', '1.2': 'REQ,ARC|I|0', '1.3': 'REQ,QUA|I,V|0', '1.4': 'DES,ARC|I|0', '1.5': 'DES|I|0', '1.6': 'DES,MOD|I|0', '1.7': 'ARC,MOD|I|0', '1.8': 'OPS,ARC|I|0',
   '1.9': 'DES,ARC|I|0', '1.10': 'MOD,ARC|I|0', '1.11': 'QUA,ARC|V|0', '1.12': 'ARC,DES|I,V|0', '1.13': 'ARC|O,V|1', '1.14': 'ARC|L|0',
+  '1.15': 'PRC|I,G|1', '1.16': 'REQ|I,V|0', '1.17': 'TST|V|1', '1.18': 'SEC|I,V|1', '1.19': 'CM|G|1', '1.20': 'MNT|G|1', '1.21': 'PRO,PRC|I,O,V|1',
   '2.1': 'MOD|I|0', '2.2': 'MOD,PRO|I|0', '2.3': 'REQ,ARC|I|0', '2.4': 'REQ,ARC|I|0', '2.5': 'REQ,ARC|I|0', '2.6': 'ARC|I|0', '2.7': 'ARC|L|0', '2.8': 'ARC,MOD|I|0', '2.9': 'ARC,MOD|I|0',
   '2.10': 'OPS,ARC,MOD|I|0', '2.11': 'DES,ARC|I|0', '2.12': 'ARC|I,V|0', '2.13': 'ARC|G|0', '2.14': 'QUA,REQ|I,V|0', '2.15': 'MGT,ARC|G|0', '2.16': 'ARC|O,V|1', '2.17': 'ARC|I,O|1', '2.18': 'ARC|L|0', '2.19': 'ARC|L|0',
   '3.1': 'QUA|I|0', '3.2': 'QUA,REQ|I,V|0', '3.3': 'QUA,ARC|V|0', '3.4': 'QUA,OPS|V|0', '3.5': 'QUA,SEC,ECO|V|0', '3.6': 'QUA,ARC|G|0', '3.7': 'ARC,REQ|I|0', '3.8': 'ARC,ECO|G|0', '3.9': 'ARC,PRO|G|0',
@@ -28,17 +29,10 @@ export const LIVE = {
 const P = (level, module, title, tags, extendsLive) => ({ level, module, title, tags, ...(extendsLive ? { extendsLive } : {}) });
 export const PLANNED = [
   P(1, 'Engineering foundations and lifecycle', 'What software engineering is, and professional responsibility', 'PRO,FND|G|0'),
-  P(1, 'Engineering foundations and lifecycle', 'Lifecycle models, and where agents change the loop', 'PRC|I,O|1'),
   P(1, 'Engineering foundations and lifecycle', 'Signed-off design, staged build: compared with prototype-first and MVP-first', 'PRC,ARC|G|0'),
   P(1, 'Engineering foundations and lifecycle', 'Computing, mathematical and engineering foundations: a self-check', 'FND|L|0'),
   P(1, 'Engineering foundations and lifecycle', 'Construction basics: writing and reading code well', 'CON|V|0'),
-  P(1, 'Engineering foundations and lifecycle', 'Testing fundamentals', 'TST|V|0'),
-  P(1, 'Engineering foundations and lifecycle', 'Version control and configuration management', 'CM,CON|G|0'),
-  P(1, 'Requirements engineering', 'Eliciting requirements: interviews, observation, workshops', 'REQ|I|0'),
-  P(1, 'Requirements engineering', 'Testable requirements and acceptance criteria', 'REQ,TST|I,V|0'),
-  P(1, 'Requirements engineering', 'Validating, changing and tracing requirements', 'REQ,CM|V,G|0'),
   P(1, 'Requirements engineering', 'Requirements an agent can act on: the brief', 'REQ|I,O|1'),
-  P(1, 'Working safely with AI tools', 'What agents can and cannot do, and what the evidence says', 'PRO,PRC|L|1'),
   P(1, 'Working safely with AI tools', 'Privacy, secrets and declared use', 'SEC,PRO|G|1'),
   P(1, 'Working safely with AI tools', 'The verify habit and comprehension debt', 'TST|V|1'),
   P(2, 'Documentation that agents and teams act on', 'Handover documents that survive the end of a session', 'MOD,CM|I,O|1'),

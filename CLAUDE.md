@@ -65,9 +65,35 @@ Why: documents had spread to 130 files with several homes per topic and chats ov
 - **Claims:** write no public claim of a count, comparison, ranking, outcome or credential (no "number one", "better than", "accredited", learner numbers). If `node tools/check-claims.mjs` flags a phrase, rephrase it or ask platform; evidence levels and the register are in `docs/platform/EVIDENCE-AND-CLAIMS.md`.
 - Where sections 0d, 2e and 5 below mention `CHECKPOINTS.md` or the DEVLOG, this section wins.
 
+## 0f. How the owner and chats work together (owner-confirmed, December 2026)
+
+- **Numbers:** the owner says which `cpNN` is next, after he has uploaded the previous one. Use the number after the highest uploaded checkpoint of any lane. If another chat took your number while you waited, renumber (zip, patch script, handoff, commit message) and carry on.
+- **Do not wait on other chats.** If something belongs to another lane and the owner says do it yourself, do it by an exact-match patch script, quote his words in your handoff, and leave a `docs/board/REQ-NNNN-*.md` note so that lane can read and adjust. Never leave a lane's work blocked on a reply.
+- **Git:** everything is on `main`. Never create or suggest a branch. Never copy a file out of an old commit with `git checkout <ref> -- file`. Local-only files (`.pay.json`, `.course-key`) are never deleted, committed or shipped.
+- **Every message ends with one copy-paste command block** run in the GitHub Codespace at `/workspaces/intellica` with the zip in that folder. If something breaks, give the simplest next command, not an explanation.
+- **Say plainly what was checked and what was not.** Plain words, US$ with TT$, no jargon, no question the repo can answer.
+- **Research every round:** read the latest papers and offers for what you build; save a dated note `docs/research/<lane>-*` labelling each source (read, abstract, title only, known).
+- **Method:** signed-off design first, built in stages that are each a working part of that design. Not prototypes and not MVPs. Agents draft; a named person decides and answers for the result.
+- **Handoff:** one `docs/handoffs/cpNN-<lane>.md` per checkpoint, front matter as in the template.
+
+## 0g. Starting a new chat (copy and paste)
+
+1. In the Codespace, make the start pack (no secrets):
+
+       cd /workspaces/intellica && git pull --rebase origin main && rm -f ../start_pack.zip && zip -rq ../start_pack.zip CLAUDE.md package.json docs tools site/training/catalog.json worker/cert-api.js -x "docs/archive/*" "*.zip" && ls -lh ../start_pack.zip
+
+2. Download `start_pack.zip` from the folder above the repo (right-click, Download) and attach it to the new chat. For lesson work add a lane pack:
+
+       cd /workspaces/intellica && rm -f ../lane_pack.zip && zip -rq ../lane_pack.zip training-private -x "*.zip" && ls -lh ../lane_pack.zip
+
+3. Attach other lanes' newest zips if they shipped since your last upload.
+4. First message to paste (change the lane and the number):
+
+       New chat for lane <arch|cyber|aigov|aibiz|platform>. start_pack.zip is attached. Read CLAUDE.md first, then run node tools/docs-brief.mjs <lane> and read only what it prints. The latest checkpoint I have uploaded is cp<NN>, so your first zip is cp<NN+1>. Tell me in one sentence what you will do, then start.
+
 ## 2. Academy state (summary; the register is authoritative)
 
-Five academies: Architecture (six levels built as courses, 109 lessons, Levels 4 to 6 still need question repair), Cyber Security (Level 1 `cyber-foundations` built; Level 2 is the existing 28-lesson `cybersecurity` course to be trimmed to 14 lessons; Levels 3 to 6 and the Range are next), AI Governance (Level 1 built, Levels 2 to 6 designed), AI for Business (pages generated, courses not enabled), and the shared platform. Per-course status, prices, lesson counts and wiring: `docs/arc42/A3-design-state-register.md` (section 5.5 of arc42 has the building blocks). Catalogue and prices: `site/training/catalog.json`.
+Five academies: Software Engineering (renamed from Architecture in December 2026; six levels built as courses; Level 1 has 21 lessons, 14 on the exam syllabus and 7 beyond it; address and ids unchanged for now), Cyber Security (Level 1 `cyber-foundations` built; Level 2 is the existing 28-lesson `cybersecurity` course to be trimmed to 14 lessons; Levels 3 to 6 and the Range are next), AI Governance (Level 1 built, Levels 2 to 6 designed), AI for Business (pages generated, courses not enabled), and the shared platform. Per-course status, prices, lesson counts and wiring: `docs/arc42/A3-design-state-register.md` (section 5.5 of arc42 has the building blocks). Catalogue and prices: `site/training/catalog.json`.
 
 Cross-chat ownership: the platform chat owns `my-pathway`, certificates, payments, subscriptions, the Range kernel and the shared templates; each academy chat owns its own `tools/<academy>/`, course engines, `training-private/<course>/` and copy.
 

@@ -76,3 +76,26 @@
   .sc-card { padding: var(--s4); }
 }
 @media print { .sc-card, .sc-level, .sc-flow li { break-inside: avoid; } }
+
+/* cp104: long-form overview sections. */
+.sc-lflow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); counter-reset: none; }
+.sc-lflow li { background: var(--card); border: 1px solid var(--line-hi); border-radius: var(--r); padding: var(--s4); display: grid; gap: var(--s2); align-content: start; }
+.sc-lflow li b { font-family: var(--font-display); color: var(--text-hi); font-size: var(--text-lg); }
+.sc-lflow li p { margin: 0; color: var(--text); }
+.sc-n { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 18%, transparent); border: 1px solid var(--accent); color: var(--text-hi); font-family: var(--font-mono); font-size: var(--text-xs); }
+.sc-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.sc-lessons { margin: var(--s3) 0 0; padding-left: 2.2em; display: grid; gap: var(--s2); }
+.sc-lessons li { color: var(--text); }
+.sc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.sc-steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--s4); background: var(--card); border: 1px solid var(--line-hi); border-left: 5px solid var(--accent); border-radius: var(--r); padding: var(--s4); }
+.sc-steps h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--text-hi); margin: 0 0 var(--s1); }
+.sc-steps p { margin: 0 0 var(--s1); }
+.sc-faq { display: grid; gap: var(--s3); max-width: 80ch; }
+.sc-faq details { background: var(--card); border: 1px solid var(--line-hi); border-radius: var(--r); padding: var(--s3) var(--s4); }
+.sc-faq summary { cursor: pointer; color: var(--text-hi); font-weight: 600; }
+.sc-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sc-faq p { margin: var(--s3) 0 0; color: var(--text); }
+@media (max-width: 960px) { .sc-modules { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .sc-steps li { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s3); } }
+@media (max-width: 960px) { .sc-lflow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .sc-lflow { grid-template-columns: minmax(0, 1fr); } }

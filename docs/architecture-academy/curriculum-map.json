@@ -252,6 +252,117 @@
    "agent": false
   },
   {
+   "id": "1.15",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "The Software Lifecycle and Process Choices",
+   "url": "/training/software-architecture-foundations/course/the-software-lifecycle-and-process-choices/",
+   "tagged": true,
+   "areas": [
+    "PRC"
+   ],
+   "comps": [
+    "I",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.16",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Requirements Engineering: Eliciting, Specifying and Validating",
+   "url": "/training/software-architecture-foundations/course/requirements-engineering-eliciting-specifying-and-validating/",
+   "tagged": true,
+   "areas": [
+    "REQ"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": false
+  },
+  {
+   "id": "1.17",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Software Testing and Verification Basics",
+   "url": "/training/software-architecture-foundations/course/software-testing-and-verification-basics/",
+   "tagged": true,
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.18",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Secure Software Basics: Threats, Controls and Secure Defaults",
+   "url": "/training/software-architecture-foundations/course/secure-software-basics-threats-controls-and-secure-defaults/",
+   "tagged": true,
+   "areas": [
+    "SEC"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.19",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Version Control, Configuration and Change Management",
+   "url": "/training/software-architecture-foundations/course/version-control-configuration-and-change-management/",
+   "tagged": true,
+   "areas": [
+    "CM"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.20",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Maintenance, Technical Debt and Software Evolution",
+   "url": "/training/software-architecture-foundations/course/maintenance-technical-debt-and-software-evolution/",
+   "tagged": true,
+   "areas": [
+    "MNT"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.21",
+   "level": 1,
+   "module": "Software engineering in practice",
+   "title": "Working with AI Agents: Specify, Delegate, Verify",
+   "url": "/training/software-architecture-foundations/course/working-with-ai-agents-specify-delegate-verify/",
+   "tagged": true,
+   "areas": [
+    "PRO",
+    "PRC"
+   ],
+   "comps": [
+    "I",
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
    "id": "2.1",
    "level": 2,
    "module": "Start here",
@@ -1778,20 +1889,6 @@
    "id": "P1.2",
    "level": 1,
    "module": "Engineering foundations and lifecycle",
-   "title": "Lifecycle models, and where agents change the loop",
-   "areas": [
-    "PRC"
-   ],
-   "comps": [
-    "I",
-    "O"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P1.3",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
    "title": "Signed-off design, staged build: compared with prototype-first and MVP-first",
    "areas": [
     "PRC",
@@ -1803,7 +1900,7 @@
    "agent": false
   },
   {
-   "id": "P1.4",
+   "id": "P1.3",
    "level": 1,
    "module": "Engineering foundations and lifecycle",
    "title": "Computing, mathematical and engineering foundations: a self-check",
@@ -1816,7 +1913,7 @@
    "agent": false
   },
   {
-   "id": "P1.5",
+   "id": "P1.4",
    "level": 1,
    "module": "Engineering foundations and lifecycle",
    "title": "Construction basics: writing and reading code well",
@@ -1829,77 +1926,7 @@
    "agent": false
   },
   {
-   "id": "P1.6",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
-   "title": "Testing fundamentals",
-   "areas": [
-    "TST"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.7",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
-   "title": "Version control and configuration management",
-   "areas": [
-    "CM",
-    "CON"
-   ],
-   "comps": [
-    "G"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.8",
-   "level": 1,
-   "module": "Requirements engineering",
-   "title": "Eliciting requirements: interviews, observation, workshops",
-   "areas": [
-    "REQ"
-   ],
-   "comps": [
-    "I"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.9",
-   "level": 1,
-   "module": "Requirements engineering",
-   "title": "Testable requirements and acceptance criteria",
-   "areas": [
-    "REQ",
-    "TST"
-   ],
-   "comps": [
-    "I",
-    "V"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.10",
-   "level": 1,
-   "module": "Requirements engineering",
-   "title": "Validating, changing and tracing requirements",
-   "areas": [
-    "REQ",
-    "CM"
-   ],
-   "comps": [
-    "V",
-    "G"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.11",
+   "id": "P1.5",
    "level": 1,
    "module": "Requirements engineering",
    "title": "Requirements an agent can act on: the brief",
@@ -1913,21 +1940,7 @@
    "agent": true
   },
   {
-   "id": "P1.12",
-   "level": 1,
-   "module": "Working safely with AI tools",
-   "title": "What agents can and cannot do, and what the evidence says",
-   "areas": [
-    "PRO",
-    "PRC"
-   ],
-   "comps": [
-    "L"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P1.13",
+   "id": "P1.6",
    "level": 1,
    "module": "Working safely with AI tools",
    "title": "Privacy, secrets and declared use",
@@ -1941,7 +1954,7 @@
    "agent": true
   },
   {
-   "id": "P1.14",
+   "id": "P1.7",
    "level": 1,
    "module": "Working safely with AI tools",
    "title": "The verify habit and comprehension debt",
@@ -2467,8 +2480,8 @@
  ],
  "coverage": {
   "REQ": {
-   "live": 8,
-   "planned": 5
+   "live": 9,
+   "planned": 2
   },
   "ARC": {
    "live": 59,
@@ -2480,31 +2493,31 @@
   },
   "CON": {
    "live": 0,
-   "planned": 9
+   "planned": 8
   },
   "TST": {
-   "live": 6,
-   "planned": 8
+   "live": 7,
+   "planned": 6
   },
   "OPS": {
    "live": 9,
    "planned": 7
   },
   "MNT": {
-   "live": 5,
+   "live": 6,
    "planned": 0
   },
   "CM": {
-   "live": 0,
-   "planned": 10
+   "live": 1,
+   "planned": 8
   },
   "MGT": {
    "live": 26,
    "planned": 4
   },
   "PRC": {
-   "live": 1,
-   "planned": 11
+   "live": 3,
+   "planned": 9
   },
   "MOD": {
    "live": 9,
@@ -2515,12 +2528,12 @@
    "planned": 1
   },
   "SEC": {
-   "live": 8,
+   "live": 9,
    "planned": 4
   },
   "PRO": {
-   "live": 18,
-   "planned": 7
+   "live": 19,
+   "planned": 6
   },
   "ECO": {
    "live": 12,
@@ -2533,10 +2546,10 @@
  },
  "byLevel": {
   "1": {
-   "live": 14,
-   "planned": 14,
+   "live": 21,
+   "planned": 7,
    "total": 28,
-   "agentAwareLive": 1
+   "agentAwareLive": 7
   },
   "2": {
    "live": 19,

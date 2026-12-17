@@ -7,8 +7,9 @@ import { QUOTA, scoreItem, assemble, readiness } from './foundations-tools/score
 const lessons = await loadLessons(), bank = await loadBank();
 assert.deepEqual(validateLessons(lessons), [], 'lessons');
 assert.deepEqual(validateBank(bank), [], 'bank');
-assert.equal(lessons.length, 14);
-assert.equal(Object.keys(MAP.lessons).length, 14);
+const N = Object.keys(MAP.lessons).length; assert.ok(N >= 14);
+assert.equal(lessons.length, N);
+assert.equal(Object.keys(MAP.lessons).length, N);
 
 // every curriculum goal is taught in a lesson that exists, and every bank item cites real goals
 const goals = new Set(MAP.goals.map((g) => g.id));
@@ -39,12 +40,12 @@ assert.equal(typeof readiness, 'function');
 const cat = JSON.parse(fs.readFileSync('site/training/catalog.json', 'utf8'));
 const c = cat.ladder.levels.find((l) => l.id === 'software-architecture-foundations');
 assert.ok(c.course.enabled);
-assert.equal(c.modules.reduce((n, m) => n + m.lessons.length, 0), 14);
-assert.equal(c.modules.length, 6);
-assert.equal(c.lab.steps.length, 14);
+assert.equal(c.modules.reduce((n, m) => n + m.lessons.length, 0), N);
+assert.ok(c.modules.length >= 6);
+assert.equal(c.lab.steps.length, N);
 assert.equal(c.lab.checks.length, 6);
 assert.match(fs.readFileSync('worker/pay-api.js', 'utf8'), /'software-architecture-foundations': \{ ttd: 1049, usd: 149/);
-assert.match(fs.readFileSync('worker/cert-api.js', 'utf8'), /'software-architecture-foundations': \{ lessons: 14, sections: 14, checks: 6, questions: 70 \}/);
+assert.match(fs.readFileSync('worker/cert-api.js', 'utf8'), new RegExp(`'software-architecture-foundations': \\{ lessons: ${N}, sections: ${N}, checks: 6, questions: ${5 * N} \\}`));
 assert.equal((fs.readFileSync('tools/foundations-health.js', 'utf8').match(/out\.push\(/g) || []).length, 6);
-assert.equal(lessons.reduce((n, l) => n + l.quiz.length, 0), 70);
-console.log(`foundations ok: 14 lessons, ${lessons.reduce((n, l) => n + l.slides.length, 0)} slides, 70 quiz questions, ${bank.length} bank items, 5 mocks of 40`);
+assert.equal(lessons.reduce((n, l) => n + l.quiz.length, 0), 5 * N);
+console.log(`foundations ok: ${N} lessons, ${lessons.reduce((n, l) => n + l.slides.length, 0)} slides, ${5 * N} quiz questions, ${bank.length} bank items, 5 mocks of 40`);

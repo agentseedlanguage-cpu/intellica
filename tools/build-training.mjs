@@ -135,7 +135,7 @@ ${subnav(w, '')}
     </section>
 
     <section class="t-block lvl-wrap" aria-label="Level 2 of 6 in software architecture">
-      <p class="sub">This is Level 2 of Intellica\u2019s six-level software architecture path. The live workshop is arc42 in a Day; the online course is Mastering arc42.</p>
+      <p class="sub">This is Level 2 of Intellica\u2019s six-level software engineering path. The live workshop is arc42 in a Day; the online course is Mastering arc42.</p>
       ${levelPath(allLevels(catalog, w), 2)}
     </section>
 
@@ -505,12 +505,12 @@ function openNow() {
   const cyber6 = catalog.series.courses.find((c) => c.id === 'cyber-governance');
   const arcLessons = arc.course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const items = [
-    { tag: 'Software Architecture \u00b7 Level 1', title: lv[0].title, path: lv[0].path, price: lv[0].course.price.label, facts: [`${lessons(lv[0])} lessons`, `${lv[0].lab.steps.length}-step lab`, '5 mock exams'], lead: 'Describe, design and test software architecture, with exam-style practice if you want it.', free: lv[0].course.free.length },
-    { tag: 'Software Architecture \u00b7 Level 2', title: 'Mastering arc42', path: arc.path, price: arc.course.price.label, facts: [`${arcLessons} lessons`, 'Build your own arc42', 'Worked example'], lead: 'Document a real system with arc42, section by section, in a lab on your own document.', free: arc.course.free.length, course: true },
-    { tag: 'Software Architecture \u00b7 Level 3', title: lv[1].title, path: lv[1].path, price: lv[1].course.price.label, facts: [`${lessons(lv[1])} lessons`, `${lv[1].lab.steps.length}-step lab`, 'Scenario and budget tools'], lead: 'Turn vague goals into numbers, weigh options honestly and record the decisions.', free: lv[1].course.free.length },
-    { tag: 'Software Architecture \u00b7 Level 4', title: lv[2].title, path: lv[2].path, price: lv[2].course.price.label, facts: [`${lessons(lv[2])} lessons`, `${lv[2].lab.steps.length}-step lab`, 'Rules and tool contract checkers'], lead: 'Design systems where AI agents do real work: tools, memory, limits, evaluation and human approval.', free: lv[2].course.free.length, course: true },
-    { tag: 'Software Architecture \u00b7 Level 5', title: lv[3].title, path: lv[3].path, price: lv[3].course.price.label, facts: [`${lessons(lv[3])} lessons`, `${lv[3].lab.steps.length}-step lab`, 'Decision log and risk checkers'], lead: 'Keep architecture healthy across many teams and years: guardrails, migrations and dependencies you can leave.', free: lv[3].course.free.length, course: true },
-    { tag: 'Software Architecture \u00b7 Level 6', title: lv[4].title, path: lv[4].path, price: lv[4].course.price.label, facts: [`${lessons(lv[4])} lessons`, `${lv[4].lab.steps.length}-step lab`, 'Decision memo and roadmap checkers'], lead: 'Lead architecture across an organisation: strategy, money, people, regulation and AI, ending in a strategy you defend.', free: lv[4].course.free.length, course: true },
+    { tag: 'Software Engineering \u00b7 Level 1', title: lv[0].title, path: lv[0].path, price: lv[0].course.price.label, facts: [`${lessons(lv[0])} lessons`, `${lv[0].lab.steps.length}-step lab`, '5 mock exams'], lead: 'Describe, design and test software architecture, with exam-style practice if you want it.', free: lv[0].course.free.length },
+    { tag: 'Software Engineering \u00b7 Level 2', title: 'Mastering arc42', path: arc.path, price: arc.course.price.label, facts: [`${arcLessons} lessons`, 'Build your own arc42', 'Worked example'], lead: 'Document a real system with arc42, section by section, in a lab on your own document.', free: arc.course.free.length, course: true },
+    { tag: 'Software Engineering \u00b7 Level 3', title: lv[1].title, path: lv[1].path, price: lv[1].course.price.label, facts: [`${lessons(lv[1])} lessons`, `${lv[1].lab.steps.length}-step lab`, 'Scenario and budget tools'], lead: 'Turn vague goals into numbers, weigh options honestly and record the decisions.', free: lv[1].course.free.length },
+    { tag: 'Software Engineering \u00b7 Level 4', title: lv[2].title, path: lv[2].path, price: lv[2].course.price.label, facts: [`${lessons(lv[2])} lessons`, `${lv[2].lab.steps.length}-step lab`, 'Rules and tool contract checkers'], lead: 'Design systems where AI agents do real work: tools, memory, limits, evaluation and human approval.', free: lv[2].course.free.length, course: true },
+    { tag: 'Software Engineering \u00b7 Level 5', title: lv[3].title, path: lv[3].path, price: lv[3].course.price.label, facts: [`${lessons(lv[3])} lessons`, `${lv[3].lab.steps.length}-step lab`, 'Decision log and risk checkers'], lead: 'Keep architecture healthy across many teams and years: guardrails, migrations and dependencies you can leave.', free: lv[3].course.free.length, course: true },
+    { tag: 'Software Engineering \u00b7 Level 6', title: lv[4].title, path: lv[4].path, price: lv[4].course.price.label, facts: [`${lessons(lv[4])} lessons`, `${lv[4].lab.steps.length}-step lab`, 'Decision memo and roadmap checkers'], lead: 'Lead architecture across an organisation: strategy, money, people, regulation and AI, ending in a strategy you defend.', free: lv[4].course.free.length, course: true },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 1', title: cyber1.title, path: cyber1.path, price: cyber1.course.price.label, facts: [`${lessons(cyber1)} lessons`, `${cyber1.lab.steps.length}-step lab`, 'Packet, permission and evidence tools'], lead: 'The baseline for securing AI agents: hosts, networks, cloud, identity, cryptography, vulnerabilities and your first full security review.', free: cyber1.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 2', title: cyber2.title, path: cyber2.path, price: cyber2.course.price.label, facts: [`${lessons(cyber2)} lessons`, `${cyber2.lab.steps.length}-step lab`, 'API and redaction tools'], lead: 'Secure the application around the agent: APIs, the web layer, tools, identity, memory, the model lifecycle and privacy, with a dossier of tests that fail when a control is missing.', free: cyber2.course.free.length },
     { tag: 'Cyber Security for the AI Age \u00b7 Level 3', title: cyber3.title, path: cyber3.path, price: cyber3.course.price.label, facts: [`${lessons(cyber3)} lessons`, `${cyber3.lab.steps.length}-step lab`, 'Range lab'], lead: 'Design the platform, limit what its agents may do, test for cascades and defend the design with a safety case and a dated NIST crosswalk.', free: cyber3.course.free.length },
@@ -623,7 +623,7 @@ ${certificateBlock(catalog, 7)}
     </section>`;
   return page({
     title: 'Training | Intellica',
-    description: `Hands-on training from Intellica: four academies: software architecture, cyber security for the AI age, AI governance, and AI for business. Next workshop: ${data.workshops[0].title}, ${data.workshops[0].dateLong}.`,
+    description: `Hands-on training from Intellica: four academies: software engineering, cyber security for the AI age, AI governance, and AI for business. Next workshop: ${data.workshops[0].title}, ${data.workshops[0].dateLong}.`,
     canonicalPath: '/training/',
     ld: null,
     css: ['/training/catalog.css'],

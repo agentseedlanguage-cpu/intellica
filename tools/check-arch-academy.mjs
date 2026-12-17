@@ -29,8 +29,8 @@ LEVELS.forEach((v, i) => {
 
 // counts the pages quote
 const l1 = ladder[1];
-if (byLevel[1].length !== 14 || l1.modules.length !== 6) errs.push('Level 1 should have 14 lessons in 6 modules');
-if (l1.lab.steps.length !== 14) errs.push('Level 1 lab steps should be 14');
+if (byLevel[1].length < 14 || l1.modules.length < 6) errs.push('Level 1 should have at least 14 lessons in 6 modules');
+if (l1.lab.steps.length !== byLevel[1].length) errs.push('Level 1 lab steps should match the lesson count');
 if (S.mocks < 5) errs.push(`only ${S.mocks} mock papers; the pages promise five`);
 if (S.bank < 120) errs.push(`question bank has ${S.bank} items`);
 

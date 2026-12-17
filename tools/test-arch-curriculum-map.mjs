@@ -7,7 +7,7 @@ let n = 0; const ok = async (name, fn) => { await fn(); n++; console.log('ok ' +
 const m = await buildMap();
 
 await ok('every live lesson in the course data is tagged, and no tag points at a lesson that does not exist', () => {
-  assert.equal(m.live.length, 116); assert.ok(m.live.every((l) => l.tagged), 'untagged: ' + m.live.filter((l) => !l.tagged).map((l) => l.id));
+  assert.equal(m.live.length, 123); assert.ok(m.live.every((l) => l.tagged), 'untagged: ' + m.live.filter((l) => !l.tagged).map((l) => l.id));
   const ids = new Set(m.live.map((l) => l.id)); for (const k of Object.keys(LIVE)) assert.ok(ids.has(k), 'tag for missing lesson ' + k);
   assert.equal(new Set(m.live.map((l) => l.id)).size, m.live.length);
 });
@@ -21,7 +21,7 @@ await ok('tags use only known SWEBOK area and competency codes, and every lesson
 await ok('planned lessons are well formed: level 1 to 6, a module, a title, unique ids, overlaps point at real live lessons', () => {
   const ids = new Set(m.live.map((l) => l.id)), seen = new Set();
   for (const p of m.planned) { assert.ok(p.level >= 1 && p.level <= 6 && p.module && p.title.length > 10, p.id); assert.ok(!seen.has(p.id), 'duplicate ' + p.id); seen.add(p.id); for (const e of p.extendsLive || []) assert.ok(ids.has(e), `${p.id} overlaps missing ${e}`); }
-  assert.equal(PLANNED.length, 39);
+  assert.equal(PLANNED.length, 34);
 });
 await ok('every SWEBOK area has at least one live or planned lesson, and the areas with no live lesson are the ones the plan fills', () => {
   for (const [k, c] of Object.entries(m.coverage)) assert.ok(c.live + c.planned >= 1, 'no lesson for ' + k);
@@ -35,6 +35,6 @@ await ok('every level that has no Range lab today gets a planned lab, five in al
 await ok('the generated files on disk are current and say they are not a coverage claim', () => {
   assert.equal(fs.readFileSync('docs/architecture-academy/curriculum-map.json', 'utf8'), JSON.stringify(m, null, 1) + '\n');
   const md = fs.readFileSync('docs/architecture-academy/CURRICULUM-MAP.md', 'utf8'); assert.equal(md, renderMd(m)); assert.match(md, /not a coverage claim/);
-  assert.equal(m.byLevel[1].total, 28); assert.equal(Object.values(m.byLevel).reduce((s, v) => s + v.total, 0), 155);
+  assert.equal(m.byLevel[1].total, 30); assert.equal(Object.values(m.byLevel).reduce((s, v) => s + v.total, 0), 157);
 });
 console.log(`${n} tests passed`);

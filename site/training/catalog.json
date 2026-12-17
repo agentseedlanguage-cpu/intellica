@@ -38,7 +38,7 @@
         "id": "software-architecture-foundations",
         "title": "Software Architecture Foundations",
         "short": "Foundations",
-        "lead": "What software architecture is and how to practise it: requirements, quality, design, documentation and analysis. Twenty-one lessons, a hands-on lab, five timed mock exams and readiness guidance for the iSAQB Foundation exam.",
+        "lead": "What software architecture is and how to practise it: requirements, quality, design, documentation and analysis. Twenty-eight lessons, a hands-on lab, five timed mock exams and readiness guidance for the iSAQB Foundation exam.",
         "why": "Most people learn architecture by absorbing it from the one or two systems they have worked on. This level gives you the shared vocabulary and the working method first: requirements and constraints, structure, patterns, views, evaluation, and how to decide when and how to use AI. It follows the topics of the iSAQB Foundation Level curriculum, so it is also a way to prepare for that exam.",
         "needs": "No earlier level. Some experience building or maintaining software helps, and basic UML and object-oriented ideas are assumed.",
         "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is independent Intellica self-study. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
@@ -123,11 +123,24 @@
               "Maintenance, Technical Debt and Software Evolution",
               "Working with AI Agents: Specify, Delegate, Verify"
             ]
+          },
+          {
+            "title": "Software engineering at work",
+            "note": "Beyond the exam syllabus: review, delivery, planning, operations, interfaces, professional practice and a capstone staged build plan.",
+            "lessons": [
+              "Code Review and Quality Practices",
+              "Delivery Pipelines, Environments and Safe Releases",
+              "Estimation, Planning and Working in a Team",
+              "Observability, Incidents and Learning from Failure",
+              "Interfaces, Data and Contracts That Last",
+              "Professional Practice: Ethics, Privacy and Communication",
+              "Capstone: Plan a Staged Build from a Signed-off Design"
+            ]
           }
         ],
         "lab": {
           "title": "Your architecture file for one system",
-          "text": "Pick a system you know, or use the ClinicBook case. After every lesson one lab section adds to a single architecture file: 21 sections in all. The labs are design and writing work with a model solution and a rubric each. A health check confirms the file is complete and free of placeholders and secrets; it does not judge whether your design is right.",
+          "text": "Pick a system you know, or use the ClinicBook case. After every lesson one lab section adds to a single architecture file: 28 sections in all. The labs are design and writing work with a model solution and a rubric each. A health check confirms the file is complete and free of placeholders and secrets; it does not judge whether your design is right.",
           "steps": [
             "Lesson 1: What Software Architecture Is and What Architects Do",
             "Lesson 2: Stakeholders, Requirements and Constraints",
@@ -149,10 +162,17 @@
             "Lesson 18: Secure Software Basics: Threats, Controls and Secure Defaults",
             "Lesson 19: Version Control, Configuration and Change Management",
             "Lesson 20: Maintenance, Technical Debt and Software Evolution",
-            "Lesson 21: Working with AI Agents: Specify, Delegate, Verify"
+            "Lesson 21: Working with AI Agents: Specify, Delegate, Verify",
+            "Lesson 22: Code Review and Quality Practices",
+            "Lesson 23: Delivery Pipelines, Environments and Safe Releases",
+            "Lesson 24: Estimation, Planning and Working in a Team",
+            "Lesson 25: Observability, Incidents and Learning from Failure",
+            "Lesson 26: Interfaces, Data and Contracts That Last",
+            "Lesson 27: Professional Practice: Ethics, Privacy and Communication",
+            "Lesson 28: Capstone: Plan a Staged Build from a Signed-off Design"
           ],
           "checks": [
-            "All 21 section headings are present",
+            "All 28 section headings are present",
             "Every section has been started",
             "Every task in a started section has a real answer (12 words or more)",
             "No placeholder text is left in started sections",
@@ -165,7 +185,7 @@
         "course": {
           "enabled": true,
           "headline": "Learn to describe, design and test software architecture, with exam-style practice if you want it.",
-          "lead": "Twenty-one lessons: fourteen follow the topics of the iSAQB Foundation curriculum, and seven on software engineering in practice go beyond the exam syllabus. Each lesson has eight slides you control, a field guide, a worked case, five recall questions and a lab. Across the labs you build one architecture file for a system you know. Five timed mock exams and a curriculum map help if you plan to sit the iSAQB CPSA-F exam.",
+          "lead": "Twenty-eight lessons: fourteen follow the topics of the iSAQB Foundation curriculum, and fourteen on software engineering in practice go beyond the exam syllabus. Each lesson has eight slides you control, a field guide, a worked case, five recall questions and a lab. Across the labs you build one architecture file for a system you know. Five timed mock exams and a curriculum map help if you plan to sit the iSAQB CPSA-F exam.",
           "honesty": "This level follows the topics of the iSAQB CPSA-F curriculum (version 2025.1). It is independent Intellica self-study. The exam is booked separately with an iSAQB certification body; training is not required to sit it. Check the current exam format with the certification body before you book.",
           "free": [
             1,
@@ -178,7 +198,7 @@
             },
             {
               "title": "One growing architecture file",
-              "text": "After every lesson a lab asks you to write real architecture work for your own system or the ClinicBook case: context, quality scenarios, building blocks, interfaces, runtime and deployment views, decisions and a review. The 21 sections join into one file you download at the end."
+              "text": "After every lesson a lab asks you to write real architecture work for your own system or the ClinicBook case: context, quality scenarios, building blocks, interfaces, runtime and deployment views, decisions and a review. The 28 sections join into one file you download at the end."
             },
             {
               "title": "Mapped to the public curriculum",
@@ -1042,7 +1062,7 @@
       "title": "Software Engineering Academy",
       "tag": "Software engineering",
       "path": "/training/architecture-academy/",
-      "lead": "Six levels from software engineering foundations to leading engineering, with AI agents as part of the team, starting with a 21-lesson foundations course and five timed mock exams. Every course ends in a lab and a certificate you can verify.",
+      "lead": "Six levels from software engineering foundations to leading engineering, with AI agents as part of the team, starting with a 28-lesson foundations course and five timed mock exams. Every course ends in a lab and a certificate you can verify.",
       "status": "Six levels"
     },
     {

@@ -37,7 +37,14 @@
     "18": "Secure Software Basics: Threats, Controls and Secure Defaults",
     "19": "Version Control, Configuration and Change Management",
     "20": "Maintenance, Technical Debt and Software Evolution",
-    "21": "Working with AI Agents: Specify, Delegate, Verify"
+    "21": "Working with AI Agents: Specify, Delegate, Verify",
+    "22": "Code Review and Quality Practices",
+    "23": "Delivery Pipelines, Environments and Safe Releases",
+    "24": "Estimation, Planning and Working in a Team",
+    "25": "Observability, Incidents and Learning from Failure",
+    "26": "Interfaces, Data and Contracts That Last",
+    "27": "Professional Practice: Ethics, Privacy and Communication",
+    "28": "Capstone: Plan a Staged Build from a Signed-off Design"
   },
   "goals": [
     {
@@ -403,7 +410,7 @@
     },
     {
       "id": "X-SE",
-      "title": "Software engineering in practice: process, requirements, testing, security, change, maintenance and working with agents (Intellica content beyond the exam syllabus)",
+      "title": "Software engineering in practice: process, requirements, testing, security, change, maintenance, agents, review, delivery, planning, operations, interfaces, professional practice and a capstone (Intellica content beyond the exam syllabus)",
       "lessons": [
         15,
         16,
@@ -411,7 +418,14 @@
         18,
         19,
         20,
-        21
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
       ]
     }
   ]

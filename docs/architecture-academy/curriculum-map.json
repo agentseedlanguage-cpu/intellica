@@ -363,6 +363,125 @@
    "agent": true
   },
   {
+   "id": "1.22",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Code Review and Quality Practices",
+   "url": "/training/software-architecture-foundations/course/code-review-and-quality-practices/",
+   "tagged": true,
+   "areas": [
+    "QUA"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.23",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Delivery Pipelines, Environments and Safe Releases",
+   "url": "/training/software-architecture-foundations/course/delivery-pipelines-environments-and-safe-releases/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "CM"
+   ],
+   "comps": [
+    "I",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.24",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Estimation, Planning and Working in a Team",
+   "url": "/training/software-architecture-foundations/course/estimation-planning-and-working-in-a-team/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "ECO"
+   ],
+   "comps": [
+    "G",
+    "L"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.25",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Observability, Incidents and Learning from Failure",
+   "url": "/training/software-architecture-foundations/course/observability-incidents-and-learning-from-failure/",
+   "tagged": true,
+   "areas": [
+    "OPS"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.26",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Interfaces, Data and Contracts That Last",
+   "url": "/training/software-architecture-foundations/course/interfaces-data-and-contracts-that-last/",
+   "tagged": true,
+   "areas": [
+    "DES",
+    "MOD"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.27",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Professional Practice: Ethics, Privacy and Communication",
+   "url": "/training/software-architecture-foundations/course/professional-practice-ethics-privacy-and-communication/",
+   "tagged": true,
+   "areas": [
+    "PRO",
+    "SEC"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.28",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Capstone: Plan a Staged Build from a Signed-off Design",
+   "url": "/training/software-architecture-foundations/course/capstone-plan-a-staged-build-from-a-signed-off-design/",
+   "tagged": true,
+   "areas": [
+    "PRC",
+    "ARC",
+    "MGT"
+   ],
+   "comps": [
+    "I",
+    "V",
+    "G",
+    "O"
+   ],
+   "agent": true
+  },
+  {
    "id": "2.1",
    "level": 2,
    "module": "Start here",
@@ -1875,34 +1994,6 @@
    "id": "P1.1",
    "level": 1,
    "module": "Engineering foundations and lifecycle",
-   "title": "What software engineering is, and professional responsibility",
-   "areas": [
-    "PRO",
-    "FND"
-   ],
-   "comps": [
-    "G"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.2",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
-   "title": "Signed-off design, staged build: compared with prototype-first and MVP-first",
-   "areas": [
-    "PRC",
-    "ARC"
-   ],
-   "comps": [
-    "G"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.3",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
    "title": "Computing, mathematical and engineering foundations: a self-check",
    "areas": [
     "FND"
@@ -1913,7 +2004,7 @@
    "agent": false
   },
   {
-   "id": "P1.4",
+   "id": "P1.2",
    "level": 1,
    "module": "Engineering foundations and lifecycle",
    "title": "Construction basics: writing and reading code well",
@@ -1924,47 +2015,6 @@
     "V"
    ],
    "agent": false
-  },
-  {
-   "id": "P1.5",
-   "level": 1,
-   "module": "Requirements engineering",
-   "title": "Requirements an agent can act on: the brief",
-   "areas": [
-    "REQ"
-   ],
-   "comps": [
-    "I",
-    "O"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P1.6",
-   "level": 1,
-   "module": "Working safely with AI tools",
-   "title": "Privacy, secrets and declared use",
-   "areas": [
-    "SEC",
-    "PRO"
-   ],
-   "comps": [
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P1.7",
-   "level": 1,
-   "module": "Working safely with AI tools",
-   "title": "The verify habit and comprehension debt",
-   "areas": [
-    "TST"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true
   },
   {
    "id": "P2.1",
@@ -2481,14 +2531,14 @@
  "coverage": {
   "REQ": {
    "live": 9,
-   "planned": 2
+   "planned": 1
   },
   "ARC": {
-   "live": 59,
-   "planned": 3
+   "live": 60,
+   "planned": 2
   },
   "DES": {
-   "live": 10,
+   "live": 11,
    "planned": 1
   },
   "CON": {
@@ -2497,10 +2547,10 @@
   },
   "TST": {
    "live": 7,
-   "planned": 6
+   "planned": 5
   },
   "OPS": {
-   "live": 9,
+   "live": 11,
    "planned": 7
   },
   "MNT": {
@@ -2508,48 +2558,48 @@
    "planned": 0
   },
   "CM": {
-   "live": 1,
+   "live": 2,
    "planned": 8
   },
   "MGT": {
-   "live": 26,
+   "live": 28,
    "planned": 4
   },
   "PRC": {
-   "live": 3,
-   "planned": 9
+   "live": 4,
+   "planned": 8
   },
   "MOD": {
-   "live": 9,
+   "live": 10,
    "planned": 3
   },
   "QUA": {
-   "live": 17,
+   "live": 18,
    "planned": 1
   },
   "SEC": {
-   "live": 9,
-   "planned": 4
+   "live": 10,
+   "planned": 3
   },
   "PRO": {
-   "live": 19,
-   "planned": 6
+   "live": 20,
+   "planned": 4
   },
   "ECO": {
-   "live": 12,
+   "live": 13,
    "planned": 2
   },
   "FND": {
    "live": 0,
-   "planned": 2
+   "planned": 1
   }
  },
  "byLevel": {
   "1": {
-   "live": 21,
-   "planned": 7,
-   "total": 28,
-   "agentAwareLive": 7
+   "live": 28,
+   "planned": 2,
+   "total": 30,
+   "agentAwareLive": 14
   },
   "2": {
    "live": 19,

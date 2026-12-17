@@ -80,3 +80,9 @@
 
 /* cp101: two links on a course card sit apart */
 .cat-card .cat-go + .cat-go { margin-left: var(--s4, 1rem); }
+
+/* cp106: page jump strip under the hero, and course-card links that keep their arrow on the same line */
+.ac-jump { display: flex; flex-wrap: wrap; gap: var(--s2, .5rem); margin: var(--s4, 1rem) 0 var(--s2, .5rem); }
+.ac-jump a { border: 1px solid var(--line, #2a3550); border-radius: 999px; padding: .3rem .8rem; font-size: .9rem; text-decoration: none; color: inherit; }
+.ac-jump a:hover { border-color: var(--accent-ink, #f5c542); }
+.cat-card .cat-go { white-space: nowrap; }

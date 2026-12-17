@@ -20,6 +20,22 @@ export function courseFacts(cat, n) {
   return { id: e.id, path: e.path, lessons: e.modules.flatMap((m) => m.lessons).length, steps: (e.lab.steps || []).length, free: (e.course.free || []).length };
 }
 
+const JUMP = `<nav class="ac-jump" aria-label="On this page"><a href="#scenarios">Scenarios</a><a href="#courses">The six courses</a><a href="#standing">Certificates</a><a href="#paths">Pathways</a><a href="#cases">Recent incidents</a><a href="#method">How work is assessed</a><a href="#how">How it works</a></nav>`;
+
+/** What a learner ends up holding: a certificate per level, standing at Levels 3 and 6, and the seventh, stand-alone course. */
+export function standingSection({ sect, esc, btn, cat, BASE }) {
+  const old = cat.series.courses.find((x) => x.id === 'cybersecurity');
+  const oldN = old ? old.modules.flatMap((m) => m.lessons).length : 0;
+  const cards = [
+    ['A certificate for each level', 'Finish a level course by its published rule and you can claim its certificate. The certificate states what it records and can be checked by anyone you give it to.'],
+    ['Practitioner standing', 'Complete Levels 1, 2 and 3 and your pathway record shows Practitioner standing: you can understand, build and architect secure agent systems.'],
+    ['Master standing', 'Complete all six levels and your pathway record shows Master standing: you can also operate, assure and govern an agent portfolio.'],
+  ];
+  const seventh = old ? `<article class="ac-card"><h3>Also available: the complete ${oldN}-lesson course</h3><p>One continuous course on securing agents, from the threat picture to an assurance pack. It stands on its own, outside the six levels and the two standings, and many of its lessons are reused inside the levels.</p><p><a class="cat-go" href="${old.path}">Open the ${oldN}-lesson course <span aria-hidden="true">\u2192</span></a></p></article>` : '';
+  return sect('standing', 'Certificates and standing', 'Your pathway record adds up the certificates you hold. Its rules are on the certification page.',
+    `<div class="ac-grid">${cards.map(([h, t]) => `<div class="ac-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}${seventh}</div><p><a href="${BASE}certification/">Read the certification policy</a> \u00b7 <a href="/training/my-pathway/">Open your pathway record</a></p>`);
+}
+
 export function landingPage(c) {
   const { sect, esc, table, hero, btn, cat, LEVELS, BASE, CASE_STUDIES, THESIS, PATHS, QUESTIONS, PER_LEVEL, levelPath, num } = c;
   const F = Object.fromEntries(LEVELS.map((v) => [v.n, courseFacts(cat, v.n)]));
@@ -34,12 +50,14 @@ export function landingPage(c) {
         </article>`; }).join('')}
       </div>`;
   return hero('Intellica Cyber Security Academy', 'Six courses that take you from the basics of security to governing a portfolio of AI agents. You work six recurring scenarios on invented systems, from red-team action to blue-team evidence to the fix and its proof, and you keep the evidence you produce.', btn(`${BASE}placement/`, 'Find your level', true) + btn('#courses', 'See the six courses') + btn(F[1].path, 'Start with Level 1'), 'Cyber security for the AI age · 6 courses', tiles)
+    + JUMP
     + scenariosSection({ sect, esc })
     + sect('courses', 'The six courses', 'Each course is a level of the academy. Start at the level that fits you (the placement check helps) and move up when the work stops being new.',
       levelPath(LEVELS.map((v) => ({ n: v.n, path: F[v.n].path, short: v.short })), 0) + courses)
+    + standingSection({ sect, esc, btn, cat, BASE })
     + levelsSection({ sect, esc }, { short: true })
     + sect('paths', 'Choose a pathway', 'Six pathways by role, each a sequence of levels.',
-      `<div class="ac-grid">${PATHS.map((p) => `<div class="ac-card"><h3>${esc(p.title)}</h3><p>${esc(p.who)}</p><p class="ac-fine">Levels ${p.levels.join(', ')}</p></div>`).join('')}</div><p><a href="${BASE}paths/">See every pathway</a></p>`)
+      `<div class="ac-grid">${PATHS.map((p) => `<div class="ac-card"><h3>${esc(p.title)}</h3><p>${esc(p.who)}</p><p class="ac-fine">${p.levels.length === 1 ? 'Level' : 'Levels'} ${p.levels.join(', ')}</p></div>`).join('')}</div><p><a href="${BASE}paths/">See every pathway</a></p>`)
     + sect('cases', 'Recent incidents translated into practical study', 'The courses use current disclosures as engineering case studies. Evidence labels distinguish confirmed incidents from research demonstrations and attempted campaigns.',
       table(['Case study', 'Evidence class', 'What learners investigate'], CASE_STUDIES.map((x) => [{ html: `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><div class="ac-fine">${esc(x.date)}</div>` }, x.evidence, x.detail])))
     + sect('why', 'Why agentic security is its own subject', 'Traditional application security assumes software follows explicit control flow. Agents interpret untrusted content, choose tools, hold memory and delegate work, so the security boundary moves.',

@@ -218,12 +218,12 @@ export function courseTiles(catalog, arc) {
       <a class="btn btn-primary tile-cta" href="${href}">${esc(cta)}</a></section>`;
   const SE_SHORT = ['Foundations', 'Documentation', 'Quality and decisions', 'Engineering with agents', 'Delivery and evolution', 'Lead engineer'];
   const architecture = architectureLevels.map((l) => tile(l.path, `L${l.n}`, SE_SHORT[l.n - 1] || l.short, ''));
-  const cyber = CYBER_LEVELS.map((l) => tile(((cc) => (cc ? cc.path : `${cyberAcademy.path}${l.id}/`))(catalog.series.courses.find((x) => x.academy === 'cybersecurity' && x.level === l.n)), `L${l.n}`, l.short === 'Understand' || l.n !== 2 ? l.short : 'Application Cyber Security', ''));
+  const cyber = CYBER_LEVELS.map((l) => tile(((cc) => (cc ? cc.path : `${cyberAcademy.path}${l.id}/`))(catalog.series.courses.find((x) => x.academy === 'cybersecurity' && x.level === l.n)), `L${l.n}`, l.short, ''));
   const aigov = AIGOV_LEVELS.map((l) => tile(l.course ? `/training/${l.course}/` : `${govPath}${l.id}/`, `L${l.n}`, l.short, ''));
   const bizTiles = biz.courses.map((id) => { const c = catalog.series.courses.find((x) => x.id === id); return tile(c.path, '', c.short); });
   return `<nav class="hero-tiles" aria-label="The four academies">
     ${card('hero-architecture', 'Academy', 'Software Engineering', '/training/architecture-academy/', 'Six levels, from engineering foundations to leading engineering with AI agents.', architecture, 'Explore the academy')}
-    ${card('hero-cyber-security', 'Academy', 'Cyber Security for the AI Age', cyberAcademy.path, 'Six levels for securing AI agents.', cyber, 'Explore the academy')}
+    ${card('hero-cyber-security', 'Academy', 'Cyber Security for the AI Age', cyberAcademy.path, 'Six levels for securing AI agents, with Practitioner and Master standing.', cyber, 'Explore the academy')}
     ${card('hero-ai-governance', 'Academy', 'AI Governance', govPath, 'Six levels for governing how an organisation uses AI.', aigov, 'Explore the academy')}
     ${card('hero-ai-business', 'Academy', 'AI for Business', biz.path, 'Six practical courses for putting AI agents to work.', bizTiles, 'Explore the academy')}
   </nav>`;

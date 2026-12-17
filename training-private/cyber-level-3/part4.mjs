@@ -101,7 +101,7 @@ export default [
       'Your crosswalk cites the Cyber AI Profile with no version. What is the problem?'],
     ['Overlays and moving sources', 'Handle sources that are still being published.',
       'Record the source, version, status and date read for every mapped item, and keep draft items separate from final ones, because an audit trail that mixes them cannot be trusted.',
-      'NIST has described overlay work for securing AI systems, including single-agent and multi-agent settings, referred to in the academy’s research notes as COSIS (not re-read for this lesson; check NIST’s own pages for what is published and in what state). Treat any overlay not yet final as guidance in progress, and say so in the crosswalk.',
+      'NIST has described overlay work for securing AI systems, including single-agent and multi-agent settings, referred to in the academy’s research notes as COSIS (not re-read for this lesson; check NIST’s own pages for what is published and in what state). Treat any overlay not yet final as guidance in progress, and say so in the crosswalk. NIST also runs an AI Agent Standards Initiative (its page is dated 2026-02-17) and published an NCCoE concept paper on agent identity and authorization on 2026-02-05 (both read 2026-12-15). They are inputs to later guidance, not final requirements, so a row that cites them is a draft row.',
       'Add columns for source, version, status and date read, and a rule that draft rows are marked and rechecked every quarter.',
       'A row maps a control to an overlay that was a draft when you read it. How should the row say so?'],
     ['Claims you may and may not make', 'Say what a mapping lets you claim.',
@@ -155,6 +155,7 @@ export default [
     'NIST, Cybersecurity Framework 2.0 (2024): functions Govern, Identify, Protect, Detect, Respond and Recover. Not re-read; check csf.nist.gov for the current core before citing a category.',
     'NIST, Cybersecurity Framework Profile for Artificial Intelligence (Cyber AI Profile), NIST IR 8596, Initial Preliminary Draft, published 2025-12-16. Read 2026-12-04 on csrc.nist.gov: comments closed 2026-01-30; organised by CSF 2.0 outcomes; focus areas Secure, Defend and Thwart. Check for later drafts or a final version.',
     'NIST overlay work for securing AI systems (referred to in the academy’s research notes as COSIS): not re-read for this lesson. Check NIST’s own pages for what is published.',
+    'NIST, AI Agent Standards Initiative (nist.gov/caisi/ai-agent-standards-initiative), page dated 2026-02-17, read 2026-12-16: three pillars, industry-led voluntary standards, community-led open protocols, and research on agent authentication, identity and security evaluation. NIST NCCoE, concept paper Accelerating the Adoption of Software and AI Agent Identity and Authorization, 2026-02-05, read 2026-12-15 on nist.gov: identification, authorization, auditing, non-repudiation and prompt-injection controls; comments closed 2026-04-02. Both are inputs to a possible project and later guidance.',
     'Intellica has no affiliation with NIST, and a mapping is not an assessment, certification or endorsement.',
     'The Quayside Repairs case and Mira are invented and marked Illustrative.'
   ]

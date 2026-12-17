@@ -61,7 +61,7 @@ export const LEVELS = [
     caveat: 'This level builds entry-level capability. It is not presented as sufficient preparation for CISSP, CSSLP, GAIPS or other experience-dependent credentials.',
   },
   {
-    n: 2, id: 'level-2', short: 'Application Cyber Security', title: 'Application Cyber Security for Agentic Environments',
+    n: 2, id: 'level-2', short: 'Build', title: 'Application Cyber Security for Agentic Environments',
     tagline: 'Build and verify secure applications in agentic environments: the attack surface, tool and identity controls, the data and model lifecycle, and verification.',
     audience: 'Software and platform engineers, application security engineers and AI/ML engineers who ship agents.',
     prereq: 'Level 1 or the entry diagnostic. Working knowledge of one programming language and HTTP APIs.',

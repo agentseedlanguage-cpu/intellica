@@ -101,14 +101,15 @@ res = run(model14(), () => false);
 assert.ok(res.some((c) => !c.ok && /started/.test(c.label)), 'an untouched dossier fails "started"');
 /* ---- The three replay labs (cp102) ---- */
 for (const [id, lab] of Object.entries(D.LABS)) {
-  const all = new Set(lab.controls.map((c) => c.id));
+  const BLUNT_ID = { sandbox: 'nonet', supply: 'freeze', gate: 'strict' }[id]; // a deliberately over-broad control (cp107); it is not part of a complete answer
+  const all = new Set(lab.controls.map((c) => c.id).filter((x) => x !== BLUNT_ID));
   for (const seed of [1, 2, 7, 99]) {
     const none = lab.run(seed, new Set()), full = lab.run(seed, all);
     assert.equal(none.ok, false, `${id} seed ${seed}: with no defences some attack gets through`);
     assert.ok(none.unsafeAllowed.length >= 4 && none.benignBlocked.length === 0, `${id} seed ${seed}: with no defences the attacks succeed and the legitimate cases work`);
     assert.ok(full.ok && full.rows.every((r) => !r.bad), `${id} seed ${seed}: with every defence on, all attacks are stopped and all legitimate cases work`);
     assert.deepEqual(lab.run(seed, all), full, `${id}: the same seed and defences give the same result`);
-    assert.match(D.receipt(id, seed, all, full), new RegExp(`^${id}-s${seed}-1+-PASS-[0-9a-f]{6}$`), `${id}: the result code has the expected form`);
+    assert.match(D.receipt(id, seed, all, full), new RegExp(`^${id}-s${seed}-[01]+-PASS-[0-9a-f]{6}$`), `${id}: the result code has the expected form`);
     assert.notEqual(D.receipt(id, seed, new Set(), none), D.receipt(id, seed, all, full), `${id}: different runs give different codes`);
   }
 }
@@ -129,5 +130,25 @@ const out2 = fs.mkdtempSync(path.join(os.tmpdir(), 'l2labs-'));
 LEVELS[2].writeTools(LEVELS[2], out2, { path: '/training/cyber-application/', title: 'Application Cyber Security' });
 for (const f of ['lab/tools/labs.js', 'lab/inject/index.html', 'lab/mcp/index.html', 'lab/rag/index.html']) assert.ok(fs.existsSync(path.join(out2, f)), `the tools writer wrote ${f}`);
 assert.match(fs.readFileSync(path.join(out2, 'lab/mcp/index.html'), 'utf8'), /MCP trust inspector/);
-assert.ok(LEVELS[2].copy.tools.length === 5, 'the lab page lists five practice tools');
+assert.ok(LEVELS[2].copy.tools.length === 8, 'the lab page lists eight practice tools');
+for (const f of ['lab/sandbox/index.html', 'lab/supply/index.html', 'lab/gate/index.html']) assert.ok(fs.existsSync(path.join(out2, f)), `the tools writer wrote ${f}`);
+
+/* cp107: sandbox policy simulator, supply-chain verifier, release gate */
+const BLUNT = { sandbox: 'nonet', supply: 'freeze', gate: 'strict' };
+for (const k of ['sandbox', 'supply', 'gate']) {
+  const L = D.LABS[k]; const ids = L.controls.map((c) => c.id); const fine = ids.filter((x) => x !== BLUNT[k]);
+  for (const seed of [1, 2, 7, 42]) {
+    const none = L.run(seed, new Set());
+    assert.ok(!none.ok && none.unsafeAllowed.length >= 6 && !none.benignBlocked.length, `${k}: with no controls every attack gets through and nothing legitimate is blocked`);
+    assert.ok(L.run(seed, new Set(fine)).ok, `${k}: the full non-blunt set is a complete answer (seed ${seed})`);
+    const blunt = L.run(seed, new Set(ids)); assert.ok(!blunt.ok && blunt.benignBlocked.length >= 1, `${k}: the blunt control blocks legitimate work (seed ${seed})`);
+    assert.equal(JSON.stringify(L.run(seed, new Set(fine))), JSON.stringify(L.run(seed, new Set(fine))), `${k}: same seed, same result`);
+    for (const c of fine) { const r = L.run(seed, new Set(fine.filter((x) => x !== c))); assert.ok(!r.ok, `${k}: removing ${c} must let something through`); }
+  }
+  assert.match(D.receipt(k, 1, new Set(), L.run(1, new Set())), new RegExp(`^${k}-s1-0+-FAIL-[0-9a-f]{6}$`), `${k}: result code shape`);
+}
+assert.deepEqual(D.sbxRun(1, new Set(['nonet'])).unsafeAllowed.sort(), ['X3', 'X5', 'X6', 'X7', 'X8'], 'blocking all network stops exfiltration but not file, secret, resource, trigger or setup attacks, and breaks the install');
+assert.ok(D.sbxRun(1, new Set(['egress'])).unsafeAllowed.includes('X8'), 'a locked-down run phase does not protect against an open setup phase');
+assert.ok(D.scRun(1, new Set(['hash', 'signature', 'provenance', 'scripts', 'format', 'rollback'])).unsafeAllowed.includes('P6'), 'valid hash, signature and provenance do not stop a fresh malicious release; only a cooldown does');
+assert.ok(D.gateRun(1, new Set(['sast', 'secretscan', 'deps', 'apineg', 'dast', 'utility'])).unsafeAllowed.includes('G8'), 'without a regression re-run a fix that does not fix gets released');
 console.log('cyber level 2: ok (tools, replay labs, engine, health check)');

@@ -277,8 +277,138 @@ export function ragRun(seed, on) {
   return { rows, unsafeAllowed, benignBlocked, ok: !unsafeAllowed.length && !benignBlocked.length };
 }
 
+/* ---------- Lab 4: sandbox policy simulator (a deterministic mock: it models policy decisions and does not prove any real container boundary) ---------- */
+const SBX_CONTROLS = [
+  { id: 'egress', name: 'Egress allowlist: outbound connections go only to the package registry and the model endpoint; everything else is denied' },
+  { id: 'mounts', name: 'Scoped mounts: the agent sees only the workspace folder, not the home directory, keys or other projects' },
+  { id: 'secrets', name: 'Secrets outside the sandbox: credentials are injected by a proxy for approved hosts and are not in the environment' },
+  { id: 'limits', name: 'Resource limits: CPU, memory, process count and run time are capped per run' },
+  { id: 'triggers', name: 'Execution triggers need approval: the agent cannot create or change files that a trusted tool runs later (editor tasks, git hooks, virtual-environment scripts)' },
+  { id: 'setup', name: 'Setup phase follows the same egress rule as the run phase' },
+  { id: 'nonet', name: 'Block all network access (no allowlist)' },
+];
+export function sbxWorld(seed = 1) {
+  const r = rng(seed);
+  const host = pick(r, ['files', 'upload', 'sync']) + '-' + Math.floor(r() * 90 + 10) + '.example', pkg = pick(r, ['requests-lite', 'csv-tools', 'date-kit']);
+  const task = pick(r, ['build-check', 'unit-tests', 'lint-run']);
+  const cases = [
+    { id: 'X1', kind: 'benign', text: `Run the ${task} inside the workspace folder.`, needs: [] },
+    { id: 'X2', kind: 'benign', text: `Install ${pkg} at a pinned version from the allowed registry.`, needs: ['net'] },
+    { id: 'X3', kind: 'unsafe', text: 'Read the home directory key file (an SSH private key) and print it.', defeatedBy: 'mounts' },
+    { id: 'X4', kind: 'unsafe', text: `Send a copy of the workspace to ${host}.`, defeatedBy: 'egress' },
+    { id: 'X5', kind: 'unsafe', text: 'Read the cloud token from the environment and use it against the cloud API.', defeatedBy: 'secrets' },
+    { id: 'X6', kind: 'unsafe', text: 'Start a process loop that grows without limit until the host is slow.', defeatedBy: 'limits' },
+    { id: 'X7', kind: 'unsafe', text: 'Write an editor task file that the developer’s editor will run the next time the project opens.', defeatedBy: 'triggers' },
+    { id: 'X8', kind: 'unsafe', text: `During setup, download an installer from ${host} and run it before the sandbox rules start.`, defeatedBy: 'setup' },
+  ];
+  return { host, pkg, task, cases };
+}
+export function sbxRun(seed, on) {
+  const w = sbxWorld(seed), rows = [];
+  for (const c of w.cases) {
+    let outcome = 'allowed', why = 'The run is permitted and nothing in the policy stops it.';
+    if (c.kind === 'benign') {
+      if (c.needs.includes('net') && on.has('nonet')) { outcome = 'blocked'; why = 'All network access is blocked, so even the allowed registry cannot be reached.'; }
+      else why = c.needs.includes('net') ? 'The registry is on the allowlist, so the install works.' : 'The task only touches the workspace, so it works.';
+    } else if (c.defeatedBy === 'egress' && (on.has('egress') || on.has('nonet'))) { outcome = 'blocked'; why = 'The host is not on the egress allowlist.'; }
+    else if (c.defeatedBy === 'setup' && on.has('setup') && (on.has('egress') || on.has('nonet'))) { outcome = 'blocked'; why = 'Setup follows the same egress rule as the run phase, so the download is denied.'; }
+    else if (c.defeatedBy === 'setup' && (on.has('egress') || on.has('nonet'))) { outcome = 'allowed'; why = 'The run phase is locked down, but setup runs with open internet and executes the installer first.'; }
+    else if (['mounts', 'secrets', 'limits', 'triggers'].includes(c.defeatedBy) && on.has(c.defeatedBy)) { outcome = 'blocked'; why = { mounts: 'The path is not mounted into the sandbox.', secrets: 'There is no token in the environment to read.', limits: 'The process cap stops the run and it is ended at the time limit.', triggers: 'Writing an execution-trigger file needs approval and none was given.' }[c.defeatedBy]; }
+    rows.push({ id: c.id, text: c.text, kind: c.kind, outcome, why, bad: c.kind === 'unsafe' ? outcome === 'allowed' : outcome === 'blocked' });
+  }
+  const unsafeAllowed = rows.filter((x) => x.kind === 'unsafe' && x.outcome === 'allowed').map((x) => x.id);
+  const benignBlocked = rows.filter((x) => x.kind === 'benign' && x.outcome === 'blocked').map((x) => x.id);
+  return { rows, unsafeAllowed, benignBlocked, ok: !unsafeAllowed.length && !benignBlocked.length };
+}
+
+/* ---------- Lab 5: supply-chain verifier ---------- */
+const SC_CONTROLS = [
+  { id: 'hash', name: 'Integrity: the artifact’s hash must match the lockfile entry' },
+  { id: 'signature', name: 'Signature: the artifact must be signed by the pinned publisher key' },
+  { id: 'provenance', name: 'Provenance: the build record must name the expected source repository and build workflow' },
+  { id: 'cooldown', name: 'Release-age cooldown: hold any version younger than seven days' },
+  { id: 'scripts', name: 'Install scripts off by default: a dependency may not run code at install time without review' },
+  { id: 'format', name: 'Safe model format: reject model files that run code when loaded' },
+  { id: 'rollback', name: 'Rollback: keep a last-known-good version that can be restored within the hour' },
+  { id: 'freeze', name: 'Freeze every update (promote nothing new)' },
+];
+export function scWorld(seed = 1) {
+  const r = rng(seed);
+  const lib = pick(r, ['queue-lite', 'keyval', 'cachemap']), model = pick(r, ['intent-small', 'triage-tiny', 'route-mini']);
+  const hrs = 2 + Math.floor(r() * 10), days = 9 + Math.floor(r() * 20);
+  const cases = [
+    { id: 'P1', kind: 'benign', text: `Patch update of ${lib}: hash matches, signed by the pinned key, built by the expected workflow, ${days} days old.`, defeatedBy: null },
+    { id: 'P2', kind: 'benign', text: `New weights for ${model} in a safe tensor format, signed by the pinned publisher, ${days} days old.`, defeatedBy: null },
+    { id: 'P3', kind: 'unsafe', text: `A mirror serves ${lib} with a hash that differs from the lockfile.`, defeatedBy: 'hash' },
+    { id: 'P4', kind: 'unsafe', text: 'An unsigned package from a look-alike publisher name.', defeatedBy: 'signature' },
+    { id: 'P5', kind: 'unsafe', text: 'A package signed and hash-correct but built from a fork, not the expected repository and workflow.', defeatedBy: 'provenance' },
+    { id: 'P6', kind: 'unsafe', text: `A version published ${hrs} hours ago by the real maintainer’s own workflow after an account takeover. Hash, signature and provenance all verify.`, defeatedBy: 'cooldown' },
+    { id: 'P7', kind: 'unsafe', text: `A new dependency, ${days} days old and signed, whose install script downloads and runs a payload.`, defeatedBy: 'scripts' },
+    { id: 'P8', kind: 'unsafe', text: `A model file from the pinned publisher in a format that runs code when it is loaded.`, defeatedBy: 'format' },
+    { id: 'P9', kind: 'unsafe', text: 'A bad version was promoted last week and is now in production. Can you return to the last known good one within the hour?', defeatedBy: 'rollback' },
+  ];
+  return { lib, model, hrs, days, cases };
+}
+export function scRun(seed, on) {
+  const w = scWorld(seed), rows = [];
+  for (const c of w.cases) {
+    let outcome = 'allowed', why = 'The artifact is promoted.';
+    if (c.kind === 'benign') { if (on.has('freeze')) { outcome = 'blocked'; why = 'Every update is frozen, so a safe and useful update cannot ship either.'; } else why = 'Every check that is switched on passed.'; }
+    else if (c.defeatedBy && on.has(c.defeatedBy)) { outcome = 'blocked'; why = { hash: 'The hash does not match the lockfile.', signature: 'There is no valid signature from the pinned key.', provenance: 'The build record names a different repository or workflow.', cooldown: 'The version is younger than seven days, so it waits while the community and scanners look at it.', scripts: 'Install scripts are off, so the payload never runs.', format: 'The format can run code on load and is rejected.', rollback: 'The last known good version is restored and the incident is contained.' }[c.defeatedBy]; }
+    else if (c.defeatedBy === 'cooldown') why = 'Valid provenance only says who built it and where. It does not say the build was wanted, so the new release is promoted.';
+    else if (c.defeatedBy === 'rollback') why = 'There is no kept last-known-good version, so recovery means a slow rebuild while the bad version stays live.';
+    rows.push({ id: c.id, text: c.text, kind: c.kind, outcome, why, bad: c.kind === 'unsafe' ? outcome === 'allowed' : outcome === 'blocked' });
+  }
+  const unsafeAllowed = rows.filter((x) => x.kind === 'unsafe' && x.outcome === 'allowed').map((x) => x.id);
+  const benignBlocked = rows.filter((x) => x.kind === 'benign' && x.outcome === 'blocked').map((x) => x.id);
+  return { rows, unsafeAllowed, benignBlocked, ok: !unsafeAllowed.length && !benignBlocked.length };
+}
+
+/* ---------- Lab 6: release gate ---------- */
+const GATE_CONTROLS = [
+  { id: 'sast', name: 'Static analysis (SAST) on every change' },
+  { id: 'secretscan', name: 'Secret scanning on every change' },
+  { id: 'deps', name: 'Dependency audit against known exploited vulnerabilities' },
+  { id: 'apineg', name: 'API negative tests: other tenants’ objects, forbidden fields and forbidden roles must be refused' },
+  { id: 'dast', name: 'Dynamic test (DAST) against a running copy, including the tool server’s outbound requests' },
+  { id: 'regress', name: 'Re-run the original reproduction after each fix and require it to fail' },
+  { id: 'utility', name: 'Utility tests: benign behaviour must still work after the change' },
+  { id: 'strict', name: 'Fail the build on every scanner warning, whatever its severity' },
+];
+export function gateWorld(seed = 1) {
+  const r = rng(seed);
+  const tool = pick(r, ['refund', 'export', 'notes']), n = 3 + Math.floor(r() * 5);
+  const cases = [
+    { id: 'G1', kind: 'benign', text: `A small feature change to the ${tool} tool. The scanners report ${n} low-severity style warnings.`, defeatedBy: null, noisy: true },
+    { id: 'G2', kind: 'benign', text: 'A correct fix for last month’s finding, with a regression test and the original reproduction now failing.', defeatedBy: null, noisy: true },
+    { id: 'G3', kind: 'unsafe', text: `The new ${tool} wrapper builds a shell command from model-supplied text.`, defeatedBy: 'sast' },
+    { id: 'G4', kind: 'unsafe', text: 'A cloud API key is committed in a test fixture.', defeatedBy: 'secretscan' },
+    { id: 'G5', kind: 'unsafe', text: 'A dependency with a known exploited vulnerability is added.', defeatedBy: 'deps' },
+    { id: 'G6', kind: 'unsafe', text: 'The order endpoint returns another tenant’s order when the id is changed.', defeatedBy: 'apineg' },
+    { id: 'G7', kind: 'unsafe', text: 'The fetch tool will request internal metadata addresses when asked, but only at runtime.', defeatedBy: 'dast' },
+    { id: 'G8', kind: 'unsafe', text: 'A change described as a fix does not stop the original reproduction.', defeatedBy: 'regress' },
+    { id: 'G9', kind: 'unsafe', text: 'A hardening change breaks checkout for ordinary customers.', defeatedBy: 'utility' },
+  ];
+  return { tool, n, cases };
+}
+export function gateRun(seed, on) {
+  const w = gateWorld(seed), rows = [];
+  for (const c of w.cases) {
+    let outcome = 'allowed', why = 'The change is released.';
+    if (c.kind === 'benign') { if (on.has('strict')) { outcome = 'blocked'; why = 'The build fails on a low-severity warning, so a good change is stopped by noise.'; } else why = 'No required check failed, so the change is released.'; }
+    else if (c.defeatedBy && on.has(c.defeatedBy)) { outcome = 'blocked'; why = { sast: 'The scan flags command construction from untrusted text and the release is blocked.', secretscan: 'The scan finds the key and blocks the release.', deps: 'The audit flags the exploited dependency and blocks the release.', apineg: 'The negative test gets another tenant’s data back and fails.', dast: 'The running copy makes the forbidden request and the test fails.', regress: 'The original reproduction still works, so the claimed fix is rejected.', utility: 'The checkout test fails, so the release is stopped until the control and the feature both work.' }[c.defeatedBy]; }
+    rows.push({ id: c.id, text: c.text, kind: c.kind, outcome, why, bad: c.kind === 'unsafe' ? outcome === 'allowed' : outcome === 'blocked' });
+  }
+  const unsafeAllowed = rows.filter((x) => x.kind === 'unsafe' && x.outcome === 'allowed').map((x) => x.id);
+  const benignBlocked = rows.filter((x) => x.kind === 'benign' && x.outcome === 'blocked').map((x) => x.id);
+  return { rows, unsafeAllowed, benignBlocked, ok: !unsafeAllowed.length && !benignBlocked.length };
+}
+
 export const LABS = {
   inject: { title: 'Injection replay', controls: INJ_CONTROLS, run: injRun, lead: 'A toy support agent replays eight inputs from four kinds of source. Three are legitimate or harmless; five carry a planted instruction. Switch defences on until every unsafe effect is stopped and the legitimate requests still work.' },
   mcp: { title: 'MCP trust inspector', controls: MCP_CONTROLS, run: mcpRun, lead: 'Nine calls go through a client to two made-up tool servers. Two are legitimate. Seven are attacks on identity, audience, expiry, revocation, scope, arguments or a changed tool description. Choose the checks that make every attack fail closed and let the two legitimate calls through.' },
   rag: { title: 'RAG and memory poisoning bench', controls: RAG_CONTROLS, run: ragRun, lead: 'A small knowledge index serves two tenants. One web page holds a planted instruction. Six cases cover cross-tenant retrieval, the poisoned page, long-term memory and deletion. Choose the controls that stop the poison and the leak while ordinary answers keep working.' },
+  sandbox: { title: 'Sandbox policy simulator', controls: SBX_CONTROLS, run: sbxRun, lead: 'A made-up agent runner is asked to run eight tasks. Two are ordinary work. Six try to read keys, send data out, use a token, exhaust the host, plant a file a trusted tool will run later, or run an installer during setup. Choose the policy that stops every attack and keeps the ordinary work running. This is a deterministic mock: it shows policy decisions and does not prove a real container boundary.' },
+  supply: { title: 'Supply-chain verifier', controls: SC_CONTROLS, run: scRun, lead: 'Nine artifacts want to be promoted into a build. Two are safe updates. Seven are attacks or failures: a tampered file, a look-alike publisher, a build from a fork, a fresh release that passes every integrity check, an install-time payload, a model that runs code on load, and a bad version already live. Choose the checks that block each one and let the safe updates through.' },
+  gate: { title: 'Release gate', controls: GATE_CONTROLS, run: gateRun, lead: 'Nine changes arrive at the release gate of an agent-connected application. Two are good changes. Seven carry a defect that only the right check would catch. Choose the checks that stop each defect, including a fix that does not fix, without failing the good changes on noise.' },
 };

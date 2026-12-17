@@ -62,6 +62,9 @@ export function writeTools2(L, out, w) {
     ['inject', 'Injection replay', 'Replay eight inputs through a toy support agent and choose the defences that stop every planted instruction while legitimate requests still work.'],
     ['mcp', 'MCP trust inspector', 'Send nine calls through a client to made-up tool servers and choose the checks that make each attack fail closed.'],
     ['rag', 'RAG and memory poisoning bench', 'Stop a planted instruction and a cross-tenant leak in a small knowledge index, including long-term memory and deletion.'],
+    ['sandbox', 'Sandbox policy simulator', 'Run eight tasks through a made-up agent runner and choose the isolation policy that stops every escape, including a file a trusted tool runs later, while ordinary work still runs.'],
+    ['supply', 'Supply-chain verifier', 'Decide which of nine artifacts may be promoted: tampered files, look-alike publishers, builds from a fork, a fresh release with valid provenance, install-time payloads, unsafe model formats and rollback.'],
+    ['gate', 'Release gate', 'Choose the checks a release gate needs to stop nine defects in an agent-connected application, including a fix that does not fix, without failing good changes on noise.'],
   ];
   for (const [id, title, lead] of LABP) {
     const body = `${nav(title)}
